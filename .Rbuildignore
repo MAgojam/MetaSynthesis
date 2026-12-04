@@ -1,0 +1,12 @@
+^build$
+^temp$
+^tests/(?!testthat(?:[.]R$|/|$))
+^tools$
+^examples$
+^docs$
+^compile\.r$
+^PROJECT_PLAN\.md$
+^PROJECT_NOTES\.md$
+^ROADMAP\.md$
+^.*\.jmo$
+^assets($|/)

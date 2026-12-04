@@ -1,0 +1,338 @@
+# Risultati Classic opzionali: cache separata dal fit principale e dagli Image.
+mzSynthesisClassic <- function(results, options, state, data=NULL) {
+    . <- options$translate
+    o <- options; ctx <- state$context; fit <- ctx$fit; key <- state$key
+    display <- mzSynthesisDisplay(key$measure,o$backTransform,options$translate)
+    cache <- results$classicState$state
+    if(is.null(cache) || !identical(cache$baseKey,key))cache <- list(baseKey=key,entries=list())
+    if(!identical(cache$sensitivityVersion,3L)) {
+        cache$entries[c('loo','cumulative')] <- NULL
+        cache$sensitivityVersion <- 3L
+    }
+    if(!identical(cache$optionalVersion,3L)) {
+        if(!isTRUE(cache$optionalVersion %in% c(1L,2L)))cache$entries['tes'] <- NULL
+        if(!identical(cache$optionalVersion,2L))cache$entries['fsn'] <- NULL
+        cache$entries['trimfill'] <- NULL
+        cache$optionalVersion <- 3L
+    }
+    notes <- character()
+    mzCalculate <- function(name, optionNames, compute) {
+        signature <- stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames)
+        if(name=='cumulative' && o$cumulativeOrder=='variable' && length(o$cumulativeSortVariable))
+            signature$orderingValues <- data[[o$cumulativeSortVariable]][ctx$rows]
+        entry <- cache$entries[[name]]
+        if(is.null(entry) || !identical(entry$options,signature)) {
+            warnings <- character()
+            value <- tryCatch(withCallingHandlers(compute(),warning=function(w) {
+                warnings <<- c(warnings,conditionMessage(w));invokeRestart('muffleWarning')
+            }),error=function(e) {
+                if(identical(e$code,'restart'))stop(e)
+                list(mzError=conditionMessage(e))
+            })
+            entry <- list(options=signature,value=value,warnings=unique(warnings))
+            cache$entries[[name]] <<- entry
+        }
+        notes <<- c(notes,entry$warnings)
+        if(is.list(entry$value) && !is.null(entry$value$mzError)) {
+            label <- switch(name,tes=.('Test of excess significance'),selection=.('Selection model'),
+                fsn=.('Fail-safe N'),trimfill=.('Trim-and-fill'),gosh=.('GOSH'),
+                influence=.('Influence diagnostics'),labbe=.('L’Abbé plot'),
+                cumulative=.('Cumulative analysis'),loo=.('Leave-one-out analysis'),
+                egger=.('Egger regression'),ranktest=.('Rank correlation'),
+                tost=.('Equivalence test (TOST)'),pcurve=.('p-curve'),puniform=.('p-uniform'),name)
+            notes <<- c(notes,jmvcore::format(.('{analysis} could not be computed: {reason}'),
+                analysis=label,reason=entry$value$mzError))
+            return(NULL)
+        }
+        entry$value
+    }
+    mzTable <- function(name, rows, note=NULL) mzSynthesisTable(results,name,rows,note)
+    mzImage <- function(name, visible, optionNames=character()) {
+        image <- results$get(name)
+        if(isTRUE(visible)) {
+            if(name %in% c('loo','cumulative')) {
+                layout <- mzSynthesisSensitivityPlotData(cache$entries[[name]]$value,ctx,key,o,name)
+                # setSize conserva i fattori nativi di ridimensionamento dell'utente.
+                image$setSize(1040,layout$height)
+            }
+            signature <- list(key=key,options=stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames),
+                computed=cache$entries[[name]]$options)
+            if(name %in% c('loo','cumulative'))
+                signature$layoutSize <- list(width=1040L,height=layout$height)
+            if(name %in% c('loo','gosh','cumulative','labbe','radial','baujat','likelihood','influence','qq')) {
+                signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name=='radial')2L else 1L
+                mzSynthesisFunnelState(image,signature)
+            } else if(!identical(image$state,signature))image$setState(signature)
+        }
+        image$setVisible(isTRUE(visible))
+    }
+    for(name in c('fitStats','estimatorComparison','looTable',
+        'cumulativeTable','biasTests','trimfillTable','tesTable','tesPower','selectionTable','selectionFit','report',
+        'tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate'))
+        results$get(name)$setVisible(FALSE)
+    if(isTRUE(o$showModelFit)) {
+        # Il data.frame perde i nomi delle righe estraendo una colonna come vettore.
+        # Conserva entrambe le dimensioni: ML e REML sono quelle del fit, come in Metafora.
+        stats <- as.matrix(fit$fit.stats)
+        labels <- c(ML=.('Maximum-Likelihood'),REML=.('Restricted Maximum-Likelihood'))
+        rows <- lapply(names(labels),function(method)list(label=labels[[method]],
+            likelihood=as.numeric(stats['ll',method]),deviance=as.numeric(stats['dev',method]),
+            AIC=as.numeric(stats['AIC',method]),BIC=as.numeric(stats['BIC',method]),
+            AICc=as.numeric(stats['AICc',method])))
+        mzTable('fitStats',rows)
+    }
+    if(isTRUE(o$showHEC)) {
+        comparison <- mzCalculate('estimators',character(),function() {
+            lapply(c('DL','HE','HS','SJ','SJ2','ML','REML','EB','PM','FE'),function(method) {
+                k <- key;k$method <- method
+                result <- tryCatch(mzSynthesisRefit(ctx,k,seq_along(ctx$yi)),error=identity)
+                if(inherits(result,'error'))return(list(method=method,error=conditionMessage(result)))
+                list(method=method,estimate=as.numeric(result$b[1]),se=result$se[1],
+                    tau2=result$tau2,I2=result$I2/100)
+            })
+        })
+        if(length(comparison)) {
+            # Etichette di presentazione: la cache conserva i codici dei metodi.
+            labels <- c(DL=.('DerSimonian-Laird'),HE=.('Hedges/Cochran'),HS=.('Hunter-Schmidt'),
+                SJ=.('Sidik-Jonkman'),SJ2=.('SJ (Alternative Init.)'),ML=.('Maximum-Likelihood'),
+                REML=.('Restricted ML'),EB=.('Empirical Bayes'),PM=.('Paule-Mandel'),FE=.('Fixed-Effect'))
+            failures <- character()
+            rows <- lapply(comparison,function(row) {
+                code <- row$method
+                row$method <- paste0('[',code,'] ',labels[[code]])
+                # Compatibilità con le cache precedenti, che contenevano Status.
+                error <- if(!is.null(row$error))row$error else if(is.null(row$estimate))row$status
+                if(length(error))failures <<- c(failures,paste0(row$method,': ',error))
+                row[c('status','error')] <- NULL
+                row
+            })
+            note <- .('The same studies, moderators and inference are used for each estimator. With moderators, Estimate denotes the intercept on the analysis scale.')
+            if(length(failures))note <- paste(note,.('Estimators that could not be computed:'),paste(failures,collapse='; '))
+            mzTable('estimatorComparison',rows,note)
+        }
+    }
+    if(isTRUE(o$showTextRepo) && !length(ctx$moderators) && key$test %in% c('z','knha')) {
+        # Invalida anche il vecchio HTML salvato quando cambia la presentazione del report.
+        signature <- list(key=state$key,kind='report',presentationVersion=2L)
+        if(!identical(results$report$state,signature) || !nzchar(results$report$content)) {
+            results$report$setContent(mzSynthesisReportHtml(state,options))
+            results$report$setState(signature)
+        }
+        results$report$setVisible(TRUE)
+    }
+    if(isTRUE(o$forestTableShow)) {
+        mzSynthesisForestTable(results,options,state)
+    } else results$forestTable$setVisible(FALSE)
+    # L'assenza di ni nel generico non deve causare un errore silenzioso nel render.
+    if(isTRUE(o$funnel) && o$yaxis %in% c('ni','sqrtni','lni') && !length(fit$ni)) {
+        results$funnel$setVisible(FALSE)
+        notes <- c(notes,.('Sample-size funnel axes require sample sizes; use standard error or variance for generic effects.'))
+    }
+    mzInfluence <- NULL
+    if(isTRUE(o$infDiagPlotShow))mzInfluence <- mzCalculate('influence',character(),
+        function()mzSynthesisDerived('influence',fit,key))
+    mzImage('influence',!is.null(mzInfluence))
+    mzImage('qq',o$infQQPlotShow)
+    if(isTRUE(o$lhPlotShow) && length(ctx$moderators))notes <- c(notes,
+        .('Likelihood curves describe the individual studies on the analysis scale. No pooled reference line is shown when moderators are included.'))
+    mzImage('likelihood',o$lhPlotShow)
+    scatterReady <- length(key$covariates)>0L
+    if(isTRUE(o$scatterPlotShow) && !scatterReady)notes <- c(notes,
+        .('The scatter / bubble plot requires at least one Continuous covariate in Moderators. For a covariate, choose Continuous under Data > Setup > Measure type. Data type can be Integer or Decimal.'))
+    mzImage('scatter',o$scatterPlotShow && scatterReady,c('scatterPlotLegend','scatterPlotLabel',
+        'scatterPlotGrid','scatterPlotPI','scatterPlotCI','scatterPlotScale','backTransform'))
+    if(isTRUE(o$radialPlotShow) && o$radialPlotTransf!='none' &&
+        identical(mzSynthesisRadialTransform(key,o$radialPlotTransf),FALSE))notes <- c(notes,
+            .('The selected radial transformation does not apply to this effect measure; the plot uses the analysis scale.'))
+    if(isTRUE(o$radialPlotShow) && length(ctx$moderators))notes <- c(notes,
+        .('Radial plots require a model without moderators. Remove the moderators to request this plot.'))
+    mzImage('radial',isTRUE(o$radialPlotShow) && !length(ctx$moderators),c('radialPlotCenter','radialPlotTransf','radialPlotSteps'))
+    mzImage('baujat',o$baujatPlotShow,c('baujatPlotSymbol','baujatPlotGrid'))
+    mzGosh <- NULL
+    if(isTRUE(o$goshPlotShow))mzGosh <- mzCalculate('gosh','goshPlotSubsets',
+        function()mzSynthesisDerived('gosh',fit,key,subsets=as.integer(o$goshPlotSubsets),
+            progbar=FALSE,seed=20261129L))
+    mzImage('gosh',!is.null(mzGosh),c('goshPlotSubsets','goshPlotHet','goshPlotOut'))
+    mzTost <- NULL
+    if(isTRUE(o$tostPlotShow) || isTRUE(o$showTost))mzTost <- mzCalculate('tost',
+        c('tostLower','tostUpper','tostAlpha'),function()mzSynthesisTost(ctx,o))
+    if(!is.null(mzTost) && isTRUE(o$showTost))mzSynthesisTostTables(results,ctx,mzTost,o)
+    mzImage('tost',!is.null(mzTost) && isTRUE(o$tostPlotShow),c('tostLower','tostUpper','tostAlpha'))
+    mzLOO <- NULL
+    if(o$leave1outTableShow || o$leave1outPlotShow)mzLOO <- mzCalculate('loo',
+        'leave1outPrediction',function()
+            mzSynthesisSensitivity(ctx,key,'loo',o,options$translate))
+    mzCumulative <- NULL
+    if(o$cumulativeTableShow || o$cumulativePlotShow)mzCumulative <- mzCalculate('cumulative',
+        c('cumulativeOrder','cumulativeDirection','cumulativeSortVariable','cumulativePrediction'),
+        function()mzSynthesisSensitivity(ctx,key,'cumulative',o,options$translate,
+            ordering=if(length(o$cumulativeSortVariable))data[[o$cumulativeSortVariable]][ctx$rows] else NULL))
+    for(kind in c('loo','cumulative')) {
+        value <- if(kind=='loo')mzLOO else mzCumulative
+        optionName <- if(kind=='loo')'leave1outTableShow' else 'cumulativeTableShow'
+        plotOption <- if(kind=='loo')'leave1outPlotShow' else 'cumulativePlotShow'
+        if(length(value) && isTRUE(o[[optionName]])) {
+            rows <- mzSynthesisSensitivityRows(value,ctx,key,kind,o,display)
+            mzTable(paste0(kind,'Table'),rows,
+                paste(.('Estimates and interval limits use the selected display scale; tests and heterogeneity remain on the analysis scale.'),
+                    .('Cumulative and leave-one-out summaries are intercept-only models.'),
+                    .('Heterogeneity and prediction intervals are not estimable at a single-study step.')))
+        }
+        mzImage(kind,length(value)>0L && isTRUE(o[[plotOption]]),
+            if(kind=='loo')c('leave1outOrder','leave1outGroupOrder','leave1outPrediction','leave1outShade','backTransform') else
+                c('cumulativeOrder','cumulativeDirection','cumulativeGroupOrder','cumulativePrediction','cumulativeShade','backTransform'))
+    }
+    mzLabbe <- NULL
+    if(isTRUE(o$labbePlotShow))mzLabbe <- mzCalculate('labbe',character(),function() {
+        if(key$family!='dichotomous' || !key$measure %in% c('RR','OR','RD','AS') || length(ctx$moderators))
+            stop(.('L’Abbé plots require a dichotomous model without moderators, using RR, OR, RD or AS.'),call.=FALSE)
+        args <- c(list(measure=key$measure,method=key$method,test=key$test,level=key$level),ctx$inputs)
+        if(key$measure %in% c('RR','OR'))args <- c(args,list(add=.5,to='only0',drop00=TRUE))
+        mzSynthesisRma(args)
+    })
+    labbeScaleValid <- !(key$measure=='RR' && o$labbeTransf=='plogis')
+    if(!is.null(mzLabbe) && !labbeScaleValid)notes <- c(notes,
+        .('For RR, choose the original or exponentiated L’Abbé scale. The logistic inverse applies to log odds.'))
+    mzImage('labbe',!is.null(mzLabbe) && labbeScaleValid,c('labbePlotLegend','labbePlotGrid','labbePlotPI','labbePlotCI','labbeTransf'))
+    if(isTRUE(o$distabPBA)) {
+        rows <- list()
+        biasNotes <- character()
+        mzAddBias <- function(id,compute) {
+            result <- mzCalculate(id,character(),compute)
+            if(!is.null(result)) {
+                rows[[length(rows)+1L]] <<- result
+            }
+        }
+        mzAddBias('egger',function() {
+            r <- mzSynthesisDerived('regtest',fit,key)
+            list(test=.('Egger regression'),statistic=r$zval,p=r$pval)
+        })
+        if(!length(ctx$moderators)) {
+            mzAddBias('ranktest',function() {
+                r <- metafor::ranktest(fit)
+                list(test=.('Rank correlation'),statistic=r$tau,p=r$pval)
+            })
+            trim <- mzCalculate('trimfill',character(),function() {
+                r <- mzSynthesisDerived('trimfill',fit,key)
+                list(count=as.integer(r$k0),p=r$pval,estimate=as.numeric(r$b),
+                    lower=r$ci.lb,upper=r$ci.ub)
+            })
+            if(!is.null(trim)) {
+                for(n in c('estimate','lower','upper'))trim[[n]] <- display$transform(trim[[n]])
+                mzTable('trimfillTable',list(trim),
+                    .('The p-value tests the adjusted pooled effect against zero on the analysis scale. It does not test the number of imputed studies or establish publication bias.'))
+            }
+            fsn <- mzCalculate('fsn',c('fsntype','fsnExact'),function()mzSynthesisFsn(ctx,key,o))
+            if(!is.null(fsn)) {
+                label <- if(o$fsntype=='General') {
+                    biasNotes <- c(biasNotes,.('General fail-safe N uses the model estimator and inference, alpha = 0.05, and additional studies averaging zero on the analysis scale.'))
+                    if(identical(fsn$ub.sign,'>'))notes <- c(notes,
+                        .('The fail-safe N exceeds the computational limit shown in the Value column.'))
+                    if(isTRUE(o$fsnExact)).('Fail-safe N — General (exact)') else
+                        .('Fail-safe N — General (approximate)')
+                } else paste(.('Fail-safe N'),o$fsntype)
+                rows <- c(list(list(test=label,statistic=as.numeric(fsn$fsnum),p=fsn$pval)),rows)
+            }
+        } else notes <- c(notes,.('Rank correlation, trim-and-fill and fail-safe N require a model without moderators.'))
+        mzTable('biasTests',rows,c(
+            .('These diagnostics do not establish the presence or absence of publication bias.'),biasNotes))
+    }
+    if(isTRUE(o$showTes)) {
+        tes <- mzCalculate('tes',c('tesAlternative','tesH0','tesTest','tesAlpha'),function()
+            metafor::tes(fit,theta=o$tesH0,alternative=o$tesAlternative,alpha=o$tesAlpha,test=o$tesTest,progbar=FALSE))
+        if(!is.null(tes)) {
+            mzTable('tesTable',list(list(observed=as.integer(tes$O),expected=tes$E,ratio=tes$OEratio,
+                statistic=tes$X2,p=tes$pval)),
+                jmvcore::format(.('Assumed effect: {theta}; alpha: {alpha}; test: {test}; alternative: {alternative}.'),
+                    theta=o$tesH0,alpha=o$tesAlpha,test=o$tesTest,alternative=o$tesAlternative))
+            power <- stats::quantile(tes$power,probs=c(0,.25,.5,.75,1),na.rm=TRUE)
+            mzTable('tesPower',list(list(minimum=power[1],q1=power[2],median=power[3],q3=power[4],maximum=power[5])))
+        }
+    }
+    mzPcurve <- NULL
+    if(isTRUE(o$pcurvePlotShow))mzPcurve <- mzCalculate('pcurve',character(),function() {
+        if(length(ctx$moderators))stop(.('p-curve requires a model without moderators.'),call.=FALSE)
+        value <- mzSynthesisPcurveStats(ctx$yi,ctx$vi,options$translate)
+        if(is.null(value))stop(.('p-curve requires at least three significant study results (p < .05).'),call.=FALSE)
+        value[c('pct','cleanp')] <- NULL
+        value
+    })
+    mzImage('pcurve',!is.null(mzPcurve))
+    if(isTRUE(o$showPuniform)) {
+        value <- mzCalculate('puniform',c('methodPunif','alphaPunif','puniformSide'),
+            function()mzSynthesisPuniform(ctx,key,o))
+        if(!is.null(value)) {
+            note <- c(.('Confidence intervals are fixed at 95% by the p-uniform library; alpha controls study selection.'),
+                jmvcore::format(.('Method: {method}; alpha: {alpha}; direction: {side}. Results use the analysis scale.'),
+                    method=o$methodPunif,alpha=o$alphaPunif,side=o$puniformSide))
+            if(value$ksig<3L)notes <- c(notes,.('p-uniform results may be unreliable with fewer than three significant studies.'))
+            mzTable('puniformBias',list(list(significant=as.integer(value$ksig),statistic=value$L.pb,p=value$pval.pb)),note)
+            mzTable('puniformEstimate',list(list(estimate=value$est,lower=value$ci.lb,upper=value$ci.ub,
+                statistic=value$L.0,p=value$pval.0)),note)
+        }
+    }
+    if(isTRUE(o$showSelmodel)) {
+        selection <- mzCalculate('selection','selModelType',function() {
+            r <- if(o$selModelType=='stepfun')metafor::selmodel(fit,type=o$selModelType,steps=c(.01,.025,.05,1)) else
+                metafor::selmodel(fit,type=o$selModelType)
+            rows <- lapply(seq_along(r$b),function(i)list(term=rownames(r$b)[i],estimate=as.numeric(r$b[i]),
+                se=r$se[i],lower=r$ci.lb[i],upper=r$ci.ub[i],p=r$pval[i]))
+            for(i in seq_along(r$delta))rows[[length(rows)+1L]] <- list(term=paste(.('Selection parameter'),i),
+                estimate=r$delta[i],se=r$se.delta[i],lower=r$ci.lb.delta[i],upper=r$ci.ub.delta[i],p=r$pval.delta[i])
+            list(rows=rows,fit=list(likelihood=r$ll,AIC=r$fit.stats['AIC','ML'],BIC=r$fit.stats['BIC','ML'],
+                LRT=r$LRT,df=r$LRTdf,p=r$LRTp))
+        })
+        if(!is.null(selection)) {
+            mzTable('selectionTable',selection$rows,.('Selection model parameters are on the analysis scale.'))
+            mzTable('selectionFit',list(selection$fit))
+        }
+    }
+    results$classicState$setState(cache)
+    # Le testate seguono il livello scelto, senza formattare i numeri in stringhe.
+    for(table in results$items)if(inherits(table,'Table') && !table$name %in% c('tostIntervals','puniformEstimate'))
+        for(column in table$columns)if(column$name %in% c('lower','upper','piLower','piUpper')) {
+            kind <- if(startsWith(column$name,'pi')).('{level}% PI') else .('{level}% CI')
+            column$setSuperTitle(jmvcore::format(kind,level=o$level))
+        }
+    unique(notes)
+}
+
+# Refit espliciti, privi di ambienti UI/R6 e con riavvio HE per ciascun SJ2.
+mzSynthesisRefit <- function(ctx,key,indices,moderators=TRUE) {
+    args <- list(yi=ctx$yi[indices],vi=ctx$vi[indices],method=key$method,
+        test=key$test,level=key$level,slab=ctx$labels[indices])
+    if(length(ctx$ni))args$ni <- ctx$ni[indices]
+    if(moderators && !isTRUE(ctx$fit$int.only)) {
+        args$mods <- ctx$fit$X[indices,,drop=FALSE]
+        args$intercept <- FALSE
+    }
+    mzSynthesisRma(args)
+}
+
+# Variante SJ2 per i refit interni: copie locali dei metodi, namespace intatti.
+mzSynthesisDerived <- function(kind,fit,key,...) {
+    if(kind=='gosh') {
+        hadSeed <- exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE)
+        if(hadSeed)seed <- get('.Random.seed',envir=.GlobalEnv)
+        on.exit({if(hadSeed)assign('.Random.seed',seed,envir=.GlobalEnv) else
+            if(exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE))rm('.Random.seed',envir=.GlobalEnv)},add=TRUE)
+    }
+    method <- switch(kind,influence=utils::getS3method('influence','rma.uni',envir=asNamespace('metafor')),
+        gosh=utils::getS3method('gosh','rma',envir=asNamespace('metafor')),
+        regtest=metafor::regtest,trimfill=utils::getS3method('trimfill','rma.uni',envir=asNamespace('metafor')),
+        baujat=utils::getS3method('baujat','rma',envir=asNamespace('metafor')))
+    if(key$method=='SJ2') {
+        mzAdapt <- function(fun) {
+            env <- new.env(parent=environment(fun))
+            env$rma.uni <- function(...) {
+                args <- list(...);args$method <- 'SJ2';mzSynthesisRma(args)
+            }
+            environment(fun) <- env
+            fun
+        }
+        method <- mzAdapt(method)
+        if(kind=='gosh')environment(method)$.profile.rma.uni <- mzAdapt(
+            get('.profile.rma.uni',envir=asNamespace('metafor')))
+    }
+    method(fit,...)
+}

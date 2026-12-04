@@ -1,0 +1,58 @@
+MetaSynthesis: copyright, licensing and third-party notices
+
+MetaSynthesis is distributed under the GNU General Public License, version 2
+or any later version, as declared in DESCRIPTION. Copyright 2026 Maurizio
+Agosti. Authorship and contributor credits are recorded in DESCRIPTION.
+It includes adaptations of the author's Metafora module. Editable module
+sources are in R/ and jamovi/js/; the Sunset renderer is readable JavaScript
+inside R/mzSynthesisD3Svg.R. These editable sources are distributed with
+the module; the third-party D3 release is identified separately below.
+
+Full GPL version 2 and version 3 texts accompany this distribution in
+licenses/GPL-2.txt and licenses/GPL-3.txt. The license of a dependency is not
+replaced by the license declaration of MetaSynthesis.
+
+D3 7.9.0
+--------
+extdata/d3.min.js is an unmodified third-party D3 release.
+Copyright 2010-2023 Mike Bostock; ISC license. Its complete copyright,
+permission and warranty notice is retained in extdata/D3-LICENSE.txt.
+Upstream source and releases: https://github.com/d3/d3/tree/v7.9.0
+
+R dependencies
+--------------
+R packages retain their own copyright, authorship, license files and metadata.
+The jamovi compiler bundles the required packages; their DESCRIPTION and
+LICENSE/COPYING files, where supplied upstream, remain part of those packages.
+The direct dependency metadata checked for this release is:
+
+  metafor 5.0-1       GPL (>= 2)
+  jmvcore 28.3        GPL (>= 2)
+  R6 2.6.1            MIT + file LICENSE
+  gsl 2.1-9           GPL-3
+  BiasedUrn 2.0.12    GPL-3
+  TOSTER 0.8.6        GPL-3
+  puniform 0.2.8      GPL (>= 2)
+  poibin 1.6          GPL-2
+  jsonlite 2.0.0      MIT + file LICENSE
+
+stats, graphics, grDevices and utils are supplied as part of R, which retains
+its own license and copyright notices. Transitive packages retain their own
+metadata as well; this list is not a relabeling of the complete JMO as one
+uniformly licensed component. Source distributions of the R packages are
+available from their CRAN package pages and archives:
+https://cran.r-project.org/
+GNU GSL source and licensing: https://www.gnu.org/software/gsl/
+
+Example data
+------------
+The six Example_*.omv files contain synthetic teaching data prepared by the
+module author. They are distributed with the module under its declared license.
+They are not clinical datasets or evidence supporting a scientific claim.
+
+Scientific citations
+--------------------
+Scientific citations are declared in jamovi/00refs.yaml and attached to native
+results in jamovi/mzSynthesis.r.yaml or by the corresponding R presenter.
+In jamovi they are shown when References is set to Visible. Citations identify
+methods and software; they do not replace copyright or license notices.

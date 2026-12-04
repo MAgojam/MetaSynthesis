@@ -1,0 +1,56 @@
+# Ripristino in postInit, dopo load e prima del Results intermedio del Core.
+mzSynthesisPresentationSnapshot <- function(results) {
+    snapshot <- list()
+    for(item in results$items) {
+        if(inherits(item,'Notice') || item$name %in% c('gettingStarted','classicState'))next
+        value <- list(visible=item$visible,title=item$title,refs=item$getRefs())
+        if(inherits(item,'Table'))value$columns <- lapply(item$columns,function(column)
+            list(title=column$title,superTitle=column$superTitle))
+        snapshot[[item$name]] <- value
+        if(!inherits(item,'Image'))item$setStatus('complete')
+    }
+    snapshot
+}
+
+mzSynthesisRestorePresentation <- function(results,options) {
+    saved <- results$state$presentation
+    if(is.null(saved) || mzSynthesisNeedsHelp(options) ||
+       !identical(results$state$key$family,options$modelType))return(invisible(FALSE))
+    for(name in names(saved)) {
+        item <- results$get(name)
+        if(is.null(item))next
+        meta <- saved[[name]]
+        # Image.fromProtoBuf riparte dalle dimensioni definite nel .r.yaml.
+        # Ripristinare la base dinamica PRIMA del Results intermedio del Core:
+        # aspettare .run causerebbe il salto 750 -> altezza del contenuto.
+        if(inherits(item,'Image') && !is.null(item$state$layoutSize)) {
+            size <- item$state$layoutSize
+            item$setSize(size$width,size$height)
+        }
+        if(inherits(item,'Table')) {
+            cached <- item$state
+            # Migra la vecchia tabella Q/p separati usando i fit, senza ristimarli.
+            if(name=='subgroups' && length(cached$rows) &&
+               !'QTest' %in% names(cached$rows[[1]])) {
+                display <- mzSynthesisDisplay(results$state$key$measure,options$backTransform,options$translate)
+                cached <- list(rows=mzSynthesisSubgroupRows(results$state$context,display,options$translate),note=NULL)
+            }
+            if(!is.null(cached$rows))mzSynthesisTable(results,name,cached$rows,cached$note)
+            for(column in intersect(names(meta$columns),names(item$columns))) {
+                # Solo forestTable cambia i titoli in base ai nomi del dataset.
+                # I titoli statici restano quelli del contratto corrente, anche dopo upgrade.
+                if(name=='forestTable')item$columns[[column]]$setTitle(meta$columns[[column]]$title)
+                item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
+            }
+        }
+        if(name=='model')item$setTitle(meta$title)
+        refs <- meta$refs
+        # Le cache della prima revisione non salvavano refs nello snapshot.
+        if(is.null(refs) && name %in% c('model','heterogeneity','subgroups','forest','funnel'))
+            refs <- mzSynthesisReferences(results$state$key)
+        if(!is.null(refs))item$setRefs(refs)
+        item$setVisible(meta$visible)
+        if(!inherits(item,'Image'))item$setStatus('complete')
+    }
+    invisible(TRUE)
+}

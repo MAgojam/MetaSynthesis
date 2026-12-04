@@ -1,0 +1,273 @@
+'use strict';
+// Estetica Metafora richiesta dall'autore, circoscritta al supplier MetaSynthesis.
+// Binding e trasferimenti restano nativi; nessuna modifica al documento Results.
+module.exports = `
+.mz-ms-panel { min-width: 0; max-width: 100%; }
+.mz-ms-panel .jmv-content-selector .tablist {
+    display: flex; flex-wrap: nowrap; align-items: center; white-space: nowrap;
+    min-width: 0; max-width: 100%;
+}
+.mz-ms-panel .jmv-content-selector .tablist button {
+    flex: 0 0 auto; min-width: 0; font-size: 13px;
+    margin: 2px; padding: 6px 8px; line-height: 1.35;
+}
+.mz-ms-panel .jmv-content-selector .mz-ms-model-tabs { flex: 1 1 auto; width: 100%; }
+.mz-ms-panel .jmv-content-selector .mz-ms-model-tabs button {
+    flex: 1 1 0; width: 0; margin: 2px 0; padding: 6px 2px; font-size: 12px;
+}
+.mz-ms-panel .mz-ms-measure-row select { width: clamp(110px, calc(100vw - 330px), 240px); }
+.mz-ms-panel .mz-ms-options-grid select { width: 100%; max-width: 220px; min-width: 0; }
+/* Tutti i tab usano il perimetro del contenitore nativo, inclusi i margini.
+   I minimi max-content del Core non devono allargare le due colonne Model. */
+.mz-ms-panel .mz-ms-options-grid { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.mz-ms-panel .mz-ms-model-additional {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.mz-ms-panel .mz-ms-model-additional > * { min-width: 0; }
+.mz-ms-panel .mz-ms-options-grid .silky-control-label { white-space: normal !important; }
+.mz-ms-panel .mz-ms-options-grid .silky-option-combo-label,
+.mz-ms-panel .mz-ms-options-grid .silky-option-text-label { white-space: normal !important; }
+/* Label e campo nativi condividono la cella senza imporre la larghezza max-content. */
+.mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+.mz-ms-panel .mz-ms-options-grid .silky-options-collapse-button { white-space: normal; }
+.mz-ms-panel .mz-ms-back-transform-icon {
+    display: inline-block; width: 14px; height: 14px;
+    margin-inline-start: 5px; vertical-align: -2px;
+}
+
+.mz-ms-panel .mz-ms-source {
+    border: 2px solid #3e6da9; border-radius: 8px; box-shadow: none;
+}
+/* La pista si ferma prima degli angoli; il bordo del thumb lascia aria laterale. */
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar { width: 10px; }
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar-track:vertical,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar-track:vertical {
+    margin-top: 8px; margin-bottom: 8px; background: transparent;
+}
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar-thumb,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar-thumb {
+    background: rgba(62,109,169,.45); background-clip: padding-box;
+    border: 2px solid transparent; border-radius: 8px;
+}
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar-thumb:hover,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(62,109,169,.7);
+}
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar-button,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar-button { display: none; }
+.mz-ms-panel .mz-ms-source::-webkit-scrollbar-corner,
+.mz-ms-panel .mz-ms-target.multi-item::-webkit-scrollbar-corner { background: transparent; }
+/* Piccolo switch applicato al checkbox reale, senza controlli o eventi paralleli. */
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; position: relative;
+    width: 30px; height: 17px; border: 1px solid #b7bec7; border-radius: 12px;
+    background: #c9cdd2; margin-inline-end: 7px; vertical-align: middle;
+    cursor: pointer; box-sizing: border-box;
+}
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"]::before {
+    content: ''; position: absolute; width: 11px; height: 11px;
+    top: 2px; left: 2px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"]:checked {
+    background: #3e6da9; border-color: #3e6da9;
+}
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"]:checked::before { left: 15px; }
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"]:focus-visible {
+    outline: 2px solid #3e6da9; outline-offset: 3px;
+}
+.mz-ms-panel .mz-ms-toggle input[type="checkbox"]:disabled { opacity: .45; cursor: default; }
+@media (forced-colors: active) {
+    .mz-ms-panel .mz-ms-toggle input[type="checkbox"] { appearance: auto; }
+    .mz-ms-panel .mz-ms-toggle input[type="checkbox"]::before { display: none; }
+}
+.mz-ms-panel .mz-ms-target {
+    border-radius: 8px; box-sizing: border-box; overflow: hidden;
+}
+.mz-ms-panel .mz-ms-target.multi-item {
+    overflow-x: hidden; overflow-y: auto;
+}
+.mz-ms-panel .mz-ms-required.mz-ms-empty {
+    border: 2px solid rgba(62,109,169,.6);
+}
+.mz-ms-panel .mz-ms-required.mz-ms-filled {
+    border: 2px solid #3e6da9;
+}
+.mz-ms-panel .mz-ms-optional.mz-ms-empty {
+    border: 2px dashed rgba(148,163,184,.65);
+}
+.mz-ms-panel .mz-ms-optional.mz-ms-filled {
+    border: 2px solid #eca038;
+}
+.mz-ms-panel .mz-ms-target .column-ghost-label {
+    font-style: italic; font-weight: 400; white-space: pre-line;
+}
+.mz-ms-panel .mz-ms-required .column-ghost-label {
+    color: rgba(62,109,169,.75);
+}
+.mz-ms-panel .mz-ms-optional .column-ghost-label {
+    color: #8190a4;
+}
+.mz-ms-panel .mz-ms-transfer {
+    border: 1px solid rgba(62,109,169,.45); border-radius: 6px;
+    background: rgba(62,109,169,.05); box-shadow: 0 1px 3px rgba(62,109,169,.12);
+}
+.mz-ms-panel .mz-ms-transfer:hover {
+    border-color: #3e6da9; background: rgba(62,109,169,.1);
+}
+.mz-ms-panel .mz-ms-transfer > .jmv-toolbar-button-icon {
+    width: 22px; height: 22px; background-position: center;
+    background-repeat: no-repeat; opacity: .8;
+}
+.mz-ms-panel .jmv-toolbar.arrow-right .jmv-toolbar-button.mz-ms-transfer > .jmv-toolbar-button-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M11 6.3 16.7 12 11 17.7' stroke='%233E6DA9' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5.3 6.3 11 12 5.3 17.7' stroke='%23ECA038' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.mz-ms-panel .jmv-toolbar.arrow-left .jmv-toolbar-button.mz-ms-transfer > .jmv-toolbar-button-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M11 6.3 5.3 12 11 17.7' stroke='%23ECA038' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18.7 6.3 13 12 18.7 17.7' stroke='%233E6DA9' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.mz-ms-panel .mz-ms-checkbox-pairs .silky-option-checkbox > label {
+    display: flex; align-items: center; white-space: normal !important; min-width: 0;
+}
+.mz-ms-panel .mz-ms-checkbox-pairs input { flex-shrink: 0; }
+.mz-ms-panel .mz-ms-checkbox-pairs span { min-width: 0; }
+/* Le tre coppie Scatter hanno la stessa larghezza e le stesse due colonne.
+   I minimi max-content di ciascuna riga non devono spostare la seconda colonna. */
+.mz-ms-panel .mz-ms-scatter-group {
+    width: 100%; box-sizing: border-box;
+    margin-block: 0 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.mz-ms-panel input.mz-ms-flex-title { width: 0; min-width: 100px; flex: 1 1 0; }
+/* Le prime due colonne occupano il contenuto; lo spazio restante va ai titoli.
+   Label e campi della terza colonna condividono le stesse piste native. */
+.mz-ms-panel .mz-ms-forest-grid {
+    grid-template-columns: repeat(4, max-content) max-content minmax(0, 1fr) !important;
+}
+.mz-ms-panel .mz-ms-scatter-group .silky-option-checkbox > label,
+.mz-ms-panel .mz-ms-scatter-group .silky-control-label { white-space: nowrap !important; }
+.mz-ms-panel .mz-ms-options-grid label.mz-ms-tost-key-label { width: 7ch; min-width: 7ch; max-width: 7ch; white-space: nowrap !important; }
+.mz-ms-panel .mz-ms-standard-checks { padding-bottom: 16px; }
+.mz-ms-panel .mz-ms-section-heading {
+    display: flex; align-items: center; gap: 7px; align-self: stretch;
+    min-width: 0; max-width: 100%; margin: 12px 0 6px;
+    color: #3e6da9; font-weight: 600;
+}
+.mz-ms-panel .mz-ms-section-heading::before,
+.mz-ms-panel .mz-ms-section-heading::after {
+    content: ''; flex: 1 1 12px; min-width: 8px;
+    border-top: 1px solid currentColor; opacity: .6;
+}
+.mz-ms-panel .mz-ms-section-heading > span {
+    flex: 0 1 auto; white-space: normal; text-align: center;
+}
+.mz-ms-panel .mz-ms-section-heading > span::before { content: '[ '; }
+.mz-ms-panel .mz-ms-section-heading > span::after { content: ' ]'; }
+.mz-ms-panel .mz-ms-section-heading-plain > span::before,
+.mz-ms-panel .mz-ms-section-heading-plain > span::after { content: none; }
+/* Info & Notes Metafora, adattato al button e allo stato ARIA del Core. */
+.mz-ms-panel .mz-ms-info-accordion { margin-top: 8px; align-self: start; }
+.mz-ms-panel .mz-ms-accordion-header-cell { min-height: 2.1em; align-items: center !important; }
+.mz-ms-panel .mz-ms-info-accordion:not(.view-colapsed) { row-gap: 3px; }
+.mz-ms-panel .mz-ms-info-accordion .mz-ms-section-heading { margin-top: 3px; margin-bottom: 3px; }
+.mz-ms-panel .mz-ms-accordion-body { grid-template-rows: repeat(4, minmax(2.4em, max-content)) !important; }
+.mz-ms-panel .mz-ms-bias-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+/* Due corpi della stessa riga: ingombro stabile anche se uno resta chiuso.
+   Il minimo comune include la pila di tre radio e le due righe parametri TES. */
+.mz-ms-panel .mz-ms-bias-accordion-body { min-height: 12em; box-sizing: border-box; align-content: start; }
+.mz-ms-panel .mz-ms-diagnostics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+/* Arc scale richiede 32px nativi: riservarli alla stessa riga di entrambi
+   i corpi mantiene identica l'altezza anche con una sola CBox aperta. */
+.mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-accordion-body {
+    grid-template-rows: repeat(2, minmax(2.4em, max-content)) minmax(2.5em, max-content) minmax(2.4em, max-content) !important;
+}
+.mz-ms-panel .mz-ms-diagnostics-inline { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; min-height: 2.5em; }
+/* La sezione sempre visibile riserva l'altezza del Radial espanso:
+   header 2.1em + corpo 9.7em + distacchi, senza spostare L'Abbé al toggle. */
+.mz-ms-panel .mz-ms-baujat-section, .mz-ms-panel .mz-ms-radial-section { margin-top: 8px; padding-top: 6px; min-height: 7.3em; box-sizing: border-box; align-content: start; }
+.mz-ms-panel .mz-ms-baujat-section .mz-ms-section-heading, .mz-ms-panel .mz-ms-radial-section .mz-ms-section-heading { margin: 0; min-height: 2.1em; }
+.mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-labbe-cell { grid-column: 1 / span 2 !important; }
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-axis { width: 130px; max-width: 100%; }
+.mz-ms-panel .mz-ms-sensitivity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+/* Righe comuni: plot/tabella, ordine, direzione, sottogruppi, opzioni grafiche. */
+.mz-ms-panel .mz-ms-sensitivity-body { grid-template-rows: repeat(4, minmax(2.4em, max-content)) !important; }
+.mz-ms-panel .mz-ms-cumulative-order-row {
+    --mz-direction-slot: 41px;
+    grid-template-columns: var(--mz-direction-slot) var(--mz-direction-slot) repeat(2, minmax(0, 1fr)) !important;
+}
+.mz-ms-panel .mz-ms-cumulative-order-row.mz-ms-study-order { --mz-direction-slot: 41px; }
+.mz-ms-panel .mz-ms-gosh-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(2.4em, max-content)) !important;
+}
+.mz-ms-panel .mz-ms-ordering-variable .mz-ms-cumulative-body {
+    grid-template-rows: repeat(4, minmax(2.4em, max-content)) minmax(8em, max-content) !important;
+}
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-leave1outOrder { width: 180px; }
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-cumulativeOrder { width: 88px; }
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-cumulativeDirection { width: 82px; }
+.mz-ms-panel .mz-ms-study-order select.mz-ms-compact-cumulativeDirection { width: 82px; }
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-goshPlotHet { width: 52px; }
+.mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-baujatPlotSymbol { width: 100px; }
+.mz-ms-panel .mz-ms-gosh-body input[type="text"],
+.mz-ms-panel .mz-ms-gosh-body input[type="number"] { width: 48px; padding-inline: 1px; }
+.mz-ms-panel .mz-ms-info-accordion .mz-ms-section-heading-plain > span { white-space: nowrap; }
+.mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button {
+    border: none; background: transparent; padding: 4px 0; border-radius: 0;
+    font-size: 12px; font-weight: 500; color: #3e6da9; text-align: start;
+    display: flex; align-items: center; width: 100%; min-width: 0;
+    white-space: normal !important; cursor: pointer; transition: all .3s ease;
+}
+.mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button:hover {
+    color: #1565c0; background: transparent;
+}
+.mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button[aria-expanded="true"] { font-weight: 700; }
+.mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button:focus-visible {
+    outline: 2px solid #3e6da9; outline-offset: 2px;
+}
+.mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-icon {
+    display: flex !important; align-items: center; justify-content: center;
+    width: 24px; height: 18px; flex: 0 0 24px; box-sizing: border-box;
+    margin-inline-end: 6px; padding-inline-end: 6px;
+    border-inline-end: 1px solid rgba(62,109,169,.5);
+}
+.mz-ms-panel .mz-ms-plus-minus-icon { width: 12px; height: 12px; }
+.mz-ms-panel .mz-ms-plus-minus-icon line {
+    transition: transform .3s ease, opacity .3s ease; transform-origin: center;
+}
+.mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-plus-minus-icon .vertical {
+    transform: rotate(90deg); opacity: 0;
+}
+.mz-ms-panel .mz-ms-accordion-title { display: flex; align-items: center; flex: 1; min-width: 0; white-space: nowrap; }
+.mz-ms-panel .mz-ms-accordion-title::before,
+.mz-ms-panel .mz-ms-accordion-title::after {
+    content: ''; height: 1px; background: rgba(62,109,169,.5);
+    flex: 0 1 30px; min-width: 4px; transition: all .3s ease;
+}
+.mz-ms-panel .mz-ms-accordion-title::before { margin: 0 8px; }
+.mz-ms-panel .mz-ms-accordion-title::after { margin-inline-start: 8px; }
+.mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::before,
+.mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::after {
+    height: 2px; background: rgba(62,109,169,.7);
+}
+.mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::after { flex-grow: 1; }
+
+.mz-ms-panel select.mz-ms-compact-radialPlotTransf { width: 96px; max-width: 100%; }
+.mz-ms-panel input.mz-ms-compact-radialPlotSteps { width: 25px; min-width: 0; max-width: 25px; }
+/* Solo il supplier dell'ordine cumulativo: quattro elementi e scroll nativo. */
+.mz-ms-panel .mz-ms-ordering-supplier .mz-ms-source {
+    height: 96px !important; min-height: 0 !important; max-height: 96px !important;
+    overflow-y: auto;
+}
+
+.mz-ms-panel .mz-ms-ordering-supplier .silky-variable-type-img,
+.mz-ms-panel .mz-ms-ordering-supplier .silky-variablelist-icons { display: none !important; }
+
+.mz-ms-panel .mz-ms-sensitivity-left { align-self: start; align-content: start; }
+.mz-ms-panel .mz-ms-gosh-body input.mz-ms-gosh-highlight { width: 28px; }
+
+.mz-ms-panel .mz-ms-gosh-top { grid-template-columns: repeat(2,minmax(0,.7fr)) repeat(2,minmax(0,1.3fr)) !important; }
+.mz-ms-panel .mz-ms-gosh-bottom { grid-template-columns: repeat(2,minmax(0,1.1fr)) repeat(2,minmax(0,.9fr)) !important; }
+`;

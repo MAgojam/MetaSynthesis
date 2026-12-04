@@ -1,0 +1,86 @@
+---
+name: MetaSynthesis
+title: MetaSynthesis
+version: 1.0.0
+jms: '1.0'
+usesNative: true
+minApp: 28.19.0
+menuIcons:
+  MetaSynthesis: analysis-metasynthesis.svg
+authors:
+  - Maurizio Agosti
+  - Jonathon Love
+maintainer: Maurizio Agosti <magosti@gmail.com>
+description: >-
+  Six input families in one native meta-analysis, using the released metafor
+  package.
+analyses:
+  - name: mzSynthesis
+    ns: MetaSynthesis
+    title: Meta-analysis
+    menuGroup: MetaSynthesis
+    menuTitle: Meta-analysis
+    category: analyses
+datasets:
+  - name: Example_Dichotomous
+    path: Example_Dichotomous.omv
+    description: >-
+      Synthetic teaching data for dichotomous models: event and non-event counts
+      in two groups, subgroups, continuous and categorical moderators, and
+      illustrative risk-of-bias judgements.
+    tags:
+      - Meta-analysis
+      - Dichotomous
+      - Synthetic
+  - name: Example_Correlation
+    path: Example_Correlation.omv
+    description: >-
+      Synthetic teaching data for correlation models: Pearson correlations,
+      sample sizes, subgroups, and continuous and categorical moderators.
+    tags:
+      - Meta-analysis
+      - Correlation
+      - Synthetic
+  - name: Example_Alpha
+    path: Example_Alpha.omv
+    description: >-
+      Synthetic teaching data for reliability generalization: Cronbach's alpha,
+      number of items, sample sizes, subgroups, and continuous and categorical
+      moderators.
+    tags:
+      - Meta-analysis
+      - Reliability
+      - Synthetic
+  - name: Example_MeanDifference
+    path: Example_MeanDifference.omv
+    description: >-
+      Synthetic teaching data for mean difference models: means, standard
+      deviations and sample sizes in two groups, subgroups, continuous and
+      categorical moderators, and illustrative risk-of-bias judgements.
+    tags:
+      - Meta-analysis
+      - Mean difference
+      - Synthetic
+  - name: Example_Proportion
+    path: Example_Proportion.omv
+    description: >-
+      Synthetic teaching data for proportion models: event counts, total sample
+      sizes, subgroups, and continuous and categorical moderators.
+    tags:
+      - Meta-analysis
+      - Proportion
+      - Synthetic
+  - name: Example_EffectSizes
+    path: Example_EffectSizes.omv
+    description: >-
+      Synthetic teaching data for generic effect sizes: standardized effects,
+      sampling variances, equivalent standard errors and 95% confidence limits
+      (CI_low, CI_high), subgroups, continuous and categorical moderators, and
+      illustrative risk-of-bias judgements.
+    tags:
+      - Meta-analysis
+      - Effect sizes
+      - Confidence intervals
+      - Synthetic
+
+...
