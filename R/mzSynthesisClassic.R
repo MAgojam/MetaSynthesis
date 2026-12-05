@@ -17,11 +17,18 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     }
     if(!identical(cache$staticVersion,2L)) {
         cache$entries[c('selection','trimfill')] <- NULL
+        cache$selectionHistory <- NULL
         cache$staticVersion <- 2L
     }
     if(!identical(cache$tesVersion,1L)) {
         cache$entries['tes'] <- NULL
         cache$tesVersion <- 1L
+    }
+    if(!identical(cache$trimfillCacheVersion,1L)) {
+        value <- cache$entries$trimfill$value
+        if(!is.null(value) && is.null(value$mzError))
+            cache$entries$trimfill$value <- mzSynthesisTrimfillCompact(value)
+        cache$trimfillCacheVersion <- 1L
     }
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
@@ -29,6 +36,17 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         if(name=='cumulative' && o$cumulativeOrder=='variable' && length(o$cumulativeSortVariable))
             signature$orderingValues <- data[[o$cumulativeSortVariable]][ctx$rows]
         entry <- cache$entries[[name]]
+        selectionChanged <- name=='selection' &&
+            (is.null(entry) || !identical(entry$options,signature))
+        if(selectionChanged) {
+            # Mantiene al massimo quattro stime numeriche, mai oggetti rma o
+            # ambienti. La baseKey esterna separa dati/modello/misura diversi.
+            history <- cache$selectionHistory
+            if(!is.null(entry))history <- c(list(entry),Filter(function(x)
+                !identical(x$options,entry$options),history))
+            matched <- which(vapply(history,function(x)identical(x$options,signature),logical(1)))
+            if(length(matched))entry <- history[[matched[1L]]]
+        }
         if(is.null(entry) || !identical(entry$options,signature)) {
             warnings <- character()
             value <- tryCatch(withCallingHandlers(compute(),warning=function(w) {
@@ -38,6 +56,11 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 list(mzError=conditionMessage(e))
             })
             entry <- list(options=signature,value=value,warnings=unique(warnings))
+            cache$entries[[name]] <<- entry
+        }
+        if(selectionChanged) {
+            history <- c(list(entry),Filter(function(x)!identical(x$options,signature),history))
+            cache$selectionHistory <<- utils::head(history,4L)
             cache$entries[[name]] <<- entry
         }
         notes <<- c(notes,entry$warnings)

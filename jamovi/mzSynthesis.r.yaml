@@ -587,11 +587,11 @@ items:
   - metafor
   - metaforPackage
   - llplot
-- name: scatter
-  title: Moderator plot
+- name: baujat
+  title: Baujat plot
   type: Image
-  width: 700
-  height: 550
+  width: 600
+  height: 500
   mode: vector
   renderFun: .mzClassic
   visible: false
@@ -631,14 +631,9 @@ items:
   - method
   - test
   - level
-  - backTransform
-  - scatterPlotShow
-  - scatterPlotLegend
-  - scatterPlotLabel
-  - scatterPlotGrid
-  - scatterPlotPI
-  - scatterPlotCI
-  - scatterPlotScale
+  - baujatPlotShow
+  - baujatPlotSymbol
+  - baujatPlotGrid
   refs:
   - metafor
   - metaforPackage
@@ -693,11 +688,19 @@ items:
   refs:
   - metafor
   - metaforPackage
-- name: baujat
-  title: Baujat plot
+- name: heterogeneityProfile
+  title: Heterogeneity profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: scatter
+  title: Moderator plot
   type: Image
-  width: 600
-  height: 500
+  width: 700
+  height: 550
   mode: vector
   renderFun: .mzClassic
   visible: false
@@ -737,17 +740,14 @@ items:
   - method
   - test
   - level
-  - baujatPlotShow
-  - baujatPlotSymbol
-  - baujatPlotGrid
-  refs:
-  - metafor
-  - metaforPackage
-- name: heterogeneityProfile
-  title: Heterogeneity profile
-  type: Svg
-  visible: false
-  clearWith: []
+  - backTransform
+  - scatterPlotShow
+  - scatterPlotLegend
+  - scatterPlotLabel
+  - scatterPlotGrid
+  - scatterPlotPI
+  - scatterPlotCI
+  - scatterPlotScale
   refs:
   - metafor
   - metaforPackage
@@ -1234,6 +1234,63 @@ items:
     title: p (effect)
     type: number
     format: zto,pvalue
+- name: tesTable
+  title: Test of excess significance
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - tes
+  columns:
+  - name: observed
+    title: Observed significant
+    type: integer
+  - name: expected
+    title: Expected significant
+    type: number
+  - name: ratio
+    title: O / E
+    type: number
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: tesPower
+  title: 'Excess significance: estimated study power'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - tes
+  columns:
+  - name: minimum
+    title: Min
+    type: number
+  - name: q1
+    title: Q₁
+    type: number
+  - name: median
+    title: Median
+    type: number
+  - name: q3
+    title: Q₃
+    type: number
+  - name: maximum
+    title: Max
+    type: number
+- name: selectionPlot
+  title: Selection function
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: selectionTable
   title: Selection model parameters
   type: Table
@@ -1292,63 +1349,6 @@ items:
     title: p
     type: number
     format: zto,pvalue
-- name: selectionPlot
-  title: Selection function
-  type: Svg
-  visible: false
-  clearWith: []
-  refs:
-  - metafor
-  - metaforPackage
-- name: tesTable
-  title: Test of excess significance
-  type: Table
-  visible: false
-  clearWith: []
-  refs:
-  - metafor
-  - metaforPackage
-  - tes
-  columns:
-  - name: observed
-    title: Observed significant
-    type: integer
-  - name: expected
-    title: Expected significant
-    type: number
-  - name: ratio
-    title: O / E
-    type: number
-  - name: statistic
-    title: Statistic
-    type: number
-  - name: p
-    title: p
-    type: number
-    format: zto,pvalue
-- name: tesPower
-  title: 'Excess significance: estimated study power'
-  type: Table
-  visible: false
-  clearWith: []
-  refs:
-  - tes
-  columns:
-  - name: minimum
-    title: Min
-    type: number
-  - name: q1
-    title: Q₁
-    type: number
-  - name: median
-    title: Median
-    type: number
-  - name: q3
-    title: Q₃
-    type: number
-  - name: maximum
-    title: Max
-    type: number
 - name: puniformBias
   title: 'p-uniform: publication bias'
   type: Table

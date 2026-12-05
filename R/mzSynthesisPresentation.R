@@ -20,6 +20,11 @@ mzSynthesisRestorePresentation <- function(results,options) {
         item <- results$get(name)
         if(is.null(item))next
         meta <- saved[[name]]
+        if(name=='trimfillPlot' && !is.null(item$state$value)) {
+            signature <- item$state
+            signature$value <- mzSynthesisTrimfillCompact(signature$value)
+            item$setState(signature)
+        }
         # Image.fromProtoBuf riparte dalle dimensioni definite nel .r.yaml.
         # Ripristinare la base dinamica PRIMA del Results intermedio del Core:
         # aspettare .run causerebbe il salto 750 -> altezza del contenuto.
@@ -50,6 +55,10 @@ mzSynthesisRestorePresentation <- function(results,options) {
             refs <- mzSynthesisReferences(results$state$key)
         if(!is.null(refs))item$setRefs(refs)
         item$setVisible(meta$visible)
+        # Non mostrare nel Results intermedio il grafico appena disattivato.
+        showOption <- switch(name,trimfillPlot='trimfillPlotShow',
+            selectionPlot='selectionPlotShow',heterogeneityProfile='profilePlotShow',NULL)
+        if(!is.null(showOption) && !isTRUE(options[[showOption]]))item$setVisible(FALSE)
         if(!inherits(item,'Image'))item$setStatus('complete')
     }
     invisible(TRUE)

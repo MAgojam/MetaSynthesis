@@ -7,8 +7,9 @@ mzSynthesisD3Svg <- function(payload,script,className="mz-ms-sunset") {
         text
     }
     data <- jsonlite::toJSON(payload,auto_unbox=TRUE,digits=NA,na='null',null='null')
+    height <- if(is.null(payload$height))590L else as.integer(payload$height)
     paste0('<svg xmlns="http://www.w3.org/2000/svg" class="',className,'" ',
-        'width="700" height="590" viewBox="0 0 700 590" role="img" ',
+        'width="700" height="',height,'" viewBox="0 0 700 ',height,'" role="img" ',
         'aria-label="',mzEscape(payload$text$title),'">',
         '<metadata class="mz-ms-data">',mzEscape(data),'</metadata></svg>',
         '<script>',script,'</script>')

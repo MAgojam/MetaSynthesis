@@ -2018,10 +2018,10 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         influence = function() private$.items[["influence"]],
         qq = function() private$.items[["qq"]],
         likelihood = function() private$.items[["likelihood"]],
-        scatter = function() private$.items[["scatter"]],
-        radial = function() private$.items[["radial"]],
         baujat = function() private$.items[["baujat"]],
+        radial = function() private$.items[["radial"]],
         heterogeneityProfile = function() private$.items[["heterogeneityProfile"]],
+        scatter = function() private$.items[["scatter"]],
         gosh = function() private$.items[["gosh"]],
         tost = function() private$.items[["tost"]],
         tostSummary = function() private$.items[["tostSummary"]],
@@ -2034,11 +2034,11 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         labbe = function() private$.items[["labbe"]],
         biasTests = function() private$.items[["biasTests"]],
         trimfillTable = function() private$.items[["trimfillTable"]],
-        selectionTable = function() private$.items[["selectionTable"]],
-        selectionFit = function() private$.items[["selectionFit"]],
-        selectionPlot = function() private$.items[["selectionPlot"]],
         tesTable = function() private$.items[["tesTable"]],
         tesPower = function() private$.items[["tesPower"]],
+        selectionPlot = function() private$.items[["selectionPlot"]],
+        selectionTable = function() private$.items[["selectionTable"]],
+        selectionFit = function() private$.items[["selectionFit"]],
         puniformBias = function() private$.items[["puniformBias"]],
         puniformEstimate = function() private$.items[["puniformEstimate"]],
         pcurve = function() private$.items[["pcurve"]],
@@ -2717,10 +2717,10 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "llplot")))
             self$add(jmvcore::Image$new(
                 options=options,
-                name="scatter",
-                title="Moderator plot",
-                width=700,
-                height=550,
+                name="baujat",
+                title="Baujat plot",
+                width=600,
+                height=500,
                 mode="vector",
                 renderFun=".mzClassic",
                 visible=FALSE,
@@ -2760,14 +2760,9 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "method",
                     "test",
                     "level",
-                    "backTransform",
-                    "scatterPlotShow",
-                    "scatterPlotLegend",
-                    "scatterPlotLabel",
-                    "scatterPlotGrid",
-                    "scatterPlotPI",
-                    "scatterPlotCI",
-                    "scatterPlotScale"),
+                    "baujatPlotShow",
+                    "baujatPlotSymbol",
+                    "baujatPlotGrid"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -2823,12 +2818,21 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 refs=list(
                     "metafor",
                     "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="heterogeneityProfile",
+                title="Heterogeneity profile",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
             self$add(jmvcore::Image$new(
                 options=options,
-                name="baujat",
-                title="Baujat plot",
-                width=600,
-                height=500,
+                name="scatter",
+                title="Moderator plot",
+                width=700,
+                height=550,
                 mode="vector",
                 renderFun=".mzClassic",
                 visible=FALSE,
@@ -2868,18 +2872,14 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "method",
                     "test",
                     "level",
-                    "baujatPlotShow",
-                    "baujatPlotSymbol",
-                    "baujatPlotGrid"),
-                refs=list(
-                    "metafor",
-                    "metaforPackage")))
-            self$add(jmvcore::Svg$new(
-                options=options,
-                name="heterogeneityProfile",
-                title="Heterogeneity profile",
-                visible=FALSE,
-                clearWith=list(),
+                    "backTransform",
+                    "scatterPlotShow",
+                    "scatterPlotLegend",
+                    "scatterPlotLabel",
+                    "scatterPlotGrid",
+                    "scatterPlotPI",
+                    "scatterPlotCI",
+                    "scatterPlotScale"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -3423,6 +3423,76 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
+                name="tesTable",
+                title="Test of excess significance",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "tes"),
+                columns=list(
+                    list(
+                        `name`="observed", 
+                        `title`="Observed significant", 
+                        `type`="integer"),
+                    list(
+                        `name`="expected", 
+                        `title`="Expected significant", 
+                        `type`="number"),
+                    list(
+                        `name`="ratio", 
+                        `title`="O / E", 
+                        `type`="number"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="tesPower",
+                title="Excess significance: estimated study power",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "tes"),
+                columns=list(
+                    list(
+                        `name`="minimum", 
+                        `title`="Min", 
+                        `type`="number"),
+                    list(
+                        `name`="q1", 
+                        `title`="Q\u2081", 
+                        `type`="number"),
+                    list(
+                        `name`="median", 
+                        `title`="Median", 
+                        `type`="number"),
+                    list(
+                        `name`="q3", 
+                        `title`="Q\u2083", 
+                        `type`="number"),
+                    list(
+                        `name`="maximum", 
+                        `title`="Max", 
+                        `type`="number"))))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="selectionPlot",
+                title="Selection function",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Table$new(
+                options=options,
                 name="selectionTable",
                 title="Selection model parameters",
                 visible=FALSE,
@@ -3493,76 +3563,6 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `title`="p", 
                         `type`="number", 
                         `format`="zto,pvalue"))))
-            self$add(jmvcore::Svg$new(
-                options=options,
-                name="selectionPlot",
-                title="Selection function",
-                visible=FALSE,
-                clearWith=list(),
-                refs=list(
-                    "metafor",
-                    "metaforPackage")))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="tesTable",
-                title="Test of excess significance",
-                visible=FALSE,
-                clearWith=list(),
-                refs=list(
-                    "metafor",
-                    "metaforPackage",
-                    "tes"),
-                columns=list(
-                    list(
-                        `name`="observed", 
-                        `title`="Observed significant", 
-                        `type`="integer"),
-                    list(
-                        `name`="expected", 
-                        `title`="Expected significant", 
-                        `type`="number"),
-                    list(
-                        `name`="ratio", 
-                        `title`="O / E", 
-                        `type`="number"),
-                    list(
-                        `name`="statistic", 
-                        `title`="Statistic", 
-                        `type`="number"),
-                    list(
-                        `name`="p", 
-                        `title`="p", 
-                        `type`="number", 
-                        `format`="zto,pvalue"))))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="tesPower",
-                title="Excess significance: estimated study power",
-                visible=FALSE,
-                clearWith=list(),
-                refs=list(
-                    "tes"),
-                columns=list(
-                    list(
-                        `name`="minimum", 
-                        `title`="Min", 
-                        `type`="number"),
-                    list(
-                        `name`="q1", 
-                        `title`="Q\u2081", 
-                        `type`="number"),
-                    list(
-                        `name`="median", 
-                        `title`="Median", 
-                        `type`="number"),
-                    list(
-                        `name`="q3", 
-                        `title`="Q\u2083", 
-                        `type`="number"),
-                    list(
-                        `name`="maximum", 
-                        `title`="Max", 
-                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="puniformBias",
@@ -3853,10 +3853,10 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$influence} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$qq} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$likelihood} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$scatter} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$radial} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$baujat} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$radial} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$heterogeneityProfile} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$scatter} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$gosh} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tost} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tostSummary} \tab \tab \tab \tab \tab a table \cr
@@ -3869,11 +3869,11 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$labbe} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$biasTests} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$trimfillTable} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$selectionTable} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$selectionFit} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$selectionPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$tesTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tesPower} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$selectionPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$selectionTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$selectionFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$puniformBias} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$puniformEstimate} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pcurve} \tab \tab \tab \tab \tab an image \cr

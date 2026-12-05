@@ -157,9 +157,10 @@ function mzStyleSupplier(ui) {
             ui.cumulativeOrder.value() === 'variable');
     }
     ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes',
-        'mzLabbe','mzTrimfill','mzProfile',
+        'mzLabbe','mzTrimfill',
         'mzLoo','mzCumulative','mzGosh'].forEach(name => mzStyleAccordion.style(ui[name]));
     if(ui.mzLabbe && ui.mzLabbe.el)ui.mzLabbe.el.parentElement.classList.add('mz-ms-labbe-cell');
+    if(ui.mzProfile && ui.mzProfile.el)ui.mzProfile.el.parentElement.classList.add('mz-ms-profile-cell');
     if(ui.supplier_cumulativeSortVariable && ui.supplier_cumulativeSortVariable.el)
         ui.supplier_cumulativeSortVariable.el.classList.add('mz-ms-ordering-supplier');
     ['mzLooBody','mzCumulativeBody'].forEach(name => {
@@ -201,7 +202,7 @@ function mzStyleSupplier(ui) {
     if(ui.mzBaujat && ui.mzBaujat.el) {
         ui.mzBaujat.el.classList.add('mz-ms-baujat-section');
     }
-    ['mzSelection','mzPuniform','mzBaujat','mzRadial'].forEach(mzGroup => {
+    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile'].forEach(mzGroup => {
         const mzHeading = ui['mzHeading_' + mzGroup];
         if (mzHeading && mzHeading.el) mzHeading.el.classList.add('mz-ms-section-heading');
     });

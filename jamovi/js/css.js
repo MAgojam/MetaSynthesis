@@ -189,6 +189,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-baujat-section, .mz-ms-panel .mz-ms-radial-section { margin-top: 8px; padding-top: 6px; min-height: 7.3em; box-sizing: border-box; align-content: start; }
 .mz-ms-panel .mz-ms-baujat-section .mz-ms-section-heading, .mz-ms-panel .mz-ms-radial-section .mz-ms-section-heading { margin: 0; min-height: 2.1em; }
 .mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-labbe-cell { grid-column: 1 / span 2 !important; }
+.mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-profile-cell { grid-column: 1 / span 2 !important; }
 .mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-axis { width: 130px; max-width: 100%; }
 .mz-ms-panel .mz-ms-sensitivity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 /* Righe comuni: plot/tabella, ordine, direzione, sottogruppi, opzioni grafiche. */

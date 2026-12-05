@@ -57,6 +57,14 @@ test_that('Profile curves match metafor for ML and REML, including moderators', 
         expect_equal(p$series[[1]]$x,a$tau2)
         expect_equal(p$series[[1]]$y,a$ll)
         expect_equal(p$refs[[1]]$x,m$context$fit$tau2)
+        peak <- p$series[[length(p$series)]]
+        expect_equal(peak$x,m$context$fit$tau2)
+        expect_equal(peak$y,as.numeric(m$context$fit$fit.stats['ll',method]))
+        expect_true(peak$points)
+        expect_equal(p$xRange[1],0)
+        expect_equal(p$height,520L)
+        expect_lte(min(p$yRange),peak$y)
+        expect_gte(max(p$yRange),peak$y)
     }
     for(method in c('FE','DL','SJ2')) {
         m <- mz_fit_model('generic',extra=list(method=method))
@@ -177,4 +185,60 @@ test_that('Trim-and-fill options invalidate the right cache and identify unchang
         expect_identical(serialize(m$context$fit,NULL),fitBefore)
         if(family=='generic')expect_true(all(counts==0L)) else expect_gt(length(unique(counts)),1L)
     }
+})
+
+test_that('Trim-and-fill persists only the native numerical values needed for presentation', {
+    m <- mz_fit_model('dichotomous',extra=list(trimfillMethod='L0',trimfillSide='left'))
+    native <- metafor::trimfill(m$context$fit,estimator='L0',side='left')
+    compact <- mz_service('mzSynthesisTrimfillCompact')(native)
+    for(name in names(compact))expect_identical(compact[[name]],native[[name]])
+    expect_false(any(c('data','call','M') %in% names(compact)))
+    expect_false(any(vapply(compact,is.environment,logical(1))))
+    expect_lt(length(serialize(compact,NULL)),20000L)
+})
+
+test_that('Legacy trim-and-fill cache is compacted without changing the saved statistics', {
+    ns <- asNamespace('MetaSynthesis')
+    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
+    results <- get('mzSynthesisResults',ns)$new(options=native)
+    m <- mz_fit_model('generic',extra=list(trimfillPlotShow=TRUE,trimfillMethod='L0',trimfillSide='left',
+        scatterPlotShow=FALSE,leave1outTableShow=FALSE,leave1outPlotShow=FALSE,
+        cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))
+    state <- list(key=m$key,context=m$context)
+    run <- function()mz_service('mzSynthesisClassic')(results,m$options,state,mz_model_data())
+    run()
+    expected <- results$classicState$state$entries$trimfill$value
+    legacy <- expected;legacy$data <- new.env(parent=emptyenv())
+    legacy$data$payload <- raw(1000000L);legacy$call <- quote(rma(yi,vi))
+    cache <- results$classicState$state;cache$trimfillCacheVersion <- NULL
+    cache$entries$trimfill$value <- legacy
+    cache$entries$trimfill$warnings <- 'Preserved cached warning'
+    results$classicState$setState(cache)
+    expect_identical(run(),'Preserved cached warning')
+    expect_identical(results$classicState$state$entries$trimfill$value,expected)
+    expect_identical(results$classicState$state$trimfillCacheVersion,1L)
+    m$options$trimfillPlotShow <- FALSE;run()
+    m$options$trimfillPlotShow <- TRUE;run()
+    expect_identical(results$classicState$state$entries$trimfill$value,expected)
+    expect_lt(length(serialize(results$trimfillPlot$state,NULL)),30000L)
+})
+
+test_that('The intermediate Results already hide a static plot that was switched off', {
+    native <- jmvcore::Options$new(package='MetaSynthesis',name='mzSynthesis')
+    group <- jmvcore::Group$new(options=native,name='',title='Meta-analysis')
+    for(name in c('trimfillPlot','selectionPlot','heterogeneityProfile')) {
+        item <- jmvcore::Svg$new(options=native,name=name,clearWith=character())
+        item$setVisible(TRUE);group$add(item)
+    }
+    legacy <- list(yi=1,vi=.1,fill=FALSE,b=matrix(1),ci.lb=.8,ci.ub=1.2,
+        pval=.01,k0=0,side='left',k0.est='L0',data=new.env(parent=emptyenv()))
+    group$get('trimfillPlot')$setState(list(kind='trimfill',value=legacy,version=3L))
+    saved <- mz_service('mzSynthesisPresentationSnapshot')(group)
+    group$setState(list(key=list(family='generic'),presentation=saved))
+    settings <- mz_model_options('generic',extra=list(trimfillPlotShow=FALSE,
+        selectionPlotShow=FALSE,profilePlotShow=FALSE))
+    expect_true(mz_service('mzSynthesisRestorePresentation')(group,settings))
+    for(item in group$items)expect_false(item$visible)
+    expect_false('data' %in% names(group$get('trimfillPlot')$state$value))
+    expect_equal(group$get('trimfillPlot')$state$value$b,legacy$b)
 })

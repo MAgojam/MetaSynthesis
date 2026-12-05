@@ -1474,38 +1474,41 @@ children:
                 row: 3
                 column: 0
           cell:
-            row: 2
+            row: 3
             column: 0
           contentLink: (modelType:dichotomous)
           verticalAlignment: top
-      - type: CollapseBox
-        name: mzProfile
-        label: Heterogeneity profile
-        collapsed: true
-        margin: small
-        children:
         - type: LayoutBox
-          name: mzProfileRow
-          margin: none
+          name: mzProfile
+          margin: small
           minWidth: 0
           stretchFactor: 1
+          verticalAlignment: top
+          cell:
+            row: 2
+            column: 0
           children:
+          - type: Label
+            name: mzHeading_mzProfile
+            label: Heterogeneity profile
+            heading: true
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
           - type: CheckBox
             name: profilePlotShow
-            margin: small
             label: Show plot
-            cell:
-              row: 0
-              column: 0
+            margin: small
+            verticalAlignment: center
           - type: TextBox
             name: profileSteps
-            margin: small
             label: 'Evaluation points:'
             format: number
-            maxWidth: 70
-            cell:
-              row: 0
-              column: 1
+            margin: small
+            minWidth: 0
+            maxWidth: 50
+            useSingleCell: false
+            verticalAlignment: center
     - type: Content
       name: sensitivity
       children:
