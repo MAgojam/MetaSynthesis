@@ -157,7 +157,7 @@ function mzStyleSupplier(ui) {
             ui.cumulativeOrder.value() === 'variable');
     }
     ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes',
-        'mzLabbe',
+        'mzLabbe','mzTrimfill','mzProfile',
         'mzLoo','mzCumulative','mzGosh'].forEach(name => mzStyleAccordion.style(ui[name]));
     if(ui.mzLabbe && ui.mzLabbe.el)ui.mzLabbe.el.parentElement.classList.add('mz-ms-labbe-cell');
     if(ui.supplier_cumulativeSortVariable && ui.supplier_cumulativeSortVariable.el)

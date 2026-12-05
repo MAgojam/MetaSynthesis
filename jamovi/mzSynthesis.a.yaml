@@ -811,8 +811,17 @@ options:
   - name: greater
     title: Greater
   default: greater
+- name: tesThetaSource
+  title: Assumed effect for power
+  type: List
+  default: model
+  options:
+  - name: model
+    title: Model estimate
+  - name: custom
+    title: Custom θ
 - name: tesH0
-  title: Assumed effect (analysis scale)
+  title: Custom assumed effect (analysis scale)
   type: Number
   min: -9999
   max: 9999
@@ -931,6 +940,56 @@ options:
     title: Left
   - name: right
     title: Right
+
+- name: trimfillPlotShow
+  title: Show trim-and-fill plot
+  type: Bool
+  default: false
+- name: trimfillMethod
+  title: Estimator
+  type: List
+  default: L0
+  options:
+  - name: L0
+    title: L0
+  - name: R0
+    title: R0
+- name: trimfillSide
+  title: Missing studies
+  type: List
+  default: auto
+  options:
+  - name: auto
+    title: Automatic
+  - name: left
+    title: Left
+  - name: right
+    title: Right
+- name: selectionPlotShow
+  title: Show selection function
+  type: Bool
+  default: false
+- name: selectionAlternative
+  title: Alternative
+  type: List
+  default: greater
+  options:
+  - name: greater
+    title: Greater
+  - name: less
+    title: Less
+  - name: two.sided
+    title: Two sided
+- name: profilePlotShow
+  title: Show heterogeneity profile
+  type: Bool
+  default: false
+- name: profileSteps
+  title: Evaluation points
+  type: Integer
+  default: 20
+  min: 5
+  max: 100
 
 # Scelte indipendenti per famiglia; i riferimenti alle colonne restano opzioni native.
 - name: modelSettings
@@ -1479,8 +1538,17 @@ options:
       - name: greater
         title: Greater
       default: greater
+    - name: tesThetaSource
+      title: Assumed effect for power
+      type: List
+      default: model
+      options:
+      - name: model
+        title: Model estimate
+      - name: custom
+        title: Custom θ
     - name: tesH0
-      title: Assumed effect (analysis scale)
+      title: Custom assumed effect (analysis scale)
       type: Number
       min: -9999
       max: 9999
@@ -1602,3 +1670,52 @@ options:
         title: Left
       - name: right
         title: Right
+    - name: trimfillPlotShow
+      title: Show trim-and-fill plot
+      type: Bool
+      default: false
+    - name: trimfillMethod
+      title: Estimator
+      type: List
+      default: L0
+      options:
+      - name: L0
+        title: L0
+      - name: R0
+        title: R0
+    - name: trimfillSide
+      title: Missing studies
+      type: List
+      default: auto
+      options:
+      - name: auto
+        title: Automatic
+      - name: left
+        title: Left
+      - name: right
+        title: Right
+    - name: selectionPlotShow
+      title: Show selection function
+      type: Bool
+      default: false
+    - name: selectionAlternative
+      title: Alternative
+      type: List
+      default: greater
+      options:
+      - name: greater
+        title: Greater
+      - name: less
+        title: Less
+      - name: two.sided
+        title: Two sided
+    - name: profilePlotShow
+      title: Show heterogeneity profile
+      type: Bool
+      default: false
+    - name: profileSteps
+      title: Evaluation points
+      type: Integer
+      default: 20
+      min: 5
+      max: 100

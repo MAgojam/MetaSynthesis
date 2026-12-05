@@ -110,6 +110,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             fsnExact = FALSE,
             showTes = FALSE,
             tesAlternative = "greater",
+            tesThetaSource = "model",
             tesH0 = 0,
             tesTest = "chi2",
             tesAlpha = 0.05,
@@ -128,6 +129,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             methodPunif = "P",
             alphaPunif = 0.05,
             puniformSide = "right",
+            trimfillPlotShow = FALSE,
+            trimfillMethod = "L0",
+            trimfillSide = "auto",
+            selectionPlotShow = FALSE,
+            selectionAlternative = "greater",
+            profilePlotShow = FALSE,
+            profileSteps = 20,
             modelSettings = list(), ...) {
 
             super$initialize(
@@ -824,6 +832,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "two.sided",
                     "greater"),
                 default="greater")
+            private$..tesThetaSource <- jmvcore::OptionList$new(
+                "tesThetaSource",
+                tesThetaSource,
+                default="model",
+                options=list(
+                    "model",
+                    "custom"))
             private$..tesH0 <- jmvcore::OptionNumber$new(
                 "tesH0",
                 tesH0,
@@ -932,6 +947,47 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 options=list(
                     "left",
                     "right"))
+            private$..trimfillPlotShow <- jmvcore::OptionBool$new(
+                "trimfillPlotShow",
+                trimfillPlotShow,
+                default=FALSE)
+            private$..trimfillMethod <- jmvcore::OptionList$new(
+                "trimfillMethod",
+                trimfillMethod,
+                default="L0",
+                options=list(
+                    "L0",
+                    "R0"))
+            private$..trimfillSide <- jmvcore::OptionList$new(
+                "trimfillSide",
+                trimfillSide,
+                default="auto",
+                options=list(
+                    "auto",
+                    "left",
+                    "right"))
+            private$..selectionPlotShow <- jmvcore::OptionBool$new(
+                "selectionPlotShow",
+                selectionPlotShow,
+                default=FALSE)
+            private$..selectionAlternative <- jmvcore::OptionList$new(
+                "selectionAlternative",
+                selectionAlternative,
+                default="greater",
+                options=list(
+                    "greater",
+                    "less",
+                    "two.sided"))
+            private$..profilePlotShow <- jmvcore::OptionBool$new(
+                "profilePlotShow",
+                profilePlotShow,
+                default=FALSE)
+            private$..profileSteps <- jmvcore::OptionInteger$new(
+                "profileSteps",
+                profileSteps,
+                default=20,
+                min=5,
+                max=100)
             private$..modelSettings <- jmvcore::OptionArray$new(
                 "modelSettings",
                 modelSettings,
@@ -1388,6 +1444,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                                 "two.sided",
                                 "greater"),
                             default="greater"),
+                        jmvcore::OptionList$new(
+                            "tesThetaSource",
+                            NULL,
+                            default="model",
+                            options=list(
+                                "model",
+                                "custom")),
                         jmvcore::OptionNumber$new(
                             "tesH0",
                             NULL,
@@ -1495,7 +1558,48 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                             default="right",
                             options=list(
                                 "left",
-                                "right")))))
+                                "right")),
+                        jmvcore::OptionBool$new(
+                            "trimfillPlotShow",
+                            NULL,
+                            default=FALSE),
+                        jmvcore::OptionList$new(
+                            "trimfillMethod",
+                            NULL,
+                            default="L0",
+                            options=list(
+                                "L0",
+                                "R0")),
+                        jmvcore::OptionList$new(
+                            "trimfillSide",
+                            NULL,
+                            default="auto",
+                            options=list(
+                                "auto",
+                                "left",
+                                "right")),
+                        jmvcore::OptionBool$new(
+                            "selectionPlotShow",
+                            NULL,
+                            default=FALSE),
+                        jmvcore::OptionList$new(
+                            "selectionAlternative",
+                            NULL,
+                            default="greater",
+                            options=list(
+                                "greater",
+                                "less",
+                                "two.sided")),
+                        jmvcore::OptionBool$new(
+                            "profilePlotShow",
+                            NULL,
+                            default=FALSE),
+                        jmvcore::OptionInteger$new(
+                            "profileSteps",
+                            NULL,
+                            default=20,
+                            min=5,
+                            max=100))))
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1601,6 +1705,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..fsnExact)
             self$.addOption(private$..showTes)
             self$.addOption(private$..tesAlternative)
+            self$.addOption(private$..tesThetaSource)
             self$.addOption(private$..tesH0)
             self$.addOption(private$..tesTest)
             self$.addOption(private$..tesAlpha)
@@ -1619,6 +1724,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..methodPunif)
             self$.addOption(private$..alphaPunif)
             self$.addOption(private$..puniformSide)
+            self$.addOption(private$..trimfillPlotShow)
+            self$.addOption(private$..trimfillMethod)
+            self$.addOption(private$..trimfillSide)
+            self$.addOption(private$..selectionPlotShow)
+            self$.addOption(private$..selectionAlternative)
+            self$.addOption(private$..profilePlotShow)
+            self$.addOption(private$..profileSteps)
             self$.addOption(private$..modelSettings)
         }),
     active = list(
@@ -1726,6 +1838,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         fsnExact = function() private$..fsnExact$value,
         showTes = function() private$..showTes$value,
         tesAlternative = function() private$..tesAlternative$value,
+        tesThetaSource = function() private$..tesThetaSource$value,
         tesH0 = function() private$..tesH0$value,
         tesTest = function() private$..tesTest$value,
         tesAlpha = function() private$..tesAlpha$value,
@@ -1744,6 +1857,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         methodPunif = function() private$..methodPunif$value,
         alphaPunif = function() private$..alphaPunif$value,
         puniformSide = function() private$..puniformSide$value,
+        trimfillPlotShow = function() private$..trimfillPlotShow$value,
+        trimfillMethod = function() private$..trimfillMethod$value,
+        trimfillSide = function() private$..trimfillSide$value,
+        selectionPlotShow = function() private$..selectionPlotShow$value,
+        selectionAlternative = function() private$..selectionAlternative$value,
+        profilePlotShow = function() private$..profilePlotShow$value,
+        profileSteps = function() private$..profileSteps$value,
         modelSettings = function() private$..modelSettings$value),
     private = list(
         ..modelType = NA,
@@ -1850,6 +1970,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..fsnExact = NA,
         ..showTes = NA,
         ..tesAlternative = NA,
+        ..tesThetaSource = NA,
         ..tesH0 = NA,
         ..tesTest = NA,
         ..tesAlpha = NA,
@@ -1868,6 +1989,13 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..methodPunif = NA,
         ..alphaPunif = NA,
         ..puniformSide = NA,
+        ..trimfillPlotShow = NA,
+        ..trimfillMethod = NA,
+        ..trimfillSide = NA,
+        ..selectionPlotShow = NA,
+        ..selectionAlternative = NA,
+        ..profilePlotShow = NA,
+        ..profileSteps = NA,
         ..modelSettings = NA)
 )
 
@@ -1886,12 +2014,14 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         forestTable = function() private$.items[["forestTable"]],
         funnel = function() private$.items[["funnel"]],
         sunset = function() private$.items[["sunset"]],
+        trimfillPlot = function() private$.items[["trimfillPlot"]],
         influence = function() private$.items[["influence"]],
         qq = function() private$.items[["qq"]],
         likelihood = function() private$.items[["likelihood"]],
         scatter = function() private$.items[["scatter"]],
         radial = function() private$.items[["radial"]],
         baujat = function() private$.items[["baujat"]],
+        heterogeneityProfile = function() private$.items[["heterogeneityProfile"]],
         gosh = function() private$.items[["gosh"]],
         tost = function() private$.items[["tost"]],
         tostSummary = function() private$.items[["tostSummary"]],
@@ -1906,6 +2036,7 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         trimfillTable = function() private$.items[["trimfillTable"]],
         selectionTable = function() private$.items[["selectionTable"]],
         selectionFit = function() private$.items[["selectionFit"]],
+        selectionPlot = function() private$.items[["selectionPlot"]],
         tesTable = function() private$.items[["tesTable"]],
         tesPower = function() private$.items[["tesPower"]],
         puniformBias = function() private$.items[["puniformBias"]],
@@ -2425,6 +2556,16 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "metafor",
                     "metaforPackage",
                     "sunset")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="trimfillPlot",
+                title="Trim-and-fill plot",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "trimfill")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="influence",
@@ -2730,6 +2871,15 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "baujatPlotShow",
                     "baujatPlotSymbol",
                     "baujatPlotGrid"),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="heterogeneityProfile",
+                title="Heterogeneity profile",
+                visible=FALSE,
+                clearWith=list(),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -3343,6 +3493,15 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `title`="p", 
                         `type`="number", 
                         `format`="zto,pvalue"))))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="selectionPlot",
+                title="Selection function",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="tesTable",
@@ -3650,6 +3809,7 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param fsnExact .
 #' @param showTes .
 #' @param tesAlternative .
+#' @param tesThetaSource .
 #' @param tesH0 .
 #' @param tesTest .
 #' @param tesAlpha .
@@ -3668,6 +3828,13 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param methodPunif .
 #' @param alphaPunif .
 #' @param puniformSide .
+#' @param trimfillPlotShow .
+#' @param trimfillMethod .
+#' @param trimfillSide .
+#' @param selectionPlotShow .
+#' @param selectionAlternative .
+#' @param profilePlotShow .
+#' @param profileSteps .
 #' @param modelSettings .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -3682,12 +3849,14 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$forestTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$funnel} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$sunset} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$trimfillPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$influence} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$qq} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$likelihood} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$scatter} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$radial} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$baujat} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$heterogeneityProfile} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$gosh} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tost} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tostSummary} \tab \tab \tab \tab \tab a table \cr
@@ -3702,6 +3871,7 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$trimfillTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$selectionTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$selectionFit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$selectionPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$tesTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tesPower} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$puniformBias} \tab \tab \tab \tab \tab a table \cr
@@ -3822,6 +3992,7 @@ mzSynthesis <- function(
     fsnExact = FALSE,
     showTes = FALSE,
     tesAlternative = "greater",
+    tesThetaSource = "model",
     tesH0 = 0,
     tesTest = "chi2",
     tesAlpha = 0.05,
@@ -3840,6 +4011,13 @@ mzSynthesis <- function(
     methodPunif = "P",
     alphaPunif = 0.05,
     puniformSide = "right",
+    trimfillPlotShow = FALSE,
+    trimfillMethod = "L0",
+    trimfillSide = "auto",
+    selectionPlotShow = FALSE,
+    selectionAlternative = "greater",
+    profilePlotShow = FALSE,
+    profileSteps = 20,
     modelSettings = list()) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -4012,6 +4190,7 @@ mzSynthesis <- function(
         fsnExact = fsnExact,
         showTes = showTes,
         tesAlternative = tesAlternative,
+        tesThetaSource = tesThetaSource,
         tesH0 = tesH0,
         tesTest = tesTest,
         tesAlpha = tesAlpha,
@@ -4030,6 +4209,13 @@ mzSynthesis <- function(
         methodPunif = methodPunif,
         alphaPunif = alphaPunif,
         puniformSide = puniformSide,
+        trimfillPlotShow = trimfillPlotShow,
+        trimfillMethod = trimfillMethod,
+        trimfillSide = trimfillSide,
+        selectionPlotShow = selectionPlotShow,
+        selectionAlternative = selectionAlternative,
+        profilePlotShow = profilePlotShow,
+        profileSteps = profileSteps,
         modelSettings = modelSettings)
 
     analysis <- mzSynthesisClass$new(

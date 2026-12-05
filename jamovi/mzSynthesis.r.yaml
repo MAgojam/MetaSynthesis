@@ -432,6 +432,15 @@ items:
   - metafor
   - metaforPackage
   - sunset
+- name: trimfillPlot
+  title: Trim-and-fill plot
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - trimfill
 - name: influence
   title: Influence diagnostics
   type: Image
@@ -731,6 +740,14 @@ items:
   - baujatPlotShow
   - baujatPlotSymbol
   - baujatPlotGrid
+  refs:
+  - metafor
+  - metaforPackage
+- name: heterogeneityProfile
+  title: Heterogeneity profile
+  type: Svg
+  visible: false
+  clearWith: []
   refs:
   - metafor
   - metaforPackage
@@ -1275,6 +1292,14 @@ items:
     title: p
     type: number
     format: zto,pvalue
+- name: selectionPlot
+  title: Selection function
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: tesTable
   title: Test of excess significance
   type: Table

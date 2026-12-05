@@ -15,6 +15,14 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         cache$entries['trimfill'] <- NULL
         cache$optionalVersion <- 3L
     }
+    if(!identical(cache$staticVersion,2L)) {
+        cache$entries[c('selection','trimfill')] <- NULL
+        cache$staticVersion <- 2L
+    }
+    if(!identical(cache$tesVersion,1L)) {
+        cache$entries['tes'] <- NULL
+        cache$tesVersion <- 1L
+    }
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
         signature <- stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames)
@@ -35,7 +43,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         notes <<- c(notes,entry$warnings)
         if(is.list(entry$value) && !is.null(entry$value$mzError)) {
             label <- switch(name,tes=.('Test of excess significance'),selection=.('Selection model'),
-                fsn=.('Fail-safe N'),trimfill=.('Trim-and-fill'),gosh=.('GOSH'),
+                fsn=.('Fail-safe N'),trimfill=.('Trim-and-fill'),profile=.('Heterogeneity profile'),selectionCurve=.('Selection function'),gosh=.('GOSH'),
                 influence=.('Influence diagnostics'),labbe=.('L’Abbé plot'),
                 cumulative=.('Cumulative analysis'),loo=.('Leave-one-out analysis'),
                 egger=.('Egger regression'),ranktest=.('Rank correlation'),
@@ -45,6 +53,16 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             return(NULL)
         }
         entry$value
+    }
+    for(name in c('trimfillPlot','selectionPlot','heterogeneityProfile'))results$get(name)$setVisible(FALSE)
+    trimModel <- NULL
+    if((isTRUE(o$distabPBA) && !length(ctx$moderators)) || isTRUE(o$trimfillPlotShow))
+        trimModel <- mzCalculate('trimfill',c('trimfillMethod','trimfillSide'),function()mzSynthesisTrimfill(fit,key,o))
+    if(isTRUE(o$trimfillPlotShow) && !is.null(trimModel))
+        mzSynthesisStaticPresent(results$get('trimfillPlot'),'trimfill',trimModel,fit,key,o)
+    if(isTRUE(o$profilePlotShow)) {
+        profile <- mzCalculate('profile','profileSteps',function()mzSynthesisProfile(fit,o))
+        if(!is.null(profile))mzSynthesisStaticPresent(results$get('heterogeneityProfile'),'profile',profile,fit,key,o)
     }
     mzTable <- function(name, rows, note=NULL) mzSynthesisTable(results,name,rows,note)
     mzImage <- function(name, visible, optionNames=character()) {
@@ -210,11 +228,8 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 r <- metafor::ranktest(fit)
                 list(test=.('Rank correlation'),statistic=r$tau,p=r$pval)
             })
-            trim <- mzCalculate('trimfill',character(),function() {
-                r <- mzSynthesisDerived('trimfill',fit,key)
-                list(count=as.integer(r$k0),p=r$pval,estimate=as.numeric(r$b),
-                    lower=r$ci.lb,upper=r$ci.ub)
-            })
+            trim <- if(!is.null(trimModel))list(count=as.integer(trimModel$k0),p=trimModel$pval,
+                estimate=as.numeric(trimModel$b),lower=trimModel$ci.lb,upper=trimModel$ci.ub) else NULL
             if(!is.null(trim)) {
                 for(n in c('estimate','lower','upper'))trim[[n]] <- display$transform(trim[[n]])
                 mzTable('trimfillTable',list(trim),
@@ -236,13 +251,18 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             .('These diagnostics do not establish the presence or absence of publication bias.'),biasNotes))
     }
     if(isTRUE(o$showTes)) {
-        tes <- mzCalculate('tes',c('tesAlternative','tesH0','tesTest','tesAlpha'),function()
-            metafor::tes(fit,theta=o$tesH0,alternative=o$tesAlternative,alpha=o$tesAlpha,test=o$tesTest,progbar=FALSE))
+        tesOptions <- c('tesAlternative','tesThetaSource','tesTest','tesAlpha')
+        if(identical(o$tesThetaSource,'custom'))tesOptions <- c(tesOptions,'tesH0')
+        tes <- mzCalculate('tes',tesOptions,function()mzSynthesisTes(ctx,o))
         if(!is.null(tes)) {
             mzTable('tesTable',list(list(observed=as.integer(tes$O),expected=tes$E,ratio=tes$OEratio,
                 statistic=tes$X2,p=tes$pval)),
-                jmvcore::format(.('Assumed effect: {theta}; alpha: {alpha}; test: {test}; alternative: {alternative}.'),
-                    theta=o$tesH0,alpha=o$tesAlpha,test=o$tesTest,alternative=o$tesAlternative))
+                c(if(identical(o$tesThetaSource,'custom'))
+                    jmvcore::format(.('Assumed effect for power: θ = {theta} (custom, analysis scale).'),theta=tes$theta) else
+                    if(length(ctx$moderators)).('Power uses the model-fitted effects on the analysis scale.') else
+                    jmvcore::format(.('Assumed effect for power: θ = {theta} (model estimate, analysis scale).'),theta=signif(tes$theta,6)),
+                  jmvcore::format(.('Study null effect: H₀ = 0; study alpha: {alpha}; study alternative: {alternative}; excess-significance test: {test}, alternative: Greater.'),
+                    alpha=o$tesAlpha,alternative=o$tesAlternative,test=o$tesTest)))
             power <- stats::quantile(tes$power,probs=c(0,.25,.5,.75,1),na.rm=TRUE)
             mzTable('tesPower',list(list(minimum=power[1],q1=power[2],median=power[3],q3=power[4],maximum=power[5])))
         }
@@ -269,20 +289,32 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 statistic=value$L.0,p=value$pval.0)),note)
         }
     }
-    if(isTRUE(o$showSelmodel)) {
-        selection <- mzCalculate('selection','selModelType',function() {
-            r <- if(o$selModelType=='stepfun')metafor::selmodel(fit,type=o$selModelType,steps=c(.01,.025,.05,1)) else
-                metafor::selmodel(fit,type=o$selModelType)
+    if(isTRUE(o$showSelmodel) || isTRUE(o$selectionPlotShow)) {
+        selection <- mzCalculate('selection',c('selModelType','selectionAlternative'),function() {
+            alternative <- if(is.null(o$selectionAlternative))'greater' else o$selectionAlternative
+            args <- list(x=fit,type=o$selModelType,alternative=alternative)
+            if(o$selModelType=='stepfun')args$steps <- c(.01,.025,.05,1)
+            r <- do.call(metafor::selmodel,args)
             rows <- lapply(seq_along(r$b),function(i)list(term=rownames(r$b)[i],estimate=as.numeric(r$b[i]),
                 se=r$se[i],lower=r$ci.lb[i],upper=r$ci.ub[i],p=r$pval[i]))
             for(i in seq_along(r$delta))rows[[length(rows)+1L]] <- list(term=paste(.('Selection parameter'),i),
                 estimate=r$delta[i],se=r$se.delta[i],lower=r$ci.lb.delta[i],upper=r$ci.ub.delta[i],p=r$pval.delta[i])
-            list(rows=rows,fit=list(likelihood=r$ll,AIC=r$fit.stats['AIC','ML'],BIC=r$fit.stats['BIC','ML'],
+            # Conserva solo numeri: wi.fun del modello nativo cattura l'intero ambiente di fit.
+            curve <- tryCatch(mzSynthesisSelectionCurve(r),error=function(e)list(mzError=conditionMessage(e)))
+            list(curve=curve,rows=rows,fit=list(likelihood=r$ll,AIC=r$fit.stats['AIC','ML'],BIC=r$fit.stats['BIC','ML'],
                 LRT=r$LRT,df=r$LRTdf,p=r$LRTp))
         })
         if(!is.null(selection)) {
-            mzTable('selectionTable',selection$rows,.('Selection model parameters are on the analysis scale.'))
-            mzTable('selectionFit',list(selection$fit))
+            if(isTRUE(o$showSelmodel)) {
+                mzTable('selectionTable',selection$rows,.('Selection model parameters are on the analysis scale. Selection models use maximum likelihood (ML); fixed-effect models retain zero heterogeneity.'))
+                mzTable('selectionFit',list(selection$fit))
+            }
+            if(isTRUE(o$selectionPlotShow)) {
+                curve <- selection$curve
+                if(!is.null(curve$mzError))notes <- c(notes,jmvcore::format(
+                    .('{analysis} could not be computed: {reason}'),analysis=.('Selection function'),reason=curve$mzError)) else
+                    mzSynthesisStaticPresent(results$get('selectionPlot'),'selection',curve,fit,key,o)
+            }
         }
     }
     results$classicState$setState(cache)

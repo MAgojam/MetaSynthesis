@@ -1153,6 +1153,48 @@ children:
           cell:
             row: 0
             column: 2
+      - type: CollapseBox
+        name: mzTrimfill
+        label: Trim-and-fill
+        collapsed: true
+        margin: small
+        children:
+        - type: LayoutBox
+          name: mzTrimfillRow
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
+          children:
+          - type: CheckBox
+            name: trimfillPlotShow
+            margin: small
+            verticalAlignment: center
+            label: Show plot
+            cell:
+              row: 0
+              column: 0
+          - type: ComboBox
+            name: trimfillMethod
+            margin: small
+            verticalAlignment: center
+            label: 'Estimator:'
+            minWidth: 0
+            maxWidth: 155
+            useSingleCell: false
+            cell:
+              row: 0
+              column: 1
+          - type: ComboBox
+            name: trimfillSide
+            margin: small
+            verticalAlignment: center
+            label: 'Missing studies:'
+            minWidth: 0
+            maxWidth: 155
+            useSingleCell: false
+            cell:
+              row: 0
+              column: 2
     - type: Content
       name: diagnostics
       children:
@@ -1346,9 +1388,8 @@ children:
               label: Show plot
               margin: small
               verticalAlignment: center
-              enable: >-
-                ({ return ui['modelType'].value() === 'dichotomous' && ui['measureDich'].value() !== 'PETO' &&
-                (ui['moderator'].value() || []).length === 0; })
+              enable: ({ return ui['modelType'].value() === 'dichotomous' && ui['measureDich'].value() !== 'PETO' && (ui['moderator'].value()
+                || []).length === 0; })
               cell:
                 row: 0
                 column: 0
@@ -1437,6 +1478,34 @@ children:
             column: 0
           contentLink: (modelType:dichotomous)
           verticalAlignment: top
+      - type: CollapseBox
+        name: mzProfile
+        label: Heterogeneity profile
+        collapsed: true
+        margin: small
+        children:
+        - type: LayoutBox
+          name: mzProfileRow
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
+          children:
+          - type: CheckBox
+            name: profilePlotShow
+            margin: small
+            label: Show plot
+            cell:
+              row: 0
+              column: 0
+          - type: TextBox
+            name: profileSteps
+            margin: small
+            label: 'Evaluation points:'
+            format: number
+            maxWidth: 70
+            cell:
+              row: 0
+              column: 1
     - type: Content
       name: sensitivity
       children:
@@ -1957,6 +2026,14 @@ children:
               label: Show table
               margin: small
               verticalAlignment: center
+            - type: ComboBox
+              name: tesThetaSource
+              label: 'Assumed effect:'
+              margin: small
+              minWidth: 0
+              maxWidth: 250
+              useSingleCell: false
+              verticalAlignment: center
             - type: LayoutBox
               name: mzTesParameters
               margin: none
@@ -1987,6 +2064,7 @@ children:
                 verticalAlignment: center
               - type: LayoutBox
                 name: mzTesThetaCell
+                contentLink: (tesThetaSource:custom)
                 margin: none
                 minWidth: 0
                 stretchFactor: 0
@@ -2047,7 +2125,7 @@ children:
                   row: 0
                   column: 2
             - type: Label
-              label: 'Hypothesis:'
+              label: 'Study alternative:'
               margin: small
             - type: LayoutBox
               name: mzTesHypothesisRow
@@ -2104,11 +2182,26 @@ children:
             name: mzHeading_mzSelection
             stretchFactor: 1
             minWidth: 0
-          - type: CheckBox
-            name: showSelmodel
-            label: Show table
-            margin: small
-            verticalAlignment: center
+          - type: LayoutBox
+            name: mzSelectionShowRow
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: CheckBox
+              name: showSelmodel
+              margin: small
+              label: Show table
+              cell:
+                row: 0
+                column: 0
+            - type: CheckBox
+              name: selectionPlotShow
+              margin: small
+              label: Show plot
+              cell:
+                row: 0
+                column: 1
           - type: LayoutBox
             name: mzField_selModelType
             margin: none
@@ -2124,6 +2217,13 @@ children:
               stretchFactor: 1
               useSingleCell: false
               maxWidth: 145
+          - type: ComboBox
+            name: selectionAlternative
+            margin: small
+            label: 'Alternative:'
+            minWidth: 0
+            maxWidth: 155
+            useSingleCell: false
           cell:
             row: 1
             column: 0

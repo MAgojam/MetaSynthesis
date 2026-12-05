@@ -5,7 +5,8 @@ or any later version, as declared in DESCRIPTION. Copyright 2026 Maurizio
 Agosti. Authorship and contributor credits are recorded in DESCRIPTION.
 It includes adaptations of the author's Metafora module. Editable module
 sources are in R/ and jamovi/js/; the Sunset renderer is readable JavaScript
-inside R/mzSynthesisD3Svg.R. These editable sources are distributed with
+inside R/mzSynthesisD3Svg.R. Static trim-and-fill, selection-function and
+heterogeneity-profile renderers are in R/mzSynthesisStaticPlots.R. These editable sources are distributed with
 the module; the third-party D3 release is identified separately below.
 
 Full GPL version 2 and version 3 texts accompany this distribution in

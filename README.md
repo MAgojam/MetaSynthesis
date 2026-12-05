@@ -102,11 +102,19 @@ renderer in a native jamovi SVG result combines conditional study power,
 study estimates, the pooled-effect reference and optional significance contours.
 Conventional and Sunset plots can be displayed together.
 
+A separate static **Trim-and-fill** plot distinguishes observed and hypothetical
+imputed studies, with original and adjusted pooled-effect references. Choose
+the L0 or R0 estimator and automatic, left or right imputation. This sensitivity
+analysis requires a model without moderators.
+
 ### Diagnostics
 
 Inspect influence diagnostics, normal Q–Q, likelihood, Baujat and radial plots.
 L'Abbé plots are available for supported dichotomous measures. Axis
 transformations and applicable choices follow the selected measure.
+An optional **Heterogeneity profile** plots native profile log-likelihood values
+for tau² under ML or REML, including models with moderators. Evaluation points
+control the computational grid; the plot does not infer a confidence interval.
 
 ### Sensitivity
 
@@ -132,6 +140,23 @@ excess-significance tests, selection models, p-curve and p-uniform where
 applicable. These methods have different assumptions and purposes; none alone
 establishes the presence or absence of publication bias.
 
+For **Excess significance**, choose the **Model estimate** or **Custom θ** as
+the assumed effect for power, on the analysis scale. Custom θ changes the power
+and expected number of significant studies, while study significance is tested
+against H₀ = 0. The study alternative is separate from the excess-significance
+test, which tests whether the observed count is greater than expected. Model
+heterogeneity is retained in both modes; with moderators, Model estimate uses
+the fitted study effects.
+
+Selection models optionally display their fitted **selection function** against
+study p-values, with an explicit one-sided or two-sided alternative. The engine
+uses ML; fixed-effect models retain zero heterogeneity. The function is obtained
+from metafor and is drawn without a bootstrap confidence band.
+
+The three additional plots use local D3 in native jamovi SVG results. They are
+static and off by default, with separate settings for each of the six families.
+Applicable calculations run only when requested and are cached across tab changes.
+
 ## Six worked examples
 
 The module includes six **synthetic teaching datasets with saved analyses**:
@@ -153,6 +178,26 @@ After installing a compatible module build:
 To start with your own data, choose **Analyses → MetaSynthesis → Meta-analysis**,
 select an input family and assign the required variables. The Getting Started
 guide explains the selected family's inputs and the shared optional variables.
+
+
+### Trim-and-fill teaching example
+
+[Example_TrimAndFill.omv](data/Example_TrimAndFill.omv) is an additional synthetic
+example for **Effect sizes**, with Effect as the estimate and Variance as its
+sampling variance. Use REML and enable the Trim-and-fill plot and Excess significance tables
+(alpha = .05, Model estimate for θ, chi-square test, Greater study alternative).
+In **Funnel → Trim-and-fill**, compare:
+
+| Estimator | Missing studies | Number imputed |
+| --- | --- | --- |
+| L0 | Left (or Automatic) | 11 |
+| R0 | Left (or Automatic) | 0 |
+| L0 or R0 | Right | 0 |
+
+The 70 retained studies were deliberately selected from 140 simulated studies.
+These data illustrate sensitivity to assumptions; they do not establish which
+estimator is correct. The reproducible generator and selection rule are in
+[trimfill-simulation.R](inst/examples/trimfill-simulation.R).
 
 ## Interpreting scales and assumptions
 

@@ -83,4 +83,19 @@ datasets:
       - Confidence intervals
       - Synthetic
 
+  - name: Example_TrimAndFill
+    path: Example_TrimAndFill.omv
+    description: >-
+      Deliberately selected synthetic teaching data for generic effect sizes.
+      Open Funnel > Trim-and-fill with REML: L0 with Left imputes 11 studies;
+      R0 with Left or either estimator with Right imputes none. This illustrates
+      sensitivity to assumptions, not evidence that an estimator recovers truth.
+      For Excess significance, use Model estimate for theta, alpha .05,
+      chi-square and the Greater study alternative.
+    tags:
+      - Meta-analysis
+      - Effect sizes
+      - Trim-and-fill
+      - Synthetic
+
 ...

@@ -1,13 +1,13 @@
 # Il Core carica scripts da R/<pacchetto>/ e adotta l'SVG nel proprio result Svg.
 # Il metadata conserva dati escapati; il codice eseguibile non contiene testo del dataset.
-mzSynthesisD3Svg <- function(payload,script) {
+mzSynthesisD3Svg <- function(payload,script,className="mz-ms-sunset") {
     mzEscape <- function(text) {
         for(pair in list(c('&','&amp;'),c('<','&lt;'),c('>','&gt;'),c('"','&quot;')))
             text <- gsub(pair[1],pair[2],text,fixed=TRUE)
         text
     }
     data <- jsonlite::toJSON(payload,auto_unbox=TRUE,digits=NA,na='null',null='null')
-    paste0('<svg xmlns="http://www.w3.org/2000/svg" class="mz-ms-sunset" ',
+    paste0('<svg xmlns="http://www.w3.org/2000/svg" class="',className,'" ',
         'width="700" height="590" viewBox="0 0 700 590" role="img" ',
         'aria-label="',mzEscape(payload$text$title),'">',
         '<metadata class="mz-ms-data">',mzEscape(data),'</metadata></svg>',

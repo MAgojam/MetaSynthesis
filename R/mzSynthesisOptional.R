@@ -90,3 +90,13 @@ mzSynthesisPcurvePlot <- function(value,mzTranslate=mzSynthesisIdentity) {
         side=1,line=4.2,cex=.65)
     invisible(TRUE)
 }
+mzSynthesisTes <- function(context,options) {
+    args <- list(H0=0,alternative=options$tesAlternative,alpha=options$tesAlpha,
+        test=options$tesTest,tes.alternative='greater',progbar=FALSE)
+    if(identical(options$tesThetaSource,'custom')) {
+        # tes(rma) sostituisce theta con beta/fitted: usare l'interfaccia numerica.
+        args$x <- context$yi;args$vi <- context$vi
+        args$theta <- options$tesH0;args$tau2 <- context$fit$tau2
+    } else args$x <- context$fit
+    do.call(metafor::tes,args)
+}
