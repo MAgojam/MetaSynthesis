@@ -59,10 +59,8 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 computed=cache$entries[[name]]$options)
             if(name %in% c('loo','cumulative'))
                 signature$layoutSize <- list(width=1040L,height=layout$height)
-            if(name %in% c('loo','gosh','cumulative','labbe','radial','baujat','likelihood','influence','qq')) {
-                signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name=='radial')2L else 1L
-                mzSynthesisFunnelState(image,signature)
-            } else if(!identical(image$state,signature))image$setState(signature)
+            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name=='radial')2L else 1L
+            mzSynthesisFunnelState(image,signature)
         }
         image$setVisible(isTRUE(visible))
     }

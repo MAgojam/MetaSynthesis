@@ -7,6 +7,7 @@ mz_test_services <- if (nzchar(mz_test_source_root)) {
     for (file in c('mzSynthesisInputs.R','mzSynthesisModels.R',
                    'mzSynthesisDisplay.R','mzSynthesisHelp.R','mzSynthesisSensitivity.R',
                    'mzSynthesisClassic.R','mzSynthesisClassicPlots.R','mzSynthesisOptional.R',
+                   'mzSynthesisPcurve.R',
                    'mzSynthesisForestColumns.R','mzSynthesisForestModerators.R','mzSynthesisForestTable.R',
                    'mzSynthesisPlots.R','mzSynthesisRob.R','mzSynthesisResults.R',
                    'mzSynthesisSunset.R','mzSynthesisD3Svg.R','mzSynthesisPresentation.R'))
