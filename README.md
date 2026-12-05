@@ -1,4 +1,4 @@
-# MetaSynthesis
+# <img src="jamovi/analysis-metasynthesis.svg" alt="" width="48" /> MetaSynthesis
 
 **Meta-analysis in jamovi: six input families, one coherent workflow.**
 
