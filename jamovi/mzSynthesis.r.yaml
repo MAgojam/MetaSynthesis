@@ -122,6 +122,14 @@ items:
   - name: QTest
     title: Q(p)
     type: text
+- name: estimatorPlot
+  title: Estimator comparison
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: estimatorComparison
   title: Estimator comparison
   type: Table

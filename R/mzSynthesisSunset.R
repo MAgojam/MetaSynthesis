@@ -103,12 +103,6 @@ mzSynthesisSunsetPresent <- function(result,state,options) {
         contours=isTRUE(options$enhanceFunnel),
         backTransform=isTRUE(options$backTransform),palette=mzSynthesisSunsetPalette(options),
         language=options$translate('Sunset plot'),version=9L)
-    if(!identical(result$state,signature) || !nzchar(result$content)) {
-        payload <- mzSynthesisSunsetData(state,options)
-        result$setContent(mzSynthesisD3Svg(payload,mzSynthesisSunsetScript()))
-        result$setScripts('extdata/d3.min.js')
-        result$setState(signature)
-    }
+    mzSynthesisSvgPresent(result,signature,mzSynthesisSunsetData(state,options),mzSynthesisSunsetScript())
     result$setRefs(c(mzSynthesisReferences(state$key),'sunset'))
-    result$setVisible(TRUE)
 }

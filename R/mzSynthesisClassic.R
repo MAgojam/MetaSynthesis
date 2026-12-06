@@ -30,6 +30,11 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             cache$entries$trimfill$value <- mzSynthesisTrimfillCompact(value)
         cache$trimfillCacheVersion <- 1L
     }
+    # Le cache precedenti non conservavano i limiti nativi dei CI.
+    if(!identical(cache$estimatorVersion,1L)) {
+        cache$entries['estimators'] <- NULL
+        cache$estimatorVersion <- 1L
+    }
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
         signature <- stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames)
@@ -77,7 +82,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         }
         entry$value
     }
-    for(name in c('trimfillPlot','selectionPlot','heterogeneityProfile'))results$get(name)$setVisible(FALSE)
+    for(name in c('trimfillPlot','selectionPlot','heterogeneityProfile','estimatorPlot'))results$get(name)$setVisible(FALSE)
     trimModel <- NULL
     if((isTRUE(o$distabPBA) && !length(ctx$moderators)) || isTRUE(o$trimfillPlotShow))
         trimModel <- mzCalculate('trimfill',c('trimfillMethod','trimfillSide'),function()mzSynthesisTrimfill(fit,key,o))
@@ -120,17 +125,20 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             AICc=as.numeric(stats['AICc',method])))
         mzTable('fitStats',rows)
     }
-    if(isTRUE(o$showHEC)) {
+    if(isTRUE(o$showHEC) || isTRUE(o$estimatorPlotShow)) {
         comparison <- mzCalculate('estimators',character(),function() {
             lapply(c('DL','HE','HS','SJ','SJ2','ML','REML','EB','PM','FE'),function(method) {
                 k <- key;k$method <- method
+                if(method=='FE')k$test <- 'z'
                 result <- tryCatch(mzSynthesisRefit(ctx,k,seq_along(ctx$yi)),error=identity)
                 if(inherits(result,'error'))return(list(method=method,error=conditionMessage(result)))
                 list(method=method,estimate=as.numeric(result$b[1]),se=result$se[1],
+                    lower=result$ci.lb[1],upper=result$ci.ub[1],
                     tau2=result$tau2,I2=result$I2/100)
             })
         })
         if(length(comparison)) {
+            comparisonDisplay <- mzSynthesisEstimatorDisplay(ctx,key,o)
             # Etichette di presentazione: la cache conserva i codici dei metodi.
             labels <- c(DL=.('DerSimonian-Laird'),HE=.('Hedges/Cochran'),HS=.('Hunter-Schmidt'),
                 SJ=.('Sidik-Jonkman'),SJ2=.('SJ (Alternative Init.)'),ML=.('Maximum-Likelihood'),
@@ -142,12 +150,28 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 # Compatibilità con le cache precedenti, che contenevano Status.
                 error <- if(!is.null(row$error))row$error else if(is.null(row$estimate))row$status
                 if(length(error))failures <<- c(failures,paste0(row$method,': ',error))
-                row[c('status','error')] <- NULL
+                if(length(row$estimate))row$estimate <- comparisonDisplay$transform(row$estimate)
+                row[c('status','error','lower','upper')] <- NULL
                 row
             })
             note <- .('The same studies, moderators and inference are used for each estimator. With moderators, Estimate denotes the intercept on the analysis scale.')
-            if(length(failures))note <- paste(note,.('Estimators that could not be computed:'),paste(failures,collapse='; '))
-            mzTable('estimatorComparison',rows,note)
+            note <- paste(note,.('FE fixes tau² at zero and uses z inference.'))
+            if(comparisonDisplay$active)note <- paste(note,
+                jmvcore::format(.('Estimates are back-transformed to: {scale}. SE and tau² remain on the analysis scale.'),scale=comparisonDisplay$scale))
+            else note <- paste(note,.('Estimates, SE and tau² remain on the analysis scale.'))
+            if(length(failures)) {
+                note <- paste(note,.('Estimators that could not be computed:'),paste(failures,collapse='; '))
+                if(!isTRUE(o$showHEC))notes <- c(notes,note)
+            }
+            if(isTRUE(o$showHEC)) {
+                table <- results$get('estimatorComparison')
+                table$columns$estimate$setTitle(if(length(ctx$moderators))
+                    jmvcore::format(.('Intercept ({measure})'),measure=comparisonDisplay$scale) else comparisonDisplay$scale)
+                table$columns$se$setTitle(if(comparisonDisplay$active).('SE (analysis scale)') else .('SE'))
+                mzTable('estimatorComparison',rows,note)
+            }
+            if(isTRUE(o$estimatorPlotShow))mzSynthesisEstimatorPresent(
+                results$get('estimatorPlot'),comparison,ctx,key,o)
         }
     }
     if(isTRUE(o$showTextRepo) && !length(ctx$moderators) && key$test %in% c('z','knha')) {

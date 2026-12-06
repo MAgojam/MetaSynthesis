@@ -42,9 +42,9 @@ mzSynthesisRestorePresentation <- function(results,options) {
             }
             if(!is.null(cached$rows))mzSynthesisTable(results,name,cached$rows,cached$note)
             for(column in intersect(names(meta$columns),names(item$columns))) {
-                # Solo forestTable cambia i titoli in base ai nomi del dataset.
+                # Titoli dinamici del forest e della scala del confronto.
                 # I titoli statici restano quelli del contratto corrente, anche dopo upgrade.
-                if(name=='forestTable')item$columns[[column]]$setTitle(meta$columns[[column]]$title)
+                if(name %in% c('forestTable','estimatorComparison'))item$columns[[column]]$setTitle(meta$columns[[column]]$title)
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
             }
         }
@@ -57,7 +57,8 @@ mzSynthesisRestorePresentation <- function(results,options) {
         item$setVisible(meta$visible)
         # Non mostrare nel Results intermedio il grafico appena disattivato.
         showOption <- switch(name,trimfillPlot='trimfillPlotShow',
-            selectionPlot='selectionPlotShow',heterogeneityProfile='profilePlotShow',NULL)
+            selectionPlot='selectionPlotShow',heterogeneityProfile='profilePlotShow',
+            estimatorPlot='estimatorPlotShow',NULL)
         if(!is.null(showOption) && !isTRUE(options[[showOption]]))item$setVisible(FALSE)
         if(!inherits(item,'Image'))item$setStatus('complete')
     }

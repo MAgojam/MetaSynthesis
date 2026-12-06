@@ -401,6 +401,10 @@ options:
   min: 50
   max: 99.9
   default: 95
+- name: estimatorPlotShow
+  title: Estimator comparison plot
+  type: Bool
+  default: false
 - name: showHEC
   title: Estimator comparison
   type: Bool
@@ -1126,6 +1130,10 @@ options:
       default: false
     - name: funnel
       title: Funnel plot
+      type: Bool
+      default: false
+    - name: estimatorPlotShow
+      title: Estimator comparison plot
       type: Bool
       default: false
     - name: showHEC

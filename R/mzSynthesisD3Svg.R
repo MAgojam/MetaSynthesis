@@ -8,11 +8,27 @@ mzSynthesisD3Svg <- function(payload,script,className="mz-ms-sunset") {
     }
     data <- jsonlite::toJSON(payload,auto_unbox=TRUE,digits=NA,na='null',null='null')
     height <- if(is.null(payload$height))590L else as.integer(payload$height)
+    width <- if(is.null(payload$width))700L else as.integer(payload$width)
+    displayWidth <- if(is.null(payload$displayWidth))width else as.integer(payload$displayWidth)
+    displayHeight <- height*displayWidth/width
+    sizing <- if(isTRUE(payload$responsive))' style="max-width:100%;height:auto" preserveAspectRatio="xMinYMin meet"' else ''
     paste0('<svg xmlns="http://www.w3.org/2000/svg" class="',className,'" ',
-        'width="700" height="',height,'" viewBox="0 0 700 ',height,'" role="img" ',
+        'width="',displayWidth,'" height="',displayHeight,'" viewBox="0 0 ',width,' ',height,'"',sizing,' role="img" ',
         'aria-label="',mzEscape(payload$text$title),'">',
         '<metadata class="mz-ms-data">',mzEscape(data),'</metadata></svg>',
         '<script>',script,'</script>')
+}
+
+# Cache, assets e inizializzazione condivisi da tutti i risultati SVG D3.
+# Gli argomenti payload/script sono valutati soltanto quando il contenuto cambia.
+mzSynthesisSvgPresent <- function(result,signature,payload,script,className="mz-ms-sunset") {
+    signature$svgVersion <- 1L
+    if(!identical(result$state,signature)||!nzchar(result$content)) {
+        result$setContent(mzSynthesisD3Svg(payload,script,className))
+        result$setScripts(c('extdata/d3.min.js','extdata/mz-svg.js'))
+        result$setState(signature)
+    }
+    result$setVisible(TRUE)
 }
 
 # Sorgente leggibile, non minificato: solo elementi del nostro SVG, nessun bridge.
@@ -43,8 +59,8 @@ mzSynthesisSunsetScript <- function() r"---(
         svg.append('rect').attr('width',700).attr('height',590).attr('fill','white');
         svg.append('title').text(text.title);
         svg.append('desc').text(text.note+' '+text.alpha);
-        const label=(x,y,value,size=12,anchor='start')=>svg.append('text').attr('x',x).attr('y',y)
-            .attr('font-size',size).attr('text-anchor',anchor).text(value);
+        const label=(x,y,value,size=12,anchor='start')=>
+            mzSynthesisSvg.text(svg,x,y,value,size,anchor,null,null);
         label(350,23,text.model,15,'middle').attr('font-weight','bold');
         label(left+width,40,'k = '+data.studies.length,11,'end');
         const defs=svg.append('defs');
@@ -143,14 +159,7 @@ mzSynthesisSunsetScript <- function() r"---(
         const bs=d3.scaleLinear().domain([0,1]).range([215,475]);
         svg.append('g').attr('transform','translate(0,477)').call(d3.axisBottom(bs).ticks(5).tickFormat(d3.format('.0%')));
         // Wrapping misurato nel nostro SVG: non impone dimensioni al contenitore jamovi.
-        const wrap=(value,y,font=10)=>{
-            const node=label(30,y,'',font),words=value.split(/\s+/);let line='',row=0;
-            let span=node.append('tspan').attr('x',30).attr('dy',0);
-            for(const word of words){const next=line?line+' '+word:word;span.text(next);
-                if(span.node().getComputedTextLength()>640&&line){span.text(line);row++;
-                    span=node.append('tspan').attr('x',30).attr('dy',14).text(word);line=word;}else line=next;}
-            return y+row*14;
-        };
+        const wrap=(value,y,font=10)=>mzSynthesisSvg.wrap(label,30,y,value,640,font,14);
         let next=wrap(text.caption,518);
         next=wrap(text.note,next+18);next=wrap(text.alpha,next+15);
         if(data.hasGroups){

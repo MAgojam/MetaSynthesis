@@ -86,6 +86,14 @@ heterogeneity, model-fit statistics and estimator comparisons. Scatter/bubble
 plots support continuous moderators. TOST equivalence analysis provides a plot
 and native result tables for models without moderators.
 
+An optional **Estimator comparison** SVG displays native effect estimates and
+confidence intervals alongside between-study variance and I² for each estimator.
+The selected model is highlighted. With moderators, the comparison shows the
+intercept on the analysis scale; FE fixes tau² at zero and uses z inference.
+Plot and table can be selected independently, with the plot above the table.
+They use the same effect scale selected by Back-transform. The table identifies
+the effect measure; SEs and tau² remain on the analysis scale.
+
 ### Forest
 
 Produce forest plots and study tables with effect estimates, confidence limits,
@@ -153,9 +161,11 @@ study p-values, with an explicit one-sided or two-sided alternative. The engine
 uses ML; fixed-effect models retain zero heterogeneity. The function is obtained
 from metafor and is drawn without a bootstrap confidence band.
 
-The three additional plots use local D3 in native jamovi SVG results. They are
+These four additional plots use local D3 in native jamovi SVG results. They are
 static and off by default, with separate settings for each of the six families.
 Applicable calculations run only when requested and are cached across tab changes.
+All D3 SVGs, including Sunset, share the SVG container, cached presentation and
+local text/line layout helpers; each renderer supplies its own data and geometry.
 
 ## Six worked examples
 

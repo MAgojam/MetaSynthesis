@@ -143,6 +143,20 @@ function mzStyleSupplier(ui) {
         const mzGrid = ui['mzOptionsGrid_' + mzSection];
         if (mzGrid && mzGrid.el) mzGrid.el.classList.add('mz-ms-options-grid');
     });
+    if (ui.mzModelSummaryRow && ui.mzModelSummaryRow.el) {
+        ui.mzModelSummaryRow.el.classList.add('mz-ms-model-summary');
+        ui.mzModelSummaryRow.el.parentElement.classList.add('mz-ms-model-summary-cell');
+    }
+    ['mzField_method','mzField_test'].forEach(name => {
+        if(ui[name] && ui[name].el)ui[name].el.classList.add('mz-ms-model-field');
+    });
+    if(ui.mzEstimatorComparison && ui.mzEstimatorComparison.el)
+        ui.mzEstimatorComparison.el.classList.add('mz-ms-estimator-section');
+    if(ui.mzEstimatorChecks && ui.mzEstimatorChecks.el)
+        ui.mzEstimatorChecks.el.classList.add('mz-ms-estimator-checks');
+    ['showModelFit','showTextRepo'].forEach(name => {
+        if(ui[name] && ui[name].el)ui[name].el.classList.add('mz-ms-model-summary-check');
+    });
     if (ui.mzOptionsGrid_modelAdditional && ui.mzOptionsGrid_modelAdditional.el)
         ui.mzOptionsGrid_modelAdditional.el.classList.add('mz-ms-model-additional');
     if (ui.mzOptionsGrid_forest && ui.mzOptionsGrid_forest.el)
@@ -202,7 +216,7 @@ function mzStyleSupplier(ui) {
     if(ui.mzBaujat && ui.mzBaujat.el) {
         ui.mzBaujat.el.classList.add('mz-ms-baujat-section');
     }
-    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile'].forEach(mzGroup => {
+    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile','mzEstimatorComparison'].forEach(mzGroup => {
         const mzHeading = ui['mzHeading_' + mzGroup];
         if (mzHeading && mzHeading.el) mzHeading.el.classList.add('mz-ms-section-heading');
     });

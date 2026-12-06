@@ -46,6 +46,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             ciLower = NULL,
             ciUpper = NULL,
             inputCiLevel = 95,
+            estimatorPlotShow = FALSE,
             showHEC = FALSE,
             showModelFit = FALSE,
             showTextRepo = FALSE,
@@ -487,6 +488,10 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 min=50,
                 max=99.9,
                 default=95)
+            private$..estimatorPlotShow <- jmvcore::OptionBool$new(
+                "estimatorPlotShow",
+                estimatorPlotShow,
+                default=FALSE)
             private$..showHEC <- jmvcore::OptionBool$new(
                 "showHEC",
                 showHEC,
@@ -1100,6 +1105,10 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                             NULL,
                             default=FALSE),
                         jmvcore::OptionBool$new(
+                            "estimatorPlotShow",
+                            NULL,
+                            default=FALSE),
+                        jmvcore::OptionBool$new(
                             "showHEC",
                             NULL,
                             default=FALSE),
@@ -1641,6 +1650,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..ciLower)
             self$.addOption(private$..ciUpper)
             self$.addOption(private$..inputCiLevel)
+            self$.addOption(private$..estimatorPlotShow)
             self$.addOption(private$..showHEC)
             self$.addOption(private$..showModelFit)
             self$.addOption(private$..showTextRepo)
@@ -1774,6 +1784,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ciLower = function() private$..ciLower$value,
         ciUpper = function() private$..ciUpper$value,
         inputCiLevel = function() private$..inputCiLevel$value,
+        estimatorPlotShow = function() private$..estimatorPlotShow$value,
         showHEC = function() private$..showHEC$value,
         showModelFit = function() private$..showModelFit$value,
         showTextRepo = function() private$..showTextRepo$value,
@@ -1906,6 +1917,7 @@ mzSynthesisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..ciLower = NA,
         ..ciUpper = NA,
         ..inputCiLevel = NA,
+        ..estimatorPlotShow = NA,
         ..showHEC = NA,
         ..showModelFit = NA,
         ..showTextRepo = NA,
@@ -2007,6 +2019,7 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
         subgroups = function() private$.items[["subgroups"]],
+        estimatorPlot = function() private$.items[["estimatorPlot"]],
         estimatorComparison = function() private$.items[["estimatorComparison"]],
         fitStats = function() private$.items[["fitStats"]],
         report = function() private$.items[["report"]],
@@ -2197,6 +2210,15 @@ mzSynthesisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `name`="QTest", 
                         `title`="Q(p)", 
                         `type`="text"))))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="estimatorPlot",
+                title="Estimator comparison",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="estimatorComparison",
@@ -3745,6 +3767,7 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param ciLower .
 #' @param ciUpper .
 #' @param inputCiLevel .
+#' @param estimatorPlotShow .
 #' @param showHEC .
 #' @param showModelFit .
 #' @param showTextRepo .
@@ -3842,6 +3865,7 @@ mzSynthesisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$subgroups} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$estimatorPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$estimatorComparison} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fitStats} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
@@ -3928,6 +3952,7 @@ mzSynthesis <- function(
     ciLower = NULL,
     ciUpper = NULL,
     inputCiLevel = 95,
+    estimatorPlotShow = FALSE,
     showHEC = FALSE,
     showModelFit = FALSE,
     showTextRepo = FALSE,
@@ -4126,6 +4151,7 @@ mzSynthesis <- function(
         ciLower = ciLower,
         ciUpper = ciUpper,
         inputCiLevel = inputCiLevel,
+        estimatorPlotShow = estimatorPlotShow,
         showHEC = showHEC,
         showModelFit = showModelFit,
         showTextRepo = showTextRepo,

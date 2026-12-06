@@ -645,56 +645,105 @@ children:
         stretchFactor: 1
         minWidth: 0
         children:
-        - type: ComboBox
-          name: method
-          events:
-            change: ./main::mzUpdate
-          label: 'Estimator:'
+        - type: LayoutBox
+          name: mzModelEstimation
           margin: small
+          minWidth: 0
+          stretchFactor: 1
+          verticalAlignment: top
           cell:
             row: 0
             column: 0
-        - type: CheckBox
-          name: showHEC
-          enable: (!(method:FE))
+          children:
+          - type: LayoutBox
+            name: mzField_method
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: ComboBox
+              name: method
+              label: 'Estimator:'
+              margin: small
+              minWidth: 0
+              maxWidth: 220
+              stretchFactor: 1
+              useSingleCell: false
+              events:
+                change: ./main::mzUpdate
+          - type: LayoutBox
+            name: mzField_test
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: ComboBox
+              name: test
+              enable: (!(method:FE))
+              label: 'Inference:'
+              margin: small
+              minWidth: 0
+              maxWidth: 220
+              stretchFactor: 1
+              useSingleCell: false
+        - type: LayoutBox
+          name: mzEstimatorComparison
           margin: small
-          verticalAlignment: center
+          minWidth: 0
+          stretchFactor: 1
+          verticalAlignment: top
           cell:
             row: 0
             column: 1
-        - type: ComboBox
-          name: test
-          enable: (!(method:FE))
-          label: 'Inference:'
-          margin: small
+          children:
+          - type: Label
+            name: mzHeading_mzEstimatorComparison
+            label: Estimator comparison
+            heading: true
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+          - type: LayoutBox
+            name: mzEstimatorChecks
+            style: inline
+            margin: none
+            children:
+            - type: CheckBox
+              name: estimatorPlotShow
+              label: Show plot
+              margin: small
+            - type: CheckBox
+              name: showHEC
+              label: Show table
+              margin: small
+        - type: LayoutBox
+          name: mzModelSummaryRow
+          style: inline
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
           cell:
             row: 1
             column: 0
-        - type: CheckBox
-          name: showModelFit
-          enable: (!(method:FE))
-          margin: small
-          verticalAlignment: center
-          cell:
-            row: 1
-            column: 1
-        - type: TextBox
-          name: level
-          label: 'Confidence level:'
-          format: number
-          suffix: '%'
-          margin: small
-          cell:
-            row: 2
-            column: 0
-        - type: CheckBox
-          name: showTextRepo
-          enable: ((test:z || test:knha) && { return (ui['moderator'].value() || []).length === 0; })
-          margin: small
-          verticalAlignment: center
-          cell:
-            row: 2
-            column: 1
+          children:
+          - type: TextBox
+            name: level
+            label: 'Confidence level:'
+            format: number
+            suffix: '%'
+            margin: small
+            maxWidth: 50
+            useSingleCell: false
+          - type: CheckBox
+            name: showModelFit
+            enable: (!(method:FE))
+            margin: small
+            verticalAlignment: center
+          - type: CheckBox
+            name: showTextRepo
+            enable: ((test:z || test:knha) && { return (ui['moderator'].value() || []).length === 0; })
+            margin: small
+            verticalAlignment: center
       - type: LayoutBox
         name: mzOptionsGrid_modelAdditional
         margin: none

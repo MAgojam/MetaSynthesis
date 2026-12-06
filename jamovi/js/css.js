@@ -31,6 +31,20 @@ module.exports = `
 .mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
 }
+.mz-ms-panel .mz-ms-options-grid > .mz-ms-model-summary-cell { grid-column: 1 / -1 !important; }
+.mz-ms-panel .mz-ms-model-field .multi-cell-wrapper,
+.mz-ms-panel .mz-ms-model-summary .multi-cell-wrapper {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: 6px;
+}
+.mz-ms-panel .mz-ms-estimator-checks {
+    display: flex !important; justify-content: center; align-items: center;
+    width: 100%; gap: 16px;
+}
+.mz-ms-panel .mz-ms-model-summary-check { margin-inline-start: 12px; }
+.mz-ms-panel .mz-ms-estimator-section .mz-ms-section-heading {
+    margin: 0; min-height: 2.1em;
+}
 .mz-ms-panel .mz-ms-options-grid .silky-options-collapse-button { white-space: normal; }
 .mz-ms-panel .mz-ms-back-transform-icon {
     display: inline-block; width: 14px; height: 14px;
