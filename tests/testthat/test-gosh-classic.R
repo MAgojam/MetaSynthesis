@@ -15,7 +15,7 @@ test_that('GOSH calculation and Classic presentation retain metafor subset resul
         expect_identical(value$incl,native$incl)
         expect_equal(value$res,native$res,tolerance=1e-10)
         before <- serialize(value,NULL)
-        for(het in c('I2','H2','Q','tau2','tau'))for(out in c(0L,1L,14L)) {
+        for(het in c('I2','H2','QE','tau2','tau'))for(out in c(0L,1L,14L)) {
             options <- utils::modifyList(model$options,list(goshPlotHet=het,goshPlotOut=out))
             expect_true(mz_service('mzSynthesisGoshPlot')(value,model$context,model$key,options))
             expect_equal(captured$breaks,50)

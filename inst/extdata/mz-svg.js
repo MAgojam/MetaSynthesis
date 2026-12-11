@@ -17,12 +17,20 @@
         let span=node.append('tspan').attr('x',x).attr('dy',0);
         for(const word of value.split(/\s+/)) {
             const trial=row?row+' '+word:word;span.text(trial);
-            if(span.node().getComputedTextLength()>width&&row) {
+            const measured=span.node().getComputedTextLength();
+            const length=measured>0?measured:trial.length*size*.6;
+            if(length>width&&row) {
                 span.text(row);span=node.append('tspan').attr('x',x).attr('dy',step).text(word);
                 count++;row=word;
             } else row=trial;
         }
         return y+count*step;
     };
-    globalThis.mzSynthesisSvg=Object.freeze({text,line,wrap});
+    let sequence=0;
+    const uniqueId = prefix => {
+        let id;
+        do {id=prefix+'-'+(++sequence);} while(document.getElementById(id));
+        return id;
+    };
+    globalThis.mzSynthesisSvg=Object.freeze({text,line,wrap,uniqueId});
 })();

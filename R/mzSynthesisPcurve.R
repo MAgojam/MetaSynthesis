@@ -84,14 +84,9 @@ mzSynthesisPcurveStats <- function(yi, vi, mzTranslate=mzSynthesisIdentity) {
     prop25_obs <- sum(pi < 0.025) / sum(pi < 0.05)
     binom_r <- 1 - stats::pbinom(prop25_obs * ksig - 1, ksig, 0.5)
 
-    binom_33 <- NA
-    if (requireNamespace("poibin", quietly = TRUE)) {
-        pp025 <- ifelse(pi < 0.05, 3 * (1 - stats::pchisq(stats::qchisq(0.975, df = df1), df = df1, ncp = ncp33)), NA)
-        pp025 <- pp025[!is.na(pp025)]
-        if (length(pp025) > 0) {
-            binom_33 <- poibin::ppoibin(sum(pi < 0.025), pp025)
-        }
-    }
+    pp025 <- ifelse(pi < 0.05, 3 * (1 - stats::pchisq(stats::qchisq(0.975, df = df1), df = df1, ncp = ncp33)), NA)
+    pp025 <- pp025[!is.na(pp025)]
+    binom_33 <- mzSynthesisPoissonBinomialCdf(sum(pi < 0.025),pp025)
 
     # Power
     powerfit <- function(pwr) {
@@ -154,5 +149,18 @@ mzSynthesisPcurveStats <- function(yi, vi, mzTranslate=mzSynthesisIdentity) {
          green=green,
          pct=pct,
          cleanp=cleanp)
+}
+
+# Independent exact convolution of Bernoulli probability masses. No code from
+# poibin is included. Only coefficients needed for P(S <= q) are retained.
+mzSynthesisPoissonBinomialCdf <- function(q,probabilities) {
+    if(length(q)!=1L || is.na(q) || any(!is.finite(probabilities)) ||
+       any(probabilities<0 | probabilities>1))stop('Invalid Poisson-binomial probabilities or quantile.')
+    if(q<0)return(0)
+    if(q>=length(probabilities))return(1)
+    q <- as.integer(floor(q))
+    mass <- c(1,rep(0,q))
+    for(p in probabilities)mass <- mass*(1-p)+c(0,utils::head(mass,-1L))*p
+    min(1,max(0,sum(mass)))
 }
 

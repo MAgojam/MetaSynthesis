@@ -82,27 +82,28 @@ mzSynthesisReportDigits <- function(x) {
 # 3. Informazioni di modello (tipo, nome, metodo tau^2, riferimento tau^2)
 # ------------------------------------------------------------------------------
 
-mzSynthesisReportModelInfo <- function(x) {
+mzSynthesisReportModelInfo <- function(x,mzTranslate=mzSynthesisIdentity) {
+  . <- mzTranslate
 
   model <- if (is.element(x$method, c("FE", "EE", "CE"))) x$method else "RE"
 
   model.name <- c(
-    FE = "fixed-effects", EE = "equal-effects",
-    CE = "common-effects", RE = "random-effects"
+    FE = .("fixed-effects"), EE = .("equal-effects"),
+    CE = .("common-effects"), RE = .("random-effects")
   )[model]
 
   tau2.method <- c(
-    HS = "Hunter-Schmidt", HSk = "k-corrected Hunter-Schmidt",
-    HE = "Hedges'", CO = "Hedges'", VC = "Hedges'",
-    DL = "DerSimonian-Laird", GENQ = "generalized Q-statistic",
-    GENQM = "(median-unbiased) generalized Q-statistic",
-    SJ = "Sidik-Jonkman", ML = "maximum-likelihood",
-    REML = "restricted maximum-likelihood", EB = "empirical Bayes",
-    PM = "Paule-Mandel", MP = "Paule-Mandel",
-    PMM = "(median-unbiased) Paule-Mandel"
+    HS = .("Hunter-Schmidt"), HSk = .("k-corrected Hunter-Schmidt"),
+    HE = .("Hedges'"), CO = .("Hedges'"), VC = .("Hedges'"),
+    DL = .("DerSimonian-Laird"), GENQ = .("generalized Q-statistic"),
+    GENQM = .("(median-unbiased) generalized Q-statistic"),
+    SJ = .("Sidik-Jonkman"), ML = .("maximum-likelihood"),
+    REML = .("restricted maximum-likelihood"), EB = .("empirical Bayes"),
+    PM = .("Paule-Mandel"), MP = .("Paule-Mandel"),
+    PMM = .("(median-unbiased) Paule-Mandel")
   )[x$method]
-  if (is.na(tau2.method)) tau2.method <- "restricted maximum-likelihood"
-  if (identical(if(is.null(attr(x,'mz_estimator')))x$method else attr(x,'mz_estimator'), "SJ2")) tau2.method <- "Sidik-Jonkman (HE initialization)"
+  if (is.na(tau2.method)) tau2.method <- .("restricted maximum-likelihood")
+  if (identical(if(is.null(attr(x,'mz_estimator')))x$method else attr(x,'mz_estimator'), "SJ2")) tau2.method <- .("Sidik-Jonkman (HE initialization)")
 
   tau2_ref_map <- c(
     HS = "hunter1990; viechtbauer2005", HSk = "hunter1990; viechtbauer2005",
@@ -119,21 +120,24 @@ mzSynthesisReportModelInfo <- function(x) {
 }
 
 # Etichette locali dei codici supportati, verificate contro metafor dello snapshot.
-mzSynthesisReportMeasureLabels <- c(OR = "log odds ratio", RR = "log risk ratio", PETO = "log odds ratio", 
-RD = "risk difference", AS = "arcsine difference", 
-COR = "correlation coefficient", UCOR = "correlation coefficient", 
-ZCOR = "fisher's z transformed correlation coefficient", MD = "mean difference", 
-SMD = "standardized mean difference", SMDH = "standardized mean difference", 
-SMD1 = "standardized mean difference", SMD1H = "standardized mean difference", 
-ROM = "log ratio of means", PR = "proportion", PLN = "log proportion", 
-PLO = "log odds", PRZ = "probit transformed proportion", PAS = "arcsine transformed proportion", 
-PFT = "double arcsine transformed proportion", ARAW = "cronbach's alpha", 
-AHW = "transformed cronbach's alpha", ABT = "transformed cronbach's alpha", 
-GEN = "observed outcome")
+mzSynthesisReportMeasureLabels <- function(mzTranslate=mzSynthesisIdentity) {
+  . <- mzTranslate
+  c(OR = .("log odds ratio"), RR = .("log risk ratio"), PETO = .("log odds ratio"),
+RD = .("risk difference"), AS = .("arcsine difference"),
+COR = .("correlation coefficient"), UCOR = .("correlation coefficient"),
+ZCOR = .("fisher's z transformed correlation coefficient"), MD = .("mean difference"),
+SMD = .("standardized mean difference"), SMDH = .("standardized mean difference"),
+SMD1 = .("standardized mean difference"), SMD1H = .("standardized mean difference"),
+ROM = .("log ratio of means"), PR = .("proportion"), PLN = .("log proportion"),
+PLO = .("log odds"), PRZ = .("probit transformed proportion"), PAS = .("arcsine transformed proportion"),
+PFT = .("double arcsine transformed proportion"), ARAW = .("cronbach's alpha"),
+AHW = .("transformed cronbach's alpha"), ABT = .("transformed cronbach's alpha"),
+GEN = .("observed outcome"))
+}
 
 # Etichetta del report senza dipendenze dall'API privata della libreria.
-mzSynthesisReportMeasure <- function(x) {
-  measure <- unname(mzSynthesisReportMeasureLabels[x$measure])
+mzSynthesisReportMeasure <- function(x,mzTranslate=mzSynthesisIdentity) {
+  measure <- unname(mzSynthesisReportMeasureLabels(mzTranslate)[x$measure])
   if (length(measure) != 1L || is.na(measure)) measure <- tolower(x$measure)
 
   measure <- sub("observed outcome", "outcome", measure)
@@ -154,21 +158,21 @@ mzSynthesisReportMeasure <- function(x) {
 
 mzSynthesisReportMethods <- function(x, digits, measure, info, alpha, self=NULL) {
   . <- self$options$translate
-  
+
   parts <- c()
 
   if (x$measure != "GEN")
     parts <- c(parts, sprintf(.("The analysis was carried out using the %s as the outcome measure."), measure))
 
   parts <- c(parts, sprintf(.("The analysis used the %s model."),
-                             self$options$translate(info$model.name)))
+                             info$model.name))
 
   if (info$model == "RE") {
     tau2_cite <- mzSynthesisReportCite(info$tau2.ref)
     tau2_cite <- if (nzchar(tau2_cite)) paste0(" ", tau2_cite) else ""
     parts <- c(parts, sprintf(
-      .("The amount of heterogeneity (i.e., \u03c4<sup>2</sup>) was estimated using the %s estimator%s."),
-      self$options$translate(info$tau2.method), tau2_cite))
+      .("The amount of heterogeneity (i.e., \u03c4<sup>2</sup>) was estimated using the %1$s estimator%2$s."),
+      info$tau2.method, tau2_cite))
   }
 
   qtest_cite <- mzSynthesisReportCite("cochran1954")
@@ -176,13 +180,13 @@ mzSynthesisReportMethods <- function(x, digits, measure, info, alpha, self=NULL)
 
   if (is.element(info$model, c("FE", "EE", "CE"))) {
     parts <- c(parts, sprintf(
-      .("The Q-test for heterogeneity %s and the I<sup>2</sup> statistic %s are reported."),
+      .("The Q-test for heterogeneity %1$s and the I<sup>2</sup> statistic %2$s are reported."),
       qtest_cite, i2_cite))
   }
 
   if (info$model == "RE") {
     parts <- c(parts, sprintf(
-      .("In addition to the estimate of \u03c4<sup>2</sup>, the Q-test for heterogeneity %s and the I<sup>2</sup> statistic %s are reported."),
+      .("In addition to the estimate of \u03c4<sup>2</sup>, the Q-test for heterogeneity %1$s and the I<sup>2</sup> statistic %2$s are reported."),
       qtest_cite, i2_cite))
     parts <- c(parts, sprintf(
       .("In case any amount of heterogeneity is detected (i.e., \u03c4<sup>2</sup> &gt; 0, regardless of the results of the Q-test), a prediction interval for the true outcomes is also provided %s."),
@@ -200,18 +204,18 @@ mzSynthesisReportMethods <- function(x, digits, measure, info, alpha, self=NULL)
 
   alphaStr <- formatC(alpha, format = "f", digits = 3)
   parts <- c(parts, sprintf(
-    .("Studies with a studentized residual larger than the 100 \u00d7 (1 \u2212 %s/(2 \u00d7 k))th percentile of a standard normal distribution are considered potential outliers (i.e., using a Bonferroni correction with two-sided \u03b1 = %s for k studies included in the meta-analysis)."),
+    .("Studies with a studentized residual larger than the 100 \u00d7 (1 \u2212 %1$s/(2 \u00d7 k))th percentile of a standard normal distribution are considered potential outliers (i.e., using a Bonferroni correction with two-sided \u03b1 = %2$s for k studies included in the meta-analysis)."),
     alphaStr, alphaStr))
 
   parts <- c(parts,
     .("Studies with a Cook's distance larger than the median plus six times the interquartile range of the Cook's distances are considered to be influential."))
 
   parts <- c(parts, sprintf(
-    .("The rank correlation test %s and the regression test %s, using the standard error of the observed outcomes as predictor, are used to check for funnel plot asymmetry."),
+    .("The rank correlation test %1$s and the regression test %2$s, using the standard error of the observed outcomes as predictor, are used to check for funnel plot asymmetry."),
     mzSynthesisReportCite("begg1994"), mzSynthesisReportCite("sterne2005")))
 
   parts <- c(parts, sprintf(
-    .("The analysis was carried out using R (version %s) %s and the <strong>metafor</strong> package (version %s) %s."),
+    .("The analysis was carried out using R (version %1$s) %2$s and the <strong>metafor</strong> package (version %3$s) %4$s."),
     getRversion(), mzSynthesisReportCite("rcore2020"), x$version, mzSynthesisReportCite("viechtbauer2010a")))
 
   paste0("<p>", paste(parts, collapse = " "), "</p>")
@@ -234,25 +238,29 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
                        sprintf("<span class='mz-report-stat'>%d</span>", x$k)))
 
   p1 <- c(p1, sprintf(
-    .("Observed %s values ranged from %s to %s,"),
+    .("Statistical significance is evaluated at alpha = %s, matching the selected confidence level."),
+    formatC(x$level,format='f',digits=3)))
+
+  p1 <- c(p1, sprintf(
+    .("Observed %1$s values ranged from %2$s to %3$s,"),
     measure, mzSynthesisReportNumber(min(x$yi), digits$est), mzSynthesisReportNumber(max(x$yi), digits$est)))
 
   pct_pos <- mean(x$yi > 0)
   p1 <- c(p1, sprintf(
-    .("with the majority of estimates being %s (%d%%)."),
+    .("with the majority of estimates being %1$s (%2$d%%)."),
     ifelse(pct_pos > 0.50, .("positive"), .("negative")),
     ifelse(pct_pos > 0.50, round(100 * pct_pos), round(100 * (1 - pct_pos)))))
 
   est_symbol <- ifelse(is.element(info$model, c("FE", "EE", "CE")), "\u03b8", "\u03bc")
   p1 <- c(p1, sprintf(
-    .("The estimated average %s based on the %s model was %s = %s (%s%% CI: %s to %s)."),
+    .("The estimated average %1$s based on the %2$s model was %3$s = %4$s (%5$s%% CI: %6$s to %7$s)."),
     measure, info$model.name, est_symbol, mzSynthesisReportNumber(c(x$beta), digits$est),
     level, mzSynthesisReportNumber(x$ci.lb, digits$ci), mzSynthesisReportNumber(x$ci.ub, digits$ci)))
 
   p1 <- c(p1, sprintf(
-    .("Therefore, the average outcome %s significantly from zero (%s = %s, %s)."),
-    ifelse(x$pval > 0.05, .("did not differ"), .("differed")),
-    ifelse(x$test == "z", "z", sprintf("t(%d)", x$k - 1)),
+    .("Therefore, the average outcome %1$s significantly from zero (%2$s = %3$s, %4$s)."),
+    ifelse(x$pval >= x$level, .("did not differ"), .("differed")),
+    ifelse(x$test == "z", "z", sprintf("t(%d)", x$ddf)),
     mzSynthesisReportNumber(x$zval, digits$test),
     mzSynthesisReportP(x$pval, digits$pval)))
 
@@ -263,9 +271,7 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
   # --- paragrafo 2: eterogeneita' + intervallo di previsione --------------
   p2 <- c()
 
-  het_intro <- if (x$QEp > 0.10) {
-    .("According to the Q-test, there was no significant amount of heterogeneity in the true outcomes")
-  } else if (x$QEp > 0.05) {
+  het_intro <- if (x$QEp >= x$level) {
     .("The Q-test for heterogeneity was not significant, but some heterogeneity may still be present in the true outcomes")
   } else {
     .("According to the Q-test, the true outcomes appear to be heterogeneous")
@@ -283,7 +289,7 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
     predres <- tryCatch(stats::predict(x), error = function(e) NULL)
     if (!is.null(predres)) {
       p2 <- c(p2, sprintf(
-        .("A %s%% prediction interval for the true outcomes is given by %s to %s."),
+        .("A %1$s%% prediction interval for the true outcomes is given by %2$s to %3$s."),
         level, mzSynthesisReportNumber(predres$pi.lb, digits$ci), mzSynthesisReportNumber(predres$pi.ub, digits$ci)))
 
       pred_callout <- if (c(x$beta) > 0 && predres$pi.lb < 0) {
@@ -310,12 +316,13 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
     largeweight <- w / 100 >= 3 / x$k
     if (any(largeweight)) {
       nms <- names(largeweight)[largeweight]
-      if (is.null(nms) || !any(nzchar(nms))) nms <- paste("study", which(largeweight))
+      if (is.null(nms) || !any(nzchar(nms))) nms <- paste(.("study"), which(largeweight))
       n_lw <- sum(largeweight)
       lw_lbl <- if (n_lw == 1) .("One study") else if (n_lw == 2) .("Two studies") else .("Several studies")
       p3 <- c(p3, sprintf(
-        .("%s (%s) had relatively large weight%s compared to the rest of the studies (i.e., weight \u2265 3/k, so a weight at least 3 times as large as having equal weights across studies)."),
-        lw_lbl, paste(nms, collapse = "; "), ifelse(n_lw == 1, "", "s")))
+        if(n_lw==1) .("%1$s (%2$s) had relatively large weight compared to the rest of the studies (weight at least three times the equal-weight share 1/k).") else
+            .("%1$s (%2$s) had relatively large weights compared to the rest of the studies (weights at least three times the equal-weight share 1/k)."),
+        lw_lbl, paste(nms, collapse = "; ")))
     }
   }
 
@@ -334,10 +341,10 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
       n_out <- length(out_idx)
       out_lbl <- if (n_out == 1) .("one study") else if (n_out == 2) .("two studies") else .("several studies")
       p3 <- c(p3, sprintf(
-        .("An examination of the studentized residuals revealed that %s (%s) had %s larger than \u00b1%s and may be potential outlier%s in the context of this model."),
+        if(n_out==1) .("An examination of the studentized residuals revealed that %1$s (%2$s) had a value larger than \u00b1%3$s and may be a potential outlier in the context of this model.") else
+            .("An examination of the studentized residuals revealed that %1$s (%2$s) had values larger than \u00b1%3$s and may be potential outliers in the context of this model."),
         out_lbl, paste(slabs[out_idx], collapse = "; "),
-        ifelse(n_out == 1, "a value", .("values")), mzSynthesisReportNumber(crit, digits$test),
-        ifelse(n_out == 1, "", "s")))
+        mzSynthesisReportNumber(crit, digits$test)))
     }
 
     cook_d <- infres$inf$cook.d
@@ -349,7 +356,7 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
       n_infl <- length(infl_idx)
       infl_lbl <- if (n_infl == 1) .("one study") else if (n_infl == 2) .("two studies") else .("several studies")
       p3 <- c(p3, sprintf(
-        .("According to the Cook's distances, %s (%s) could be considered to be overly influential."),
+        .("According to the Cook's distances, %1$s (%2$s) could be considered to be overly influential."),
         infl_lbl, paste(slabs[infl_idx], collapse = "; ")))
     }
   }
@@ -367,21 +374,21 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
 
     p4 <- .("A funnel plot of the estimates is provided in the accompanying Funnel Plot output.")
 
-    if (rp > 0.05 && gp > 0.05) {
+    if (rp >= x$level && gp >= x$level) {
       p4 <- paste(p4, sprintf(
-        .("Neither the rank correlation nor the regression test indicated any funnel plot asymmetry (%s and %s, respectively)."),
+        .("Neither the rank correlation nor the regression test indicated any funnel plot asymmetry (%1$s and %2$s, respectively)."),
         mzSynthesisReportP(rp, digits$pval), mzSynthesisReportP(gp, digits$pval)))
-    } else if (rp <= 0.05 && gp <= 0.05) {
+    } else if (rp < x$level && gp < x$level) {
       p4 <- paste(p4, sprintf(
-        .("Both the rank correlation and the regression test indicated potential funnel plot asymmetry (%s and %s, respectively)."),
+        .("Both the rank correlation and the regression test indicated potential funnel plot asymmetry (%1$s and %2$s, respectively)."),
         mzSynthesisReportP(rp, digits$pval), mzSynthesisReportP(gp, digits$pval)))
-    } else if (rp > 0.05 && gp <= 0.05) {
+    } else if (rp >= x$level && gp < x$level) {
       p4 <- paste(p4, sprintf(
-        .("The regression test indicated funnel plot asymmetry (%s) but not the rank correlation test (%s)."),
+        .("The regression test indicated funnel plot asymmetry (%1$s) but not the rank correlation test (%2$s)."),
         mzSynthesisReportP(gp, digits$pval), mzSynthesisReportP(rp, digits$pval)))
     } else {
       p4 <- paste(p4, sprintf(
-        .("The rank correlation test indicated funnel plot asymmetry (%s) but not the regression test (%s)."),
+        .("The rank correlation test indicated funnel plot asymmetry (%1$s) but not the regression test (%2$s)."),
         mzSynthesisReportP(rp, digits$pval), mzSynthesisReportP(gp, digits$pval)))
     }
 
@@ -394,29 +401,29 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
 
 # ------------------------------------------------------------------------------
 mzSynthesisReportTabs <- function(tabs, group_id, active = 1) {
-  
+
   n <- length(tabs)
   labelsTxt <- names(tabs)
-  
+
   radios <- character(n)
   labelsHtml <- character(n)
   panels <- character(n)
   rules <- character(n)
-  
+
   for (i in seq_len(n)) {
     rid <- sprintf("%s-tab-%d", group_id, i)
     checkedAttr <- if (i == active) "checked" else ""
-    
+
     radios[i] <- sprintf("<input type='radio' name='%s' id='%s' %s>", group_id, rid, checkedAttr)
     labelsHtml[i] <- sprintf("<label for='%s'>%s</label>", rid, labelsTxt[i])
     panels[i] <- sprintf("<div class='mz-ms-report-panel' id='%s-panel'>%s</div>", rid, tabs[[i]])
-    
+
     rules[i] <- paste0(
       "#", rid, ":checked ~ .mz-ms-report-panels #", rid, "-panel { display: block; } ",
       "#", rid, ":checked ~ .mz-ms-report-tabs-nav label[for='", rid, "'] { color: #3E6DA9; font-weight: 700; border-bottom-color: #3E6DA9; }"
     )
   }
-  
+
   paste0(
     "<style>", paste(rules, collapse = "\n"), "</style>",
     "<div class='mz-ms-report-tabs'>",
@@ -443,8 +450,8 @@ mzSynthesisReportHtml <- function(state, options) {
     self <- list(options=options,key=state$key)
     tryCatch({
         digits <- mzSynthesisReportDigits(x)
-        measure <- mzSynthesisReportMeasure(x)
-        info <- mzSynthesisReportModelInfo(x)
+        measure <- mzSynthesisReportMeasure(x,options$translate)
+        info <- mzSynthesisReportModelInfo(x,options$translate)
         alpha <- x$level;level <- 100*(1-alpha)
         crit <- stats::qnorm(alpha/(2*x$k),lower.tail=FALSE)
         methods <- mzSynthesisReportMethods(x,digits,measure,info,alpha,self)
@@ -461,8 +468,8 @@ mzSynthesisReportHtml <- function(state, options) {
             '.mz-ms-report .mz-ms-report-tabs-nav label{padding:6px 14px;cursor:pointer;border-bottom:2px solid transparent;}',
             '.mz-ms-report .mz-ms-report-panel{display:none;line-height:1.7;}',
             '.mz-ms-report .mz-ms-report-panel p{margin:0 0 14px;text-align:justify;}',
-            '.mz-ms-report .mz-report-stat{font-weight:600;color:#1f3a5f;}',
-            '.mz-ms-report .mz-report-callout{padding:10px 14px;background:#eef3fa;border-left:3px solid #3e6da9;}',
+            '.mz-ms-report .mz-report-stat{font-weight:600;color:inherit;}',
+            '.mz-ms-report .mz-report-callout{padding:10px 14px;background:rgba(62,109,169,.12);color:inherit;border-left:3px solid #3e6da9;}',
             '</style><details class="mz-ms-report" open><summary>',mzSynthesisEscape(.('Text-Based Report')),
             '</summary>',panels,'</details>')
     },error=function(e)mzError(sprintf(.('Error generating the report: %s'),conditionMessage(e))))

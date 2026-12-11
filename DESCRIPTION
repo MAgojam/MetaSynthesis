@@ -1,19 +1,19 @@
 Package: MetaSynthesis
 Type: Package
 Title: Meta-Analysis and Evidence Synthesis
-Version: 1.0.0
+Version: 2.0.0
 Authors@R: c(
     person("Maurizio", "Agosti", email = "magosti@gmail.com", role = c("aut", "cre")),
     person("Jonathon", "Love", role = "ctb")
     )
 Description: A native jamovi interface for six families of meta-analysis.
-    One backend prepares effect sizes, fits models and presents native
+    Shared services prepare effect sizes, fit models and present native
     tables and metafor graphics. Uses the released metafor package from
     the jamovi R package snapshot.
     An optional native SVG sunset funnel displays conditional power using local D3 assets.
 License: GPL (>= 2)
 Encoding: UTF-8
 Depends: R (>= 4.6.0)
-Imports: jmvcore (>= 28.3), R6, metafor, gsl, BiasedUrn, TOSTER, puniform, poibin, jsonlite, stats, graphics, grDevices, utils
-Suggests: testthat (>= 3.1.8)
+Imports: jmvcore (>= 28.3), R6, metafor, gsl, BiasedUrn, TOSTER, puniform, digest, jsonlite, stats, graphics, grDevices, utils
+Suggests: RProtoBuf, testthat (>= 3.1.8)
 Config/testthat/edition: 3

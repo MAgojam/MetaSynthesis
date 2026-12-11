@@ -1,0 +1,798 @@
+name: mzDichotomous
+title: Comparative (Dichotomous)
+menuGroup: MetaSynthesis
+version: 1.0.0
+jas: '1.2'
+options:
+- name: data
+  type: Data
+- name: modelType
+  title: ''
+  type: List
+  options:
+  - name: dichotomous
+    title: Dichotomous
+  default: dichotomous
+  hidden: true
+- name: study
+  title: Study Label
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  permitted:
+  - factor
+- name: year
+  title: Year
+  type: Variable
+  default: null
+  suggested:
+  - continuous
+  - nominal
+  permitted:
+  - numeric
+  - factor
+- name: subgroup
+  title: Subgroup Analysis
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+- name: moderator
+  title: Moderators
+  type: Variables
+  default: []
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+  permitted:
+  - numeric
+  - factor
+- name: ai
+  title: Experimental Group
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - continuous
+  permitted:
+  - numeric
+- name: bi
+  title: ''
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - continuous
+  permitted:
+  - numeric
+- name: ci
+  title: Control Group
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - continuous
+  permitted:
+  - numeric
+- name: di
+  title: ''
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - continuous
+  permitted:
+  - numeric
+- name: measureDich
+  title: Effect measure
+  type: List
+  options:
+  - name: RR
+    title: Log Risk Ratio
+  - name: OR
+    title: Log Odds Ratio
+  - name: PETO
+    title: Log Odds Ratio (Peto)
+  - name: RD
+    title: Risk Difference
+  - name: AS
+    title: Arcsine Difference
+  default: OR
+- name: uiSection
+  title: ''
+  type: List
+  options:
+  - name: model
+    title: Model
+  - name: forest
+    title: Forest
+  - name: funnel
+    title: Funnel
+  - name: diagnostics
+    title: Diagnostics
+  - name: sensitivity
+    title: Sensitivity
+  - name: bias
+    title: Bias
+  default: model
+- name: method
+  title: Estimator
+  type: List
+  options:
+  - name: DL
+    title: DerSimonian-Laird
+  - name: HE
+    title: Hedges
+  - name: HS
+    title: Hunter-Schmidt
+  - name: SJ
+    title: Sidik-Jonkman
+  - name: SJ2
+    title: SJ (Alternative Init.)
+  - name: ML
+    title: Maximum-Likelihood
+  - name: REML
+    title: Restricted Maximum-Likelihood
+  - name: EB
+    title: Empirical Bayes
+  - name: PM
+    title: Paule-Mandel
+  - name: FE
+    title: Fixed-Effect
+  default: REML
+- name: test
+  title: Inference
+  type: List
+  options:
+  - name: z
+    title: z test
+  - name: t
+    title: t test
+  - name: knha
+    title: Knapp and Hartung Adjustment
+  - name: adhoc
+    title: Knapp–Hartung (Ad Hoc Modification)
+  default: z
+- name: level
+  title: Confidence level (%)
+  type: Number
+  min: 50
+  max: 99
+  default: 95
+- name: backTransform
+  title: Back-transform
+  type: Bool
+  default: false
+- name: forest
+  title: Forest plot
+  type: Bool
+  default: false
+- name: funnel
+  title: Funnel plot
+  type: Bool
+  default: false
+- name: meaType
+  title: Input uncertainty
+  type: List
+  options:
+  - name: vimt
+    title: Variance
+  - name: seimt
+    title: SE
+  - name: cimt
+    title: CI
+  default: vimt
+  hidden: true
+- name: inputCiLevel
+  title: Input CI (%)
+  type: Number
+  min: 50
+  max: 99.9
+  default: 95
+  hidden: true
+- name: estimatorPlotShow
+  title: Estimator comparison plot
+  type: Bool
+  default: false
+- name: heterogeneityCiShow
+  title: Heterogeneity CI
+  type: Bool
+  default: false
+- name: showHEC
+  title: Estimator comparison
+  type: Bool
+  default: false
+- name: showModelFit
+  title: Model fit
+  type: Bool
+  default: false
+- name: showTextRepo
+  title: Text report
+  type: Bool
+  default: false
+- name: addfit
+  title: Overall
+  type: Bool
+  default: true
+- name: addpred
+  title: Prediction interval
+  type: Bool
+  default: false
+- name: showweights
+  title: Study weights
+  type: Bool
+  default: true
+- name: shadeRows
+  title: Shade rows
+  type: Bool
+  default: false
+- name: pchForest
+  title: Point style
+  type: List
+  options:
+  - name: bSquare
+    title: Black Square
+  - name: eSquare
+    title: Empty Square
+  - name: bCircle
+    title: Black Circle
+  - name: eCircle
+    title: Empty Circle
+  - name: bTriangle
+    title: Black Triangle
+  - name: eTriangle
+    title: Empty Triangle
+  - name: bDiamond
+    title: Black Diamond
+  - name: eDiamond
+    title: Empty Diamond
+  default: bSquare
+- name: mainTitle
+  title: Main title
+  type: String
+  default: ''
+- name: forestOrder
+  title: Study order
+  type: List
+  options:
+  - name: none
+    title: Original order
+  - name: study
+    title: Study asc
+  - name: studyDesc
+    title: Study desc
+  - name: obs
+    title: Effect Size (Observed)
+  - name: fit
+    title: Predicted Value (Fitted)
+  - name: prec
+    title: Precision (Inverse Variance)
+  - name: resid
+    title: Residual (Unstandardized)
+  - name: rstandard
+    title: Residual (Standardized)
+  - name: abs.resid
+    title: Absolute Residual
+  - name: abs.rstandard
+    title: Absolute Standardized Residual
+  default: fit
+- name: xAxisTitle
+  title: X-Axis Title
+  type: String
+  default: ''
+- name: ordSubgr
+  title: Subgroup Order
+  type: Bool
+  default: false
+- name: steps
+  title: X-Axis Steps
+  type: Number
+  min: 3
+  max: 17
+  default: 5
+- name: forestTableShow
+  title: Show Table
+  type: Bool
+  default: false
+- name: yaxis
+  title: Vertical axis
+  type: List
+  options:
+  - name: sei
+    title: Standard Error
+  - name: vi
+    title: Sampling Variance
+  - name: ni
+    title: Sample Size
+  - name: sqrtni
+    title: √ Sample Size
+  - name: lni
+    title: Log Sample Size
+  default: sei
+- name: yaxisInv
+  title: Inverse vertical axis
+  type: Bool
+  default: false
+- name: enhanceFunnel
+  title: Significance contours
+  type: Bool
+  default: false
+- name: sunsetFunnel
+  title: Power
+  type: Bool
+  default: false
+- name: sunsetPalette
+  title: Palette
+  type: List
+  options:
+  - name: viridis
+    title: Viridis
+  - name: cividis
+    title: Cividis
+  - name: magma
+    title: Magma
+  - name: red-yellow-green
+    title: Red-Yellow-Green
+  default: red-yellow-green
+- name: infDiagPlotShow
+  title: Influence diagnostics
+  type: Bool
+  default: false
+- name: infQQPlotShow
+  title: Normal Q–Q plot
+  type: Bool
+  default: false
+- name: lhPlotShow
+  title: Likelihood plot
+  type: Bool
+  default: false
+- name: scatterPlotShow
+  title: Moderator plot
+  type: Bool
+  default: false
+- name: scatterPlotLegend
+  title: Legend
+  type: Bool
+  default: false
+- name: scatterPlotLabel
+  title: Study labels
+  type: Bool
+  default: false
+- name: scatterPlotGrid
+  title: Grid
+  type: Bool
+  default: false
+- name: scatterPlotPI
+  title: Prediction interval
+  type: Bool
+  default: false
+- name: scatterPlotCI
+  title: Confidence interval
+  type: Bool
+  default: false
+- name: scatterPlotScale
+  title: Scale points by precision
+  type: Bool
+  default: false
+- name: radialPlotShow
+  title: Radial plot
+  type: Bool
+  default: false
+- name: radialPlotCenter
+  title: Center on estimate
+  type: Bool
+  default: false
+- name: radialPlotTransf
+  title: Arc scale
+  type: List
+  options:
+  - name: none
+    title: Analysis scale
+  - name: ztor
+    title: Fisher's z to r
+  - name: iahw
+    title: Inverse Hakstian-Whalen
+  - name: iabt
+    title: Inverse Bonett
+  - name: exp
+    title: Exponential
+  - name: ilogit
+    title: Inverse Logit
+  - name: iarcsin
+    title: Inverse Arcsine
+  - name: iprobit
+    title: Inverse Probit
+  default: none
+- name: radialPlotSteps
+  title: Axis steps
+  type: Number
+  min: 3
+  max: 15
+  default: 7
+- name: baujatPlotShow
+  title: Baujat plot
+  type: Bool
+  default: false
+- name: baujatPlotSymbol
+  title: Study labels
+  type: List
+  options:
+  - name: ids
+    title: Study IDs
+  - name: slab
+    title: Study Labels
+  - name: pch
+    title: Points
+  default: ids
+- name: baujatPlotGrid
+  title: Grid
+  type: Bool
+  default: true
+- name: goshPlotShow
+  title: GOSH plot
+  type: Bool
+  default: false
+- name: goshPlotHet
+  title: Heterogeneity measure
+  type: List
+  options:
+  - name: I2
+    title: I²
+  - name: H2
+    title: H²
+  - name: QE
+    title: Q
+  - name: tau2
+    title: tau²
+  - name: tau
+    title: tau
+  default: I2
+- name: goshPlotSubsets
+  title: Maximum subsets
+  type: Number
+  min: 100
+  max: 10000
+  default: 1000
+- name: goshPlotOut
+  title: Highlight study (0 = none)
+  type: Number
+  min: 0
+  default: 0
+  max: 999
+- name: leave1outPlotShow
+  title: Leave-one-out plot
+  type: Bool
+  default: false
+- name: leave1outTableShow
+  title: Leave-one-out table
+  type: Bool
+  default: false
+- name: leave1outPrediction
+  title: Prediction interval
+  type: Bool
+  default: false
+- name: leave1outShade
+  title: Shade rows
+  type: Bool
+  default: true
+- name: leave1outGroupOrder
+  title: Analyze within subgroups
+  type: Bool
+  default: false
+- name: leave1outOrder
+  title: Study order
+  type: List
+  options:
+  - name: none
+    title: Study (No Order)
+  - name: study
+    title: Study (A - Z)
+  - name: studyDesc
+    title: Study (Z - A)
+  - name: shift
+    title: Influence |Delta Estimate|
+  - name: estimate
+    title: Estimate (ascending)
+  - name: pval
+    title: p-value (ascending)
+  default: none
+- name: cumulativeTableShow
+  title: Cumulative table
+  type: Bool
+  default: false
+- name: cumulativeOrder
+  title: Study order
+  type: List
+  options:
+  - name: study
+    title: Study
+  - name: se
+    title: Standard Error
+  - name: variable
+    title: Selected Variable
+  default: study
+- name: cumulativeGroupOrder
+  title: Analyze within subgroups
+  type: Bool
+  default: false
+- name: cumulativeDirection
+  title: Direction
+  type: List
+  options:
+  - name: none
+    title: No Order
+  - name: asc
+    title: Ascend
+  - name: desc
+    title: Descend
+  default: none
+- name: cumulativeSortVariable
+  title: Ordering variable
+  type: Variable
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+- name: cumulativePrediction
+  title: Prediction interval
+  type: Bool
+  default: false
+- name: cumulativeShade
+  title: Shade rows
+  type: Bool
+  default: false
+- name: labbePlotShow
+  title: L’Abbé plot
+  type: Bool
+  default: false
+- name: labbePlotLegend
+  title: Legend
+  type: Bool
+  default: false
+- name: labbePlotGrid
+  title: Grid
+  type: Bool
+  default: false
+- name: labbePlotPI
+  title: Prediction interval
+  type: Bool
+  default: false
+- name: labbePlotCI
+  title: Confidence interval
+  type: Bool
+  default: false
+- name: labbeTransf
+  title: Axis scale
+  type: List
+  options:
+  - name: log
+    title: Log scale
+  - name: exp
+    title: Odds scale
+  - name: plogis
+    title: Risk scale (0-1)
+  default: log
+- name: distabPBA
+  title: Publication bias tests
+  type: Bool
+  default: false
+- name: fsntype
+  title: Fail-safe N method
+  type: List
+  options:
+  - name: Rosenthal
+    title: Rosenthal
+  - name: Orwin
+    title: Orwin
+  - name: Rosenberg
+    title: Rosenberg
+  - name: General
+    title: General
+  default: Rosenthal
+- name: fsnExact
+  title: Exact General fail-safe N
+  type: Bool
+  default: false
+- name: showTes
+  title: Test of excess significance
+  type: Bool
+  default: false
+- name: tesAlternative
+  title: Effect test alternative
+  type: List
+  options:
+  - name: less
+    title: Less
+  - name: two.sided
+    title: Two Sided
+  - name: greater
+    title: Greater
+  default: greater
+- name: tesThetaSource
+  title: Assumed effect for power
+  type: List
+  default: model
+  options:
+  - name: model
+    title: Model estimate
+  - name: custom
+    title: Custom θ
+- name: tesH0
+  title: Custom assumed effect (analysis scale)
+  type: Number
+  min: -9999
+  max: 9999
+  default: 0
+- name: tesTest
+  title: Excess significance test
+  type: List
+  options:
+  - name: chi2
+    title: χ²
+  - name: binom
+    title: Binom
+  - name: exact
+    title: Exact
+  default: chi2
+- name: tesAlpha
+  title: Significance threshold
+  type: Number
+  min: 0.001
+  max: 1
+  default: 0.05
+- name: showSelmodel
+  title: Selection model
+  type: Bool
+  default: false
+- name: selModelType
+  title: Selection function
+  type: List
+  options:
+  - name: beta
+    title: Beta
+  - name: halfnorm
+    title: Half normal
+  - name: logistic
+    title: Logistic
+  - name: negexp
+    title: Negative exponential
+  - name: power
+    title: Power
+  - name: stepfun
+    title: Step function
+  default: halfnorm
+- name: cumulativePlotShow
+  title: Cumulative plot
+  type: Bool
+  default: false
+- name: forestRobShow
+  title: Show RoB
+  type: Bool
+  default: false
+- name: robDomains
+  title: Risk of Bias Domains
+  type: Variables
+  default: []
+  suggested:
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+- name: tostPlotShow
+  title: TOST plot
+  type: Bool
+  default: false
+- name: showTost
+  title: TOST tables
+  type: Bool
+  default: false
+- name: tostLower
+  title: Lower equivalence bound
+  type: Number
+  min: -20
+  max: 20
+  default: -0.1
+- name: tostUpper
+  title: Upper equivalence bound
+  type: Number
+  min: -20
+  max: 20
+  default: 0.1
+- name: tostAlpha
+  title: TOST significance level
+  type: Number
+  min: 0.001
+  max: 1
+  default: 0.05
+- name: pcurvePlotShow
+  title: p-curve
+  type: Bool
+  default: false
+- name: showPuniform
+  title: p-uniform tables
+  type: Bool
+  default: false
+- name: methodPunif
+  title: p-uniform method
+  type: List
+  default: P
+  options:
+  - name: P
+    title: Irwin-Hall distribution
+  - name: ML
+    title: Maximum Likelihood
+  - name: LNP
+    title: Fisher's method LNP
+  - name: LN1MINP
+    title: Fisher's method 1-p transf
+- name: alphaPunif
+  title: p-uniform significance level
+  type: Number
+  min: 0.001
+  max: 1
+  default: 0.05
+- name: puniformSide
+  title: Effect direction
+  type: List
+  default: right
+  options:
+  - name: left
+    title: Left
+  - name: right
+    title: Right
+- name: trimfillPlotShow
+  title: Show trim-and-fill plot
+  type: Bool
+  default: false
+- name: trimfillMethod
+  title: Estimator
+  type: List
+  default: L0
+  options:
+  - name: L0
+    title: L0
+  - name: R0
+    title: R0
+- name: trimfillSide
+  title: Missing studies
+  type: List
+  default: auto
+  options:
+  - name: auto
+    title: Automatic
+  - name: left
+    title: Left
+  - name: right
+    title: Right
+- name: selectionPlotShow
+  title: Show selection function
+  type: Bool
+  default: false
+- name: selectionAlternative
+  title: Alternative
+  type: List
+  default: greater
+  options:
+  - name: greater
+    title: Greater
+  - name: less
+    title: Less
+  - name: two.sided
+    title: Two sided
+- name: profilePlotShow
+  title: Show heterogeneity profile
+  type: Bool
+  default: false
+- name: profileSteps
+  title: Evaluation points
+  type: Integer
+  default: 20
+  min: 5
+  max: 100
+menuSubgroup: Comparative
+menuTitle: Dichotomous Models

@@ -36,15 +36,19 @@ mzSynthesisRestorePresentation <- function(results,options) {
             cached <- item$state
             # Migra la vecchia tabella Q/p separati usando i fit, senza ristimarli.
             if(name=='subgroups' && length(cached$rows) &&
-               !'QTest' %in% names(cached$rows[[1]])) {
+               ('QTest' %in% names(cached$rows[[1]]) || !is.numeric(cached$rows[[1]]$I2))) {
                 display <- mzSynthesisDisplay(results$state$key$measure,options$backTransform,options$translate)
-                cached <- list(rows=mzSynthesisSubgroupRows(results$state$context,display,options$translate),note=NULL)
+                cached <- list(rows=mzSynthesisSubgroupRows(results$state$context,display,options$translate),note=cached$note)
             }
-            if(!is.null(cached$rows))mzSynthesisTable(results,name,cached$rows,cached$note)
+            if(name=='heterogeneity' && length(cached$rows) && !is.numeric(cached$rows[[1]]$tau2))
+                cached <- list(rows=mzSynthesisHeterogeneityRows(results$state$context),note=cached$note)
+            if(!is.null(cached$rows))mzSynthesisTable(results,name,cached$rows,cached$note,cached$footnotes)
             for(column in intersect(names(meta$columns),names(item$columns))) {
                 # Titoli dinamici del forest e della scala del confronto.
                 # I titoli statici restano quelli del contratto corrente, anche dopo upgrade.
-                if(name %in% c('forestTable','estimatorComparison'))item$columns[[column]]$setTitle(meta$columns[[column]]$title)
+                if(name %in% c('forestTable','estimatorComparison') || (name=='model' && column=='statistic') ||
+                   (name=='subgroups' && column=='Q'))
+                    item$columns[[column]]$setTitle(meta$columns[[column]]$title)
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
             }
         }
@@ -58,8 +62,12 @@ mzSynthesisRestorePresentation <- function(results,options) {
         # Non mostrare nel Results intermedio il grafico appena disattivato.
         showOption <- switch(name,trimfillPlot='trimfillPlotShow',
             selectionPlot='selectionPlotShow',heterogeneityProfile='profilePlotShow',
-            estimatorPlot='estimatorPlotShow',NULL)
+            estimatorPlot='estimatorPlotShow',heterogeneityCI='heterogeneityCiShow',NULL)
         if(!is.null(showOption) && !isTRUE(options[[showOption]]))item$setVisible(FALSE)
+        if(name=='heterogeneityCI' && identical(options$method,'FE'))item$setVisible(FALSE)
+        if(length(options$moderator) && name %in% c('radial','gosh','loo','looTable','cumulative',
+            'cumulativeTable','pcurve','puniformBias','puniformEstimate','labbe'))item$setVisible(FALSE)
+        if(name=='labbe' && (options$modelType!='dichotomous' || options$measureDich=='PETO'))item$setVisible(FALSE)
         if(!inherits(item,'Image'))item$setStatus('complete')
     }
     invisible(TRUE)

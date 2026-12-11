@@ -1,9 +1,9 @@
 # <img src="jamovi/analysis-metasynthesis.svg" alt="" width="48" /> MetaSynthesis
 
-**Meta-analysis in jamovi: six input families, one coherent workflow.**
+**MetaSynthesis 2.0.0 — six independent native meta-analysis models for jamovi.**
 
 MetaSynthesis brings effect estimation, moderator analysis, diagnostic plots,
-sensitivity analysis and publication-bias methods into a single jamovi analysis.
+sensitivity analysis and publication-bias methods into six independent jamovi analyses.
 Its statistical engine is the R package **metafor**. Results use jamovi's native
 tables, figures, references and persistent notices.
 
@@ -12,11 +12,9 @@ with the author's Italian design signature: carefully aligned columns, compact
 variable selectors, clear grouping and collapsible option sections. CSS and
 JavaScript refine the presentation while retaining native controls and bindings.
 
-[![MetaSynthesis in jamovi, showing the Proportions interface, native result tables and a complete forest plot](assets/metasynthesis-proportions.png)](assets/metasynthesis-proportions.png)
+[![Dichotomous meta-analysis in MetaSynthesis](assets/metasynthesis-dichotomous.png)](assets/metasynthesis-dichotomous.png)
 
-*MetaSynthesis in jamovi: proportion meta-analysis with native controls, model summaries and a forest plot.*
-
-Click the screenshot to view it at full resolution.
+*Dichotomous meta-analysis in MetaSynthesis. Click the screenshot to view it at full resolution.*
 
 ## From Metafora to MetaSynthesis
 
@@ -73,8 +71,9 @@ Optional variables are grouped in a collapsible section:
 > moderators are treated as factors. To change the measurement level, select
 > the variable and use **Data → Setup → Measure type** in jamovi.
 
-The six families retain their own analysis settings when switching between
-them. Applicability checks follow the active model, measure and data; persistent
+Each family is a separate native jamovi analysis with its own inputs, settings
+and results. Multiple models and repeated instances can coexist in one document.
+The native Results-menu Remove deletes only the selected analysis. Applicability checks follow the active model, measure and data; persistent
 notices explain requests that cannot be computed.
 
 ## Explore the results in six tabs
@@ -93,6 +92,13 @@ intercept on the analysis scale; FE fixes tau² at zero and uses z inference.
 Plot and table can be selected independently, with the plot above the table.
 They use the same effect scale selected by Back-transform. The table identifies
 the effect measure; SEs and tau² remain on the analysis scale.
+
+**Heterogeneity CI** adds a native Q-profile confidence-interval table for
+τ², τ, I² and H², using the selected confidence level. It is available for
+estimated random-effects components, including residual heterogeneity with
+moderators. Search-range qualifiers and empty confidence sets are retained;
+Q-profile intervals need not contain every estimator's point estimate.
+This calculation is separate from the likelihood-profile plot in Diagnostics.
 
 ### Forest
 
@@ -135,6 +141,8 @@ Use leave-one-out, cumulative and GOSH analyses to examine robustness:
   by study label, by standard error or by a selected ordering variable.
 - **GOSH** explores estimates and heterogeneity across subsets of studies, with
   marginal distributions and an option to highlight a study's inclusion.
+  GOSH uses a raster image to keep large subset plots compact; other native
+  plots retain vector output.
 
 Study display ordering in a forest or leave-one-out result repositions complete
 study rows. With subgroups, studies are ordered within their own subgroup.
@@ -167,47 +175,15 @@ Applicable calculations run only when requested and are cached across tab change
 All D3 SVGs, including Sunset, share the SVG container, cached presentation and
 local text/line layout helpers; each renderer supplies its own data and geometry.
 
-## Six worked examples
+## Open an analysis
 
-The module includes six **synthetic teaching datasets with saved analyses**:
-
-- [Dichotomous](data/Example_Dichotomous.omv)
-- [Mean differences](data/Example_MeanDifference.omv)
-- [Correlations](data/Example_Correlation.omv)
-- [Reliability](data/Example_Alpha.omv)
-- [Proportions](data/Example_Proportion.omv)
-- [Effect sizes](data/Example_EffectSizes.omv)
-
-After installing a compatible module build:
-
-1. Open **Data Library → MetaSynthesis** and choose an example.
-2. Select its saved analysis to inspect the variables and enabled options.
-3. Change one option at a time and explore the corresponding results.
-4. Save your changes to a separate `.omv` file to retain the original example.
-
-To start with your own data, choose **Analyses → MetaSynthesis → Meta-analysis**,
-select an input family and assign the required variables. The Getting Started
-guide explains the selected family's inputs and the shared optional variables.
-
-
-### Trim-and-fill teaching example
-
-[Example_TrimAndFill.omv](data/Example_TrimAndFill.omv) is an additional synthetic
-example for **Effect sizes**, with Effect as the estimate and Variance as its
-sampling variance. Use REML and enable the Trim-and-fill plot and Excess significance tables
-(alpha = .05, Model estimate for θ, chi-square test, Greater study alternative).
-In **Funnel → Trim-and-fill**, compare:
-
-| Estimator | Missing studies | Number imputed |
-| --- | --- | --- |
-| L0 | Left (or Automatic) | 11 |
-| R0 | Left (or Automatic) | 0 |
-| L0 or R0 | Right | 0 |
-
-The 70 retained studies were deliberately selected from 140 simulated studies.
-These data illustrate sensitivity to assumptions; they do not establish which
-estimator is correct. The reproducible generator and selection rule are in
-[trimfill-simulation.R](inst/examples/trimfill-simulation.R).
+Choose **Analyses → MetaSynthesis** and a model from **Relationships**,
+**Comparative**, or **Summary**. Each ribbon subgroup contains two independent analysis entries. Their titles are
+Relationships (Correlations), Relationships (Reliability), Comparative (Dichotomous),
+Comparative (MeanDifferences), Summary (Proportions), and Summary (Effect sizes).
+The Getting Started guide explains the selected model's required variables.
+The current manifest does not register Data Library examples. Local example files
+are maintained separately by the author while the six-analysis structure is tested.
 
 ## Interpreting scales and assumptions
 
@@ -253,6 +229,88 @@ Compatible `.jmo` files can be installed through jamovi's module-library
 **Sideload** tab. Inclusion in the official jamovi library is a separate review
 process; this README does not claim library acceptance.
 
+Heterogeneity and subgroup statistics use native numeric columns: tau² and its
+SE are separate, I²/R² are percentages, and Q/F, their p-values and degrees of
+freedom remain numeric. Global result formatting controls the displayed precision.
+Compatible cached table states can be restored without refitting; this does not
+provide automatic migration of the former unified analysis objects.
+
+The complete selected inputs are retained once in the main model state. Derived
+result keys use a SHA-256 content fingerprint, including input attributes;
+changing only presentation or language leaves the numerical model cache intact.
+
+## Build and test from source
+
+Clone this repository and use the target platform's jamovi development setup.
+Install a current **jmvtools** from the jamovi repository, as described in the
+[official development guide](https://dev.jamovi.org/tutorial/tuts0101-getting-started),
+and check that it locates the intended jamovi installation:
+
+```r
+options(timeout = 600)
+install.packages("jmvtools", repos = c("https://repo.jamovi.org", "https://cran.r-project.org"))
+jmvtools::check()
+setwd("/path/to/MetaSynthesis")
+jmvtools::install()
+```
+
+Version 2.0.0 declares **jamovi 28.21.0 or later** (`minApp: 28.21.0`).
+The build requires a compiler supporting native `Svg` results and the R version
+declared in `DESCRIPTION`. If multiple jamovi versions are installed, supply
+the intended installation path through the `home` argument to `check()` and
+`install()`. Build separately for each platform. Keep `.jmo` packages and local
+build directories outside version control; no local maintainer script or drive
+letter is required by these sources.
+
+With the module and its dependencies installed in the test R library, run:
+
+```r
+testthat::test_local("/path/to/MetaSynthesis")
+```
+
+The portable JavaScript regression tests require Node.js and no npm packages:
+
+```sh
+node --test tests/client/*.cjs
+```
+
+Each model has its own native analysis, input contract, results, options and
+cache. Several models, or several instances of one model, can coexist in one
+file. Native Results-menu removal affects the selected analysis instance.
+The three ribbon subgroups arrange the six menu entries in pairs; they are
+not analyses. Files saved with the former unified `mzSynthesis` analysis need
+their analyses recreated with the new model entries; data can be reused.
+Standard diagnostics use exported statistical interfaces.
+The SJ2 diagnostic refit adapter uses registered S3 methods and is restricted
+to the tested metafor 5.0-1 engine. SJ2 GOSH refits use the public `rma()`
+interface; the module does not access the private `.profile.rma.uni` helper. The Image invalidation adapter checks both runtime operations before clearing an image.
+Additional local tests exercise the official jamovi client,
+saved result restoration and rendering; these complement the portable tests.
+
+Risk-of-bias annotations retain the Metafora vocabulary: `low/l/yes/+/1` means
+low risk, `unclear/some concerns/moderate/u/?/2` means unclear, and
+`high/h/no/-/3` means high risk. Other values appear as missing/unrecognized.
+Recode instrument-specific answers to explicit risk labels before plotting;
+the module does not interpret signaling questions or infer risk judgments.
+
+### Translation and themes
+
+JavaScript controls consistently use native `control.translate()` calls, including
+all dynamic list entries. The source catalog is `jamovi/i18n/catalog.pot`.
+After updating it with the jamovi compiler, run the supplemental extractor:
+
+```sh
+node tests/client/catalog-helper.js --update
+node --test tests/client/*.cjs
+```
+
+This collects native translation calls that the standard JavaScript extractor
+would otherwise miss. English is the source language; the catalog prepares the
+module for translations and does not claim that additional language catalogs
+are bundled. R report messages use complete phrases and reorderable placeholders.
+The options panel follows jamovi’s native appearance and supports forced colors;
+scientific figures retain their exportable white backgrounds.
+
 ## Author, acknowledgements and license
 
 MetaSynthesis is developed and maintained by **Maurizio Agosti**. Contributor
@@ -262,7 +320,13 @@ the additional statistical packages cited in the results.
 
 MetaSynthesis is released under **GPL version 2 or later**. D3 is distributed
 under its own **ISC license**, and R dependencies retain their respective
-licenses and authorship. See [copyright and third-party notices](inst/NOTICE.txt),
+licenses and authorship. The p-curve Poisson-binomial CDF is an independent
+Bernoulli convolution; the module no longer depends on the GPL-2-only poibin
+package. Upstream dependencies still include GPL-2 declarations for numDeriv
+and cowplot alongside GPL-3 dependencies; their licenses remain unchanged.
+The repository distributes module sources and D3; generated `.jmo` packages
+remain local. Removing poibin is not a blanket license certification of every
+possible binary bundle. See [copyright and third-party notices](inst/NOTICE.txt),
 the [GPL license text](inst/licenses/GPL-2.txt), and the
 [D3 license](inst/extdata/D3-LICENSE.txt).
 

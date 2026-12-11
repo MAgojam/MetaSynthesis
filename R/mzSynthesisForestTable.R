@@ -104,11 +104,11 @@ mzSynthesisForestTable <- function(results, options, state) {
         generic=c(inputEffect='yi',inputVariance='vi',inputSE='vi',inputLower='ciLower',inputUpper='ciUpper'))
     for(name in names(headerRoles)) {
         value <- options[[headerRoles[[name]]]]
-        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(mzSynthesisEscape(value))
+        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)
     }
     for(name in c('study','year','subgroup')) {
         value <- options[[name]]
-        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(mzSynthesisEscape(value))
+        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)
     }
     if(key$family=='dichotomous') {
         for(name in c('inputA','inputB'))table$columns[[name]]$setSuperTitle(.('Experimental Group'))

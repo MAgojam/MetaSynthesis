@@ -1,7 +1,7 @@
 test_that('Switching selection function restores its numerical result without refitting', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(selModelType='halfnorm',selectionAlternative='greater',
         showSelmodel=TRUE,selectionPlotShow=TRUE,scatterPlotShow=FALSE,
         leave1outTableShow=FALSE,leave1outPlotShow=FALSE,cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))

@@ -4,7 +4,6 @@ const mzCss = require('./css');
 const mzToggle = require('./toggle');
 const mzStyleAccordion = require('./accordion');
 const mzRequiredSupplier = require('./supplier');
-const mzModelState = require('./modelstate');
 const mzRobTargets = ['robDomains'];
 const mzOptional = new Set(['year', 'subgroup', 'moderator',
     'cumulativeSortVariable', ...mzRobTargets]);
@@ -45,6 +44,7 @@ function mzRadialOptions(ui) {
     });
 }
 function mzLabbeOptions(ui) {
+    if(!ui.modelType||ui.modelType.value()!=='dichotomous')return;
     const control=ui.labbeTransf;
     if(!control||!ui.measureDich)return;
     const measure=ui.measureDich.value();
@@ -72,7 +72,7 @@ function mzApplicableLists(ui) {
     }
     if(ui.goshPlotHet&&ui.method) {
         const c=ui.goshPlotHet;
-        const choices=[{name:'I2',title:'I²'},{name:'H2',title:'H²'},{name:'Q',title:'Q'}];
+        const choices=[{name:'I2',title:'I²'},{name:'H2',title:'H²'},{name:'QE',title:'Q'}];
         if(ui.method.value()!=='FE')choices.push({name:'tau2',title:'τ²'},{name:'tau',title:'τ'});
         if(!choices.some(o=>o.name===c.value()))c.setValue('I2');
         if(JSON.stringify(c.getPropertyValue('options'))!==JSON.stringify(choices))c.setPropertyValue('options',choices);
@@ -89,7 +89,7 @@ function mzCumulativeOrdering(ui) {
             if (order.value() !== 'study' && direction.value() === 'none') direction.setValue('asc');
             const studyOrder = order.value() === 'study';
             const directionChoices = [{name:'asc',title:direction.translate('Ascend')},{name:'desc',title:direction.translate('Descend')}];
-            if (studyOrder) directionChoices.unshift({name:'none',title:'No Order'});
+            if (studyOrder) directionChoices.unshift({name:'none',title:direction.translate('No Order')});
             if (JSON.stringify(direction.getPropertyValue('options')) !== JSON.stringify(directionChoices))
                 direction.setPropertyValue('options',directionChoices);
             if (ui.mzCumulativeOrderingRow && ui.mzCumulativeOrderingRow.el)
@@ -117,8 +117,6 @@ function mzForestVisibility(ui) {
 }
 
 function mzStyleSupplier(ui) {
-    if (mzModelState.restoring(ui)) return;
-    mzModelState.observe(ui);
     mzRequiredSupplier(ui);
     mzRadialOptions(ui);
     mzLabbeOptions(ui);
@@ -133,8 +131,6 @@ function mzStyleSupplier(ui) {
     if (ui.supplier_common && ui.supplier_common.el)
         ui.supplier_common.el.classList.add('mz-ms-optional-variables');
     mzStyleAccordion.style(ui.mzOptionalVariablesAccordion);
-    const mzTabs = ui.modelType && ui.modelType.el.querySelector('.tablist');
-    if (mzTabs) mzTabs.classList.add('mz-ms-model-tabs');
     ['correlations','reliability','dichotomous','means','proportions','generic'].forEach(mzFamily => {
         const mzRow = ui['mzMeasureRow_' + mzFamily];
         if (mzRow && mzRow.el) mzRow.el.classList.add('mz-ms-measure-row');
@@ -201,6 +197,7 @@ function mzStyleSupplier(ui) {
     ['mzStandardBiasBody','mzTesBody'].forEach(name => {
         if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-bias-accordion-body');
     });
+    if(ui.mzFsnMethods && ui.mzFsnMethods.el)ui.mzFsnMethods.el.classList.add('mz-ms-fsn-methods');
     ['mzDiagnosticsChecksRow'].forEach(name => {
         if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-diagnostics-inline');
     });
@@ -271,10 +268,6 @@ function mzStyleSupplier(ui) {
 }
 
 module.exports = {
-    mzModelChanged(ui) {
-        mzModelState.switchModel(ui);
-        mzStyleSupplier(ui);
-    },
     mzLoaded: mzStyleSupplier,
     mzUpdate: mzStyleSupplier
 };

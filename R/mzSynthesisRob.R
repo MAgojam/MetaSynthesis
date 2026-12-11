@@ -4,8 +4,7 @@ mzSynthesisForestState <- function(image,key) {
     # robDomains non è una dipendenza incondizionata dell'immagine. Cambiano
     # percorso e oggetto grafico soltanto se cambiano le annotazioni effettive.
     if(!identical(image$state$rob,key$rob) || !identical(image$state$renderVersion,key$renderVersion)) {
-        image$.setPath(NULL)
-        image$.setPlot(NULL)
+        mzSynthesisInvalidateImage(image)
     }
     image$setState(key)
     invisible(TRUE)

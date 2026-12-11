@@ -99,10 +99,10 @@ mzSynthesisSunsetData <- function(state,options) {
 
 mzSynthesisSunsetPresent <- function(result,state,options) {
     # La firma esclude tab UI/Forest e gli assi incompatibili: nessun ricalcolo estraneo.
-    signature <- list(key=state$key,inverse=isTRUE(options$yaxisInv),
+    signature <- list(key=mzSynthesisCacheKey(state$key),inverse=isTRUE(options$yaxisInv),
         contours=isTRUE(options$enhanceFunnel),
         backTransform=isTRUE(options$backTransform),palette=mzSynthesisSunsetPalette(options),
-        language=options$translate('Sunset plot'),version=9L)
+        language=options$translate('Sunset plot'),version=10L)
     mzSynthesisSvgPresent(result,signature,mzSynthesisSunsetData(state,options),mzSynthesisSunsetScript())
     result$setRefs(c(mzSynthesisReferences(state$key),'sunset'))
 }

@@ -1,5 +1,5 @@
-# Regia dell'unica analisi: lifecycle, cache e delega ai servizi del pacchetto.
-mzSynthesisClass <- R6::R6Class('mzSynthesisClass', inherit=mzSynthesisBase,
+# Backend dichotomous: lifecycle, cache e delega ai servizi del pacchetto.
+mzDichotomousClass <- R6::R6Class('mzDichotomousClass', inherit=mzDichotomousBase,
     private=list(
         .cache=NULL,
         .init=function() {
@@ -7,11 +7,13 @@ mzSynthesisClass <- R6::R6Class('mzSynthesisClass', inherit=mzSynthesisBase,
         },
         .postInit=function() {
             # L'engine chiama init PRIMA di load: solo qui la cache è disponibile.
+            mzSynthesisCompactResultKeys(self$results)
             mzSynthesisRestorePresentation(self$results,self$options)
             mzSynthesisUpdateHelp(self$results,self$options)
         },
         .run=function() {
-            self$results$remove('analysisNotice')
+            for(item in self$results$items)if(grepl('^analysisNotice[0-9]*$',item$name))
+                self$results$remove(item$name)
             mzSynthesisUpdateHelp(self$results,self$options)
             tryCatch({
                 request <- mzSynthesisRequest(self$options, self$data)
@@ -23,6 +25,7 @@ mzSynthesisClass <- R6::R6Class('mzSynthesisClass', inherit=mzSynthesisBase,
                     return()
                 }
                 if(is.null(private$.cache))private$.cache <- self$results$state
+                if(!is.null(private$.cache$key))private$.cache$key <- mzSynthesisKeyHash(private$.cache$key)
                 if(is.null(private$.cache) || !identical(private$.cache$key, request$key)) {
                     messages <- character()
                     context <- withCallingHandlers(

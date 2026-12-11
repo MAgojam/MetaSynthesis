@@ -54,7 +54,44 @@ mzSynthesisRequest <- function(options, data) {
         data=data[,columns,drop=FALSE])
     if(family=='generic' && o$meaType!='vimt')key$uncertainty <- list(type=o$meaType,
         level=if(o$meaType=='cimt')o$inputCiLevel else NULL)
-    list(ready=TRUE, key=key, contract=contract)
+    list(ready=TRUE, key=mzSynthesisKeyHash(key), contract=contract)
+}
+
+# Only the root retains the original inputs. A SHA-256 content hash includes
+# their values and attributes, preventing stale results after data edits.
+mzSynthesisKeyHash <- function(key) {
+    if(!is.null(key$data) && is.null(key$inputHash))
+        key$inputHash <- digest::digest(key$data,algo='sha256',serialize=TRUE)
+    key
+}
+
+mzSynthesisCacheKey <- function(key) {
+    key <- mzSynthesisKeyHash(key)
+    key$data <- NULL
+    key
+}
+
+# Presentation locale is separate from the numerical model key.
+mzSynthesisLocaleKey <- function()list(language=Sys.getenv('LANGUAGE',unset=''),
+    ctype=Sys.getlocale('LC_CTYPE'))
+
+mzSynthesisCompactResultKeys <- function(results) {
+    state <- results$state
+    if(!is.null(state$key)) {
+        state$key <- mzSynthesisKeyHash(state$key)
+        results$setState(state)
+    }
+    for(item in results$items) {
+        saved <- item$state
+        if(!is.list(saved))next
+        changed <- FALSE
+        for(name in c('key','baseKey'))if(is.list(saved[[name]]) && !is.null(saved[[name]]$data)) {
+            saved[[name]] <- mzSynthesisCacheKey(saved[[name]])
+            changed <- TRUE
+        }
+        if(changed)item$setState(saved)
+    }
+    invisible(NULL)
 }
 
 mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
@@ -63,8 +100,14 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     contract <- request$contract
     data <- key$data
     mzNumericColumn <- function(name) {
-        # Come Metafora: usa i valori originali dei nominali/ordinali numerici di jamovi.
-        x <- jmvcore::toNumeric(data[[name]])
+        # Numeric factors must carry jamovi's numeric values, never level indices.
+        source <- data[[name]]
+        if(is.factor(source)) {
+            values <- attr(source,'values',exact=TRUE)
+            if(!is.numeric(values) || length(values)!=nlevels(source))
+                stop(paste(.('Use a numeric variable for:'),name),call.=FALSE)
+        }
+        x <- jmvcore::toNumeric(source)
         if(!is.numeric(x) || is.factor(x))
             stop(paste(.('Use a numeric variable for:'),name),call.=FALSE)
         if(any(is.infinite(x)))stop(paste(.('Infinite values in:'),name),call.=FALSE)

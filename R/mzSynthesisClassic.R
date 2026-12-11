@@ -2,9 +2,11 @@
 mzSynthesisClassic <- function(results, options, state, data=NULL) {
     . <- options$translate
     o <- options; ctx <- state$context; fit <- ctx$fit; key <- state$key
+    cacheKey <- mzSynthesisCacheKey(key)
     display <- mzSynthesisDisplay(key$measure,o$backTransform,options$translate)
     cache <- results$classicState$state
-    if(is.null(cache) || !identical(cache$baseKey,key))cache <- list(baseKey=key,entries=list())
+    if(!is.null(cache$baseKey))cache$baseKey <- mzSynthesisCacheKey(cache$baseKey)
+    if(is.null(cache) || !identical(cache$baseKey,cacheKey))cache <- list(baseKey=cacheKey,entries=list())
     if(!identical(cache$sensitivityVersion,3L)) {
         cache$entries[c('loo','cumulative')] <- NULL
         cache$sensitivityVersion <- 3L
@@ -93,6 +95,11 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         if(!is.null(profile))mzSynthesisStaticPresent(results$get('heterogeneityProfile'),'profile',profile,fit,key,o)
     }
     mzTable <- function(name, rows, note=NULL) mzSynthesisTable(results,name,rows,note)
+    results$get('heterogeneityCI')$setVisible(FALSE)
+    if(isTRUE(o$heterogeneityCiShow) && !fit$method %in% c('FE','EE','CE') && !isTRUE(fit$tau2.fix)) {
+        ci <- mzCalculate('heterogeneityCI',character(),function()mzSynthesisHeterogeneityCI(fit,o))
+        if(!is.null(ci))mzSynthesisHeterogeneityCIPresent(results,ci,o)
+    }
     mzImage <- function(name, visible, optionNames=character()) {
         image <- results$get(name)
         if(isTRUE(visible)) {
@@ -101,11 +108,12 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 # setSize conserva i fattori nativi di ridimensionamento dell'utente.
                 image$setSize(1040,layout$height)
             }
-            signature <- list(key=key,options=stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames),
+            signature <- list(key=cacheKey,options=stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames),
                 computed=cache$entries[[name]]$options)
+            signature$locale <- mzSynthesisLocaleKey()
             if(name %in% c('loo','cumulative'))
                 signature$layoutSize <- list(width=1040L,height=layout$height)
-            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name=='radial')2L else 1L
+            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name %in% c('radial','gosh','pcurve'))2L else 1L
             mzSynthesisFunnelState(image,signature)
         }
         image$setVisible(isTRUE(visible))
@@ -176,7 +184,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     }
     if(isTRUE(o$showTextRepo) && !length(ctx$moderators) && key$test %in% c('z','knha')) {
         # Invalida anche il vecchio HTML salvato quando cambia la presentazione del report.
-        signature <- list(key=state$key,kind='report',presentationVersion=2L)
+        signature <- list(key=cacheKey,kind='report',presentationVersion=4L,locale=mzSynthesisLocaleKey())
         if(!identical(results$report$state,signature) || !nzchar(results$report$content)) {
             results$report$setContent(mzSynthesisReportHtml(state,options))
             results$report$setState(signature)
@@ -200,19 +208,21 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         .('Likelihood curves describe the individual studies on the analysis scale. No pooled reference line is shown when moderators are included.'))
     mzImage('likelihood',o$lhPlotShow)
     scatterReady <- length(key$covariates)>0L
+    if(scatterReady) {
+        terms <- mzSynthesisModeratorTerms(ctx)
+        scatterReady <- any(match(key$covariates,ctx$moderators) %in% terms$assignment[terms$keep])
+    }
     if(isTRUE(o$scatterPlotShow) && !scatterReady)notes <- c(notes,
-        .('The scatter / bubble plot requires at least one Continuous covariate in Moderators. For a covariate, choose Continuous under Data > Setup > Measure type. Data type can be Integer or Decimal.'))
+        .('The scatter / bubble plot requires at least one estimable Continuous covariate in Moderators. Constant or redundant covariates cannot be plotted. For a covariate, choose Continuous under Data > Setup > Measure type. Data type can be Integer or Decimal.'))
     mzImage('scatter',o$scatterPlotShow && scatterReady,c('scatterPlotLegend','scatterPlotLabel',
         'scatterPlotGrid','scatterPlotPI','scatterPlotCI','scatterPlotScale','backTransform'))
     if(isTRUE(o$radialPlotShow) && o$radialPlotTransf!='none' &&
         identical(mzSynthesisRadialTransform(key,o$radialPlotTransf),FALSE))notes <- c(notes,
             .('The selected radial transformation does not apply to this effect measure; the plot uses the analysis scale.'))
-    if(isTRUE(o$radialPlotShow) && length(ctx$moderators))notes <- c(notes,
-        .('Radial plots require a model without moderators. Remove the moderators to request this plot.'))
     mzImage('radial',isTRUE(o$radialPlotShow) && !length(ctx$moderators),c('radialPlotCenter','radialPlotTransf','radialPlotSteps'))
     mzImage('baujat',o$baujatPlotShow,c('baujatPlotSymbol','baujatPlotGrid'))
     mzGosh <- NULL
-    if(isTRUE(o$goshPlotShow))mzGosh <- mzCalculate('gosh','goshPlotSubsets',
+    if(isTRUE(o$goshPlotShow) && !length(ctx$moderators))mzGosh <- mzCalculate('gosh','goshPlotSubsets',
         function()mzSynthesisDerived('gosh',fit,key,subsets=as.integer(o$goshPlotSubsets),
             progbar=FALSE,seed=20261129L))
     mzImage('gosh',!is.null(mzGosh),c('goshPlotSubsets','goshPlotHet','goshPlotOut'))
@@ -222,11 +232,11 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     if(!is.null(mzTost) && isTRUE(o$showTost))mzSynthesisTostTables(results,ctx,mzTost,o)
     mzImage('tost',!is.null(mzTost) && isTRUE(o$tostPlotShow),c('tostLower','tostUpper','tostAlpha'))
     mzLOO <- NULL
-    if(o$leave1outTableShow || o$leave1outPlotShow)mzLOO <- mzCalculate('loo',
+    if(!length(ctx$moderators) && (o$leave1outTableShow || o$leave1outPlotShow))mzLOO <- mzCalculate('loo',
         'leave1outPrediction',function()
             mzSynthesisSensitivity(ctx,key,'loo',o,options$translate))
     mzCumulative <- NULL
-    if(o$cumulativeTableShow || o$cumulativePlotShow)mzCumulative <- mzCalculate('cumulative',
+    if(!length(ctx$moderators) && (o$cumulativeTableShow || o$cumulativePlotShow))mzCumulative <- mzCalculate('cumulative',
         c('cumulativeOrder','cumulativeDirection','cumulativeSortVariable','cumulativePrediction'),
         function()mzSynthesisSensitivity(ctx,key,'cumulative',o,options$translate,
             ordering=if(length(o$cumulativeSortVariable))data[[o$cumulativeSortVariable]][ctx$rows] else NULL))
@@ -246,7 +256,8 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 c('cumulativeOrder','cumulativeDirection','cumulativeGroupOrder','cumulativePrediction','cumulativeShade','backTransform'))
     }
     mzLabbe <- NULL
-    if(isTRUE(o$labbePlotShow))mzLabbe <- mzCalculate('labbe',character(),function() {
+    if(isTRUE(o$labbePlotShow) && key$family=='dichotomous' &&
+       key$measure %in% c('RR','OR','RD','AS') && !length(ctx$moderators))mzLabbe <- mzCalculate('labbe',character(),function() {
         if(key$family!='dichotomous' || !key$measure %in% c('RR','OR','RD','AS') || length(ctx$moderators))
             stop(.('L’Abbé plots require a dichotomous model without moderators, using RR, OR, RD or AS.'),call.=FALSE)
         args <- c(list(measure=key$measure,method=key$method,test=key$test,level=key$level),ctx$inputs)
@@ -315,7 +326,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         }
     }
     mzPcurve <- NULL
-    if(isTRUE(o$pcurvePlotShow))mzPcurve <- mzCalculate('pcurve',character(),function() {
+    if(isTRUE(o$pcurvePlotShow) && !length(ctx$moderators))mzPcurve <- mzCalculate('pcurve',character(),function() {
         if(length(ctx$moderators))stop(.('p-curve requires a model without moderators.'),call.=FALSE)
         value <- mzSynthesisPcurveStats(ctx$yi,ctx$vi,options$translate)
         if(is.null(value))stop(.('p-curve requires at least three significant study results (p < .05).'),call.=FALSE)
@@ -323,13 +334,16 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         value
     })
     mzImage('pcurve',!is.null(mzPcurve))
-    if(isTRUE(o$showPuniform)) {
+    if(isTRUE(o$showPuniform) && !length(ctx$moderators)) {
         value <- mzCalculate('puniform',c('methodPunif','alphaPunif','puniformSide'),
             function()mzSynthesisPuniform(ctx,key,o))
         if(!is.null(value)) {
             note <- c(.('Confidence intervals are fixed at 95% by the p-uniform library; alpha controls study selection.'),
-                jmvcore::format(.('Method: {method}; alpha: {alpha}; direction: {side}. Results use the analysis scale.'),
-                    method=o$methodPunif,alpha=o$alphaPunif,side=o$puniformSide))
+                jmvcore::format(.('Method: {method}; alpha: {alpha}; direction: {side}.'),
+                    method=o$methodPunif,alpha=o$alphaPunif,side=o$puniformSide),
+                if(key$family=='correlations')
+                    .('Correlation estimates and confidence limits are on the Fisher z scale, independently of the main model measure and back-transformation.') else
+                    .('Results use the analysis scale.'))
             if(value$ksig<3L)notes <- c(notes,.('p-uniform results may be unreliable with fewer than three significant studies.'))
             mzTable('puniformBias',list(list(significant=as.integer(value$ksig),statistic=value$L.pb,p=value$pval.pb)),note)
             mzTable('puniformEstimate',list(list(estimate=value$est,lower=value$ci.lb,upper=value$ci.ub,
@@ -394,8 +408,18 @@ mzSynthesisDerived <- function(kind,fit,key,...) {
         on.exit({if(hadSeed)assign('.Random.seed',seed,envir=.GlobalEnv) else
             if(exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE))rm('.Random.seed',envir=.GlobalEnv)},add=TRUE)
     }
+    # Ordinary models use exported generics; only the legacy SJ2 refit adapter
+    # needs a registered S3 method. GOSH uses public rma refits even for SJ2.
+    if(key$method!='SJ2')return(switch(kind,
+        influence=stats::influence(fit,...),gosh=metafor::gosh(fit,...),
+        regtest=metafor::regtest(fit,...),trimfill=metafor::trimfill(fit,...),
+        baujat=metafor::baujat(fit,...)))
+    if(kind=='gosh')return(mzSynthesisGoshSJ2(fit,...))
+    # This local refit hook is intentionally limited to the engine validated by
+    # the regression suite. An engine upgrade must not silently change SJ2.
+    if(as.character(utils::packageVersion('metafor'))!='5.0.1')stop(
+        'SJ2 diagnostic adapters require revalidation for this metafor version; choose a native estimator.',call.=FALSE)
     method <- switch(kind,influence=utils::getS3method('influence','rma.uni',envir=asNamespace('metafor')),
-        gosh=utils::getS3method('gosh','rma',envir=asNamespace('metafor')),
         regtest=metafor::regtest,trimfill=utils::getS3method('trimfill','rma.uni',envir=asNamespace('metafor')),
         baujat=utils::getS3method('baujat','rma',envir=asNamespace('metafor')))
     if(key$method=='SJ2') {
@@ -408,8 +432,31 @@ mzSynthesisDerived <- function(kind,fit,key,...) {
             fun
         }
         method <- mzAdapt(method)
-        if(kind=='gosh')environment(method)$.profile.rma.uni <- mzAdapt(
-            get('.profile.rma.uni',envir=asNamespace('metafor')))
     }
     method(fit,...)
+}
+
+# Retain native subset sampling/output, then obtain every SJ2 result from the
+# public rma interface with its own HE initialization. No private profile helper.
+mzSynthesisGoshSJ2 <- function(fit,...) {
+    baseArgs <- list(yi=fit$yi,vi=fit$vi,mods=fit$X,intercept=FALSE,
+        method='FE',test='z',level=fit$level,slab=fit$slab)
+    if(length(fit$ni))baseArgs$ni <- fit$ni
+    scaffold <- mzSynthesisRma(baseArgs)
+    value <- metafor::gosh(scaffold,...)
+    for(i in seq_len(nrow(value$incl))) {
+        args <- baseArgs
+        args$method <- 'SJ2';args$test <- fit$test
+        args$subset <- value$incl[i,]
+        refit <- tryCatch(suppressWarnings(mzSynthesisRma(args)),error=function(e)NULL)
+        value$fit[i] <- !is.null(refit)
+        if(is.null(refit))value$res[i,] <- NA_real_ else {
+            value$res[i,c('k','QE','I2','H2','tau2','tau')] <-
+                c(refit$k,refit$QE,refit$I2,refit$H2,refit$tau2,sqrt(refit$tau2))
+            value$res[i,seq.int(7L,ncol(value$res))] <- as.numeric(refit$b)
+        }
+    }
+    value$method <- fit$method
+    value$measure <- fit$measure
+    value
 }

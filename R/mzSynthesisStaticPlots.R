@@ -111,8 +111,8 @@ mzSynthesisStaticPayload <- function(kind,value,fit,key,options) {
 }
 
 mzSynthesisStaticPresent <- function(result,kind,value,fit,key,options) {
-    signature <- list(key=key,kind=kind,value=value,backTransform=options$backTransform,
-        language=options$translate("Selection function"),version=if(kind=='profile')5L else 4L)
+    signature <- list(key=mzSynthesisCacheKey(key),kind=kind,value=value,backTransform=options$backTransform,
+        language=options$translate("Selection function"),version=if(kind=='profile')6L else 5L)
     if(kind=='trimfill')signature$trimfillOptions <- list(method=options$trimfillMethod,side=options$trimfillSide)
     mzSynthesisSvgPresent(result,signature,
         mzSynthesisStaticPayload(kind,value,fit,key,options),mzSynthesisStaticScript(),'mz-ms-static')
@@ -130,6 +130,7 @@ mzSynthesisStaticScript <- function() r"---(
         const y = d3.scaleLinear().domain(p.yRange).range([box.bottom,box.top]);
         const text = (xx,yy,s,size=13) => mzSynthesisSvg.text(svg,xx,yy,s,size);
         svg.append('rect').attr('width',700).attr('height',p.height||590).attr('fill','white');
+        svg.append('title').text(p.text.title);svg.append('desc').text(p.text.note);
         text(350,27,p.text.title,17).attr('text-anchor','middle').attr('font-weight',600);
         const xt = array(p.xTicks), xl = array(p.xLabels), yt = array(p.yTicks), yl = array(p.yLabels);
         if(profile)svg.append('g').selectAll('line').data(yt).enter().append('line')
@@ -144,7 +145,7 @@ mzSynthesisStaticScript <- function() r"---(
         text(20,middle,p.text.ylabel).attr('text-anchor','middle').attr('transform',`rotate(-90,20,${middle})`);
         // A per-SVG clip avoids IDs shared by independent saved results.
         const clip = svg.append('defs').append('clipPath');
-        const id = 'mz-static-' + Math.random().toString(36).slice(2);
+        const id = mzSynthesisSvg.uniqueId('mz-static');
         clip.attr('id',id).append('rect').attr('x',box.left).attr('y',box.top)
             .attr('width',box.right-box.left).attr('height',box.bottom-box.top);
         const plot = svg.append('g').attr('clip-path',`url(#${id})`);
@@ -172,6 +173,7 @@ mzSynthesisStaticScript <- function() r"---(
             text(xx+29,yy,s.label,11);
         });
         mzSynthesisSvg.wrap(text,90,profile?474:526,p.text.note,570,11,15);
+        root.querySelector('metadata.mz-ms-data').remove();
         root.setAttribute('data-mz-ready','true');
     }
 })();
@@ -225,8 +227,8 @@ mzSynthesisEstimatorPayload <- function(comparison,context,key,options) {
 }
 
 mzSynthesisEstimatorPresent <- function(result,comparison,context,key,options) {
-    signature <- list(key=key,value=comparison,backTransform=options$backTransform,
-        language=options$translate('Estimator comparison'),version=6L)
+    signature <- list(key=mzSynthesisCacheKey(key),value=comparison,backTransform=options$backTransform,
+        language=options$translate('Estimator comparison'),version=7L)
     mzSynthesisSvgPresent(result,signature,
         mzSynthesisEstimatorPayload(comparison,context,key,options),mzSynthesisEstimatorScript(),'mz-ms-estimators')
 }
@@ -269,6 +271,7 @@ mzSynthesisEstimatorScript <- function() r"---(
         text(362,bottom+42,p.text.effect,12,'middle');
         line(20,bottom+68,42,bottom+68,'#df754f',2);text(50,bottom+72,p.text.selected,12);
         mzSynthesisSvg.wrap(text,20,bottom+101,p.text.note,855,11,15);
+        root.querySelector('metadata.mz-ms-data').remove();
         root.setAttribute('data-mz-ready','true');
     }
 })();

@@ -9,7 +9,7 @@ mzSynthesisForestLayout <- function(context, level, measure='GEN', backTransform
     # La copia locale lascia intatta la cache statistica e usa le etichette native metafor.
     plotFit <- ctx$fit
     plotFit$measure <- measure
-    args <- list(x=plotFit,slab=ctx$labels,atransf=mzAxis,
+    args <- list(x=plotFit,slab=ctx$labels,atransf=mzAxis,xlab=display$scale,
         col='black',border='black',header=TRUE,top=4)
     if(!is.null(options)) {
         o <- options

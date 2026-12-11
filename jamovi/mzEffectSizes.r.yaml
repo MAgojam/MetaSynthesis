@@ -1,5 +1,5 @@
-name: mzSynthesis
-title: Meta-analysis
+name: mzEffectSizes
+title: Summary (Effect sizes)
 jrs: '1.1'
 items:
 - name: gettingStarted
@@ -37,12 +37,10 @@ items:
     title: LL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: upper
     title: UL
     type: number
     superTitle: 95% CI
-    format: zto
 - name: heterogeneity
   title: Heterogeneity Statistics
   type: Table
@@ -55,27 +53,28 @@ items:
   - name: tau
     title: Tau
     type: number
-    format: zto
     visible: (method != 'FE')
   - name: tau2
     title: Tau²
-    type: text
+    type: number
+    visible: (method != 'FE')
+  - name: tau2Se
+    title: SE (Tau²)
+    type: number
     visible: (method != 'FE')
   - name: I2
-    title: I²
-    type: text
+    title: I² (%)
+    type: number
   - name: H2
     title: H²
     type: number
-    format: zto
   - name: R2
-    title: R²
-    type: text
+    title: R² (%)
+    type: number
     visible: (length(moderator) > 0)
   - name: Q
     title: Q
     type: number
-    format: zto
   - name: df
     title: df
     type: integer
@@ -83,6 +82,29 @@ items:
     title: p
     type: number
     format: zto,pvalue
+- name: heterogeneityCI
+  title: Heterogeneity confidence intervals
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: parameter
+    title: Parameter
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
 - name: subgroups
   title: Subgroup Analysis
   type: Table
@@ -101,27 +123,34 @@ items:
   - name: estimate
     title: Estimate
     type: number
-    format: zto
   - name: lower
     title: LL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: upper
     title: UL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: p
     title: p
     type: number
     format: zto,pvalue
   - name: I2
     title: I²(%)
-    type: text
-  - name: QTest
-    title: Q(p)
-    type: text
+    type: number
+  - name: Q
+    title: Q / F
+    type: number
+  - name: Qp
+    title: p (Q / F)
+    type: number
+    format: zto,pvalue
+  - name: df1
+    title: df1
+    type: integer
+  - name: df2
+    title: df2
+    type: integer
 - name: estimatorPlot
   title: Estimator comparison
   type: Svg
@@ -202,33 +231,11 @@ items:
   - year
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -275,7 +282,7 @@ items:
     type: number
     visible: (modelType:correlations)
   - name: inputN
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:correlations)
   - name: inputAlpha
@@ -287,7 +294,7 @@ items:
     type: number
     visible: (modelType:reliability)
   - name: inputAlphaN
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:reliability)
   - name: inputA
@@ -335,7 +342,7 @@ items:
     type: integer
     visible: (modelType:proportions)
   - name: inputTotal
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:proportions)
   - name: inputEffect
@@ -391,33 +398,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -461,33 +446,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -510,33 +473,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -558,33 +499,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -607,33 +526,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -657,33 +554,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -716,33 +591,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -764,40 +617,18 @@ items:
   type: Image
   width: 600
   height: 500
-  mode: vector
+  mode: raster
   renderFun: .mzClassic
   visible: false
   clearWith:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -823,33 +654,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -933,33 +742,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -1047,33 +834,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -1153,33 +918,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -1415,33 +1158,11 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
-  - ai
-  - bi
-  - ci
-  - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
   - yi
   - vi
   - ciLower
   - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
-  - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method

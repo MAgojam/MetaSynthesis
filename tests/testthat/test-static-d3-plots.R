@@ -87,8 +87,8 @@ test_that('Static SVG rendering escapes metadata and keeps data outside executab
 
 test_that('Native SVGs remain hidden while off, share computations and retain valid caches', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(backTransform=FALSE,
         scatterPlotShow=FALSE,leave1outTableShow=FALSE,leave1outPlotShow=FALSE,
         cumulativeTableShow=FALSE,cumulativePlotShow=FALSE,
@@ -136,8 +136,8 @@ test_that('Step selection functions keep native vertical-then-horizontal jumps',
 
 test_that('Restored plots cannot remain visible when the new model is inapplicable', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     extra <- list(backTransform=FALSE,scatterPlotShow=FALSE,leave1outTableShow=FALSE,
         leave1outPlotShow=FALSE,cumulativeTableShow=FALSE,cumulativePlotShow=FALSE,
         trimfillPlotShow=TRUE,profilePlotShow=TRUE,profileSteps=7L)
@@ -154,9 +154,9 @@ test_that('Restored plots cannot remain visible when the new model is inapplicab
 
 test_that('Trim-and-fill options invalidate the right cache and identify unchanged estimates', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
+    native <- mz_test_options(modelType='generic')
     for(family in c('generic','dichotomous')) {
-        results <- get('mzSynthesisResults',ns)$new(options=native)
+        results <- mz_test_results(options=native)
         m <- mz_fit_model(family,extra=list(backTransform=FALSE,trimfillPlotShow=TRUE,
             scatterPlotShow=FALSE,leave1outTableShow=FALSE,leave1outPlotShow=FALSE,
             cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))
@@ -199,8 +199,8 @@ test_that('Trim-and-fill persists only the native numerical values needed for pr
 
 test_that('Legacy trim-and-fill cache is compacted without changing the saved statistics', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(trimfillPlotShow=TRUE,trimfillMethod='L0',trimfillSide='left',
         scatterPlotShow=FALSE,leave1outTableShow=FALSE,leave1outPlotShow=FALSE,
         cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))
