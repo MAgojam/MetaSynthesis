@@ -12,10 +12,11 @@
 !/data/
 !/tests/
 
-# Solo testthat appartiene al repository; gli altri collaudi restano locali.
+# Testthat e regressioni client portabili sono pubblicabili; i collaudi desktop restano locali.
 /tests/*
 !/tests/testthat.R
 !/tests/testthat/
+!/tests/client/
 
 # File temporanei esclusi anche dalle cartelle sorgente ammesse.
 **/__pycache__/
@@ -28,4 +29,4 @@ Thumbs.db
 # Screenshot approvato per il README pubblico; nessun altro asset locale.
 !/assets/
 /assets/*
-!/assets/metasynthesis-proportions.png
+!/assets/metasynthesis-dichotomous.png

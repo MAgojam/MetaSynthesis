@@ -135,7 +135,7 @@ mzSynthesisForestAnnotations <- function(columns,context,args,plotted,groups,opt
     # Con moderatori il footer misurato è quello del percorso Classic dedicato.
     if(length(context$moderators))return(invisible(NULL))
     fit <- context$fit
-    text <- mzSynthesisForestHeterogeneity(fit$tau2,fit$I2,fit$QE,fit$k-fit$p,fit$QEp,
+    text <- mzSynthesisForestHeterogeneity(fit$tau2,fit$I2,fit$QE,if(length(fit$k.yi))fit$k.yi-fit$p else fit$k-fit$p,fit$QEp,
         options$method,if(length(context$moderators)).('Residual heterogeneity: ') else .('Overall: '),mzTranslate)
     # Il PI nativo a linea condivide la riga del diamante, senza una riga testuale separata.
     row <- -2
@@ -147,6 +147,9 @@ mzSynthesisForestAnnotations <- function(columns,context,args,plotted,groups,opt
 # Formato Classic condiviso per il riepilogo globale e per ciascun sottogruppo.
 mzSynthesisForestHeterogeneity <- function(tau2,I2,Q,df,p,method,prefix='',mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
+    if(length(Q)!=1L || !is.finite(Q) || length(p)!=1L || !is.finite(p))return(
+        paste0(prefix,if(method!='FE')paste0('tau²=',formatC(tau2,digits=3,format='f'),'; ') else '',
+            'I²=',formatC(I2,digits=1,format='f'),'%'))
     pText <- if(p<.0001).('p < 0.0001') else paste0('p=',formatC(p,digits=3,format='f'))
     paste0(prefix,if(method!='FE')paste0('tau²=',formatC(tau2,digits=3,format='f'),'; ') else '',
         'I²=',formatC(I2,digits=1,format='f'),'%; Q(df=',df,')=',formatC(Q,digits=2,format='f'),', ',pText)

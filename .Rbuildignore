@@ -10,3 +10,6 @@
 ^ROADMAP\.md$
 ^.*\.jmo$
 ^assets($|/)
+^[.]Rhistory$
+^[.]RData$
+^MetaSynthesis_builds($|/)

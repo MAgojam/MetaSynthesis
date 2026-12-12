@@ -34,8 +34,9 @@ The direct dependency metadata checked for this release is:
   BiasedUrn 2.0.12    GPL-3
   TOSTER 0.8.6        GPL-3
   puniform 0.2.8      GPL (>= 2)
-  poibin 1.6          GPL-2
+  digest 0.6.39       GPL (>= 2)
   jsonlite 2.0.0      MIT + file LICENSE
+  lme4 2.0-1          GPL (>= 2)
 
 stats, graphics, grDevices and utils are supplied as part of R, which retains
 its own license and copyright notices. Transitive packages retain their own
@@ -45,15 +46,30 @@ available from their CRAN package pages and archives:
 https://cran.r-project.org/
 GNU GSL source and licensing: https://www.gnu.org/software/gsl/
 
+The p-curve Poisson-binomial CDF is an independent convolution implemented in
+R/mzSynthesisPcurve.R. No poibin code is included and poibin is no longer a
+runtime dependency. The source module's GPL-2-or-later grant is unchanged;
+distribution with GPL-3 dependencies must satisfy the applicable GPL-3 terms.
+The recursive dependency inventory also identifies GPL-2 declarations for
+numDeriv 2016.8-1.1 (required by metafor/puniform) and cowplot 1.2.0 (required
+by TOSTER). The GLMM dependency lme4 also introduces minqa 1.2.8 (GPL-2); Matrix 1.7.5
+(GPL >= 2 with LICENCE), RcppEigen 0.3.4.0.2 (GPL >= 2 with LICENSE) and
+nloptr 2.2.1 (LGPL >= 3) retain their upstream notices. No upstream code was
+copied into the new engine adapters. Their declarations are retained unchanged. Removing poibin does
+not change these upstream dependency relationships or certify a uniformly
+licensed combined bundle. This repository publishes the module sources and
+D3 asset; generated JMO packages remain local, outside the public repository.
+
 Example data
 ------------
-The six Example_*.omv files contain synthetic teaching data prepared by the
-module author. They are distributed with the module under its declared license.
+Example_*.omv files supplied by the module author contain synthetic teaching
+data and retain the module license. The current manifest has no registered
+Data Library entries; local files may be maintained separately by the author.
 They are not clinical datasets or evidence supporting a scientific claim.
 
 Scientific citations
 --------------------
 Scientific citations are declared in jamovi/00refs.yaml and attached to native
-results in jamovi/mzSynthesis.r.yaml or by the corresponding R presenter.
+results in the six jamovi/mz*.r.yaml contracts or by the corresponding R presenter.
 In jamovi they are shown when References is set to Visible. Citations identify
 methods and software; they do not replace copyright or license notices.

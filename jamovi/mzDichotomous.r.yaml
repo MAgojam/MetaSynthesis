@@ -1,5 +1,5 @@
-name: mzSynthesis
-title: Meta-analysis
+name: mzDichotomous
+title: Comparative (Dichotomous)
 jrs: '1.1'
 items:
 - name: gettingStarted
@@ -16,6 +16,8 @@ items:
   refs:
   - metafor
   - metaforPackage
+  - mantelHaenszel
+  - peto
   columns:
   - name: term
     title: ''
@@ -37,12 +39,10 @@ items:
     title: LL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: upper
     title: UL
     type: number
     superTitle: 95% CI
-    format: zto
 - name: heterogeneity
   title: Heterogeneity Statistics
   type: Table
@@ -55,27 +55,28 @@ items:
   - name: tau
     title: Tau
     type: number
-    format: zto
     visible: (method != 'FE')
   - name: tau2
     title: Tau²
-    type: text
+    type: number
+    visible: (method != 'FE')
+  - name: tau2Se
+    title: SE (Tau²)
+    type: number
     visible: (method != 'FE')
   - name: I2
-    title: I²
-    type: text
+    title: I² (%)
+    type: number
   - name: H2
     title: H²
     type: number
-    format: zto
   - name: R2
-    title: R²
-    type: text
+    title: R² (%)
+    type: number
     visible: (length(moderator) > 0)
   - name: Q
     title: Q
     type: number
-    format: zto
   - name: df
     title: df
     type: integer
@@ -83,6 +84,51 @@ items:
     title: p
     type: number
     format: zto,pvalue
+- name: heterogeneityCI
+  title: Heterogeneity confidence intervals
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: parameter
+    title: Parameter
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+- name: vifTable
+  title: Moderator VIF/GVIF
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - gvif
+  columns:
+  - name: term
+    title: Moderator
+    type: text
+  - name: df
+    title: df
+    type: integer
+  - name: vif
+    title: VIF/GVIF
+    type: number
+  - name: sif
+    title: SIF/GSIF
+    type: number
 - name: subgroups
   title: Subgroup Analysis
   type: Table
@@ -101,27 +147,34 @@ items:
   - name: estimate
     title: Estimate
     type: number
-    format: zto
   - name: lower
     title: LL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: upper
     title: UL
     type: number
     superTitle: 95% CI
-    format: zto
   - name: p
     title: p
     type: number
     format: zto,pvalue
   - name: I2
     title: I²(%)
-    type: text
-  - name: QTest
-    title: Q(p)
-    type: text
+    type: number
+  - name: Q
+    title: Q / F
+    type: number
+  - name: Qp
+    title: p (Q / F)
+    type: number
+    format: zto,pvalue
+  - name: df1
+    title: df1
+    type: integer
+  - name: df2
+    title: df2
+    type: integer
 - name: estimatorPlot
   title: Estimator comparison
   type: Svg
@@ -202,33 +255,12 @@ items:
   - year
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -247,6 +279,13 @@ items:
   - ordSubgr
   - steps
   - forestRobShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -275,7 +314,7 @@ items:
     type: number
     visible: (modelType:correlations)
   - name: inputN
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:correlations)
   - name: inputAlpha
@@ -287,7 +326,7 @@ items:
     type: number
     visible: (modelType:reliability)
   - name: inputAlphaN
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:reliability)
   - name: inputA
@@ -335,7 +374,7 @@ items:
     type: integer
     visible: (modelType:proportions)
   - name: inputTotal
-    title: 'N'
+    title: N
     type: integer
     visible: (modelType:proportions)
   - name: inputEffect
@@ -379,6 +418,22 @@ items:
   - name: se
     title: SE
     type: number
+- name: robSummary
+  title: Risk-of-bias summary
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: robTraffic
+  title: Risk-of-bias traffic light
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: funnel
   title: Funnel plot
   type: Image
@@ -391,33 +446,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -428,6 +462,13 @@ items:
   - yaxis
   - yaxisInv
   - enhanceFunnel
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -461,39 +502,25 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
   - test
   - level
   - infDiagPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -510,39 +537,25 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
   - test
   - level
   - infQQPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -558,39 +571,25 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
   - test
   - level
   - lhPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -607,33 +606,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -642,6 +620,13 @@ items:
   - baujatPlotShow
   - baujatPlotSymbol
   - baujatPlotGrid
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -657,33 +642,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -693,11 +657,34 @@ items:
   - radialPlotCenter
   - radialPlotTransf
   - radialPlotSteps
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
 - name: heterogeneityProfile
   title: Heterogeneity profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: residualPlot
+  title: Residuals versus fitted values
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: blupPlot
+  title: Observed effects and study-specific BLUPs
   type: Svg
   visible: false
   clearWith: []
@@ -716,33 +703,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -756,48 +722,72 @@ items:
   - scatterPlotPI
   - scatterPlotCI
   - scatterPlotScale
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
+- name: predictionPlot
+  title: Moderator predictions
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: predictionTable
+  title: Moderator predictions
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: at
+    title: Moderator value
+    type: text
+  - name: group
+    title: Combination
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
+  - name: piLower
+    title: PI LL
+    type: number
+  - name: piUpper
+    title: PI UL
+    type: number
 - name: gosh
   title: GOSH Plot
   type: Image
   width: 600
   height: 500
-  mode: vector
+  mode: raster
   renderFun: .mzClassic
   visible: false
   clearWith:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -807,10 +797,48 @@ items:
   - goshPlotSubsets
   - goshPlotHet
   - goshPlotOut
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
   - gosh
+- name: permutationPlot
+  title: Permutation distribution
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+- name: permutationTable
+  title: Permutation tests
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+  columns:
+  - name: term
+    title: Term
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: Permutation p
+    type: number
+    format: zto,pvalue
 - name: tost
   title: TOST plot
   type: Image
@@ -823,33 +851,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -859,6 +866,13 @@ items:
   - tostLower
   - tostUpper
   - tostAlpha
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - TOSTER
 - name: tostSummary
@@ -933,33 +947,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -973,6 +966,13 @@ items:
   - cumulativePrediction
   - cumulativeShade
   - cumulativeSortVariable
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -1047,33 +1047,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -1085,6 +1064,13 @@ items:
   - leave1outGroupOrder
   - leave1outPrediction
   - leave1outShade
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -1153,33 +1139,12 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
@@ -1191,9 +1156,46 @@ items:
   - labbePlotPI
   - labbePlotCI
   - labbeTransf
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
+- name: asymmetryPlot
+  title: Regression asymmetry
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: asymmetryTable
+  title: Regression asymmetry
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
 - name: biasTests
   title: Publication bias tests
   type: Table
@@ -1299,6 +1301,14 @@ items:
   refs:
   - metafor
   - metaforPackage
+- name: selectionProfile
+  title: Selection parameter profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: selectionTable
   title: Selection model parameters
   type: Table
@@ -1338,6 +1348,15 @@ items:
   - metafor
   - metaforPackage
   columns:
+  - name: k
+    title: k
+    type: integer
+  - name: tau2
+    title: τ²
+    type: number
+  - name: seTau2
+    title: SE (τ²)
+    type: number
   - name: likelihood
     title: Log likelihood
     type: number
@@ -1415,44 +1434,37 @@ items:
   - study
   - subgroup
   - moderator
-  - ri
-  - corN
-  - alpha
-  - items
-  - alphaN
   - ai
   - bi
   - ci
   - di
-  - m1i
-  - sd1i
-  - n1i
-  - m2i
-  - sd2i
-  - n2i
-  - xi
-  - propN
-  - yi
-  - vi
-  - ciLower
-  - ciUpper
   - modelType
-  - measureCor
-  - measureAlpha
   - measureDich
-  - measureMeans
-  - measureProp
   - meaType
   - inputCiLevel
   - method
   - test
   - level
   - pcurvePlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - pcurve
 - name: classicState
   type: Group
   title: ''
+  visible: false
+  clearWith: []
+  items: []
+  refs: []
+- name: roadmapState
+  title: ''
+  type: Group
   visible: false
   clearWith: []
   items: []

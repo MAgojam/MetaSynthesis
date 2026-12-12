@@ -3,8 +3,10 @@
 mzSynthesisForestOrder <- function(context, options, mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     ctx <- context; yi <- ctx$yi; vi <- ctx$vi
-    predicted <- as.numeric(stats::fitted(ctx$fit))
-    indices <- switch(options$forestOrder,
+    predicted <- mzSynthesisFitted(ctx)
+    criterion <- options$forestOrder
+    if(!mzSynthesisUnivariate(ctx) && criterion %in% c('rstandard','abs.rstandard'))criterion <- 'none'
+    indices <- switch(criterion,
         none=seq_along(yi),study=order(ctx$labels),studyDesc=order(ctx$labels,decreasing=TRUE),
         obs=order(yi),fit=order(predicted),prec=order(vi,yi),
         resid=order(yi-predicted,yi),
@@ -64,7 +66,7 @@ mzSynthesisForestTable <- function(results, options, state) {
     display <- mzSynthesisDisplay(key$measure,options$backTransform,options$translate)
     inputs <- mzSynthesisForestInputs(state)
     ordering <- mzSynthesisForestOrder(ctx,options,options$translate)
-    weights <- as.numeric(stats::weights(fit))/100
+    weights <- mzSynthesisWeights(ctx)/100
     z <- stats::qnorm((1+options$level/100)/2)
     rows <- list()
     mzStudy <- function(i)c(list(study=ctx$labels[i],year=ctx$year[i],
@@ -104,11 +106,11 @@ mzSynthesisForestTable <- function(results, options, state) {
         generic=c(inputEffect='yi',inputVariance='vi',inputSE='vi',inputLower='ciLower',inputUpper='ciUpper'))
     for(name in names(headerRoles)) {
         value <- options[[headerRoles[[name]]]]
-        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(mzSynthesisEscape(value))
+        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)
     }
     for(name in c('study','year','subgroup')) {
         value <- options[[name]]
-        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(mzSynthesisEscape(value))
+        if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)
     }
     if(key$family=='dichotomous') {
         for(name in c('inputA','inputB'))table$columns[[name]]$setSuperTitle(.('Experimental Group'))

@@ -1,19 +1,21 @@
 'use strict';
 // Controlli e binding rimangono nativi; gli stili sono limitati a questo supplier.
 const mzCss = require('./css');
+const mzSizeCombos = require('./sizing');
 const mzToggle = require('./toggle');
 const mzStyleAccordion = require('./accordion');
 const mzRequiredSupplier = require('./supplier');
-const mzModelState = require('./modelstate');
+const mzExtendedOptions = require('./extended');
 const mzRobTargets = ['robDomains'];
 const mzOptional = new Set(['year', 'subgroup', 'moderator',
-    'cumulativeSortVariable', ...mzRobTargets]);
+    'cumulativeSortVariable','genericN','predictionModerator','predictionBy', ...mzRobTargets]);
 const mzTargets = ['study_dichotomous','study_means','study_correlations','study_reliability',
     'study_proportions','study_generic_vimt','study_generic_seimt','study_generic_cimt',
     'year', 'subgroup', 'moderator',
     'ri', 'corN', 'alpha', 'items', 'alphaN', 'ai', 'bi', 'ci', 'di',
     'm1i', 'sd1i', 'n1i', 'm2i', 'sd2i', 'n2i', 'xi', 'propN', 'yi', 'vi','cumulativeSortVariable',
-    'yi_vimt','vi_vimt','yi_seimt','vi_seimt','yi_cimt','ciLower_cimt','ciUpper_cimt',...mzRobTargets];
+    'yi_vimt','vi_vimt','yi_seimt','vi_seimt','yi_cimt','ciLower_cimt','ciUpper_cimt',
+    'genericN','predictionModerator','predictionBy',...mzRobTargets];
 
 // Study ammette No Order; gli altri criteri richiedono un verso esplicito.
 const mzCumulativeBusy = new WeakSet();
@@ -26,8 +28,9 @@ function mzRadialOptions(ui) {
         try {
             const family=ui.modelType.value();
             const measure=({dichotomous:ui.measureDich,means:ui.measureMeans,
-                correlations:ui.measureCor,reliability:ui.measureAlpha,proportions:ui.measureProp}[family])?.value();
-            const allowed=family==='generic'?['exp','ilogit','ztor']:
+                correlations:ui.measureCor,reliability:ui.measureAlpha,proportions:ui.measureProp,generic:ui.genericMeasure}[family])?.value();
+            const allowed=family==='generic'?(measure==='GEN'?['exp','ilogit','ztor']:
+                ({OR:['exp'],RR:['exp'],ZCOR:['ztor'],PLO:['ilogit']}[measure]||[])):
                 family==='dichotomous'&&['OR','RR','PETO'].includes(measure)?['exp']:
                 family==='means'&&measure==='ROM'?['exp']:
                 family==='correlations'&&measure==='ZCOR'?['ztor']:
@@ -45,6 +48,7 @@ function mzRadialOptions(ui) {
     });
 }
 function mzLabbeOptions(ui) {
+    if(!ui.modelType||ui.modelType.value()!=='dichotomous')return;
     const control=ui.labbeTransf;
     if(!control||!ui.measureDich)return;
     const measure=ui.measureDich.value();
@@ -63,7 +67,7 @@ function mzApplicableLists(ui) {
         const c=ui.yaxis;
         const choices=[{name:'sei',title:c.translate('Standard Error')},
             {name:'vi',title:c.translate('Sampling Variance')}];
-        if(ui.modelType.value()!=='generic')choices.push(
+        if(ui.modelType.value()!=='generic'||!!ui.genericN?.value())choices.push(
             {name:'ni',title:c.translate('Sample Size')},
             {name:'sqrtni',title:c.translate('√ Sample Size')},
             {name:'lni',title:c.translate('Log Sample Size')});
@@ -72,7 +76,7 @@ function mzApplicableLists(ui) {
     }
     if(ui.goshPlotHet&&ui.method) {
         const c=ui.goshPlotHet;
-        const choices=[{name:'I2',title:'I²'},{name:'H2',title:'H²'},{name:'Q',title:'Q'}];
+        const choices=[{name:'I2',title:'I²'},{name:'H2',title:'H²'},{name:'QE',title:'Q'}];
         if(ui.method.value()!=='FE')choices.push({name:'tau2',title:'τ²'},{name:'tau',title:'τ'});
         if(!choices.some(o=>o.name===c.value()))c.setValue('I2');
         if(JSON.stringify(c.getPropertyValue('options'))!==JSON.stringify(choices))c.setPropertyValue('options',choices);
@@ -89,7 +93,7 @@ function mzCumulativeOrdering(ui) {
             if (order.value() !== 'study' && direction.value() === 'none') direction.setValue('asc');
             const studyOrder = order.value() === 'study';
             const directionChoices = [{name:'asc',title:direction.translate('Ascend')},{name:'desc',title:direction.translate('Descend')}];
-            if (studyOrder) directionChoices.unshift({name:'none',title:'No Order'});
+            if (studyOrder) directionChoices.unshift({name:'none',title:direction.translate('No Order')});
             if (JSON.stringify(direction.getPropertyValue('options')) !== JSON.stringify(directionChoices))
                 direction.setPropertyValue('options',directionChoices);
             if (ui.mzCumulativeOrderingRow && ui.mzCumulativeOrderingRow.el)
@@ -117,8 +121,7 @@ function mzForestVisibility(ui) {
 }
 
 function mzStyleSupplier(ui) {
-    if (mzModelState.restoring(ui)) return;
-    mzModelState.observe(ui);
+    mzExtendedOptions(ui);
     mzRequiredSupplier(ui);
     mzRadialOptions(ui);
     mzLabbeOptions(ui);
@@ -133,16 +136,24 @@ function mzStyleSupplier(ui) {
     if (ui.supplier_common && ui.supplier_common.el)
         ui.supplier_common.el.classList.add('mz-ms-optional-variables');
     mzStyleAccordion.style(ui.mzOptionalVariablesAccordion);
-    const mzTabs = ui.modelType && ui.modelType.el.querySelector('.tablist');
-    if (mzTabs) mzTabs.classList.add('mz-ms-model-tabs');
     ['correlations','reliability','dichotomous','means','proportions','generic'].forEach(mzFamily => {
         const mzRow = ui['mzMeasureRow_' + mzFamily];
-        if (mzRow && mzRow.el) mzRow.el.classList.add('mz-ms-measure-row');
+        if (mzRow && mzRow.el) {
+            mzRow.el.classList.add('mz-ms-measure-row');
+            if(['dichotomous','proportions'].includes(mzFamily))mzRow.el.classList.add('mz-ms-pooling-row');
+        }
     });
     ['model','modelAdditional','forest','funnel','diagnostics','sensitivity','bias'].forEach(mzSection => {
         const mzGrid = ui['mzOptionsGrid_' + mzSection];
         if (mzGrid && mzGrid.el) mzGrid.el.classList.add('mz-ms-options-grid');
     });
+    ['mzRoadmapModelGrid','mzRoadmapModelBottom','mzRoadmapBiasGrid','mzEffectCorrections','mzRoadmapDiagnostics','mzRoadmapPermutations','mzRoadmapRob'].forEach(name => {
+        if(ui[name]?.el)ui[name].el.classList.add('mz-ms-options-grid');
+    });
+    for(const [name,control] of Object.entries(ui)){
+        if((name.startsWith('mzField_')||name.startsWith('mzForestCell_'))&&control?.el)control.el.classList.add('mz-ms-native-field');
+    }
+    if(ui.mzRadialParametersRow?.el)ui.mzRadialParametersRow.el.classList.add('mz-ms-radial-parameters');
     if (ui.mzModelSummaryRow && ui.mzModelSummaryRow.el) {
         ui.mzModelSummaryRow.el.classList.add('mz-ms-model-summary');
         ui.mzModelSummaryRow.el.parentElement.classList.add('mz-ms-model-summary-cell');
@@ -171,10 +182,25 @@ function mzStyleSupplier(ui) {
             ui.cumulativeOrder.value() === 'variable');
     }
     ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes',
-        'mzLabbe','mzTrimfill',
-        'mzLoo','mzCumulative','mzGosh'].forEach(name => mzStyleAccordion.style(ui[name]));
+        'mzLabbe','mzTrimfill','mzEffectCorrections',
+        'mzLoo','mzCumulative','mzGosh', 'mzRoadmapPredictions',
+        'mzRoadmapPermutations','mzRoadmapAsymmetry','mzRoadmapSelectionProfile'].forEach(name => mzStyleAccordion.style(ui[name]));
     if(ui.mzLabbe && ui.mzLabbe.el)ui.mzLabbe.el.parentElement.classList.add('mz-ms-labbe-cell');
     if(ui.mzProfile && ui.mzProfile.el)ui.mzProfile.el.parentElement.classList.add('mz-ms-profile-cell');
+    if(ui.mzEffectCorrections?.el)ui.mzEffectCorrections.el.classList.add('mz-ms-corrections-section');
+    if(ui.mzEffectCorrectionsBody?.el)ui.mzEffectCorrectionsBody.el.classList.add('mz-ms-corrections-body');
+    if(ui.mzRoadmapModelBottom?.el)ui.mzRoadmapModelBottom.el.classList.add('mz-ms-paired-grid');
+    if(ui.mzRoadmapChecks?.el)ui.mzRoadmapChecks.el.parentElement.classList.add('mz-ms-moderator-diagnostics-cell');
+    if(ui.mzRobPlotChecks?.el)ui.mzRobPlotChecks.el.classList.add('mz-ms-inline-checks');
+    if(ui.mzSelectionProfileParameters?.el){
+        ui.mzSelectionProfileParameters.el.classList.add('mz-ms-inline-parameters');
+        ui.mzSelectionProfileParameters.el.parentElement.classList.add('mz-ms-inline-parameters-cell');
+    }
+    ['dropDoubleZero','mhCorrection'].forEach(name => {
+        if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-correction-checkbox-cell');
+    });
+    if(ui.mzPredictionChecks?.el)ui.mzPredictionChecks.el.classList.add('mz-ms-prediction-checks');
+    if(ui.supplier_predictions?.el)ui.supplier_predictions.el.classList.add('mz-ms-prediction-supplier');
     if(ui.supplier_cumulativeSortVariable && ui.supplier_cumulativeSortVariable.el)
         ui.supplier_cumulativeSortVariable.el.classList.add('mz-ms-ordering-supplier');
     ['mzLooBody','mzCumulativeBody'].forEach(name => {
@@ -201,11 +227,12 @@ function mzStyleSupplier(ui) {
     ['mzStandardBiasBody','mzTesBody'].forEach(name => {
         if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-bias-accordion-body');
     });
+    if(ui.mzFsnMethods && ui.mzFsnMethods.el)ui.mzFsnMethods.el.classList.add('mz-ms-fsn-methods');
     ['mzDiagnosticsChecksRow'].forEach(name => {
         if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-diagnostics-inline');
     });
     ['mzLabbeBody'].forEach(name => {
-        if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-accordion-body');
+        if (ui[name] && ui[name].el) ui[name].el.classList.add('mz-ms-accordion-body','mz-ms-labbe-body');
     });
     if (ui.labbeTransf && ui.labbeTransf.input)
         ui.labbeTransf.input.classList.add('mz-ms-compact-axis');
@@ -216,7 +243,7 @@ function mzStyleSupplier(ui) {
     if(ui.mzBaujat && ui.mzBaujat.el) {
         ui.mzBaujat.el.classList.add('mz-ms-baujat-section');
     }
-    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile','mzEstimatorComparison'].forEach(mzGroup => {
+    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile','mzEstimatorComparison','mzRoadmapChecks','mzEffectCorrections','mzRoadmapRob','mzRoadmapDiagnostics'].forEach(mzGroup => {
         const mzHeading = ui['mzHeading_' + mzGroup];
         if (mzHeading && mzHeading.el) mzHeading.el.classList.add('mz-ms-section-heading');
     });
@@ -242,7 +269,7 @@ function mzStyleSupplier(ui) {
     // Distacco richiesto dopo i due checkbox, limitato alla loro riga.
     if (ui.mzStandardBiasChecks && ui.mzStandardBiasChecks.el)
         ui.mzStandardBiasChecks.el.classList.add('mz-ms-standard-checks');
-    ['correlations','reliability','dichotomous','means','proportions'].forEach(mzFamily =>
+    ['correlations','reliability','dichotomous','means','proportions','generic'].forEach(mzFamily =>
         mzToggle(ui['backTransform_' + mzFamily]));
     if (!mzRoot.querySelector('style[data-mz-ms-style]')) {
         const mzStyle = mzRoot.ownerDocument.createElement('style');
@@ -270,11 +297,10 @@ function mzStyleSupplier(ui) {
     });
 }
 
+const mzBaseStyleSupplier=mzStyleSupplier;
+function mzStyleAndSize(ui){mzBaseStyleSupplier(ui);queueMicrotask(()=>mzSizeCombos(ui));}
+
 module.exports = {
-    mzModelChanged(ui) {
-        mzModelState.switchModel(ui);
-        mzStyleSupplier(ui);
-    },
-    mzLoaded: mzStyleSupplier,
-    mzUpdate: mzStyleSupplier
+    mzLoaded: mzStyleAndSize,
+    mzUpdate: mzStyleAndSize
 };

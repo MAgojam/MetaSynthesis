@@ -1,0 +1,1455 @@
+name: mzEffectSizes
+title: Summary (Effect sizes)
+jrs: '1.1'
+items:
+- name: gettingStarted
+  title: ''
+  type: Html
+  visible: false
+  clearWith: []
+  refs: []
+- name: model
+  title: Random-Effects Model
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: term
+    title: ''
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+- name: heterogeneity
+  title: Heterogeneity Statistics
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: tau
+    title: Tau
+    type: number
+    visible: (method != 'FE')
+  - name: tau2
+    title: Tau²
+    type: number
+    visible: (method != 'FE')
+  - name: tau2Se
+    title: SE (Tau²)
+    type: number
+    visible: (method != 'FE')
+  - name: I2
+    title: I² (%)
+    type: number
+  - name: H2
+    title: H²
+    type: number
+  - name: R2
+    title: R² (%)
+    type: number
+    visible: (length(moderator) > 0)
+  - name: Q
+    title: Q
+    type: number
+  - name: df
+    title: df
+    type: integer
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: heterogeneityCI
+  title: Heterogeneity confidence intervals
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: parameter
+    title: Parameter
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+- name: vifTable
+  title: Moderator VIF/GVIF
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - gvif
+  columns:
+  - name: term
+    title: Moderator
+    type: text
+  - name: df
+    title: df
+    type: integer
+  - name: vif
+    title: VIF/GVIF
+    type: number
+  - name: sif
+    title: SIF/GSIF
+    type: number
+- name: subgroups
+  title: Subgroup Analysis
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: group
+    title: Subgroup
+    type: text
+  - name: k
+    title: k
+    type: integer
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: I2
+    title: I²(%)
+    type: number
+  - name: Q
+    title: Q / F
+    type: number
+  - name: Qp
+    title: p (Q / F)
+    type: number
+    format: zto,pvalue
+  - name: df1
+    title: df1
+    type: integer
+  - name: df2
+    title: df2
+    type: integer
+- name: estimatorPlot
+  title: Estimator comparison
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: estimatorComparison
+  title: Estimator comparison
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: method
+    title: Estimator
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: tau2
+    title: τ²
+    type: number
+  - name: I2
+    title: I² (%)
+    type: number
+    format: pc
+- name: fitStats
+  title: Display model fit
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: label
+    title: ''
+    type: text
+  - name: likelihood
+    title: log-likelihood
+    type: number
+  - name: deviance
+    title: Deviance
+    type: number
+  - name: AIC
+    title: AIC
+    type: number
+  - name: BIC
+    title: BIC
+    type: number
+  - name: AICc
+    title: AICc
+    type: number
+- name: report
+  type: Html
+  title: Text Reporting
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+- name: forest
+  title: Forest plot
+  type: Image
+  width: 800
+  height: 650
+  mode: vector
+  renderFun: .mzForest
+  visible: false
+  clearWith:
+  - study
+  - year
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - backTransform
+  - forest
+  - addfit
+  - addpred
+  - showweights
+  - shadeRows
+  - pchForest
+  - mainTitle
+  - forestOrder
+  - xAxisTitle
+  - ordSubgr
+  - steps
+  - forestRobShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: forestTable
+  title: Forest table
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: study
+    title: Study
+    type: text
+  - name: year
+    title: Year
+    type: text
+    visible: (year)
+  - name: subgroup
+    title: Subgroup
+    type: text
+    visible: (subgroup)
+  - name: inputR
+    title: r
+    type: number
+    visible: (modelType:correlations)
+  - name: inputN
+    title: N
+    type: integer
+    visible: (modelType:correlations)
+  - name: inputAlpha
+    title: Alpha
+    type: number
+    visible: (modelType:reliability)
+  - name: inputItems
+    title: Items
+    type: number
+    visible: (modelType:reliability)
+  - name: inputAlphaN
+    title: N
+    type: integer
+    visible: (modelType:reliability)
+  - name: inputA
+    title: Events — Group 1
+    type: integer
+    visible: (modelType:dichotomous)
+  - name: inputB
+    title: Non-events — Group 1
+    type: integer
+    visible: (modelType:dichotomous)
+  - name: inputC
+    title: Events — Group 2
+    type: integer
+    visible: (modelType:dichotomous)
+  - name: inputD
+    title: Non-events — Group 2
+    type: integer
+    visible: (modelType:dichotomous)
+  - name: inputN1
+    title: N — Group 1
+    type: integer
+    visible: (modelType:means)
+  - name: inputMean1
+    title: Mean — Group 1
+    type: number
+    visible: (modelType:means)
+  - name: inputSD1
+    title: SD — Group 1
+    type: number
+    visible: (modelType:means)
+  - name: inputN2
+    title: N — Group 2
+    type: integer
+    visible: (modelType:means)
+  - name: inputMean2
+    title: Mean — Group 2
+    type: number
+    visible: (modelType:means)
+  - name: inputSD2
+    title: SD — Group 2
+    type: number
+    visible: (modelType:means)
+  - name: inputEvents
+    title: Events
+    type: integer
+    visible: (modelType:proportions)
+  - name: inputTotal
+    title: N
+    type: integer
+    visible: (modelType:proportions)
+  - name: inputEffect
+    title: Input effect
+    type: number
+    visible: (modelType:generic)
+  - name: inputVariance
+    title: Input variance
+    type: number
+    visible: (modelType:generic && meaType:vimt)
+  - name: inputSE
+    title: Input SE
+    type: number
+    visible: (modelType:generic && meaType:seimt)
+  - name: inputLower
+    title: Input lower CI
+    type: number
+    visible: (modelType:generic && meaType:cimt)
+  - name: inputUpper
+    title: Input upper CI
+    type: number
+    visible: (modelType:generic && meaType:cimt)
+  - name: effect
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: weight
+    title: Weight (%)
+    type: number
+    format: pc
+  - name: variance
+    title: Variance
+    type: number
+  - name: se
+    title: SE
+    type: number
+- name: robSummary
+  title: Risk-of-bias summary
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: robTraffic
+  title: Risk-of-bias traffic light
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: funnel
+  title: Funnel plot
+  type: Image
+  width: 620
+  height: 480
+  mode: vector
+  renderFun: .mzFunnel
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - backTransform
+  - funnel
+  - yaxis
+  - yaxisInv
+  - enhanceFunnel
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: sunset
+  title: Sunset plot
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - sunset
+- name: trimfillPlot
+  title: Trim-and-fill plot
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - trimfill
+- name: influence
+  title: Influence diagnostics
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - infDiagPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+  - influence
+- name: qq
+  title: Normal Q–Q plot
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - infQQPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: likelihood
+  title: Likelihood plot
+  type: Image
+  width: 600
+  height: 450
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - lhPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+  - llplot
+- name: baujat
+  title: Baujat plot
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - baujatPlotShow
+  - baujatPlotSymbol
+  - baujatPlotGrid
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: radial
+  title: Radial plot
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - radialPlotShow
+  - radialPlotCenter
+  - radialPlotTransf
+  - radialPlotSteps
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: heterogeneityProfile
+  title: Heterogeneity profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: residualPlot
+  title: Residuals versus fitted values
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: blupPlot
+  title: Observed effects and study-specific BLUPs
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: scatter
+  title: Moderator plot
+  type: Image
+  width: 700
+  height: 550
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - backTransform
+  - scatterPlotShow
+  - scatterPlotLegend
+  - scatterPlotLabel
+  - scatterPlotGrid
+  - scatterPlotPI
+  - scatterPlotCI
+  - scatterPlotScale
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: predictionPlot
+  title: Moderator predictions
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: predictionTable
+  title: Moderator predictions
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: at
+    title: Moderator value
+    type: text
+  - name: group
+    title: Combination
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
+  - name: piLower
+    title: PI LL
+    type: number
+  - name: piUpper
+    title: PI UL
+    type: number
+- name: gosh
+  title: GOSH Plot
+  type: Image
+  width: 600
+  height: 500
+  mode: raster
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - goshPlotShow
+  - goshPlotSubsets
+  - goshPlotHet
+  - goshPlotOut
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+  - gosh
+- name: permutationPlot
+  title: Permutation distribution
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+- name: permutationTable
+  title: Permutation tests
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+  columns:
+  - name: term
+    title: Term
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: Permutation p
+    type: number
+    format: zto,pvalue
+- name: tost
+  title: TOST plot
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - tostPlotShow
+  - tostLower
+  - tostUpper
+  - tostAlpha
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - TOSTER
+- name: tostSummary
+  title: 'TOST: effect and equivalence bounds'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - TOSTER
+  columns:
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: boundLower
+    title: Lower bound
+    type: number
+  - name: boundUpper
+    title: Upper bound
+    type: number
+  - name: alpha
+    title: α
+    type: number
+- name: tostTests
+  title: 'TOST: statistical tests'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - TOSTER
+  columns:
+  - name: test
+    title: Test
+    type: text
+  - name: statistic
+    title: Z
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: tostIntervals
+  title: 'TOST: confidence intervals'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - TOSTER
+  columns:
+  - name: interval
+    title: Interval
+    type: text
+  - name: lower
+    title: LL
+    type: number
+    superTitle: ''
+  - name: upper
+    title: UL
+    type: number
+    superTitle: ''
+- name: cumulative
+  title: Cumulative analysis
+  type: Image
+  width: 1040
+  height: 750
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - backTransform
+  - cumulativePlotShow
+  - cumulativeOrder
+  - cumulativeDirection
+  - cumulativeGroupOrder
+  - cumulativePrediction
+  - cumulativeShade
+  - cumulativeSortVariable
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: cumulativeTable
+  title: Cumulative analysis
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: group
+    title: Subgroup
+    type: text
+    visible: (length(subgroup) > 0)
+  - name: study
+    title: Study added
+    type: text
+  - name: step
+    title: Step
+    type: integer
+  - name: k
+    title: Studies
+    type: integer
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: I2
+    title: I² (%)
+    type: number
+    format: pc
+  - name: tau
+    title: τ
+    type: number
+    visible: (method != 'FE')
+  - name: tau2
+    title: τ²
+    type: number
+    visible: (method != 'FE')
+  - name: piLower
+    title: LL
+    type: number
+    superTitle: 95% PI
+    visible: (cumulativePrediction)
+  - name: piUpper
+    title: UL
+    type: number
+    superTitle: 95% PI
+    visible: (cumulativePrediction)
+- name: loo
+  title: Leave-one-out analysis
+  type: Image
+  width: 1040
+  height: 750
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - backTransform
+  - leave1outPlotShow
+  - leave1outOrder
+  - leave1outGroupOrder
+  - leave1outPrediction
+  - leave1outShade
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: looTable
+  title: Leave-one-out analysis
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: group
+    title: Subgroup
+    type: text
+    visible: (length(subgroup) > 0)
+  - name: study
+    title: Omitted study
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+  - name: I2
+    title: I² (%)
+    type: number
+    format: pc
+  - name: tau
+    title: τ
+    type: number
+    visible: (method != 'FE')
+  - name: tau2
+    title: τ²
+    type: number
+    visible: (method != 'FE')
+  - name: piLower
+    title: LL
+    type: number
+    superTitle: 95% PI
+    visible: (leave1outPrediction)
+  - name: piUpper
+    title: UL
+    type: number
+    superTitle: 95% PI
+    visible: (leave1outPrediction)
+- name: labbe
+  title: L’Abbé plot
+  type: Image
+  width: 600
+  height: 600
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - labbePlotShow
+  - labbePlotLegend
+  - labbePlotGrid
+  - labbePlotPI
+  - labbePlotCI
+  - labbeTransf
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - metafor
+  - metaforPackage
+- name: asymmetryPlot
+  title: Regression asymmetry
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: asymmetryTable
+  title: Regression asymmetry
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: biasTests
+  title: Publication bias tests
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - egger
+  columns:
+  - name: test
+    title: Test
+    type: text
+  - name: statistic
+    title: Value
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: trimfillTable
+  title: Trim-and-fill adjusted model
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - trimfill
+  columns:
+  - name: count
+    title: Imputed studies
+    type: integer
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: p
+    title: p (effect)
+    type: number
+    format: zto,pvalue
+- name: tesTable
+  title: Test of excess significance
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - tes
+  columns:
+  - name: observed
+    title: Observed significant
+    type: integer
+  - name: expected
+    title: Expected significant
+    type: number
+  - name: ratio
+    title: O / E
+    type: number
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: tesPower
+  title: 'Excess significance: estimated study power'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - tes
+  columns:
+  - name: minimum
+    title: Min
+    type: number
+  - name: q1
+    title: Q₁
+    type: number
+  - name: median
+    title: Median
+    type: number
+  - name: q3
+    title: Q₃
+    type: number
+  - name: maximum
+    title: Max
+    type: number
+- name: selectionPlot
+  title: Selection function
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: selectionProfile
+  title: Selection parameter profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: selectionTable
+  title: Selection model parameters
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: term
+    title: Parameter
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: selectionFit
+  title: Selection model fit
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: k
+    title: k
+    type: integer
+  - name: tau2
+    title: τ²
+    type: number
+  - name: seTau2
+    title: SE (τ²)
+    type: number
+  - name: likelihood
+    title: Log likelihood
+    type: number
+  - name: AIC
+    title: AIC
+    type: number
+  - name: BIC
+    title: BIC
+    type: number
+  - name: LRT
+    title: Likelihood-ratio test
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: puniformBias
+  title: 'p-uniform: publication bias'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - puniform
+  - puniformMethod
+  columns:
+  - name: significant
+    title: Significant studies
+    type: integer
+  - name: statistic
+    title: Lₚᵦ
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: puniformEstimate
+  title: 'p-uniform: effect estimate'
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - puniform
+  - puniformMethod
+  columns:
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: 95% CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: 95% CI
+  - name: statistic
+    title: L₀
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: pcurve
+  title: p-curve
+  type: Image
+  width: 600
+  height: 500
+  mode: vector
+  renderFun: .mzClassic
+  visible: false
+  clearWith:
+  - study
+  - subgroup
+  - moderator
+  - yi
+  - vi
+  - ciLower
+  - ciUpper
+  - modelType
+  - meaType
+  - inputCiLevel
+  - method
+  - test
+  - level
+  - pcurvePlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
+  refs:
+  - pcurve
+- name: classicState
+  type: Group
+  title: ''
+  visible: false
+  clearWith: []
+  items: []
+  refs: []
+- name: roadmapState
+  title: ''
+  type: Group
+  visible: false
+  clearWith: []
+  items: []
+  refs: []

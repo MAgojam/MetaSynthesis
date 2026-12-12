@@ -1,6 +1,6 @@
 test_that('Scatter, TOST and p-curve refresh legacy images without repeating computations', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
+    native <- mz_test_options(modelType='generic')
     classic <- mz_service('mzSynthesisClassic')
     for (name in c('scatter','tost','pcurve')) {
         data <- mz_model_data();data$vi <- .01
@@ -12,12 +12,13 @@ test_that('Scatter, TOST and p-curve refresh legacy images without repeating com
         extra[[switch(name,scatter='scatterPlotShow',tost='tostPlotShow',pcurve='pcurvePlotShow')]] <- TRUE
         if(name=='scatter')extra$moderator <- 'mod'
         model <- mz_fit_model('generic',data,extra)
-        results <- get('mzSynthesisResults',ns)$new(options=native)
+        results <- mz_test_results(options=native)
         state <- list(key=model$key,context=model$context)
         classic(results,model$options,state,data)
         image <- results$get(name)
         expect_true(image$visible,info=name)
-        expect_identical(image$state$renderVersion,1L,info=name)
+        version <- if(name=='pcurve')2L else 1L
+        expect_identical(image$state$renderVersion,version,info=name)
         before <- results$classicState$state
         fit <- serialize(model$context$fit,NULL)
         legacy <- image$state;legacy$renderVersion <- NULL
@@ -25,7 +26,7 @@ test_that('Scatter, TOST and p-curve refresh legacy images without repeating com
         classic(results,model$options,state,data)
         expect_null(image$filePath)
         expect_null(image$.__enclos_env__$private$.plot)
-        expect_identical(image$state$renderVersion,1L)
+        expect_identical(image$state$renderVersion,version)
         expect_identical(results$classicState$state,before)
         expect_identical(serialize(model$context$fit,NULL),fit)
         image$.setPath('corrected.svg')

@@ -1,14 +1,46 @@
 # Presentazione nativa: tabelle, citazioni, messaggi e invalidazione dei grafici.
 mzSynthesisNotice <- function(results, options, text, type=jmvcore::NoticeType$INFO,position=1L) {
-    results$insert(position, jmvcore::Notice$new(options, name='analysisNotice',
-        type=type, content=text, clearWith=character()))
+    messages <- unique(trimws(unlist(strsplit(text,'\n',fixed=TRUE))))
+    messages <- messages[nzchar(messages)]
+    for(i in seq_along(messages))results$insert(position+i-1L,
+        jmvcore::Notice$new(options,name=if(i==1L)'analysisNotice' else paste0('analysisNotice',i),
+            type=type,content=messages[i],clearWith=character()))
+}
+
+mzSynthesisExclusionNotes <- function(context,key,data=NULL,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    counts <- mzSynthesisExclusionCounts(context,key,data)
+    if(is.na(counts['doubleZeroAllEvent']))return(jmvcore::format(
+        if(counts['other']==1L).('{count} study excluded; exclusion details are unavailable.') else
+        .('{count} studies excluded; exclusion details are unavailable.'),count=counts['other']))
+    notes <- character()
+    n <- counts['doubleZeroAllEvent']
+    if(n>0L)notes <- c(notes,jmvcore::format(if(n==1L)
+        .('{count} study excluded: double-zero or double-all-event counts.') else
+        .('{count} studies excluded: double-zero or double-all-event counts.'),count=n))
+    n <- counts['other']
+    if(n>0L)notes <- c(notes,jmvcore::format(if(n==1L)
+        .('{count} study excluded: missing or non-estimable analysis inputs.') else
+        .('{count} studies excluded: missing or non-estimable analysis inputs.'),count=n))
+    notes
+}
+
+# Isolate the two runtime-specific Image operations. Validate both before
+# changing either field: an incompatible runtime must not reuse a stale plot.
+mzSynthesisInvalidateImage <- function(image,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    for(name in c('.setPath','.setPlot'))if(!is.function(image[[name]]))
+        stop(.('The jamovi Image invalidation API is unavailable. Use the supported jamovi runtime or report this incompatibility.'),call.=FALSE)
+    image$.setPath(NULL)
+    image$.setPlot(NULL)
+    invisible(NULL)
 }
 
 # Un cambio del renderer non deve riusare l'immagine persistita della versione precedente.
 mzSynthesisFunnelState <- function(image,key) {
     if(identical(image$state,key))return(invisible(FALSE))
     if(!identical(image$state$renderVersion,key$renderVersion)) {
-        image$.setPath(NULL);image$.setPlot(NULL)
+        mzSynthesisInvalidateImage(image)
     }
     image$setState(key)
     invisible(TRUE)
@@ -19,11 +51,12 @@ mzSynthesisHide <- function(results,keepHelp=FALSE) {
         !(keepHelp && item$name=='gettingStarted'))item$setVisible(FALSE)
 }
 
-mzSynthesisTable <- function(results, name, rows, note=NULL) {
+mzSynthesisTable <- function(results, name, rows, note=NULL, footnotes=NULL) {
     table <- results$get(name)
     signature <- list(rows=rows,note=note)
-    nativeMissing <- name %in% c('looTable','cumulativeTable','biasTests','trimfillTable','tesTable','tesPower',
-        'selectionTable','selectionFit','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
+    if(length(footnotes))signature$footnotes <- footnotes
+    nativeMissing <- name %in% c('model','forestTable','vifTable','permutationTable','predictionTable','asymmetryTable','heterogeneity','subgroups','looTable','cumulativeTable','biasTests','trimfillTable','tesTable','tesPower',
+        'selectionTable','selectionFit','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
     if(nativeMissing)signature$missingPolicy <- 1L
     if(identical(table$state,signature) && table$rowCount==length(rows)) {
         table$setVisible(length(rows)>0L)
@@ -37,6 +70,8 @@ mzSynthesisTable <- function(results, name, rows, note=NULL) {
             is.numeric(value) && length(value)==1L && is.na(value),logical(1))]
         table$addRow(rowKey=as.character(i), values=values)
     }
+    for(footnote in footnotes)table$addFootnote(col=footnote$column,
+        note=footnote$note,rowKey=as.character(footnote$row))
     for(key in names(table$notes))if(grepl('^analysis[0-9]*$',key))table$setNote(key,NULL)
     if(length(note))for(i in seq_along(note))table$setNote(
         if(i==1L)'analysis' else paste0('analysis',i),note[[i]],init=FALSE)
@@ -47,22 +82,31 @@ mzSynthesisTable <- function(results, name, rows, note=NULL) {
 mzSynthesisReferences <- function(key)c('metafor','metaforPackage',
     if(key$method=='REML')'reml',if(key$method=='DL')'dl',
     if(key$test %in% c('knha','adhoc'))'knha',if(key$measure=='AHW')'ahw',
-    if(key$measure=='PETO')'peto',if(key$measure=='AS')'arcsine')
+    if(key$measure=='PETO')'peto',if(key$measure=='AS')'arcsine',
+    if(identical(key$pooling,'mh'))'mantelHaenszel',if(identical(key$pooling,'glmm'))'glmm')
+
+mzSynthesisHeterogeneityRows <- function(context) {
+    fit <- context$fit
+    list(list(tau=sqrt(fit$tau2),tau2=fit$tau2,
+        tau2Se=if(length(fit$se.tau2)==1L && is.finite(fit$se.tau2))fit$se.tau2 else NA_real_,
+        I2=fit$I2,R2=if(length(context$moderators))fit$R2 else NA_real_,H2=fit$H2,
+        Q=if(length(fit$QE))fit$QE else NA_real_,df=if(!length(fit$QE))NA_real_ else if(length(fit$k.yi))fit$k.yi-fit$p else fit$k-fit$p,
+        p=if(length(fit$QEp))fit$QEp else NA_real_))
+}
 
 # Presentazione dei soli fit già salvati; riutilizzabile anche per cache precedenti.
 mzSynthesisSubgroupRows <- function(context,display,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
-    mzQTest <- function(q,p)paste0(formatC(q,digits=2,format='f'),' (',
-        if(p<.001)'p < 0.001' else paste0('p = ',formatC(p,digits=3,format='f')),')')
     rows <- lapply(context$groups,function(row) {
         for(column in c('estimate','lower','upper'))row[[column]] <- display$transform(row[[column]])
         # Il contesto conserva I² come proporzione: non dividerlo di nuovo per 100.
-        row$I2 <- paste0(formatC(100*row$I2,digits=1,format='f'),'%')
-        row$QTest <- mzQTest(row$Q,row$Qp)
-        row[c('group','k','estimate','lower','upper','p','I2','QTest')]
+        row$I2 <- 100*row$I2
+        row$df1 <- if(length(row$Qdf))row$Qdf else row$k-1L
+        row[c('group','k','estimate','lower','upper','p','I2','Q','Qp','df1')]
     })
     if(!is.null(context$subgroupTest))rows[[length(rows)+1L]] <- list(
-        group=.('Between Groups'),QTest=mzQTest(context$subgroupTest$statistic,context$subgroupTest$p))
+        group=.('Between Groups'),Q=context$subgroupTest$statistic,Qp=context$subgroupTest$p,
+        df1=context$subgroupTest$df1,df2=context$subgroupTest$df2)
     rows
 }
 
@@ -71,7 +115,7 @@ mzSynthesisSubgroupRows <- function(context,display,mzTranslate=mzSynthesisIdent
 mzSynthesisCoefficientLabels <- function(context,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     fit <- context$fit
-    if(!length(context$moderators))return(rep(.('Intercept'),nrow(fit$b)))
+    if(!length(context$moderators))return(rep(.('Intercept'),length(fit$b)))
     design <- mzSynthesisModeratorTerms(context)
     assignment <- design$assignment
     labels <- rep(.('Intercept'),length(assignment))
@@ -93,6 +137,8 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     measure <- key$measure
     ctx <- state$context
     fit <- ctx$fit
+    options <- mzSynthesisEffectiveOptions(options,ctx)
+    o <- options
     display <- mzSynthesisDisplay(measure,o$backTransform,options$translate)
     # I coefficienti di meta-regressione non sono effetti medi da invertire.
     mzModelTransform <- if(length(ctx$moderators))identity else display$transform
@@ -105,9 +151,11 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     for(name in c('model','subgroups'))for(column in c('lower','upper'))
         results$get(name)$columns[[column]]$setSuperTitle(jmvcore::format(.('{level}% CI'),level=o$level))
     terms <- mzSynthesisCoefficientLabels(ctx,options$translate)
+    results$subgroups$columns$Q$setTitle(if(identical(fit$test,'z')).('Q') else .('Q / F'))
     coefficientRows <- lapply(seq_along(fit$b),function(i)list(term=terms[i],
         estimate=mzModelTransform(as.numeric(fit$b[i])),se=fit$se[i],statistic=fit$zval[i],
         p=fit$pval[i],lower=mzModelTransform(fit$ci.lb[i]),upper=mzModelTransform(fit$ci.ub[i])))
+    results$model$columns$statistic$setTitle(if(identical(fit$test,'z'))'z' else 't')
     estimatorNames <- c(DL=.('DerSimonian-Laird'),HE=.('Hedges'),HS=.('Hunter-Schmidt'),
         SJ=.('Sidik-Jonkman'),SJ2=.('SJ (Alternative Init.)'),ML=.('Maximum-Likelihood'),
         REML=.('Restricted Maximum-Likelihood'),EB=.('Empirical Bayes'),PM=.('Paule-Mandel'))
@@ -115,13 +163,15 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         estimator=unname(estimatorNames[o$method])),
         if(o$method=='FE').('Test statistics: z-test (Fixed-Effects)') else
             jmvcore::format(.('Test statistics: {test}-test'),test=key$test))
+    if(!identical(fit$test,'z'))fitNote <- c(fitNote,
+        jmvcore::format(.('t-test degrees of freedom: {df}.'),df=fit$ddf))
     if(key$family=='generic' && !is.null(key$uncertainty) && key$uncertainty$type=='cimt')fitNote <- c(fitNote,
         .('Input CIs are interpreted as normal Wald intervals on the supplied effect scale; their level is independent of the output CI level.'))
     if(display$active)fitNote <- c(fitNote,
         if(length(ctx$moderators)) .('Meta-regression coefficients, SEs and tests remain on the analysis scale.') else
             paste(.('Estimates and CI limits are back-transformed to:'),display$scale,
                   .('SEs and tests remain on the analysis scale.')))
-    if(measure=='PETO')fitNote <- c(fitNote,
+    if(measure=='PETO' && !identical(key$pooling,'peto'))fitNote <- c(fitNote,
         .('Peto study log odds ratios are pooled by the selected inverse-variance model; this is not rma.peto pooling. No continuity correction; double-zero and double-all-event studies are excluded.'))
     if(measure=='AS')fitNote <- c(fitNote,
         .('An arcsine difference has no unique back-transformation to a risk difference without a reference risk.'))
@@ -129,31 +179,34 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         .('Freeman–Tukey results remain on the transformed scale; no reference sample size is chosen implicitly for an inverse.'))
     if(o$method=='SJ2')fitNote <- c(fitNote,
         .('Sidik–Jonkman with a Hedges initial estimate, as in Metafora Classic.'))
+    if(!is.null(key$pooling) && key$pooling!='inverse')fitNote <- c(fitNote,
+        switch(key$pooling,mh=.('Mantel–Haenszel pooling; z inference. Study continuity corrections and corrections to the MH pooled estimator are selected separately.'),
+            peto=.('Dedicated Peto pooling; z inference, no continuity correction.'),
+            glmm=.('Binomial logit GLMM fitted by ML with z inference. Counts enter the likelihood without a continuity correction; corrected study estimates are descriptive only. Inverse-variance study weights and the rma.uni Q test are not reported.')))
+    if(identical(key$pooling,'mh') && anyNA(ctx$yi))fitNote <- c(fitNote,
+        .('Unestimable individual effects are left blank in study displays; their raw counts remain in the Mantel–Haenszel pooled calculation. Q uses only estimable individual effects.'))
     mzSynthesisTable(results, 'model',coefficientRows,fitNote)
-    # Come le celle composite Metafora: formattazione solo per Tau²/SE e percentuali.
-    # Il fit salvato conserva tutti i numeri originali in doppia precisione.
-    tau2Text <- as.character(round(fit$tau2,4))
-    if(length(fit$se.tau2)==1L && is.finite(fit$se.tau2))tau2Text <-
-        paste0(tau2Text,' (SE= ',round(fit$se.tau2,4),')')
-    percent <- function(value)if(length(value)==1L && is.finite(value))paste0(round(value,2),'%') else NA_character_
-    mzSynthesisTable(results, 'heterogeneity',list(list(tau=sqrt(fit$tau2),tau2=tau2Text,I2=percent(fit$I2),
-        R2=if(length(ctx$moderators))percent(fit$R2) else NA_character_,H2=round(fit$H2,4),
-        Q=fit$QE,df=fit$k-fit$p,p=fit$QEp)))
+    mzSynthesisTable(results,'heterogeneity',mzSynthesisHeterogeneityRows(ctx))
     # Identica presentazione di mzPopulateSubgroupTable in Metafora.
-    mzSynthesisTable(results, 'subgroups',mzSynthesisSubgroupRows(ctx,display,options$translate))
+    mzSynthesisTable(results, 'subgroups',mzSynthesisSubgroupRows(ctx,display,options$translate),
+        c(.('Subgroup estimates are unadjusted for moderators and use a separate heterogeneity estimate in each subgroup. The between-groups test assumes common heterogeneity.'),
+          if(!identical(key$test,'z') && !is.null(ctx$subgroupTest))
+              jmvcore::format(.('The between-groups F test uses df1 = {df1} and df2 = {df2}.'),
+                  df1=ctx$subgroupTest$df1,df2=ctx$subgroupTest$df2)))
     robNotes <- character()
     for(name in c('forest','funnel')) {
         image <- results$get(name)
-        if(isTRUE(o[[name]])) {
+        if(isTRUE(o[[name]]) && !(name=='funnel' && inherits(fit,'rma.glmm') && length(ctx$moderators))) {
             # Invalida il grafico nativo soltanto quando cambiano i suoi input.
             plotOptions <- if(name=='forest')c('addfit','addpred',
                 'showweights','shadeRows','pchForest','mainTitle','forestOrder','xAxisTitle','ordSubgr','steps') else
                 c('yaxis','yaxisInv','enhanceFunnel')
             values <- stats::setNames(lapply(plotOptions,function(n)o[[n]]),plotOptions)
-            plotKey <- list(key=state$key,kind=name,options=values,
+            plotKey <- list(key=mzSynthesisCacheKey(state$key),kind=name,options=values,
                 backTransform=display$active && (name=='forest' || !length(ctx$moderators)))
+            plotKey$locale <- mzSynthesisLocaleKey()
             if(name=='funnel')plotKey$renderVersion <- 1L
-            if(name=='forest')plotKey$renderVersion <- 1L
+            if(name=='forest')plotKey$renderVersion <- 3L
             if(name=='forest')plotKey$rob <- tryCatch(mzSynthesisRobCollect(ctx,o,data),error=function(e) {
                 if(identical(e$code,'restart'))stop(e)
                 robNotes <<- paste(.('Risk-of-bias annotations could not be prepared:'),conditionMessage(e))
@@ -170,9 +223,10 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         mzSynthesisSunsetPresent(results$sunset,state,o)
     } else results$sunset$setVisible(FALSE)
     mzExtraNotes <- mzSynthesisClassic(results,options,state,data)
+    mzExtraNotes <- c(mzExtraNotes,mzSynthesisRoadmap(results,options,state,data))
     notes <- state$messages
     notes <- c(notes,mzExtraNotes,robNotes)
     if(length(ctx$groupsMissing))notes <- c(notes,ctx$groupsMissing)
-    if(ctx$excluded>0L)notes <- c(notes,paste(ctx$excluded,.('rows excluded for missing or non-estimable analysis inputs.')))
-    if(length(notes))mzSynthesisNotice(results, options, paste(unique(notes),collapse='\n'),jmvcore::NoticeType$WARNING)
+    notes <- c(notes,mzSynthesisExclusionNotes(ctx,key,data,.))
+    if(length(notes))mzSynthesisNotice(results,options,unique(notes),jmvcore::NoticeType$WARNING)
 }

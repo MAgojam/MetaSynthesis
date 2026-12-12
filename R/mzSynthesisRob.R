@@ -4,15 +4,14 @@ mzSynthesisForestState <- function(image,key) {
     # robDomains non è una dipendenza incondizionata dell'immagine. Cambiano
     # percorso e oggetto grafico soltanto se cambiano le annotazioni effettive.
     if(!identical(image$state$rob,key$rob) || !identical(image$state$renderVersion,key$renderVersion)) {
-        image$.setPath(NULL)
-        image$.setPlot(NULL)
+        mzSynthesisInvalidateImage(image)
     }
     image$setState(key)
     invisible(TRUE)
 }
 
-mzSynthesisRobCollect <- function(context, options, data) {
-    if(!isTRUE(options$forestRobShow) || !options$modelType %in% c('dichotomous','means','generic') ||
+mzSynthesisRobCollect <- function(context, options, data,requested=isTRUE(options$forestRobShow)) {
+    if(!isTRUE(requested) || !options$modelType %in% c('dichotomous','means','generic') ||
        !length(options$robDomains))return(NULL)
     . <- options$translate
     variables <- options$robDomains

@@ -4,18 +4,39 @@
 mz_test_source_root <- getOption('metasynthesis.test_source_root', '')
 mz_test_services <- if (nzchar(mz_test_source_root)) {
     services <- new.env(parent=baseenv())
-    for (file in c('mzSynthesisInputs.R','mzSynthesisModels.R',
+    for (file in c('mzSynthesisInputs.R','mzSynthesisModels.R','mzSynthesisEngine.R',
+                   'mzSynthesisRoadmap.R','mzSynthesisRoadmapPlots.R',
                    'mzSynthesisDisplay.R','mzSynthesisHelp.R','mzSynthesisSensitivity.R',
                    'mzSynthesisClassic.R','mzSynthesisClassicPlots.R','mzSynthesisOptional.R',
                    'mzSynthesisPcurve.R','mzSynthesisStaticPlots.R',
                    'mzSynthesisForestColumns.R','mzSynthesisForestModerators.R','mzSynthesisForestTable.R',
                    'mzSynthesisPlots.R','mzSynthesisRob.R','mzSynthesisResults.R',
-                   'mzSynthesisSunset.R','mzSynthesisD3Svg.R','mzSynthesisPresentation.R'))
+                   'mzSynthesisSunset.R','mzSynthesisD3Svg.R','mzSynthesisPresentation.R','mzSynthesisReport.R'))
         sys.source(file.path(mz_test_source_root,'R',file), envir=services)
     services
 } else asNamespace('MetaSynthesis')
 
 mz_service <- function(name) get(name, envir=mz_test_services, inherits=FALSE)
+
+
+mz_analysis_names <- c(dichotomous='mzDichotomous',means='mzMeanDifferences',
+    correlations='mzCorrelations',reliability='mzAlphas',proportions='mzProportions',generic='mzEffectSizes')
+mz_test_options <- function(modelType='dichotomous',...) {
+    generator <- get(paste0(mz_analysis_names[[modelType]],'Options'),asNamespace('MetaSynthesis'))
+    args <- c(list(modelType=modelType),list(...))
+    known <- names(formals(generator$public_methods$initialize))
+    # Multi-family fixtures pass all measure defaults; each real constructor
+    # receives only its own contract. No production compatibility aliases.
+    do.call(generator$new,args[names(args) %in% known])
+}
+mz_test_results <- function(options=mz_test_options()) {
+    generator <- get(paste0(mz_analysis_names[[options$modelType]],'Results'),asNamespace('MetaSynthesis'))
+    generator$new(options=options)
+}
+mz_test_analysis <- function(options,data,...) {
+    generator <- get(paste0(mz_analysis_names[[options$modelType]],'Class'),asNamespace('MetaSynthesis'))
+    generator$new(options=options,data=data,...)
+}
 
 mz_specs <- list(
     dichotomous=list(measure='RR', vars=c(ai='ai',bi='bi',ci='ci',di='di')),

@@ -1,7 +1,7 @@
 test_that('Switching selection function restores its numerical result without refitting', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(selModelType='halfnorm',selectionAlternative='greater',
         showSelmodel=TRUE,selectionPlotShow=TRUE,scatterPlotShow=FALSE,
         leave1outTableShow=FALSE,leave1outPlotShow=FALSE,cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))
@@ -34,4 +34,35 @@ test_that('Switching selection function restores its numerical result without re
     mz_service('mzSynthesisClassic')(results,m$options,list(key=m$key,context=m$context),data)
     expect_null(results$classicState$state$entries$selection$value$cacheProof)
     expect_length(results$classicState$state$selectionHistory,1L)
+})
+
+
+test_that('Selection report and native fit table expose the same selection-model statistics', {
+    m <- mz_fit_model('generic',extra=list(selModelType='halfnorm',selectionAlternative='greater',showSelmodel=TRUE,selectionPlotShow=TRUE,
+        scatterPlotShow=FALSE,leave1outTableShow=FALSE,leave1outPlotShow=FALSE,cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))
+    results <- mz_test_results(options=m$options)
+    mz_service('mzSynthesisClassic')(results,m$options,list(key=m$key,context=m$context),mz_model_data())
+    v <- results$classicState$state$entries$selection$value
+    native <- metafor::selmodel(m$context$fit,type='halfnorm',alternative='greater')
+    expect_equal(v$fit$k,native$k);expect_equal(v$fit$tau2,native$tau2);expect_equal(v$fit$seTau2,native$se.tau2)
+    expect_equal(results$selectionFit$state$rows[[1]]$tau2,native$tau2)
+    curve <- v$curve;attr(curve,'summary') <- list(type='halfnorm',parameters=v$rows,fit=v$fit,level=95)
+    p <- mz_service('mzSynthesisStaticPayload')('selection',curve,m$context$fit,m$key,m$options)
+    expect_true(p$noTitle);expect_identical(p$xRange,c(0,1));expect_equal(p$yRange[1],0)
+    for(i in seq_len(nrow(p$weightValues))) {
+        index <- which.min(abs(curve$xs-p$weightValues$p[i]))
+        expect_equal(p$weightValues$weight[i],curve$ys[index])
+    }
+    text <- vapply(p$annotations,`[[`,'','label')
+    expect_true('Intercept' %in% text)
+    expect_true(paste0('Log likelihood: ',formatC(native$ll,format='f',digits=3)) %in% text)
+    expect_true(any(grepl('SE(τ²)',text,fixed=TRUE)))
+})
+
+
+test_that('All six native selection fit contracts include sample size and selection heterogeneity', {
+    for(family in names(mz_specs)) {
+        results <- mz_test_results(options=mz_test_options(family))
+        for(name in c('k','tau2','seTau2','likelihood','AIC','BIC','LRT','df','p'))expect_false(is.null(results$selectionFit$columns[[name]]),info=paste(family,name))
+    }
 })

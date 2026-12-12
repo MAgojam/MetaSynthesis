@@ -22,7 +22,8 @@ mzSynthesisD3Svg <- function(payload,script,className="mz-ms-sunset") {
 # Cache, assets e inizializzazione condivisi da tutti i risultati SVG D3.
 # Gli argomenti payload/script sono valutati soltanto quando il contenuto cambia.
 mzSynthesisSvgPresent <- function(result,signature,payload,script,className="mz-ms-sunset") {
-    signature$svgVersion <- 1L
+    signature$svgVersion <- 2L
+    signature$locale <- mzSynthesisLocaleKey()
     if(!identical(result$state,signature)||!nzchar(result$content)) {
         result$setContent(mzSynthesisD3Svg(payload,script,className))
         result$setScripts(c('extdata/d3.min.js','extdata/mz-svg.js'))
@@ -40,7 +41,8 @@ mzSynthesisSunsetScript <- function() r"---(
         const svg = d3.select(root);
         const text = data.text;
         // ID locali univoci anche con più analisi o grafici sullo stesso documento.
-        const token = 'mz-ms-' + crypto.randomUUID();
+        const token = mzSynthesisSvg.uniqueId('mz-ms');
+        root.setAttribute('id',token);
         const bgId = token + '-background', barId = token + '-power', clipId = token + '-plot';
         const left=76, top=48, width=500, height=330, bottom=top+height;
         const x=d3.scaleLinear().domain(data.extent).range([left,left+width]);

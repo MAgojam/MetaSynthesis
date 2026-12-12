@@ -13,7 +13,8 @@ mzSynthesisFit <- function(prepared, key, mzTranslate=mzSynthesisIdentity) {
         fitArgs$mods <- stats::reformulate(names(mods),env=baseenv())
     }
     # Il nome della funzione evita di incorporarne il corpo nella call salvata.
-    fit <- mzSynthesisRma(fitArgs)
+    fit <- if(is.null(key$pooling) || key$pooling=='inverse')mzSynthesisRma(fitArgs) else
+        mzSynthesisEngineFit(prepared,key,mzTranslate)
     subgroups <- mzSynthesisSubgroups(prepared, key, mzTranslate)
     list(fit=fit, yi=yi, vi=vi, labels=prepared$labels, year=prepared$year,
          inputs=prepared$inputs,ni=prepared$ni,grouping=prepared$grouping,
@@ -37,28 +38,38 @@ mzSynthesisSubgroups <- function(prepared, key, mzTranslate=mzSynthesisIdentity)
                 groupsMissing <- c(groupsMissing,paste(.('Subgroup needs at least two studies:'),group))
                 next
             }
-            subfit <- tryCatch(mzSynthesisRma(list(yi=yi[indices],vi=vi[indices],
-                method=key$method,test=key$test,level=key$level)),error=identity)
+            subfit <- tryCatch({
+                if(is.null(key$pooling) || key$pooling=='inverse')
+                    mzSynthesisRma(list(yi=yi[indices],vi=vi[indices],method=key$method,test=key$test,level=key$level)) else {
+                    block <- prepared
+                    block$inputs <- lapply(prepared$inputs,function(x)x[indices])
+                    block$labels <- prepared$labels[indices]
+                    block$moderators <- character();block$mods <- data.frame(row.names=seq_along(indices))
+                    mzSynthesisEngineFit(block,key,mzTranslate)
+                }
+            },error=identity)
             if(inherits(subfit,'error')) {
                 groupsMissing <- c(groupsMissing,paste(group,conditionMessage(subfit),sep=': '))
                 next
             }
-            predicted <- if(key$method!='FE')stats::predict(subfit) else NULL
-            groups[[length(groups)+1L]] <- list(group=group,k=length(indices),
+            predicted <- if(key$method!='FE' && !identical(key$pooling,'glmm'))stats::predict(subfit) else NULL
+            groups[[length(groups)+1L]] <- list(group=group,k=subfit$k,Qdf=if(!length(subfit$QE))NA_real_ else
+                if(length(subfit$k.yi))subfit$k.yi-subfit$p else subfit$k-subfit$p,
                 estimate=as.numeric(subfit$b),lower=subfit$ci.lb,upper=subfit$ci.ub,
                 se=subfit$se,p=subfit$pval,tau2=subfit$tau2,I2=subfit$I2/100,
-                Q=subfit$QE,Qp=subfit$QEp,
+                Q=if(length(subfit$QE))subfit$QE else NA_real_,Qp=if(length(subfit$QEp))subfit$QEp else NA_real_,
                 piLower=if(is.null(predicted))NA_real_ else predicted$pi.lb,
                 piUpper=if(is.null(predicted))NA_real_ else predicted$pi.ub)
         }
-        if(nlevels(droplevels(grouping))>1L) {
+        if(nlevels(droplevels(grouping))>1L && !isTRUE(key$pooling %in% c('mh','peto','glmm'))) {
             complete <- !is.na(grouping)
             design <- stats::model.matrix(~group,data=data.frame(group=droplevels(grouping[complete])))
             difference <- tryCatch(mzSynthesisRma(list(yi=yi[complete],vi=vi[complete],
                 mods=design[,-1L,drop=FALSE],method=key$method,test=key$test,level=key$level)),error=identity)
             if(inherits(difference,'error'))groupsMissing <- c(groupsMissing,conditionMessage(difference)) else
                 groupTest <- list(statistic=difference$QM,df1=difference$QMdf[1],df2=difference$QMdf[2],p=difference$QMp)
-        }
+        } else if(nlevels(droplevels(grouping))>1L)
+            groupsMissing <- c(groupsMissing,.('The between-groups test is not available for this pooling method; subgroup estimates are fitted separately.'))
     }
     list(groups=groups, messages=groupsMissing,test=groupTest)
 }

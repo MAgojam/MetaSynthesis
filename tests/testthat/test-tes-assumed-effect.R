@@ -22,8 +22,8 @@ test_that('TES model and custom effects match the two native metafor interfaces'
 
 test_that('Changing custom theta changes power and cached TES but never the fitted model', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(showTes=TRUE,tesThetaSource='custom',tesH0=.15,
         tesAlternative='greater',tesAlpha=.05,tesTest='chi2',scatterPlotShow=FALSE,
         leave1outTableShow=FALSE,leave1outPlotShow=FALSE,cumulativeTableShow=FALSE,cumulativePlotShow=FALSE))

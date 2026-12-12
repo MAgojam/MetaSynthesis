@@ -2,7 +2,7 @@
 // Estetica Metafora richiesta dall'autore, circoscritta al supplier MetaSynthesis.
 // Binding e trasferimenti restano nativi; nessuna modifica al documento Results.
 module.exports = `
-.mz-ms-panel { min-width: 0; max-width: 100%; }
+.mz-ms-panel { min-width: 0; max-width: 100%; --mz-ms-accent: #3e6da9; --mz-ms-text: #365f95; --mz-ms-hover: #1565c0; --mz-ms-rule: rgba(62,109,169,.5); --mz-ms-rule-strong: rgba(62,109,169,.7); }
 .mz-ms-panel .jmv-content-selector .tablist {
     display: flex; flex-wrap: nowrap; align-items: center; white-space: nowrap;
     min-width: 0; max-width: 100%;
@@ -11,11 +11,23 @@ module.exports = `
     flex: 0 0 auto; min-width: 0; font-size: 13px;
     margin: 2px; padding: 6px 8px; line-height: 1.35;
 }
-.mz-ms-panel .jmv-content-selector .mz-ms-model-tabs { flex: 1 1 auto; width: 100%; }
-.mz-ms-panel .jmv-content-selector .mz-ms-model-tabs button {
-    flex: 1 1 0; width: 0; margin: 2px 0; padding: 6px 2px; font-size: 12px;
-}
 .mz-ms-panel .mz-ms-measure-row select { width: clamp(110px, calc(100vw - 330px), 240px); }
+.mz-ms-panel .mz-ms-pooling-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.48fr)) repeat(2, max-content) !important;
+    column-gap: 4px; align-items: center;
+}
+.mz-ms-panel .mz-ms-pooling-row .layout-cell { padding: 0; }
+.mz-ms-panel .mz-ms-pooling-row .multi-cell-wrapper,
+.mz-ms-panel .mz-ms-inline-parameters .multi-cell-wrapper {
+    grid-template-columns: max-content minmax(0, 1fr) !important; column-gap: 3px;
+    width: 100%; min-width: 0; max-width: 100%;
+}
+.mz-ms-panel .mz-ms-native-field,
+.mz-ms-panel .mz-ms-combo-body {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    min-width: 0; max-width: 100%; column-gap: 5px;
+}
+.mz-ms-panel .mz-ms-radial-parameters { grid-template-columns: max-content minmax(0,1fr) max-content max-content !important; }
 .mz-ms-panel .mz-ms-options-grid select { width: 100%; max-width: 220px; min-width: 0; }
 /* Tutti i tab usano il perimetro del contenitore nativo, inclusi i margini.
    I minimi max-content del Core non devono allargare le due colonne Model. */
@@ -52,7 +64,7 @@ module.exports = `
 }
 
 .mz-ms-panel .mz-ms-source {
-    border: 2px solid #3e6da9; border-radius: 8px; box-shadow: none;
+    border: 2px solid var(--mz-ms-accent); border-radius: 8px; box-shadow: none;
 }
 /* La pista si ferma prima degli angoli; il bordo del thumb lascia aria laterale. */
 .mz-ms-panel .mz-ms-source::-webkit-scrollbar,
@@ -87,11 +99,11 @@ module.exports = `
     box-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
 .mz-ms-panel .mz-ms-toggle input[type="checkbox"]:checked {
-    background: #3e6da9; border-color: #3e6da9;
+    background: #3e6da9; border-color: var(--mz-ms-accent);
 }
 .mz-ms-panel .mz-ms-toggle input[type="checkbox"]:checked::before { left: 15px; }
 .mz-ms-panel .mz-ms-toggle input[type="checkbox"]:focus-visible {
-    outline: 2px solid #3e6da9; outline-offset: 3px;
+    outline: 2px solid var(--mz-ms-accent); outline-offset: 3px;
 }
 .mz-ms-panel .mz-ms-toggle input[type="checkbox"]:disabled { opacity: .45; cursor: default; }
 @media (forced-colors: active) {
@@ -108,7 +120,7 @@ module.exports = `
     border: 2px solid rgba(62,109,169,.6);
 }
 .mz-ms-panel .mz-ms-required.mz-ms-filled {
-    border: 2px solid #3e6da9;
+    border: 2px solid var(--mz-ms-accent);
 }
 .mz-ms-panel .mz-ms-optional.mz-ms-empty {
     border: 2px dashed rgba(148,163,184,.65);
@@ -120,17 +132,17 @@ module.exports = `
     font-style: italic; font-weight: 400; white-space: pre-line;
 }
 .mz-ms-panel .mz-ms-required .column-ghost-label {
-    color: rgba(62,109,169,.75);
+    color: var(--mz-ms-text);
 }
 .mz-ms-panel .mz-ms-optional .column-ghost-label {
-    color: #8190a4;
+    color: #61718a;
 }
 .mz-ms-panel .mz-ms-transfer {
     border: 1px solid rgba(62,109,169,.45); border-radius: 6px;
     background: rgba(62,109,169,.05); box-shadow: 0 1px 3px rgba(62,109,169,.12);
 }
 .mz-ms-panel .mz-ms-transfer:hover {
-    border-color: #3e6da9; background: rgba(62,109,169,.1);
+    border-color: var(--mz-ms-accent); background: rgba(62,109,169,.1);
 }
 .mz-ms-panel .mz-ms-transfer > .jmv-toolbar-button-icon {
     width: 22px; height: 22px; background-position: center;
@@ -167,7 +179,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-section-heading {
     display: flex; align-items: center; gap: 7px; align-self: stretch;
     min-width: 0; max-width: 100%; margin: 12px 0 6px;
-    color: #3e6da9; font-weight: 600;
+    color: var(--mz-ms-text); font-weight: 600;
 }
 .mz-ms-panel .mz-ms-section-heading::before,
 .mz-ms-panel .mz-ms-section-heading::after {
@@ -190,7 +202,8 @@ module.exports = `
 .mz-ms-panel .mz-ms-bias-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 /* Due corpi della stessa riga: ingombro stabile anche se uno resta chiuso.
    Il minimo comune include la pila di tre radio e le due righe parametri TES. */
-.mz-ms-panel .mz-ms-bias-accordion-body { min-height: 12em; box-sizing: border-box; align-content: start; }
+.mz-ms-panel .mz-ms-bias-accordion-body { min-height: 14em; box-sizing: border-box; align-content: start; }
+.mz-ms-panel .mz-ms-fsn-methods { row-gap: .45em; }
 .mz-ms-panel .mz-ms-diagnostics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 /* Arc scale richiede 32px nativi: riservarli alla stessa riga di entrambi
    i corpi mantiene identica l'altezza anche con una sola CBox aperta. */
@@ -231,22 +244,22 @@ module.exports = `
 .mz-ms-panel .mz-ms-info-accordion .mz-ms-section-heading-plain > span { white-space: nowrap; }
 .mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button {
     border: none; background: transparent; padding: 4px 0; border-radius: 0;
-    font-size: 12px; font-weight: 500; color: #3e6da9; text-align: start;
+    font-size: 12px; font-weight: 500; color: var(--mz-ms-text); text-align: start;
     display: flex; align-items: center; width: 100%; min-width: 0;
     white-space: normal !important; cursor: pointer; transition: all .3s ease;
 }
 .mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button:hover {
-    color: #1565c0; background: transparent;
+    color: var(--mz-ms-hover); background: transparent;
 }
 .mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button[aria-expanded="true"] { font-weight: 700; }
 .mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-button:focus-visible {
-    outline: 2px solid #3e6da9; outline-offset: 2px;
+    outline: 2px solid var(--mz-ms-accent); outline-offset: 2px;
 }
 .mz-ms-panel .mz-ms-info-accordion .silky-options-collapse-icon {
     display: flex !important; align-items: center; justify-content: center;
     width: 24px; height: 18px; flex: 0 0 24px; box-sizing: border-box;
     margin-inline-end: 6px; padding-inline-end: 6px;
-    border-inline-end: 1px solid rgba(62,109,169,.5);
+    border-inline-end: 1px solid var(--mz-ms-rule);
 }
 .mz-ms-panel .mz-ms-plus-minus-icon { width: 12px; height: 12px; }
 .mz-ms-panel .mz-ms-plus-minus-icon line {
@@ -258,20 +271,61 @@ module.exports = `
 .mz-ms-panel .mz-ms-accordion-title { display: flex; align-items: center; flex: 1; min-width: 0; white-space: nowrap; }
 .mz-ms-panel .mz-ms-accordion-title::before,
 .mz-ms-panel .mz-ms-accordion-title::after {
-    content: ''; height: 1px; background: rgba(62,109,169,.5);
+    content: ''; height: 1px; background: var(--mz-ms-rule);
     flex: 0 1 30px; min-width: 4px; transition: all .3s ease;
 }
 .mz-ms-panel .mz-ms-accordion-title::before { margin: 0 8px; }
 .mz-ms-panel .mz-ms-accordion-title::after { margin-inline-start: 8px; }
 .mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::before,
 .mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::after {
-    height: 2px; background: rgba(62,109,169,.7);
+    height: 2px; background: var(--mz-ms-rule-strong);
 }
 .mz-ms-panel .mz-ms-info-accordion button[aria-expanded="true"] .mz-ms-accordion-title::after { flex-grow: 1; }
 
 .mz-ms-panel select.mz-ms-compact-radialPlotTransf { width: 96px; max-width: 100%; }
 .mz-ms-panel input.mz-ms-compact-radialPlotSteps { width: 25px; min-width: 0; max-width: 25px; }
 /* Solo il supplier dell'ordine cumulativo: quattro elementi e scroll nativo. */
+.mz-ms-panel .mz-ms-paired-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.mz-ms-panel .mz-ms-paired-grid > .mz-ms-moderator-diagnostics-cell { grid-column:1 / span 2 !important; min-width:0; }
+.mz-ms-panel .mz-ms-paired-grid .mz-ms-section-heading,
+.mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-section-heading { min-height: 2.1em; margin-top: 0; }
+.mz-ms-panel .mz-ms-corrections-body {
+    grid-template-columns: max-content minmax(0, 1fr) !important; min-width: 0; max-width: 100%;
+}
+.mz-ms-panel .mz-ms-corrections-body .mz-ms-correction-checkbox-cell { grid-column: 1 / -1 !important; min-width: 0; }
+.mz-ms-panel .mz-ms-corrections-body .silky-option-checkbox { min-width: 0; max-width: 100%; }
+.mz-ms-panel .mz-ms-corrections-body label { white-space: normal !important; }
+.mz-ms-panel .mz-ms-inline-checks { display: flex !important; align-items: center; gap: 16px; }
+.mz-ms-panel .mz-ms-inline-parameters { grid-template-columns: repeat(4,minmax(0,1fr)) !important; column-gap: 2px; }
+.mz-ms-panel .mz-ms-inline-parameters-cell, .mz-ms-panel .mz-ms-inline-parameters .layout-cell { padding: 0 !important; }
+.mz-ms-panel .mz-ms-options-grid .mz-ms-inline-parameters label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-inline-parameters input { width: 40px; min-width: 28px; max-width: 44px; }
+.mz-ms-panel select.mz-ms-measured-select {
+    width: min(var(--mz-ms-select-width), calc(100% - var(--mz-ms-select-margins))) !important;
+    max-width: calc(100% - var(--mz-ms-select-margins)) !important;
+    min-width: 0; flex: 0 1 auto; box-sizing: border-box;
+}
+.mz-ms-panel .mz-ms-prediction-checks {
+    grid-template-columns: repeat(4,minmax(0,1fr)) repeat(2,minmax(0,2fr)) !important;
+    align-items:center; column-gap:4px;
+}
+.mz-ms-panel .mz-ms-prediction-checks .multi-cell-wrapper {
+    grid-template-columns:max-content minmax(0,1fr) !important; column-gap:5px;
+}
+.mz-ms-panel .mz-ms-prediction-checks input { width:44px; min-width:35px; max-width:52px; }
+.mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-labbe-body {
+    grid-template-columns: repeat(2,max-content) repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: repeat(3,minmax(2.4em,max-content)) !important;
+    align-items:center;
+}
+.mz-ms-panel .mz-ms-forest-order-pair { grid-template-columns:var(--mz-ms-forest-label-width) minmax(0,1fr) !important; }
+.mz-ms-panel .mz-ms-options-grid .mz-ms-forest-order-pair .silky-option-combo-label { white-space:nowrap !important; }
+/* The prediction source must fit the two single-variable targets, rather than
+   overflowing its native supplier and covering controls in following rows. */
+.mz-ms-panel .mz-ms-prediction-supplier .mz-ms-source {
+    height: 112px !important; min-height: 0 !important; max-height: 112px !important;
+    overflow-y: auto !important; box-sizing: border-box;
+}
 .mz-ms-panel .mz-ms-ordering-supplier .mz-ms-source {
     height: 96px !important; min-height: 0 !important; max-height: 96px !important;
     overflow-y: auto;
@@ -285,4 +339,14 @@ module.exports = `
 
 .mz-ms-panel .mz-ms-gosh-top { grid-template-columns: repeat(2,minmax(0,.7fr)) repeat(2,minmax(0,1.3fr)) !important; }
 .mz-ms-panel .mz-ms-gosh-bottom { grid-template-columns: repeat(2,minmax(0,1.1fr)) repeat(2,minmax(0,.9fr)) !important; }
+
+@media (max-width:1100px) {
+ .mz-ms-panel input.mz-ms-flex-title { min-width:40px; }
+}
+/* Il tema appartiene al client jamovi: la preferenza del sistema operativo
+   non deve ridipingere soltanto il pannello del modulo. */
+@media (forced-colors: active) {
+ .mz-ms-panel { --mz-ms-accent: LinkText; --mz-ms-text: LinkText; --mz-ms-hover: Highlight; --mz-ms-rule: ButtonText; --mz-ms-rule-strong: ButtonText; }
+ .mz-ms-panel .silky-layout-cell.selected { color: HighlightText !important; }
+}
 `;

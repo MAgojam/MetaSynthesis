@@ -6,8 +6,8 @@ test_that('Estimator plot intervals match native fits across six families and in
             leave1outTableShow=FALSE,cumulativePlotShow=FALSE,cumulativeTableShow=FALSE)
         if(moderated)extra$moderator <- 'mod'
         m <- mz_fit_model(family,extra=extra)
-        native <- get('mzSynthesisOptions',ns)$new(modelType=family)
-        results <- get('mzSynthesisResults',ns)$new(options=native)
+        native <- mz_test_options(modelType=family)
+        results <- mz_test_results(options=native)
         notes <- mz_service('mzSynthesisClassic')(results,m$options,list(key=m$key,context=m$context),mz_model_data())
         expect_length(notes,0L)
         expect_true(results$estimatorPlot$visible)
@@ -51,8 +51,8 @@ test_that('Estimator plot intervals match native fits across six families and in
 
 test_that('Estimator controls reuse fits, upgrade legacy cache and keep the base model unchanged', {
     ns <- asNamespace('MetaSynthesis')
-    native <- get('mzSynthesisOptions',ns)$new(modelType='generic')
-    results <- get('mzSynthesisResults',ns)$new(options=native)
+    native <- mz_test_options(modelType='generic')
+    results <- mz_test_results(options=native)
     m <- mz_fit_model('generic',extra=list(method='FE',test='z',estimatorPlotShow=TRUE,showHEC=FALSE,scatterPlotShow=FALSE,leave1outPlotShow=FALSE,leave1outTableShow=FALSE,cumulativePlotShow=FALSE,cumulativeTableShow=FALSE))
     state <- list(key=m$key,context=m$context);base <- serialize(m$context$fit,NULL)
     run <- function()mz_service('mzSynthesisClassic')(results,m$options,state,mz_model_data())
@@ -104,7 +104,7 @@ test_that('All D3 SVGs share assets and skip constructing unchanged content', {
     before <- result$content
     present(result,list(test=1L),stop('Unchanged payload must not be evaluated'),stop('Unchanged script must not be evaluated'))
     expect_identical(result$content,before)
-    expect_identical(result$state$svgVersion,1L)
+    expect_identical(result$state$svgVersion,2L)
     present(result,list(test=2L),list(text=list(title='Updated')),'')
     expect_false(identical(result$content,before))
 })
@@ -118,8 +118,8 @@ test_that('Back-transform switches plot and table together without transforming 
             cumulativePlotShow=FALSE,cumulativeTableShow=FALSE)
         if(moderated)extra$moderator <- 'mod'
         m <- mz_fit_model(family,extra=extra)
-        native <- get('mzSynthesisOptions',ns)$new(modelType=family)
-        results <- get('mzSynthesisResults',ns)$new(options=native)
+        native <- mz_test_options(modelType=family)
+        results <- mz_test_results(options=native)
         state <- list(key=m$key,context=m$context)
         run <- function()mz_service('mzSynthesisClassic')(results,m$options,state,mz_model_data())
         run();cached <- results$classicState$state$entries$estimators$value

@@ -1,10 +1,10 @@
 ---
 name: MetaSynthesis
 title: MetaSynthesis
-version: 1.0.0
+version: 2.0.0
 jms: '1.0'
 usesNative: true
-minApp: 28.19.0
+minApp: 28.21.0
 menuIcons:
   MetaSynthesis: analysis-metasynthesis.svg
 authors:
@@ -12,89 +12,115 @@ authors:
   - Jonathon Love
 maintainer: Maurizio Agosti <magosti@gmail.com>
 description: >-
-  Six input families in one native meta-analysis, using the released metafor
-  package.
+  Six independent native meta-analyses using shared statistical services and the
+  released metafor package.
 analyses:
-  - name: mzSynthesis
+  - title: Relationships (Correlations)
+    name: mzCorrelations
     ns: MetaSynthesis
-    title: Meta-analysis
     menuGroup: MetaSynthesis
-    menuTitle: Meta-analysis
+    menuSubgroup: Relationships
+    menuTitle: Correlation Models
+    category: analyses
+  - title: Relationships (Reliability)
+    name: mzAlphas
+    ns: MetaSynthesis
+    menuGroup: MetaSynthesis
+    menuSubgroup: Relationships
+    menuTitle: Reliability Generalization
+    category: analyses
+  - title: Comparative (Dichotomous)
+    name: mzDichotomous
+    ns: MetaSynthesis
+    menuGroup: MetaSynthesis
+    menuSubgroup: Comparative
+    menuTitle: Dichotomous Models
+    category: analyses
+  - title: Comparative (MeanDifferences)
+    name: mzMeanDifferences
+    ns: MetaSynthesis
+    menuGroup: MetaSynthesis
+    menuSubgroup: Comparative
+    menuTitle: Mean Difference Models
+    category: analyses
+  - title: Summary (Proportions)
+    name: mzProportions
+    ns: MetaSynthesis
+    menuGroup: MetaSynthesis
+    menuSubgroup: Summary
+    menuTitle: Proportion Models
+    category: analyses
+  - title: Summary (Effect sizes)
+    name: mzEffectSizes
+    ns: MetaSynthesis
+    menuGroup: MetaSynthesis
+    menuSubgroup: Summary
+    menuTitle: Generic Effect Sizes
     category: analyses
 datasets:
   - name: Example_Dichotomous
     path: Example_Dichotomous.omv
     description: >-
-      Synthetic teaching data for dichotomous models: event and non-event counts
-      in two groups, subgroups, continuous and categorical moderators, and
-      illustrative risk-of-bias judgements.
+      Synthetic teaching data (24 studies) with a saved Dichotomous analysis:
+      odds ratios, subgroup forest, risk-of-bias summary and L'Abbe plot.
     tags:
       - Meta-analysis
       - Dichotomous
       - Synthetic
+  - name: Example_MeanDifference
+    path: Example_MeanDifference.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved MeanDifferences
+      analysis: standardized mean differences, meta-regression with age and
+      setting, moderator predictions, VIF diagnostics and residuals.
+    tags:
+      - Meta-analysis
+      - Mean difference
+      - Meta-regression
+      - Synthetic
   - name: Example_Correlation
     path: Example_Correlation.omv
     description: >-
-      Synthetic teaching data for correlation models: Pearson correlations,
-      sample sizes, subgroups, and continuous and categorical moderators.
+      Synthetic teaching data (24 studies) with a saved Correlations analysis:
+      Fisher z model displayed as correlations, forest, sunset funnel and
+      cumulative analysis ordered by year.
     tags:
       - Meta-analysis
       - Correlation
+      - Cumulative analysis
       - Synthetic
   - name: Example_Alpha
     path: Example_Alpha.omv
     description: >-
-      Synthetic teaching data for reliability generalization: Cronbach's alpha,
-      number of items, sample sizes, subgroups, and continuous and categorical
-      moderators.
+      Synthetic teaching data (24 studies) with a saved Reliability analysis:
+      Bonett-transformed Cronbach alpha, forest, heterogeneity confidence
+      intervals, estimator comparison and heterogeneity profile.
     tags:
       - Meta-analysis
       - Reliability
-      - Synthetic
-  - name: Example_MeanDifference
-    path: Example_MeanDifference.omv
-    description: >-
-      Synthetic teaching data for mean difference models: means, standard
-      deviations and sample sizes in two groups, subgroups, continuous and
-      categorical moderators, and illustrative risk-of-bias judgements.
-    tags:
-      - Meta-analysis
-      - Mean difference
+      - Heterogeneity
       - Synthetic
   - name: Example_Proportion
     path: Example_Proportion.omv
     description: >-
-      Synthetic teaching data for proportion models: event counts, total sample
-      sizes, subgroups, and continuous and categorical moderators.
+      Synthetic teaching data (24 studies) with a saved Proportions analysis:
+      logit model displayed as proportions, forest, heterogeneity confidence
+      intervals and leave-one-out sensitivity analysis.
     tags:
       - Meta-analysis
       - Proportion
+      - Sensitivity analysis
       - Synthetic
   - name: Example_EffectSizes
     path: Example_EffectSizes.omv
     description: >-
-      Synthetic teaching data for generic effect sizes: standardized effects,
-      sampling variances, equivalent standard errors and 95% confidence limits
-      (CI_low, CI_high), subgroups, continuous and categorical moderators, and
-      illustrative risk-of-bias judgements.
+      Synthetic teaching data (24 studies) with a saved Effect sizes analysis:
+      supplied effects and sampling variances, forest, estimator comparison,
+      trim-and-fill and Egger regression asymmetry diagnostics.
     tags:
       - Meta-analysis
       - Effect sizes
-      - Confidence intervals
-      - Synthetic
-  - name: Example_TrimAndFill
-    path: Example_TrimAndFill.omv
-    description: >-
-      Deliberately selected synthetic teaching data for generic effect sizes.
-      Open Funnel > Trim-and-fill with REML: L0 with Left imputes 11 studies; R0
-      with Left or either estimator with Right imputes none. This illustrates
-      sensitivity to assumptions, not evidence that an estimator recovers truth.
-      For Excess significance, use Model estimate for theta, alpha .05,
-      chi-square and the Greater study alternative.
-    tags:
-      - Meta-analysis
-      - Effect sizes
-      - Trim-and-fill
+      - Sensitivity analysis
       - Synthetic
 
 ...

@@ -64,9 +64,7 @@ mzSynthesisForestModeratorPrepare <- function(args,context,robLayout=NULL,mzTran
         fit$method,mzTranslate=mzTranslate)
     statsLines <- length(mzSynthesisForestWrap(stats,max(.6,width*.20),cex))+
         length(mzSynthesisForestWrap(.('Residual heterogeneity'),max(.6,width*.20),cex,2))
-    # .setlab è il generatore usato da forest.rma nella 5.0-1 verificata.
-    title <- if(is.null(args$xlab))utils::getFromNamespace('.setlab','metafor')(
-        args$x$measure,deparse(FALSE),deparse(args$atransf),gentype=1) else args$xlab
+    title <- args$xlab
     labelCex <- args$cex.lab;axisCex <- args$cex.axis
     titleHeight <- max(graphics::strheight(title,units='inches',cex=labelCex))
     axisDepth <- max((graphics::par('mgp')[1]-.5)*lineIn+titleHeight,
