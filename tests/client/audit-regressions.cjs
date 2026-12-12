@@ -66,3 +66,35 @@ test('Six independent native analyses replace the unified model selector',()=>{
     assert.equal(fs.existsSync(path.join(root,'jamovi/js/modelstate.js')),false);
     assert.equal(fs.existsSync(path.join(root,'jamovi/js/mzSynthesis.js')),false);
 });
+
+test('Dependent engine lists update before values, and hidden options are not treated as controls',async()=>{
+    const apply=require(path.join(root,'jamovi/js/extended.js'));
+    const control=(value,options=[])=>({el:{},value:()=>value,setValue(v){
+        if(options.length)assert.ok(options.some(o=>o.name===v),'Value must exist in the current native list');
+        value=v;
+    },translate:x=>x,getPropertyValue:n=>n==='options'?options:true,setPropertyValue(n,v){if(n==='options')options=v;}});
+    const ui={modelType:control('dichotomous'),pooling:control('mh'),measureDich:control('OR',[
+        {name:'OR',title:'OR'},{name:'RR',title:'RR'}]),method:control('REML'),test:control('z'),
+        moderator:control([]),selModelType:control('stepfun'),selectionProfileParameter:control('1')};
+    ui.robSummaryShow={getPropertyValue(){throw Error('Hidden option has no enable property');}};
+    const refresh=async()=>{apply(ui);await new Promise(resolve=>setImmediate(resolve));};
+    await refresh();assert.deepEqual(ui.measureDich.getPropertyValue('options').map(v=>v.name),['RR','OR','RD']);
+    assert.equal(ui.method.value(),'FE');assert.equal(ui.selectionProfileParameter.value(),'2');
+    ui.pooling.setValue('peto');await refresh();assert.equal(ui.measureDich.value(),'PETO');
+    ui.pooling.setValue('inverse');ui.selModelType.setValue('logistic');await refresh();
+    assert.equal(ui.measureDich.getPropertyValue('options').length,5);
+    assert.equal(ui.selectionProfileParameter.value(),'1');
+});
+
+
+test('Moderator diagnostics reserves one column even without its model-specific neighbour',()=>{
+    const css=require(path.join(root,'jamovi/js/css.js'));
+    assert.match(css,/\.mz-ms-paired-grid\s*>\s*\.mz-ms-moderator-diagnostics-cell\s*\{[^}]*grid-column:\s*1\s*\/\s*span\s+2/);
+    const main=fs.readFileSync(path.join(root,'jamovi/js/main.js'),'utf8');
+    assert.match(main,/mzRoadmapChecks\?\.el\)ui\.mzRoadmapChecks\.el\.parentElement\.classList\.add\('mz-ms-moderator-diagnostics-cell'\)/);
+    for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes']){
+        const source=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8');
+        assert.match(source,/name: mzRoadmapModelBottom/);
+        assert.match(source,/name: mzRoadmapChecks/);
+    }
+});

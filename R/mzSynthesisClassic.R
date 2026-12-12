@@ -2,6 +2,7 @@
 mzSynthesisClassic <- function(results, options, state, data=NULL) {
     . <- options$translate
     o <- options; ctx <- state$context; fit <- ctx$fit; key <- state$key
+    if(!mzSynthesisUnivariate(ctx))return(mzSynthesisPooledPresent(results,options,state))
     cacheKey <- mzSynthesisCacheKey(key)
     display <- mzSynthesisDisplay(key$measure,o$backTransform,options$translate)
     cache <- results$classicState$state
@@ -36,6 +37,10 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     if(!identical(cache$estimatorVersion,1L)) {
         cache$entries['estimators'] <- NULL
         cache$estimatorVersion <- 1L
+    }
+    if(!identical(cache$selectionReportVersion,1L)) {
+        cache$entries['selection'] <- NULL;cache$selectionHistory <- NULL
+        cache$selectionReportVersion <- 1L
     }
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
@@ -352,26 +357,24 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     }
     if(isTRUE(o$showSelmodel) || isTRUE(o$selectionPlotShow)) {
         selection <- mzCalculate('selection',c('selModelType','selectionAlternative'),function() {
-            alternative <- if(is.null(o$selectionAlternative))'greater' else o$selectionAlternative
-            args <- list(x=fit,type=o$selModelType,alternative=alternative)
-            if(o$selModelType=='stepfun')args$steps <- c(.01,.025,.05,1)
-            r <- do.call(metafor::selmodel,args)
-            rows <- lapply(seq_along(r$b),function(i)list(term=rownames(r$b)[i],estimate=as.numeric(r$b[i]),
+            r <- mzSynthesisSelectionFit(ctx,o)
+            rows <- lapply(seq_along(r$b),function(i)list(term=if(rownames(r$b)[i]=='intrcpt').('Intercept') else rownames(r$b)[i],estimate=as.numeric(r$b[i]),
                 se=r$se[i],lower=r$ci.lb[i],upper=r$ci.ub[i],p=r$pval[i]))
             for(i in seq_along(r$delta))rows[[length(rows)+1L]] <- list(term=paste(.('Selection parameter'),i),
                 estimate=r$delta[i],se=r$se.delta[i],lower=r$ci.lb.delta[i],upper=r$ci.ub.delta[i],p=r$pval.delta[i])
             # Conserva solo numeri: wi.fun del modello nativo cattura l'intero ambiente di fit.
             curve <- tryCatch(mzSynthesisSelectionCurve(r),error=function(e)list(mzError=conditionMessage(e)))
             list(curve=curve,rows=rows,fit=list(likelihood=r$ll,AIC=r$fit.stats['AIC','ML'],BIC=r$fit.stats['BIC','ML'],
-                LRT=r$LRT,df=r$LRTdf,p=r$LRTp))
+                LRT=r$LRT,df=r$LRTdf,p=r$LRTp,k=as.integer(r$k),tau2=as.numeric(r$tau2),seTau2=if(length(r$se.tau2)==1L)as.numeric(r$se.tau2) else NA_real_))
         })
         if(!is.null(selection)) {
             if(isTRUE(o$showSelmodel)) {
                 mzTable('selectionTable',selection$rows,.('Selection model parameters are on the analysis scale. Selection models use maximum likelihood (ML); fixed-effect models retain zero heterogeneity.'))
-                mzTable('selectionFit',list(selection$fit))
+                mzTable('selectionFit',list(selection$fit),jmvcore::format(.('Function: {function}; alternative: {alternative}; estimation: ML. Heterogeneity refers to the selection model, not to the original meta-analysis.'),`function`=o$selModelType,alternative=o$selectionAlternative))
             }
             if(isTRUE(o$selectionPlotShow)) {
                 curve <- selection$curve
+                attr(curve,'summary') <- list(type=o$selModelType,parameters=selection$rows,fit=selection$fit,level=o$level)
                 if(!is.null(curve$mzError))notes <- c(notes,jmvcore::format(
                     .('{analysis} could not be computed: {reason}'),analysis=.('Selection function'),reason=curve$mzError)) else
                     mzSynthesisStaticPresent(results$get('selectionPlot'),'selection',curve,fit,key,o)

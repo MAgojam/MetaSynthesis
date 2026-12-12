@@ -104,7 +104,7 @@ test_that('All D3 SVGs share assets and skip constructing unchanged content', {
     before <- result$content
     present(result,list(test=1L),stop('Unchanged payload must not be evaluated'),stop('Unchanged script must not be evaluated'))
     expect_identical(result$content,before)
-    expect_identical(result$state$svgVersion,1L)
+    expect_identical(result$state$svgVersion,2L)
     present(result,list(test=2L),list(text=list(title='Updated')),'')
     expect_false(identical(result$content,before))
 })

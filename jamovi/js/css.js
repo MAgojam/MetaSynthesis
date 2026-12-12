@@ -12,6 +12,22 @@ module.exports = `
     margin: 2px; padding: 6px 8px; line-height: 1.35;
 }
 .mz-ms-panel .mz-ms-measure-row select { width: clamp(110px, calc(100vw - 330px), 240px); }
+.mz-ms-panel .mz-ms-pooling-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.48fr)) repeat(2, max-content) !important;
+    column-gap: 4px; align-items: center;
+}
+.mz-ms-panel .mz-ms-pooling-row .layout-cell { padding: 0; }
+.mz-ms-panel .mz-ms-pooling-row .multi-cell-wrapper,
+.mz-ms-panel .mz-ms-inline-parameters .multi-cell-wrapper {
+    grid-template-columns: max-content minmax(0, 1fr) !important; column-gap: 3px;
+    width: 100%; min-width: 0; max-width: 100%;
+}
+.mz-ms-panel .mz-ms-native-field,
+.mz-ms-panel .mz-ms-combo-body {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    min-width: 0; max-width: 100%; column-gap: 5px;
+}
+.mz-ms-panel .mz-ms-radial-parameters { grid-template-columns: max-content minmax(0,1fr) max-content max-content !important; }
 .mz-ms-panel .mz-ms-options-grid select { width: 100%; max-width: 220px; min-width: 0; }
 /* Tutti i tab usano il perimetro del contenitore nativo, inclusi i margini.
    I minimi max-content del Core non devono allargare le due colonne Model. */
@@ -199,7 +215,7 @@ module.exports = `
    header 2.1em + corpo 9.7em + distacchi, senza spostare L'Abbé al toggle. */
 .mz-ms-panel .mz-ms-baujat-section, .mz-ms-panel .mz-ms-radial-section { margin-top: 8px; padding-top: 6px; min-height: 7.3em; box-sizing: border-box; align-content: start; }
 .mz-ms-panel .mz-ms-baujat-section .mz-ms-section-heading, .mz-ms-panel .mz-ms-radial-section .mz-ms-section-heading { margin: 0; min-height: 2.1em; }
-.mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-labbe-cell { grid-column: 3 / span 2 !important; }
+.mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-labbe-cell { grid-column: 1 / span 2 !important; }
 .mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-profile-cell { grid-column: 1 / span 2 !important; }
 .mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-axis { width: 130px; max-width: 100%; }
 .mz-ms-panel .mz-ms-sensitivity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
@@ -269,6 +285,47 @@ module.exports = `
 .mz-ms-panel select.mz-ms-compact-radialPlotTransf { width: 96px; max-width: 100%; }
 .mz-ms-panel input.mz-ms-compact-radialPlotSteps { width: 25px; min-width: 0; max-width: 25px; }
 /* Solo il supplier dell'ordine cumulativo: quattro elementi e scroll nativo. */
+.mz-ms-panel .mz-ms-paired-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.mz-ms-panel .mz-ms-paired-grid > .mz-ms-moderator-diagnostics-cell { grid-column:1 / span 2 !important; min-width:0; }
+.mz-ms-panel .mz-ms-paired-grid .mz-ms-section-heading,
+.mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-section-heading { min-height: 2.1em; margin-top: 0; }
+.mz-ms-panel .mz-ms-corrections-body {
+    grid-template-columns: max-content minmax(0, 1fr) !important; min-width: 0; max-width: 100%;
+}
+.mz-ms-panel .mz-ms-corrections-body .mz-ms-correction-checkbox-cell { grid-column: 1 / -1 !important; min-width: 0; }
+.mz-ms-panel .mz-ms-corrections-body .silky-option-checkbox { min-width: 0; max-width: 100%; }
+.mz-ms-panel .mz-ms-corrections-body label { white-space: normal !important; }
+.mz-ms-panel .mz-ms-inline-checks { display: flex !important; align-items: center; gap: 16px; }
+.mz-ms-panel .mz-ms-inline-parameters { grid-template-columns: repeat(4,minmax(0,1fr)) !important; column-gap: 2px; }
+.mz-ms-panel .mz-ms-inline-parameters-cell, .mz-ms-panel .mz-ms-inline-parameters .layout-cell { padding: 0 !important; }
+.mz-ms-panel .mz-ms-options-grid .mz-ms-inline-parameters label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-inline-parameters input { width: 40px; min-width: 28px; max-width: 44px; }
+.mz-ms-panel select.mz-ms-measured-select {
+    width: min(var(--mz-ms-select-width), calc(100% - var(--mz-ms-select-margins))) !important;
+    max-width: calc(100% - var(--mz-ms-select-margins)) !important;
+    min-width: 0; flex: 0 1 auto; box-sizing: border-box;
+}
+.mz-ms-panel .mz-ms-prediction-checks {
+    grid-template-columns: repeat(4,minmax(0,1fr)) repeat(2,minmax(0,2fr)) !important;
+    align-items:center; column-gap:4px;
+}
+.mz-ms-panel .mz-ms-prediction-checks .multi-cell-wrapper {
+    grid-template-columns:max-content minmax(0,1fr) !important; column-gap:5px;
+}
+.mz-ms-panel .mz-ms-prediction-checks input { width:44px; min-width:35px; max-width:52px; }
+.mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-labbe-body {
+    grid-template-columns: repeat(2,max-content) repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: repeat(3,minmax(2.4em,max-content)) !important;
+    align-items:center;
+}
+.mz-ms-panel .mz-ms-forest-order-pair { grid-template-columns:var(--mz-ms-forest-label-width) minmax(0,1fr) !important; }
+.mz-ms-panel .mz-ms-options-grid .mz-ms-forest-order-pair .silky-option-combo-label { white-space:nowrap !important; }
+/* The prediction source must fit the two single-variable targets, rather than
+   overflowing its native supplier and covering controls in following rows. */
+.mz-ms-panel .mz-ms-prediction-supplier .mz-ms-source {
+    height: 112px !important; min-height: 0 !important; max-height: 112px !important;
+    overflow-y: auto !important; box-sizing: border-box;
+}
 .mz-ms-panel .mz-ms-ordering-supplier .mz-ms-source {
     height: 96px !important; min-height: 0 !important; max-height: 96px !important;
     overflow-y: auto;
@@ -283,6 +340,9 @@ module.exports = `
 .mz-ms-panel .mz-ms-gosh-top { grid-template-columns: repeat(2,minmax(0,.7fr)) repeat(2,minmax(0,1.3fr)) !important; }
 .mz-ms-panel .mz-ms-gosh-bottom { grid-template-columns: repeat(2,minmax(0,1.1fr)) repeat(2,minmax(0,.9fr)) !important; }
 
+@media (max-width:1100px) {
+ .mz-ms-panel input.mz-ms-flex-title { min-width:40px; }
+}
 /* Il tema appartiene al client jamovi: la preferenza del sistema operativo
    non deve ridipingere soltanto il pannello del modulo. */
 @media (forced-colors: active) {

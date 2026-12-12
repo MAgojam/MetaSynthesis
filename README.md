@@ -39,7 +39,7 @@ in one `.omv` file. **Remove** in the Results menu deletes the selected analysis
 | **Correlations** | Correlation coefficient and sample size | Raw, bias-corrected and Fisher's z-transformed correlations |
 | **Reliability** | Cronbach's alpha, number of items and sample size | Raw alpha, Hakstian–Whalen and Bonett transformations |
 | **Proportions** | Event count and total sample size | Raw, log, logit, arcsine, Freeman–Tukey and probit proportions |
-| **Effect sizes** | An effect estimate with its variance, standard error or confidence limits | Generic inverse-variance meta-analysis on the supplied effect scale |
+| **Effect sizes** | An effect estimate with its variance, standard error or confidence limits | Generic inverse-variance meta-analysis; identify supplied log OR, log RR, MD, SMD, Fisher z or logit proportion, or retain an unspecified scale |
 
 A **Study label** is required for every model. Generic effects can be entered
 with sampling variances, standard errors or confidence limits. The input CI
@@ -51,12 +51,12 @@ Each analysis has six option tabs:
 
 | Tab | Main features |
 | --- | --- |
-| **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, scatter/bubble plots and TOST equivalence analysis |
-| **Forest** | Study estimates and confidence intervals, weights, prediction intervals, subgroup summaries, study ordering and optional risk-of-bias annotations |
+| **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
+| **Forest** | Study estimates and confidence intervals, weights, prediction intervals, subgroup summaries, study ordering and optional risk-of-bias annotations and standalone summary/traffic-light plots |
 | **Funnel** | Conventional funnel plots, significance contours, Sunset power plots and trim-and-fill plots |
 | **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial and heterogeneity-profile plots; L'Abbé for supported dichotomous measures |
-| **Sensitivity** | Leave-one-out, cumulative analysis and GOSH subset exploration |
-| **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models, p-curve and p-uniform where applicable |
+| **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions |
+| **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable |
 
 Choose fixed/common-effect or random-effects estimation with **FE, DL, HE, HS,
 SJ, SJ with Hedges initialization, ML, REML, EB or PM**. Inference options
@@ -79,7 +79,8 @@ does not itself define a confidence interval. Leave-one-out and cumulative plots
 provide separate CI and PI lines when prediction intervals are requested.
 
 Sunset, trim-and-fill, selection-function, heterogeneity-profile and
-estimator-comparison plots use local **D3** in native jamovi SVG results.
+estimator-comparison plots, together with the additional roadmap plots, use local
+**D3** in native jamovi SVG results.
 They are static. Numerical calculations remain in R; applicable choices follow
 the selected model, effect measure and data.
 
@@ -96,13 +97,24 @@ the selected model, effect measure and data.
 - **TOST bounds use the analysis scale.** TOST uses normal-distribution inference
   with the fitted model SE, independently of the inference selected for the model.
 - The **Peto** measure supplies study-level log odds ratios pooled by the selected
-  inverse-variance model; it is distinct from dedicated Peto pooling.
+  inverse-variance model when **Inverse variance** pooling is selected. Choose
+  **Peto** pooling for the dedicated native count estimator.
 - Prediction intervals and optional diagnostics follow their model requirements.
   Bias methods address different assumptions; no single result establishes the
   presence or absence of publication bias. Zero on a logit-proportion scale
   represents a proportion of 50%.
 
-Risk-of-bias annotations display ratings supplied by the user for Dichotomous,
+VIF/GVIF diagnostics group coefficients by moderator term and report SIF/GSIF.
+Moderator prediction grids use native `predict` intervals, with the values of
+other moderators stated explicitly. BLUP prediction intervals describe the
+study-specific true effects, separately from observed-effect Wald CIs.
+Permutation results report their seed and actual number of evaluated permutations;
+exchangeability must be justified by the study design. Selection profiles report
+failed evaluations and do not infer confidence intervals from the plotting grid.
+Regression asymmetry choices state the native model and predictor; inverse-N and
+inverse-square-root-N regressions are labelled by that specification.
+
+Risk-of-bias annotations and standalone plots display ratings supplied by the user for Dichotomous,
 Mean differences and Effect sizes; they do not assess study quality automatically.
 The accepted vocabulary is `low/l/yes/+/1`, `unclear/some concerns/moderate/u/?/2`,
 and `high/h/no/-/3`. Other values appear as missing/unrecognized. Recode
@@ -121,7 +133,20 @@ validate separately for each target platform.
 
 Install a compatible `.jmo` using the module library's **Sideload** tab. This
 repository distributes source code; compiled `.jmo` packages remain local.
-The current module manifest has no registered Data Library examples.
+The Data Library includes six synthetic teaching datasets, each with a saved
+native analysis and selected tables and plots:
+
+| Example | Saved analysis |
+| --- | --- |
+| `Example_Dichotomous` | Odds ratios, subgroup forest, risk-of-bias summary and L'Abbé plot |
+| `Example_MeanDifference` | Standardized mean differences, age/setting meta-regression, moderator predictions, VIF and residual diagnostics |
+| `Example_Correlation` | Back-transformed correlations, sunset funnel and cumulative analysis by year |
+| `Example_Alpha` | Bonett-transformed reliability, heterogeneity intervals, estimator comparison and profile |
+| `Example_Proportion` | Back-transformed logit proportions, heterogeneity intervals and leave-one-out analysis |
+| `Example_EffectSizes` | Generic effects, estimator comparison, trim-and-fill and Egger regression diagnostics |
+
+Each example contains 24 synthetic studies. Risk-of-bias ratings are illustrative;
+these datasets are for learning the analyses and do not provide clinical evidence.
 
 Version 2.0.0 introduces six independent analyses. Files containing the former
 unified `mzSynthesis` analysis require their analyses to be recreated with the

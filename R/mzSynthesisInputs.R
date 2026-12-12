@@ -35,6 +35,8 @@ mzSynthesisRequest <- function(options, data) {
     moderators <- unique(mzSelected('moderator'))
     subgroup <- mzSelected('subgroup'); year <- mzSelected('year')
     columns <- unique(c(unlist(lapply(required,mzSelected)),year,subgroup,moderators))
+    genericN <- if(family=='generic')mzSelected('genericN') else character()
+    columns <- unique(c(columns,genericN))
     if(!all(columns %in% names(data)))
         return(list(ready=FALSE, message=.('Waiting for the selected dataset columns.')))
     if(nrow(data)==0L)
@@ -46,12 +48,25 @@ mzSynthesisRequest <- function(options, data) {
     if(length(setdiff(moderators,c(covariates,factors))))stop(
         .('Use continuous numeric or nominal/ordinal variables for moderators.'),call.=FALSE)
     measure <- switch(family,correlations=o$measureCor,reliability=o$measureAlpha,
-        dichotomous=o$measureDich,means=o$measureMeans,proportions=o$measureProp,generic='GEN')
-    key <- list(family=family,measure=measure,columns=columns,
+        dichotomous=o$measureDich,means=o$measureMeans,proportions=o$measureProp,
+        generic=mzSynthesisOption(o,'genericMeasure','GEN'))
+    pooling <- mzSynthesisPooling(o)
+    if((pooling=='mh' && (family!='dichotomous' || !measure %in% c('OR','RR','RD'))) ||
+       (pooling=='peto' && (family!='dichotomous' || measure!='PETO')) ||
+       (pooling=='glmm' && (family!='proportions' || measure!='PLO')))
+        stop(.('Choose an effect measure supported by the selected pooling method.'),call.=FALSE)
+    if(!pooling %in% c('inverse','mh','peto','glmm'))stop(.('Unknown pooling method.'),call.=FALSE)
+    key <- list(engineVersion=1L,family=family,measure=measure,columns=columns,
         contract=lapply(unname(contract),mzSelected),study=mzSelected('study'),year=year,
         subgroup=subgroup,moderators=moderators,covariates=covariates,factors=factors,
         method=o$method,test=o$test,level=o$level,
-        data=data[,columns,drop=FALSE])
+        data=data[,columns,drop=FALSE],pooling=pooling,genericN=genericN)
+    if(pooling!='inverse') {
+        key$method <- if(pooling=='glmm')'ML' else 'FE'
+        key$test <- 'z'
+    }
+    key$effectCorrection <- mzSynthesisEffectCorrection(o,family,measure,pooling)
+    if(pooling=='mh')key$mhCorrection <- isTRUE(o$mhCorrection)
     if(family=='generic' && o$meaType!='vimt')key$uncertainty <- list(type=o$meaType,
         level=if(o$meaType=='cimt')o$inputCiLevel else NULL)
     list(ready=TRUE, key=mzSynthesisKeyHash(key), contract=contract)
@@ -167,16 +182,25 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     }
     if(key$family=='generic')effects <- as.data.frame(inputs) else {
         args <- c(list(measure=key$measure),inputs)
-        if(key$family=='dichotomous' && key$measure %in% c('RR','OR'))
-            args <- c(args,list(add=0.5,to='only0',drop00=TRUE))
-        if(key$family=='dichotomous' && key$measure=='PETO')
-            args <- c(args,list(add=0,to='none',drop00=TRUE))
+        if(length(key$effectCorrection))args <- c(args,key$effectCorrection)
         effects <- do.call(metafor::escalc,args)
     }
     good <- is.finite(effects$yi)&is.finite(effects$vi)&effects$vi>0
+    if(identical(key$pooling,'mh')) {
+        # MH pools raw counts even when an uncorrected individual log effect is
+        # not estimable. Do not silently drop such a study from the pooled fit.
+        good <- rep(TRUE,nrow(effects))
+        if(isTRUE(key$effectCorrection$drop00))good <- !((inputs$ai==0 & inputs$ci==0) |
+            (inputs$bi==0 & inputs$di==0))
+        invalid <- !is.finite(effects$yi) | !is.finite(effects$vi) | effects$vi<=0
+        effects$yi[invalid] <- NA_real_;effects$vi[invalid] <- NA_real_
+    }
     rows <- which(usable)[good]
     yi <- as.numeric(effects$yi[good]); vi <- as.numeric(effects$vi[good])
     if(length(yi)<2L)mzFail(.('At least two estimable studies with positive sampling variances are required.'))
+    genericN <- if(length(key$genericN))mzNumericColumn(key$genericN)[rows] else NULL
+    if(length(genericN) && !mzIntegerN(genericN,2))
+        mzFail(.('Optional sample sizes must be non-missing integers of at least two for all included studies.'))
     mods <- droplevels(mods[rows,,drop=FALSE])
     for(n in names(mods))if(is.factor(mods[[n]])) {
         if(nlevels(mods[[n]])<2L)mzFail(.('Each moderator factor must have at least two observed levels.'))
@@ -195,9 +219,30 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
          inputs=lapply(inputs,function(x)x[good]),
          ni=if(key$family %in% c('correlations','reliability','proportions'))inputs$ni[good] else
             if(key$family=='means')(inputs$n1i+inputs$n2i)[good] else
-            if(key$family=='dichotomous')Reduce(`+`,inputs)[good] else NULL,
+            if(key$family=='dichotomous')Reduce(`+`,inputs)[good] else genericN,
          grouping=if(length(key$subgroup))data[[key$subgroup]][rows] else NULL,
          scale=mzSynthesisScale(key$measure, mzTranslate))
+}
+
+# Classify only rows actually omitted by preparation. This also supports saved
+# contexts from earlier versions, without recomputing effects or refitting models.
+mzSynthesisExclusionCounts <- function(context,key,data=NULL) {
+    total <- as.integer(context$excluded)
+    if(!length(total) || total==0L)return(c(doubleZeroAllEvent=0L,other=0L))
+    if(is.null(data) || is.null(context$rows))return(c(doubleZeroAllEvent=NA_integer_,other=total))
+    omitted <- setdiff(seq_len(nrow(data)),context$rows)
+    policy <- rep(FALSE,length(omitted))
+    if(key$family=='dichotomous' && isTRUE(key$effectCorrection$drop00)) {
+        required <- unique(c(key$study,unlist(key$contract,use.names=FALSE),key$moderators))
+        if(!all(required %in% names(data)))return(c(doubleZeroAllEvent=NA_integer_,other=total))
+        complete <- stats::complete.cases(data[,required,drop=FALSE]) &
+            !is.na(data[[key$study]]) & nzchar(trimws(as.character(data[[key$study]])))
+        counts <- stats::setNames(lapply(key$contract,function(name)as.numeric(jmvcore::toNumeric(data[[name]]))),c('ai','bi','ci','di'))
+        special <- (counts$ai==0 & counts$ci==0) | (counts$bi==0 & counts$di==0)
+        policy <- complete[omitted] & special[omitted]
+        policy[is.na(policy)] <- FALSE
+    }
+    c(doubleZeroAllEvent=as.integer(sum(policy)),other=as.integer(length(omitted)-sum(policy)))
 }
 
 mzSynthesisScale <- function(measure, mzTranslate=mzSynthesisIdentity) {

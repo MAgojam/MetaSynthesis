@@ -31,6 +31,9 @@ mzSynthesisForestLayout <- function(context, level, measure='GEN', backTransform
         orderRanks <- integer(length(ctx$yi));orderRanks[ordering$indices] <- seq_along(orderRanks)
         args$order <- orderRanks
     }
+    if(inherits(ctx$fit,'rma.glmm')) {
+        args$psize <- 1;args$showweights <- FALSE;args$addpred <- FALSE
+    }
     groups <- list()
     if(length(ctx$grouping) && !is.null(options)) {
         mzGroup <- ordering$labels
@@ -76,6 +79,7 @@ mzSynthesisForest <- function(context,level,measure='GEN',backTransform=FALSE,
                              mzTranslate=mzSynthesisIdentity,options=NULL,rob=NULL) {
     . <- mzTranslate
     if(is.null(context))return(FALSE)
+    options <- mzSynthesisEffectiveOptions(options,context)
     ctx <- context
     robLayout <- NULL
     if(length(ctx$moderators) || !is.null(rob)) {
@@ -103,7 +107,18 @@ mzSynthesisForest <- function(context,level,measure='GEN',backTransform=FALSE,
     moderator <- if(length(ctx$moderators))mzSynthesisForestModeratorPrepare(args,ctx,robLayout,mzTranslate) else NULL
     if(!is.null(moderator))args <- moderator$args
     actualMargins <- if(is.null(moderator))pmax(graphics::par('mar')-c(0,3,1,1),0) else moderator$margins
-    plotted <- do.call(metafor::forest,args)
+    drawArgs <- args
+    glmm <- inherits(ctx$fit,'rma.glmm')
+    if(glmm) {
+        # forest.rma requests rma.uni-style predictive bounds from GLMM fits.
+        # Draw the descriptive study effects with forest.default, then add only
+        # the native fitted mean and its native CI; no GLMM PI or weights.
+        drawArgs$x <- ctx$yi;drawArgs$vi <- ctx$vi;drawArgs$level <- level
+        drawArgs$addfit <- drawArgs$addpred <- drawArgs$border <- NULL
+        drawArgs$header <- c(.('Study'),paste0(mzSynthesisDisplay(measure,backTransform,.)$scale,
+            ' [',level,'% CI]'))
+    }
+    plotted <- do.call(metafor::forest,drawArgs)
     # forest.rma ripristina mar all'uscita: riattiva la regione usata per il disegno.
     if(!is.null(moderator) || !is.null(rob))graphics::par(mar=actualMargins)
     # Delimita sempre l'area degli studi: metafor omette row 0 senza addfit globale.
@@ -131,15 +146,19 @@ mzSynthesisForest <- function(context,level,measure='GEN',backTransform=FALSE,
                     graphics::text(left,group$summary,.('Summary'),pos=4,font=4,cex=plotted$cex)
                 }
                 graphics::text(left,group$heterogeneity,
-                    mzSynthesisForestHeterogeneity(r$tau2,100*r$I2,r$Q,r$k-1,r$Qp,
+                    mzSynthesisForestHeterogeneity(r$tau2,100*r$I2,r$Q,if(length(r$Qdf))r$Qdf else r$k-1,r$Qp,
                         options$method,mzTranslate=mzTranslate),pos=4,font=4,cex=plotted$cex*.8)
             }
         }
-        if(isTRUE(options$addfit) && !length(ctx$moderators))metafor::addpoly(ctx$fit,row=-1,
+        if(isTRUE(options$addfit) && !length(ctx$moderators) && mzSynthesisUnivariate(ctx))metafor::addpoly(ctx$fit,row=-1,
             atransf=mzAxis,addpred=isTRUE(options$addpred) && options$method!='FE',
             predstyle='line',
             col='black',border='black',cex=plotted$cex)
     }
+    if((glmm || (!mzSynthesisUnivariate(ctx) && length(groups))) &&
+       isTRUE(options$addfit) && !length(ctx$moderators))metafor::addpoly(
+        as.numeric(ctx$fit$b),ci.lb=ctx$fit$ci.lb,ci.ub=ctx$fit$ci.ub,row=-1,
+        atransf=mzAxis,mlab=if(options$method=='FE').('Fixed-Effects Model') else .('Random-Effects Model'),col='black',border='black',cex=plotted$cex)
     if(!is.null(columns))mzSynthesisForestAnnotations(columns,ctx,args,plotted,groups,options,mzTranslate)
     footer <- if(!is.null(moderator))mzSynthesisForestModeratorDraw(moderator,plotted,args,mzTranslate) else NULL
     if(!is.null(rob))mzSynthesisRobDraw(rob,robLayout,ctx,args,plotted,mzTranslate,groups,footer)

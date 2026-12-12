@@ -271,7 +271,8 @@ mzSynthesisRadialTransform <- function(key,choice) {
     allowed <- switch(key$family,correlations=if(key$measure=='ZCOR')'ztor',
         reliability=switch(key$measure,AHW='iahw',ABT='iabt'),
         dichotomous=if(key$measure %in% c('OR','RR','PETO'))'exp',
-        means=if(key$measure=='ROM')'exp',generic=c('exp','ilogit','ztor'),
+        means=if(key$measure=='ROM')'exp',generic=if(key$measure=='GEN')c('exp','ilogit','ztor') else
+            switch(key$measure,OR='exp',RR='exp',ZCOR='ztor',PLO='ilogit'),
         proportions=switch(key$measure,PLN='exp',PLO='ilogit',PAS='iarcsin',PRZ='iprobit'))
     if(!choice %in% allowed)return(FALSE)
     switch(choice,exp=exp,ztor=metafor::transf.ztor,iahw=metafor::transf.iahw,

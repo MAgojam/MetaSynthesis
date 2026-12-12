@@ -22,7 +22,7 @@ mzSynthesisD3Svg <- function(payload,script,className="mz-ms-sunset") {
 # Cache, assets e inizializzazione condivisi da tutti i risultati SVG D3.
 # Gli argomenti payload/script sono valutati soltanto quando il contenuto cambia.
 mzSynthesisSvgPresent <- function(result,signature,payload,script,className="mz-ms-sunset") {
-    signature$svgVersion <- 1L
+    signature$svgVersion <- 2L
     signature$locale <- mzSynthesisLocaleKey()
     if(!identical(result$state,signature)||!nzchar(result$content)) {
         result$setContent(mzSynthesisD3Svg(payload,script,className))

@@ -36,6 +36,7 @@ The direct dependency metadata checked for this release is:
   puniform 0.2.8      GPL (>= 2)
   digest 0.6.39       GPL (>= 2)
   jsonlite 2.0.0      MIT + file LICENSE
+  lme4 2.0-1          GPL (>= 2)
 
 stats, graphics, grDevices and utils are supplied as part of R, which retains
 its own license and copyright notices. Transitive packages retain their own
@@ -51,7 +52,10 @@ runtime dependency. The source module's GPL-2-or-later grant is unchanged;
 distribution with GPL-3 dependencies must satisfy the applicable GPL-3 terms.
 The recursive dependency inventory also identifies GPL-2 declarations for
 numDeriv 2016.8-1.1 (required by metafor/puniform) and cowplot 1.2.0 (required
-by TOSTER). Their declarations are retained unchanged. Removing poibin does
+by TOSTER). The GLMM dependency lme4 also introduces minqa 1.2.8 (GPL-2); Matrix 1.7.5
+(GPL >= 2 with LICENCE), RcppEigen 0.3.4.0.2 (GPL >= 2 with LICENSE) and
+nloptr 2.2.1 (LGPL >= 3) retain their upstream notices. No upstream code was
+copied into the new engine adapters. Their declarations are retained unchanged. Removing poibin does
 not change these upstream dependency relationships or certify a uniformly
 licensed combined bundle. This repository publishes the module sources and
 D3 asset; generated JMO packages remain local, outside the public repository.

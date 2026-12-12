@@ -115,7 +115,34 @@ mzAlphasOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             selectionPlotShow = FALSE,
             selectionAlternative = "greater",
             profilePlotShow = FALSE,
-            profileSteps = 20, ...) {
+            profileSteps = 20,
+            vifTableShow = FALSE,
+            permutationTableShow = FALSE,
+            permutationPlotShow = FALSE,
+            permutationIterations = 1000,
+            permutationSeed = 20261211,
+            residualPlotShow = FALSE,
+            blupPlotShow = FALSE,
+            predictionTableShow = FALSE,
+            predictionPlotShow = FALSE,
+            predictionModerator = NULL,
+            predictionBy = NULL,
+            predictionPoints = 5,
+            robSummaryShow = FALSE,
+            robTrafficShow = FALSE,
+            asymmetryTableShow = FALSE,
+            asymmetryPlotShow = FALSE,
+            asymmetryMethod = "egger",
+            selectionProfileShow = FALSE,
+            selectionProfileParameter = "1",
+            selectionProfileSteps = 20,
+            continuityAdd = 0.5,
+            continuityTo = "only0",
+            dropDoubleZero = TRUE,
+            mhCorrection = FALSE,
+            genericN = NULL,
+            pooling = "inverse",
+            genericMeasure = "GEN", ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -786,6 +813,179 @@ mzAlphasOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 default=20,
                 min=5,
                 max=100)
+            private$..vifTableShow <- jmvcore::OptionBool$new(
+                "vifTableShow",
+                vifTableShow,
+                default=FALSE)
+            private$..permutationTableShow <- jmvcore::OptionBool$new(
+                "permutationTableShow",
+                permutationTableShow,
+                default=FALSE)
+            private$..permutationPlotShow <- jmvcore::OptionBool$new(
+                "permutationPlotShow",
+                permutationPlotShow,
+                default=FALSE)
+            private$..permutationIterations <- jmvcore::OptionInteger$new(
+                "permutationIterations",
+                permutationIterations,
+                default=1000,
+                min=100,
+                max=10000)
+            private$..permutationSeed <- jmvcore::OptionInteger$new(
+                "permutationSeed",
+                permutationSeed,
+                default=20261211,
+                min=1,
+                max=2147483646)
+            private$..residualPlotShow <- jmvcore::OptionBool$new(
+                "residualPlotShow",
+                residualPlotShow,
+                default=FALSE)
+            private$..blupPlotShow <- jmvcore::OptionBool$new(
+                "blupPlotShow",
+                blupPlotShow,
+                default=FALSE)
+            private$..predictionTableShow <- jmvcore::OptionBool$new(
+                "predictionTableShow",
+                predictionTableShow,
+                default=FALSE)
+            private$..predictionPlotShow <- jmvcore::OptionBool$new(
+                "predictionPlotShow",
+                predictionPlotShow,
+                default=FALSE)
+            private$..predictionModerator <- jmvcore::OptionVariable$new(
+                "predictionModerator",
+                predictionModerator,
+                default=NULL,
+                suggested=list(
+                    "continuous",
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "numeric",
+                    "factor"))
+            private$..predictionBy <- jmvcore::OptionVariable$new(
+                "predictionBy",
+                predictionBy,
+                default=NULL,
+                suggested=list(
+                    "continuous",
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "numeric",
+                    "factor"))
+            private$..predictionPoints <- jmvcore::OptionInteger$new(
+                "predictionPoints",
+                predictionPoints,
+                default=5,
+                min=5,
+                max=100)
+            private$..robSummaryShow <- jmvcore::OptionBool$new(
+                "robSummaryShow",
+                robSummaryShow,
+                default=FALSE,
+                hidden=TRUE)
+            private$..robTrafficShow <- jmvcore::OptionBool$new(
+                "robTrafficShow",
+                robTrafficShow,
+                default=FALSE,
+                hidden=TRUE)
+            private$..asymmetryTableShow <- jmvcore::OptionBool$new(
+                "asymmetryTableShow",
+                asymmetryTableShow,
+                default=FALSE)
+            private$..asymmetryPlotShow <- jmvcore::OptionBool$new(
+                "asymmetryPlotShow",
+                asymmetryPlotShow,
+                default=FALSE)
+            private$..asymmetryMethod <- jmvcore::OptionList$new(
+                "asymmetryMethod",
+                asymmetryMethod,
+                options=list(
+                    "egger",
+                    "variance",
+                    "ninv",
+                    "sampleSE"),
+                default="egger")
+            private$..selectionProfileShow <- jmvcore::OptionBool$new(
+                "selectionProfileShow",
+                selectionProfileShow,
+                default=FALSE)
+            private$..selectionProfileParameter <- jmvcore::OptionList$new(
+                "selectionProfileParameter",
+                selectionProfileParameter,
+                options=list(
+                    "1",
+                    "2",
+                    "3",
+                    "4"),
+                default="1")
+            private$..selectionProfileSteps <- jmvcore::OptionInteger$new(
+                "selectionProfileSteps",
+                selectionProfileSteps,
+                default=20,
+                min=5,
+                max=50)
+            private$..continuityAdd <- jmvcore::OptionNumber$new(
+                "continuityAdd",
+                continuityAdd,
+                default=0.5,
+                min=0,
+                max=1,
+                hidden=TRUE)
+            private$..continuityTo <- jmvcore::OptionList$new(
+                "continuityTo",
+                continuityTo,
+                options=list(
+                    "only0",
+                    "all",
+                    "if0all",
+                    "none"),
+                default="only0",
+                hidden=TRUE)
+            private$..dropDoubleZero <- jmvcore::OptionBool$new(
+                "dropDoubleZero",
+                dropDoubleZero,
+                default=TRUE,
+                hidden=TRUE)
+            private$..mhCorrection <- jmvcore::OptionBool$new(
+                "mhCorrection",
+                mhCorrection,
+                default=FALSE,
+                hidden=TRUE)
+            private$..genericN <- jmvcore::OptionVariable$new(
+                "genericN",
+                genericN,
+                default=NULL,
+                suggested=list(
+                    "continuous",
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "numeric",
+                    "factor"),
+                hidden=TRUE)
+            private$..pooling <- jmvcore::OptionList$new(
+                "pooling",
+                pooling,
+                options=list(
+                    "inverse"),
+                default="inverse",
+                hidden=TRUE)
+            private$..genericMeasure <- jmvcore::OptionList$new(
+                "genericMeasure",
+                genericMeasure,
+                options=list(
+                    "GEN",
+                    "OR",
+                    "RR",
+                    "MD",
+                    "SMD",
+                    "ZCOR",
+                    "PLO"),
+                default="GEN",
+                hidden=TRUE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -897,6 +1097,33 @@ mzAlphasOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..selectionAlternative)
             self$.addOption(private$..profilePlotShow)
             self$.addOption(private$..profileSteps)
+            self$.addOption(private$..vifTableShow)
+            self$.addOption(private$..permutationTableShow)
+            self$.addOption(private$..permutationPlotShow)
+            self$.addOption(private$..permutationIterations)
+            self$.addOption(private$..permutationSeed)
+            self$.addOption(private$..residualPlotShow)
+            self$.addOption(private$..blupPlotShow)
+            self$.addOption(private$..predictionTableShow)
+            self$.addOption(private$..predictionPlotShow)
+            self$.addOption(private$..predictionModerator)
+            self$.addOption(private$..predictionBy)
+            self$.addOption(private$..predictionPoints)
+            self$.addOption(private$..robSummaryShow)
+            self$.addOption(private$..robTrafficShow)
+            self$.addOption(private$..asymmetryTableShow)
+            self$.addOption(private$..asymmetryPlotShow)
+            self$.addOption(private$..asymmetryMethod)
+            self$.addOption(private$..selectionProfileShow)
+            self$.addOption(private$..selectionProfileParameter)
+            self$.addOption(private$..selectionProfileSteps)
+            self$.addOption(private$..continuityAdd)
+            self$.addOption(private$..continuityTo)
+            self$.addOption(private$..dropDoubleZero)
+            self$.addOption(private$..mhCorrection)
+            self$.addOption(private$..genericN)
+            self$.addOption(private$..pooling)
+            self$.addOption(private$..genericMeasure)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1008,7 +1235,34 @@ mzAlphasOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         selectionPlotShow = function() private$..selectionPlotShow$value,
         selectionAlternative = function() private$..selectionAlternative$value,
         profilePlotShow = function() private$..profilePlotShow$value,
-        profileSteps = function() private$..profileSteps$value),
+        profileSteps = function() private$..profileSteps$value,
+        vifTableShow = function() private$..vifTableShow$value,
+        permutationTableShow = function() private$..permutationTableShow$value,
+        permutationPlotShow = function() private$..permutationPlotShow$value,
+        permutationIterations = function() private$..permutationIterations$value,
+        permutationSeed = function() private$..permutationSeed$value,
+        residualPlotShow = function() private$..residualPlotShow$value,
+        blupPlotShow = function() private$..blupPlotShow$value,
+        predictionTableShow = function() private$..predictionTableShow$value,
+        predictionPlotShow = function() private$..predictionPlotShow$value,
+        predictionModerator = function() private$..predictionModerator$value,
+        predictionBy = function() private$..predictionBy$value,
+        predictionPoints = function() private$..predictionPoints$value,
+        robSummaryShow = function() private$..robSummaryShow$value,
+        robTrafficShow = function() private$..robTrafficShow$value,
+        asymmetryTableShow = function() private$..asymmetryTableShow$value,
+        asymmetryPlotShow = function() private$..asymmetryPlotShow$value,
+        asymmetryMethod = function() private$..asymmetryMethod$value,
+        selectionProfileShow = function() private$..selectionProfileShow$value,
+        selectionProfileParameter = function() private$..selectionProfileParameter$value,
+        selectionProfileSteps = function() private$..selectionProfileSteps$value,
+        continuityAdd = function() private$..continuityAdd$value,
+        continuityTo = function() private$..continuityTo$value,
+        dropDoubleZero = function() private$..dropDoubleZero$value,
+        mhCorrection = function() private$..mhCorrection$value,
+        genericN = function() private$..genericN$value,
+        pooling = function() private$..pooling$value,
+        genericMeasure = function() private$..genericMeasure$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1119,7 +1373,34 @@ mzAlphasOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..selectionPlotShow = NA,
         ..selectionAlternative = NA,
         ..profilePlotShow = NA,
-        ..profileSteps = NA)
+        ..profileSteps = NA,
+        ..vifTableShow = NA,
+        ..permutationTableShow = NA,
+        ..permutationPlotShow = NA,
+        ..permutationIterations = NA,
+        ..permutationSeed = NA,
+        ..residualPlotShow = NA,
+        ..blupPlotShow = NA,
+        ..predictionTableShow = NA,
+        ..predictionPlotShow = NA,
+        ..predictionModerator = NA,
+        ..predictionBy = NA,
+        ..predictionPoints = NA,
+        ..robSummaryShow = NA,
+        ..robTrafficShow = NA,
+        ..asymmetryTableShow = NA,
+        ..asymmetryPlotShow = NA,
+        ..asymmetryMethod = NA,
+        ..selectionProfileShow = NA,
+        ..selectionProfileParameter = NA,
+        ..selectionProfileSteps = NA,
+        ..continuityAdd = NA,
+        ..continuityTo = NA,
+        ..dropDoubleZero = NA,
+        ..mhCorrection = NA,
+        ..genericN = NA,
+        ..pooling = NA,
+        ..genericMeasure = NA)
 )
 
 mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1130,6 +1411,7 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
         heterogeneityCI = function() private$.items[["heterogeneityCI"]],
+        vifTable = function() private$.items[["vifTable"]],
         subgroups = function() private$.items[["subgroups"]],
         estimatorPlot = function() private$.items[["estimatorPlot"]],
         estimatorComparison = function() private$.items[["estimatorComparison"]],
@@ -1137,6 +1419,8 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         report = function() private$.items[["report"]],
         forest = function() private$.items[["forest"]],
         forestTable = function() private$.items[["forestTable"]],
+        robSummary = function() private$.items[["robSummary"]],
+        robTraffic = function() private$.items[["robTraffic"]],
         funnel = function() private$.items[["funnel"]],
         sunset = function() private$.items[["sunset"]],
         trimfillPlot = function() private$.items[["trimfillPlot"]],
@@ -1146,8 +1430,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         baujat = function() private$.items[["baujat"]],
         radial = function() private$.items[["radial"]],
         heterogeneityProfile = function() private$.items[["heterogeneityProfile"]],
+        residualPlot = function() private$.items[["residualPlot"]],
+        blupPlot = function() private$.items[["blupPlot"]],
         scatter = function() private$.items[["scatter"]],
+        predictionPlot = function() private$.items[["predictionPlot"]],
+        predictionTable = function() private$.items[["predictionTable"]],
         gosh = function() private$.items[["gosh"]],
+        permutationPlot = function() private$.items[["permutationPlot"]],
+        permutationTable = function() private$.items[["permutationTable"]],
         tost = function() private$.items[["tost"]],
         tostSummary = function() private$.items[["tostSummary"]],
         tostTests = function() private$.items[["tostTests"]],
@@ -1157,17 +1447,21 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         loo = function() private$.items[["loo"]],
         looTable = function() private$.items[["looTable"]],
         labbe = function() private$.items[["labbe"]],
+        asymmetryPlot = function() private$.items[["asymmetryPlot"]],
+        asymmetryTable = function() private$.items[["asymmetryTable"]],
         biasTests = function() private$.items[["biasTests"]],
         trimfillTable = function() private$.items[["trimfillTable"]],
         tesTable = function() private$.items[["tesTable"]],
         tesPower = function() private$.items[["tesPower"]],
         selectionPlot = function() private$.items[["selectionPlot"]],
+        selectionProfile = function() private$.items[["selectionProfile"]],
         selectionTable = function() private$.items[["selectionTable"]],
         selectionFit = function() private$.items[["selectionFit"]],
         puniformBias = function() private$.items[["puniformBias"]],
         puniformEstimate = function() private$.items[["puniformEstimate"]],
         pcurve = function() private$.items[["pcurve"]],
-        classicState = function() private$.items[["classicState"]]),
+        classicState = function() private$.items[["classicState"]],
+        roadmapState = function() private$.items[["roadmapState"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -1302,6 +1596,33 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="UL", 
                         `type`="number", 
                         `superTitle`="95% CI"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="vifTable",
+                title="Moderator VIF/GVIF",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "gvif"),
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Moderator", 
+                        `type`="text"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
+                    list(
+                        `name`="vif", 
+                        `title`="VIF/GVIF", 
+                        `type`="number"),
+                    list(
+                        `name`="sif", 
+                        `title`="SIF/GSIF", 
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="subgroups",
@@ -1478,7 +1799,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "xAxisTitle",
                     "ordSubgr",
                     "steps",
-                    "forestRobShow"),
+                    "forestRobShow",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -1643,6 +1971,24 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="se", 
                         `title`="SE", 
                         `type`="number"))))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="robSummary",
+                title="Risk-of-bias summary",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="robTraffic",
+                title="Risk-of-bias traffic light",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="funnel",
@@ -1670,7 +2016,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "funnel",
                     "yaxis",
                     "yaxisInv",
-                    "enhanceFunnel"),
+                    "enhanceFunnel",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -1717,7 +2070,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "method",
                     "test",
                     "level",
-                    "infDiagPlotShow"),
+                    "infDiagPlotShow",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage",
@@ -1745,7 +2105,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "method",
                     "test",
                     "level",
-                    "infQQPlotShow"),
+                    "infQQPlotShow",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -1772,7 +2139,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "method",
                     "test",
                     "level",
-                    "lhPlotShow"),
+                    "lhPlotShow",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage",
@@ -1802,7 +2176,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "level",
                     "baujatPlotShow",
                     "baujatPlotSymbol",
-                    "baujatPlotGrid"),
+                    "baujatPlotGrid",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -1832,7 +2213,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "radialPlotShow",
                     "radialPlotCenter",
                     "radialPlotTransf",
-                    "radialPlotSteps"),
+                    "radialPlotSteps",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -1840,6 +2228,24 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="heterogeneityProfile",
                 title="Heterogeneity profile",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="residualPlot",
+                title="Residuals versus fitted values",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="blupPlot",
+                title="Observed effects and study-specific BLUPs",
                 visible=FALSE,
                 clearWith=list(),
                 refs=list(
@@ -1875,10 +2281,64 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scatterPlotGrid",
                     "scatterPlotPI",
                     "scatterPlotCI",
-                    "scatterPlotScale"),
+                    "scatterPlotScale",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="predictionPlot",
+                title="Moderator predictions",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="predictionTable",
+                title="Moderator predictions",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="at", 
+                        `title`="Moderator value", 
+                        `type`="text"),
+                    list(
+                        `name`="group", 
+                        `title`="Combination", 
+                        `type`="text"),
+                    list(
+                        `name`="estimate", 
+                        `title`="Estimate", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="CI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="upper", 
+                        `title`="CI UL", 
+                        `type`="number"),
+                    list(
+                        `name`="piLower", 
+                        `title`="PI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="piUpper", 
+                        `title`="PI UL", 
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="gosh",
@@ -1905,11 +2365,54 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "goshPlotShow",
                     "goshPlotSubsets",
                     "goshPlotHet",
-                    "goshPlotOut"),
+                    "goshPlotOut",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage",
                     "gosh")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="permutationPlot",
+                title="Permutation distribution",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "permutation",
+                    "permutationMods")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="permutationTable",
+                title="Permutation tests",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "permutation",
+                    "permutationMods"),
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Term", 
+                        `type`="text"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="Permutation p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="tost",
@@ -1936,7 +2439,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "tostPlotShow",
                     "tostLower",
                     "tostUpper",
-                    "tostAlpha"),
+                    "tostAlpha",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "TOSTER")))
             self$add(jmvcore::Table$new(
@@ -2043,7 +2553,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "cumulativeGroupOrder",
                     "cumulativePrediction",
                     "cumulativeShade",
-                    "cumulativeSortVariable"),
+                    "cumulativeSortVariable",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -2148,7 +2665,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "leave1outOrder",
                     "leave1outGroupOrder",
                     "leave1outPrediction",
-                    "leave1outShade"),
+                    "leave1outShade",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
@@ -2245,10 +2769,53 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "labbePlotGrid",
                     "labbePlotPI",
                     "labbePlotCI",
-                    "labbeTransf"),
+                    "labbeTransf",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "metafor",
                     "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="asymmetryPlot",
+                title="Regression asymmetry",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="asymmetryTable",
+                title="Regression asymmetry",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="method", 
+                        `title`="Method", 
+                        `type`="text"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="biasTests",
@@ -2377,6 +2944,15 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs=list(
                     "metafor",
                     "metaforPackage")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="selectionProfile",
+                title="Selection parameter profile",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="selectionTable",
@@ -2424,6 +3000,18 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "metafor",
                     "metaforPackage"),
                 columns=list(
+                    list(
+                        `name`="k", 
+                        `title`="k", 
+                        `type`="integer"),
+                    list(
+                        `name`="tau2", 
+                        `title`="\u03C4\u00B2", 
+                        `type`="number"),
+                    list(
+                        `name`="seTau2", 
+                        `title`="SE (\u03C4\u00B2)", 
+                        `type`="number"),
                     list(
                         `name`="likelihood", 
                         `title`="Log likelihood", 
@@ -2528,7 +3116,14 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "method",
                     "test",
                     "level",
-                    "pcurvePlotShow"),
+                    "pcurvePlotShow",
+                    "pooling",
+                    "genericMeasure",
+                    "continuityAdd",
+                    "continuityTo",
+                    "dropDoubleZero",
+                    "mhCorrection",
+                    "genericN"),
                 refs=list(
                     "pcurve")))
             self$add(R6::R6Class(
@@ -2540,6 +3135,18 @@ mzAlphasResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         super$initialize(
                             options=options,
                             name="classicState",
+                            title="",
+                            refs=list(),
+                            clearWith=list())}))$new(options=options))
+            self$add(R6::R6Class(
+                inherit = jmvcore::Group,
+                active = list(),
+                private = list(),
+                public=list(
+                    initialize=function(options) {
+                        super$initialize(
+                            options=options,
+                            name="roadmapState",
                             title="",
                             refs=list(),
                             clearWith=list())}))$new(options=options))}))
@@ -2679,12 +3286,40 @@ mzAlphasBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param selectionAlternative .
 #' @param profilePlotShow .
 #' @param profileSteps .
+#' @param vifTableShow .
+#' @param permutationTableShow .
+#' @param permutationPlotShow .
+#' @param permutationIterations .
+#' @param permutationSeed .
+#' @param residualPlotShow .
+#' @param blupPlotShow .
+#' @param predictionTableShow .
+#' @param predictionPlotShow .
+#' @param predictionModerator .
+#' @param predictionBy .
+#' @param predictionPoints .
+#' @param robSummaryShow .
+#' @param robTrafficShow .
+#' @param asymmetryTableShow .
+#' @param asymmetryPlotShow .
+#' @param asymmetryMethod .
+#' @param selectionProfileShow .
+#' @param selectionProfileParameter .
+#' @param selectionProfileSteps .
+#' @param continuityAdd .
+#' @param continuityTo .
+#' @param dropDoubleZero .
+#' @param mhCorrection .
+#' @param genericN .
+#' @param pooling .
+#' @param genericMeasure .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneityCI} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$vifTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$subgroups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$estimatorPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$estimatorComparison} \tab \tab \tab \tab \tab a table \cr
@@ -2692,6 +3327,8 @@ mzAlphasBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$forest} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$forestTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$robSummary} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$robTraffic} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$funnel} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$sunset} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$trimfillPlot} \tab \tab \tab \tab \tab a svg \cr
@@ -2701,8 +3338,14 @@ mzAlphasBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$baujat} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$radial} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$heterogeneityProfile} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$residualPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$blupPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$scatter} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$predictionPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$predictionTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$gosh} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$permutationPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$permutationTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tost} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tostSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tostTests} \tab \tab \tab \tab \tab a table \cr
@@ -2712,11 +3355,14 @@ mzAlphasBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$loo} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$looTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$labbe} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$asymmetryPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$asymmetryTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$biasTests} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$trimfillTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tesTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tesPower} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$selectionPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$selectionProfile} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$selectionTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$selectionFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$puniformBias} \tab \tab \tab \tab \tab a table \cr
@@ -2842,7 +3488,34 @@ mzAlphas <- function(
     selectionPlotShow = FALSE,
     selectionAlternative = "greater",
     profilePlotShow = FALSE,
-    profileSteps = 20) {
+    profileSteps = 20,
+    vifTableShow = FALSE,
+    permutationTableShow = FALSE,
+    permutationPlotShow = FALSE,
+    permutationIterations = 1000,
+    permutationSeed = 20261211,
+    residualPlotShow = FALSE,
+    blupPlotShow = FALSE,
+    predictionTableShow = FALSE,
+    predictionPlotShow = FALSE,
+    predictionModerator = NULL,
+    predictionBy = NULL,
+    predictionPoints = 5,
+    robSummaryShow = FALSE,
+    robTrafficShow = FALSE,
+    asymmetryTableShow = FALSE,
+    asymmetryPlotShow = FALSE,
+    asymmetryMethod = "egger",
+    selectionProfileShow = FALSE,
+    selectionProfileParameter = "1",
+    selectionProfileSteps = 20,
+    continuityAdd = 0.5,
+    continuityTo = "only0",
+    dropDoubleZero = TRUE,
+    mhCorrection = FALSE,
+    genericN = NULL,
+    pooling = "inverse",
+    genericMeasure = "GEN") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzAlphas requires jmvcore to be installed (restart may be required)")
@@ -2856,6 +3529,9 @@ mzAlphas <- function(
     if ( ! missing(alphaN)) alphaN <- jmvcore::resolveQuo(jmvcore::enquo(alphaN))
     if ( ! missing(cumulativeSortVariable)) cumulativeSortVariable <- jmvcore::resolveQuo(jmvcore::enquo(cumulativeSortVariable))
     if ( ! missing(robDomains)) robDomains <- jmvcore::resolveQuo(jmvcore::enquo(robDomains))
+    if ( ! missing(predictionModerator)) predictionModerator <- jmvcore::resolveQuo(jmvcore::enquo(predictionModerator))
+    if ( ! missing(predictionBy)) predictionBy <- jmvcore::resolveQuo(jmvcore::enquo(predictionBy))
+    if ( ! missing(genericN)) genericN <- jmvcore::resolveQuo(jmvcore::enquo(genericN))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
@@ -2867,7 +3543,10 @@ mzAlphas <- function(
             `if`( ! missing(items), items, NULL),
             `if`( ! missing(alphaN), alphaN, NULL),
             `if`( ! missing(cumulativeSortVariable), cumulativeSortVariable, NULL),
-            `if`( ! missing(robDomains), robDomains, NULL))
+            `if`( ! missing(robDomains), robDomains, NULL),
+            `if`( ! missing(predictionModerator), predictionModerator, NULL),
+            `if`( ! missing(predictionBy), predictionBy, NULL),
+            `if`( ! missing(genericN), genericN, NULL))
 
     for (v in study) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in subgroup) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
@@ -2983,7 +3662,34 @@ mzAlphas <- function(
         selectionPlotShow = selectionPlotShow,
         selectionAlternative = selectionAlternative,
         profilePlotShow = profilePlotShow,
-        profileSteps = profileSteps)
+        profileSteps = profileSteps,
+        vifTableShow = vifTableShow,
+        permutationTableShow = permutationTableShow,
+        permutationPlotShow = permutationPlotShow,
+        permutationIterations = permutationIterations,
+        permutationSeed = permutationSeed,
+        residualPlotShow = residualPlotShow,
+        blupPlotShow = blupPlotShow,
+        predictionTableShow = predictionTableShow,
+        predictionPlotShow = predictionPlotShow,
+        predictionModerator = predictionModerator,
+        predictionBy = predictionBy,
+        predictionPoints = predictionPoints,
+        robSummaryShow = robSummaryShow,
+        robTrafficShow = robTrafficShow,
+        asymmetryTableShow = asymmetryTableShow,
+        asymmetryPlotShow = asymmetryPlotShow,
+        asymmetryMethod = asymmetryMethod,
+        selectionProfileShow = selectionProfileShow,
+        selectionProfileParameter = selectionProfileParameter,
+        selectionProfileSteps = selectionProfileSteps,
+        continuityAdd = continuityAdd,
+        continuityTo = continuityTo,
+        dropDoubleZero = dropDoubleZero,
+        mhCorrection = mhCorrection,
+        genericN = genericN,
+        pooling = pooling,
+        genericMeasure = genericMeasure)
 
     analysis <- mzAlphasClass$new(
         options = options,

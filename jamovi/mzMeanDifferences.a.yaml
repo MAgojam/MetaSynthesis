@@ -816,5 +816,196 @@ options:
   default: 20
   min: 5
   max: 100
+- name: vifTableShow
+  title: VIF/GVIF
+  type: Bool
+  default: false
+- name: permutationTableShow
+  title: Permutation tests
+  type: Bool
+  default: false
+- name: permutationPlotShow
+  title: Permutation distribution
+  type: Bool
+  default: false
+- name: permutationIterations
+  title: Permutations
+  type: Integer
+  default: 1000
+  min: 100
+  max: 10000
+- name: permutationSeed
+  title: Seed
+  type: Integer
+  default: 20261211
+  min: 1
+  max: 2147483646
+- name: residualPlotShow
+  title: Residuals versus fitted
+  type: Bool
+  default: false
+- name: blupPlotShow
+  title: Observed effects and BLUPs
+  type: Bool
+  default: false
+- name: predictionTableShow
+  title: Moderator prediction table
+  type: Bool
+  default: false
+- name: predictionPlotShow
+  title: Moderator prediction plot
+  type: Bool
+  default: false
+- name: predictionModerator
+  title: Prediction moderator
+  type: Variable
+  default: null
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+  permitted:
+  - numeric
+  - factor
+- name: predictionBy
+  title: Prediction grouping moderator
+  type: Variable
+  default: null
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+  permitted:
+  - numeric
+  - factor
+- name: predictionPoints
+  title: Prediction points
+  type: Integer
+  default: 5
+  min: 5
+  max: 100
+- name: robSummaryShow
+  title: Risk-of-bias summary
+  type: Bool
+  default: false
+- name: robTrafficShow
+  title: Risk-of-bias traffic light
+  type: Bool
+  default: false
+- name: asymmetryTableShow
+  title: Regression asymmetry table
+  type: Bool
+  default: false
+- name: asymmetryPlotShow
+  title: Regression asymmetry plot
+  type: Bool
+  default: false
+- name: asymmetryMethod
+  title: Regression asymmetry method
+  type: List
+  options:
+  - name: egger
+    title: Egger (SE)
+  - name: variance
+    title: Sampling variance
+  - name: ninv
+    title: Inverse N (LM)
+  - name: sampleSE
+    title: 1/sqrt N (LM)
+  default: egger
+- name: selectionProfileShow
+  title: Selection parameter profile
+  type: Bool
+  default: false
+- name: selectionProfileParameter
+  title: Selection parameter
+  type: List
+  options:
+  - name: '1'
+    title: δ1
+  - name: '2'
+    title: δ2
+  - name: '3'
+    title: δ3
+  - name: '4'
+    title: δ4
+  default: '1'
+- name: selectionProfileSteps
+  title: Profile evaluation points
+  type: Integer
+  default: 20
+  min: 5
+  max: 50
+- name: continuityAdd
+  title: Continuity correction
+  type: Number
+  default: 0.5
+  min: 0
+  max: 1
+  hidden: true
+- name: continuityTo
+  title: Apply correction to
+  type: List
+  options:
+  - name: only0
+    title: Studies with zero cells
+  - name: all
+    title: All studies
+  - name: if0all
+    title: All if any study has zero
+  - name: none
+    title: No correction
+  default: only0
+  hidden: true
+- name: dropDoubleZero
+  title: Exclude double-zero/all-event studies
+  type: Bool
+  default: true
+  hidden: true
+- name: mhCorrection
+  title: Apply correction to MH pooling
+  type: Bool
+  default: false
+  hidden: true
+- name: genericN
+  title: Optional sample size
+  type: Variable
+  default: null
+  suggested:
+  - continuous
+  - nominal
+  - ordinal
+  permitted:
+  - numeric
+  - factor
+  hidden: true
+- name: pooling
+  title: Pooling
+  type: List
+  options:
+  - name: inverse
+    title: Inverse variance
+  default: inverse
+  hidden: true
+- name: genericMeasure
+  title: Supplied effect measure
+  type: List
+  options:
+  - name: GEN
+    title: Generic effect
+  - name: OR
+    title: Log odds ratio
+  - name: RR
+    title: Log risk ratio
+  - name: MD
+    title: Mean difference
+  - name: SMD
+    title: Standardized mean difference
+  - name: ZCOR
+    title: Fisher z correlation
+  - name: PLO
+    title: Logit proportion
+  default: GEN
+  hidden: true
 menuSubgroup: Comparative
 menuTitle: Mean Difference Models

@@ -105,6 +105,28 @@ items:
     title: UL
     type: number
     superTitle: 95% CI
+- name: vifTable
+  title: Moderator VIF/GVIF
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - gvif
+  columns:
+  - name: term
+    title: Moderator
+    type: text
+  - name: df
+    title: df
+    type: integer
+  - name: vif
+    title: VIF/GVIF
+    type: number
+  - name: sif
+    title: SIF/GSIF
+    type: number
 - name: subgroups
   title: Subgroup Analysis
   type: Table
@@ -257,6 +279,13 @@ items:
   - ordSubgr
   - steps
   - forestRobShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -389,6 +418,22 @@ items:
   - name: se
     title: SE
     type: number
+- name: robSummary
+  title: Risk-of-bias summary
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: robTraffic
+  title: Risk-of-bias traffic light
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: funnel
   title: Funnel plot
   type: Image
@@ -419,6 +464,13 @@ items:
   - yaxis
   - yaxisInv
   - enhanceFunnel
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -466,6 +518,13 @@ items:
   - test
   - level
   - infDiagPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -496,6 +555,13 @@ items:
   - test
   - level
   - infQQPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -525,6 +591,13 @@ items:
   - test
   - level
   - lhPlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -557,6 +630,13 @@ items:
   - baujatPlotShow
   - baujatPlotSymbol
   - baujatPlotGrid
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -589,11 +669,34 @@ items:
   - radialPlotCenter
   - radialPlotTransf
   - radialPlotSteps
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
 - name: heterogeneityProfile
   title: Heterogeneity profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: residualPlot
+  title: Residuals versus fitted values
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: blupPlot
+  title: Observed effects and study-specific BLUPs
   type: Svg
   visible: false
   clearWith: []
@@ -633,9 +736,54 @@ items:
   - scatterPlotPI
   - scatterPlotCI
   - scatterPlotScale
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
+- name: predictionPlot
+  title: Moderator predictions
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: predictionTable
+  title: Moderator predictions
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: at
+    title: Moderator value
+    type: text
+  - name: group
+    title: Combination
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
+  - name: piLower
+    title: PI LL
+    type: number
+  - name: piUpper
+    title: PI UL
+    type: number
 - name: gosh
   title: GOSH Plot
   type: Image
@@ -665,10 +813,48 @@ items:
   - goshPlotSubsets
   - goshPlotHet
   - goshPlotOut
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
   - gosh
+- name: permutationPlot
+  title: Permutation distribution
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+- name: permutationTable
+  title: Permutation tests
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - permutation
+  - permutationMods
+  columns:
+  - name: term
+    title: Term
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: p
+    title: Permutation p
+    type: number
+    format: zto,pvalue
 - name: tost
   title: TOST plot
   type: Image
@@ -698,6 +884,13 @@ items:
   - tostLower
   - tostUpper
   - tostAlpha
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - TOSTER
 - name: tostSummary
@@ -793,6 +986,13 @@ items:
   - cumulativePrediction
   - cumulativeShade
   - cumulativeSortVariable
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -886,6 +1086,13 @@ items:
   - leave1outGroupOrder
   - leave1outPrediction
   - leave1outShade
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
@@ -973,9 +1180,46 @@ items:
   - labbePlotPI
   - labbePlotCI
   - labbeTransf
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - metafor
   - metaforPackage
+- name: asymmetryPlot
+  title: Regression asymmetry
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+- name: asymmetryTable
+  title: Regression asymmetry
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
 - name: biasTests
   title: Publication bias tests
   type: Table
@@ -1081,6 +1325,14 @@ items:
   refs:
   - metafor
   - metaforPackage
+- name: selectionProfile
+  title: Selection parameter profile
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
 - name: selectionTable
   title: Selection model parameters
   type: Table
@@ -1120,6 +1372,15 @@ items:
   - metafor
   - metaforPackage
   columns:
+  - name: k
+    title: k
+    type: integer
+  - name: tau2
+    title: τ²
+    type: number
+  - name: seTau2
+    title: SE (τ²)
+    type: number
   - name: likelihood
     title: Log likelihood
     type: number
@@ -1211,11 +1472,25 @@ items:
   - test
   - level
   - pcurvePlotShow
+  - pooling
+  - genericMeasure
+  - continuityAdd
+  - continuityTo
+  - dropDoubleZero
+  - mhCorrection
+  - genericN
   refs:
   - pcurve
 - name: classicState
   type: Group
   title: ''
+  visible: false
+  clearWith: []
+  items: []
+  refs: []
+- name: roadmapState
+  title: ''
+  type: Group
   visible: false
   clearWith: []
   items: []

@@ -14,6 +14,6 @@ Description: A native jamovi interface for six families of meta-analysis.
 License: GPL (>= 2)
 Encoding: UTF-8
 Depends: R (>= 4.6.0)
-Imports: jmvcore (>= 28.3), R6, metafor, gsl, BiasedUrn, TOSTER, puniform, digest, jsonlite, stats, graphics, grDevices, utils
+Imports: jmvcore (>= 28.3), R6, metafor, gsl, BiasedUrn, lme4, TOSTER, puniform, digest, jsonlite, stats, graphics, grDevices, utils
 Suggests: RProtoBuf, testthat (>= 3.1.8)
 Config/testthat/edition: 3

@@ -57,5 +57,70 @@ analyses:
     menuSubgroup: Summary
     menuTitle: Generic Effect Sizes
     category: analyses
+datasets:
+  - name: Example_Dichotomous
+    path: Example_Dichotomous.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved Dichotomous analysis:
+      odds ratios, subgroup forest, risk-of-bias summary and L'Abbe plot.
+    tags:
+      - Meta-analysis
+      - Dichotomous
+      - Synthetic
+  - name: Example_MeanDifference
+    path: Example_MeanDifference.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved MeanDifferences
+      analysis: standardized mean differences, meta-regression with age and
+      setting, moderator predictions, VIF diagnostics and residuals.
+    tags:
+      - Meta-analysis
+      - Mean difference
+      - Meta-regression
+      - Synthetic
+  - name: Example_Correlation
+    path: Example_Correlation.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved Correlations analysis:
+      Fisher z model displayed as correlations, forest, sunset funnel and
+      cumulative analysis ordered by year.
+    tags:
+      - Meta-analysis
+      - Correlation
+      - Cumulative analysis
+      - Synthetic
+  - name: Example_Alpha
+    path: Example_Alpha.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved Reliability analysis:
+      Bonett-transformed Cronbach alpha, forest, heterogeneity confidence
+      intervals, estimator comparison and heterogeneity profile.
+    tags:
+      - Meta-analysis
+      - Reliability
+      - Heterogeneity
+      - Synthetic
+  - name: Example_Proportion
+    path: Example_Proportion.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved Proportions analysis:
+      logit model displayed as proportions, forest, heterogeneity confidence
+      intervals and leave-one-out sensitivity analysis.
+    tags:
+      - Meta-analysis
+      - Proportion
+      - Sensitivity analysis
+      - Synthetic
+  - name: Example_EffectSizes
+    path: Example_EffectSizes.omv
+    description: >-
+      Synthetic teaching data (24 studies) with a saved Effect sizes analysis:
+      supplied effects and sampling variances, forest, estimator comparison,
+      trim-and-fill and Egger regression asymmetry diagnostics.
+    tags:
+      - Meta-analysis
+      - Effect sizes
+      - Sensitivity analysis
+      - Synthetic
 
 ...

@@ -18,6 +18,30 @@ msgstr ""
 msgid "{analysis} could not be computed: {reason}"
 msgstr ""
 
+#: R/mzSynthesisResults.R
+msgid "{count} studies excluded; exclusion details are unavailable."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "{count} studies excluded: double-zero or double-all-event counts."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "{count} studies excluded: missing or non-estimable analysis inputs."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "{count} study excluded; exclusion details are unavailable."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "{count} study excluded: double-zero or double-all-event counts."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "{count} study excluded: missing or non-estimable analysis inputs."
+msgstr ""
+
 #: R/mzSynthesisClassic.R
 #: R/mzSynthesisForestTable.R
 #: R/mzSynthesisOptional.R
@@ -103,6 +127,15 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "0 (fixed)"
+msgstr ""
+
+#: mzAlphas/options/asymmetryMethod/sampleSE.title
+#: mzCorrelations/options/asymmetryMethod/sampleSE.title
+#: mzDichotomous/options/asymmetryMethod/sampleSE.title
+#: mzEffectSizes/options/asymmetryMethod/sampleSE.title
+#: mzMeanDifferences/options/asymmetryMethod/sampleSE.title
+#: mzProportions/options/asymmetryMethod/sampleSE.title
+msgid "1/sqrt N (LM)"
 msgstr ""
 
 #: mzAlphas/results/model.columns.superTitle
@@ -199,6 +232,10 @@ msgid ""
 "output."
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
+msgid "A nearly constant fitted function does not rule out publication bias."
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "A total of k=%s studies were included in the analysis."
 msgstr ""
@@ -210,6 +247,10 @@ msgstr ""
 #: mzMeanDifferences/options/forestOrder/abs.resid.title
 #: mzProportions/options/forestOrder/abs.resid.title
 msgid "Absolute Residual"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Absolute residual > 2"
 msgstr ""
 
 #: mzAlphas/options/forestOrder/abs.rstandard.title
@@ -235,6 +276,20 @@ msgstr ""
 
 #: R/mzSynthesisReport.R
 msgid "According to the Q-test, the true outcomes appear to be heterogeneous"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
+msgid "Add:"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+#: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+#: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+#: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzHeading_mzRoadmapDiagnostics.label
+msgid "Additional diagnostics"
 msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
@@ -265,6 +320,38 @@ msgstr ""
 msgid "AICc"
 msgstr ""
 
+#: mzAlphas/options/continuityTo/if0all.title
+#: mzCorrelations/options/continuityTo/if0all.title
+#: mzDichotomous/options/continuityTo/if0all.title
+#: mzEffectSizes/options/continuityTo/if0all.title
+#: mzMeanDifferences/options/continuityTo/if0all.title
+#: mzProportions/options/continuityTo/if0all.title
+msgid "All if any study has zero"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "All moderators"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "All moderators are represented in the prediction grid."
+msgstr ""
+
+#: mzAlphas/options/continuityTo/all.title
+#: mzCorrelations/options/continuityTo/all.title
+#: mzDichotomous/options/continuityTo/all.title
+#: mzEffectSizes/options/continuityTo/all.title
+#: mzMeanDifferences/options/continuityTo/all.title
+#: mzProportions/options/continuityTo/all.title
+msgid "All studies"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"All studies have the same fitted effect; residuals are therefore displayed "
+"by study without horizontal jitter."
+msgstr ""
+
 #: R/mzSynthesisForestColumns.R
 #: mzAlphas/results/forestTable.columns.title
 #: mzCorrelations/results/forestTable.columns.title
@@ -287,6 +374,7 @@ msgid ""
 "items and integer sample sizes of at least 3."
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selectionAlternative.title
 #: mzCorrelations/options/selectionAlternative.title
 #: mzDichotomous/options/selectionAlternative.title
@@ -364,6 +452,33 @@ msgstr ""
 msgid "Analyze within subgroups"
 msgstr ""
 
+#: mzAlphas/options/continuityTo.title
+#: mzCorrelations/options/continuityTo.title
+#: mzDichotomous/options/continuityTo.title
+#: mzEffectSizes/options/continuityTo.title
+#: mzMeanDifferences/options/continuityTo.title
+#: mzProportions/options/continuityTo.title
+msgid "Apply correction to"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/mhCorrection.label
+msgid "Apply correction to MH pooled estimator"
+msgstr ""
+
+#: mzAlphas/options/mhCorrection.title
+#: mzCorrelations/options/mhCorrection.title
+#: mzDichotomous/options/mhCorrection.title
+#: mzEffectSizes/options/mhCorrection.title
+#: mzMeanDifferences/options/mhCorrection.title
+#: mzProportions/options/mhCorrection.title
+msgid "Apply correction to MH pooling"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
+msgid "Apply to:"
+msgstr ""
+
 #: mzAlphas/options/radialPlotTransf.title
 #: mzCorrelations/options/radialPlotTransf.title
 #: mzDichotomous/options/radialPlotTransf.title
@@ -417,6 +532,10 @@ msgstr ""
 #: mzMeanDifferences/options/cumulativeDirection/asc.title
 #: mzProportions/options/cumulativeDirection/asc.title
 msgid "Ascend"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Assign one of the model moderators as the prediction moderator."
 msgstr ""
 
 #: R/mzSynthesisHelp.R
@@ -505,6 +624,7 @@ msgstr ""
 #: mzDichotomous/options/backTransform.title
 #: mzDichotomous/ui/mzPanel/mzMeasureRow_dichotomous/backTransform_dichotomous.label
 #: mzEffectSizes/options/backTransform.title
+#: mzEffectSizes/ui/mzPanel/mzGenericMeasureRow/backTransform_generic.label
 #: mzMeanDifferences/options/backTransform.title
 #: mzMeanDifferences/ui/mzPanel/mzMeasureRow_means/backTransform_means.label
 #: mzProportions/options/backTransform.title
@@ -533,6 +653,7 @@ msgstr ""
 msgid "Baujat plot"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selModelType/beta.title
 #: mzCorrelations/options/selModelType/beta.title
 #: mzDichotomous/options/selModelType/beta.title
@@ -589,6 +710,18 @@ msgstr ""
 msgid "Binom"
 msgstr ""
 
+#: mzProportions/options/pooling/glmm.title
+msgid "Binomial logit GLMM"
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid ""
+"Binomial logit GLMM fitted by ML with z inference. Counts enter the "
+"likelihood without a continuity correction; corrected study estimates are "
+"descriptive only. Inverse-variance study weights and the rma.uni Q test are "
+"not reported."
+msgstr ""
+
 #: mzAlphas/options/pchForest/bCircle.title
 #: mzCorrelations/options/pchForest/bCircle.title
 #: mzDichotomous/options/pchForest/bCircle.title
@@ -629,6 +762,14 @@ msgstr ""
 msgid "Blue:"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "BLUP (PI)"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "BLUP with prediction interval"
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "Bonett transformed alpha"
 msgstr ""
@@ -654,6 +795,10 @@ msgstr ""
 msgid "Center on estimate"
 msgstr ""
 
+#: R/mzSynthesisInputs.R
+msgid "Choose an effect measure supported by the selected pooling method."
+msgstr ""
+
 #: R/mzSynthesisHelp.R
 msgid ""
 "Choose one input mode. For confidence intervals, select both limits and the "
@@ -669,6 +814,24 @@ msgstr ""
 msgid "CI"
 msgstr ""
 
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "CI LL"
+msgstr ""
+
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "CI UL"
+msgstr ""
+
 #: mzAlphas/options/sunsetPalette/cividis.title
 #: mzCorrelations/options/sunsetPalette/cividis.title
 #: mzDichotomous/options/sunsetPalette/cividis.title
@@ -676,6 +839,15 @@ msgstr ""
 #: mzMeanDifferences/options/sunsetPalette/cividis.title
 #: mzProportions/options/sunsetPalette/cividis.title
 msgid "Cividis"
+msgstr ""
+
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "Combination"
 msgstr ""
 
 #: R/mzSynthesisClassicPlots.R
@@ -714,7 +886,7 @@ msgstr ""
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/mzLabbeLegendRow/labbePlotCI.label
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotCI.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
@@ -766,6 +938,30 @@ msgstr ""
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzModelSummaryRow/level.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzModelSummaryRow/level.label
 msgid "Confidence level:"
+msgstr ""
+
+#: mzAlphas/options/continuityAdd.title
+#: mzCorrelations/options/continuityAdd.title
+#: mzDichotomous/options/continuityAdd.title
+#: mzEffectSizes/options/continuityAdd.title
+#: mzMeanDifferences/options/continuityAdd.title
+#: mzProportions/options/continuityAdd.title
+msgid "Continuity correction"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections.label
+msgid "Continuity corrections"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Continuous grouping values are mean minus SD, mean, and mean plus SD, "
+"restricted to the observed range."
+msgstr ""
+
+#: R/mzSynthesisStaticPlots.R
+msgid "Continuous step function"
 msgstr ""
 
 #: R/mzSynthesisForestColumns.R
@@ -820,6 +1016,13 @@ msgstr ""
 msgid ""
 "Correlations must be between -1 and 1; sample sizes must be integers of at "
 "least 4."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Counts and unweighted percentages use all included studies as the "
+"denominator, including missing or unrecognized ratings. Ratings are supplied "
+"by the user."
 msgstr ""
 
 #: R/mzSynthesisInputs.R
@@ -895,6 +1098,12 @@ msgstr ""
 msgid "Cumulative table"
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Curves use 101 native prediction points per group; Evaluation points "
+"controls the table."
+msgstr ""
+
 #: mzAlphas/options/tesH0.title
 #: mzCorrelations/options/tesH0.title
 #: mzDichotomous/options/tesH0.title
@@ -915,6 +1124,10 @@ msgstr ""
 
 #: R/mzSynthesisHelp.R
 msgid "Data type can be Integer or Decimal."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid "Dedicated Peto pooling; z inference, no continuity correction."
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -953,16 +1166,28 @@ msgid "Deviance"
 msgstr ""
 
 #: mzAlphas/results/heterogeneity.columns.title
+#: mzAlphas/results/vifTable.columns.title
+#: mzAlphas/results/asymmetryTable.columns.title
 #: mzAlphas/results/selectionFit.columns.title
 #: mzCorrelations/results/heterogeneity.columns.title
+#: mzCorrelations/results/vifTable.columns.title
+#: mzCorrelations/results/asymmetryTable.columns.title
 #: mzCorrelations/results/selectionFit.columns.title
 #: mzDichotomous/results/heterogeneity.columns.title
+#: mzDichotomous/results/vifTable.columns.title
+#: mzDichotomous/results/asymmetryTable.columns.title
 #: mzDichotomous/results/selectionFit.columns.title
 #: mzEffectSizes/results/heterogeneity.columns.title
+#: mzEffectSizes/results/vifTable.columns.title
+#: mzEffectSizes/results/asymmetryTable.columns.title
 #: mzEffectSizes/results/selectionFit.columns.title
 #: mzMeanDifferences/results/heterogeneity.columns.title
+#: mzMeanDifferences/results/vifTable.columns.title
+#: mzMeanDifferences/results/asymmetryTable.columns.title
 #: mzMeanDifferences/results/selectionFit.columns.title
 #: mzProportions/results/heterogeneity.columns.title
+#: mzProportions/results/vifTable.columns.title
+#: mzProportions/results/asymmetryTable.columns.title
 #: mzProportions/results/selectionFit.columns.title
 msgid "df"
 msgstr ""
@@ -1038,6 +1263,10 @@ msgstr ""
 msgid "Display model fit"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Domain"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "double arcsine transformed proportion"
 msgstr ""
@@ -1057,6 +1286,10 @@ msgstr ""
 
 #: R/mzSynthesisInputs.R
 msgid "Each moderator factor must have at least two observed levels."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Effect"
 msgstr ""
 
 #: mzAlphas/options/puniformSide.title
@@ -1127,7 +1360,17 @@ msgstr ""
 msgid "Effects, equivalence bounds and intervals use the analysis scale."
 msgstr ""
 
+#: mzAlphas/options/asymmetryMethod/egger.title
+#: mzCorrelations/options/asymmetryMethod/egger.title
+#: mzDichotomous/options/asymmetryMethod/egger.title
+#: mzEffectSizes/options/asymmetryMethod/egger.title
+#: mzMeanDifferences/options/asymmetryMethod/egger.title
+#: mzProportions/options/asymmetryMethod/egger.title
+msgid "Egger (SE)"
+msgstr ""
+
 #: R/mzSynthesisClassic.R
+#: R/mzSynthesisRoadmap.R
 msgid "Egger regression"
 msgstr ""
 
@@ -1214,11 +1457,14 @@ msgstr ""
 msgid "ES"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/results/model.columns.title
 #: mzAlphas/results/heterogeneityCI.columns.title
 #: mzAlphas/results/subgroups.columns.title
 #: mzAlphas/results/estimatorComparison.columns.title
 #: mzAlphas/results/forestTable.columns.title
+#: mzAlphas/results/predictionTable.columns.title
 #: mzAlphas/results/tostSummary.columns.title
 #: mzAlphas/results/cumulativeTable.columns.title
 #: mzAlphas/results/looTable.columns.title
@@ -1230,6 +1476,7 @@ msgstr ""
 #: mzCorrelations/results/subgroups.columns.title
 #: mzCorrelations/results/estimatorComparison.columns.title
 #: mzCorrelations/results/forestTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
 #: mzCorrelations/results/tostSummary.columns.title
 #: mzCorrelations/results/cumulativeTable.columns.title
 #: mzCorrelations/results/looTable.columns.title
@@ -1241,6 +1488,7 @@ msgstr ""
 #: mzDichotomous/results/subgroups.columns.title
 #: mzDichotomous/results/estimatorComparison.columns.title
 #: mzDichotomous/results/forestTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
 #: mzDichotomous/results/tostSummary.columns.title
 #: mzDichotomous/results/cumulativeTable.columns.title
 #: mzDichotomous/results/looTable.columns.title
@@ -1252,6 +1500,7 @@ msgstr ""
 #: mzEffectSizes/results/subgroups.columns.title
 #: mzEffectSizes/results/estimatorComparison.columns.title
 #: mzEffectSizes/results/forestTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
 #: mzEffectSizes/results/tostSummary.columns.title
 #: mzEffectSizes/results/cumulativeTable.columns.title
 #: mzEffectSizes/results/looTable.columns.title
@@ -1263,6 +1512,7 @@ msgstr ""
 #: mzMeanDifferences/results/subgroups.columns.title
 #: mzMeanDifferences/results/estimatorComparison.columns.title
 #: mzMeanDifferences/results/forestTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
 #: mzMeanDifferences/results/tostSummary.columns.title
 #: mzMeanDifferences/results/cumulativeTable.columns.title
 #: mzMeanDifferences/results/looTable.columns.title
@@ -1274,6 +1524,7 @@ msgstr ""
 #: mzProportions/results/subgroups.columns.title
 #: mzProportions/results/estimatorComparison.columns.title
 #: mzProportions/results/forestTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
 #: mzProportions/results/tostSummary.columns.title
 #: mzProportions/results/cumulativeTable.columns.title
 #: mzProportions/results/looTable.columns.title
@@ -1302,6 +1553,12 @@ msgstr ""
 
 #: R/mzSynthesisResults.R
 msgid "Estimates and CI limits are back-transformed to:"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Estimates and interval limits follow the selected display scale. PI "
+"describes a new study true effect at the specified moderator values."
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -1404,6 +1661,15 @@ msgstr ""
 msgid "Estimators that could not be computed:"
 msgstr ""
 
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileSteps.label
+msgid "Eval points:"
+msgstr ""
+
 #: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/profileSteps.title
 #: mzCorrelations/options/profileSteps.title
@@ -1414,11 +1680,17 @@ msgstr ""
 msgid "Evaluation points"
 msgstr ""
 
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
 msgid "Evaluation points:"
 msgstr ""
@@ -1513,6 +1785,16 @@ msgstr ""
 msgid "Excess significance: estimated study power"
 msgstr ""
 
+#: mzAlphas/options/dropDoubleZero.title
+#: mzCorrelations/options/dropDoubleZero.title
+#: mzDichotomous/options/dropDoubleZero.title
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzEffectCorrections/mzEffectCorrectionsBody/dropDoubleZero.label
+#: mzEffectSizes/options/dropDoubleZero.title
+#: mzMeanDifferences/options/dropDoubleZero.title
+#: mzProportions/options/dropDoubleZero.title
+msgid "Exclude double-zero/all-event studies"
+msgstr ""
+
 #: mzAlphas/results/tesTable.columns.title
 #: mzCorrelations/results/tesTable.columns.title
 #: mzDichotomous/results/tesTable.columns.title
@@ -1588,6 +1870,15 @@ msgstr ""
 msgid "Fisher z"
 msgstr ""
 
+#: mzAlphas/options/genericMeasure/ZCOR.title
+#: mzCorrelations/options/genericMeasure/ZCOR.title
+#: mzDichotomous/options/genericMeasure/ZCOR.title
+#: mzEffectSizes/options/genericMeasure/ZCOR.title
+#: mzMeanDifferences/options/genericMeasure/ZCOR.title
+#: mzProportions/options/genericMeasure/ZCOR.title
+msgid "Fisher z correlation"
+msgstr ""
+
 #: mzAlphas/options/methodPunif/LN1MINP.title
 #: mzCorrelations/options/methodPunif/LN1MINP.title
 #: mzDichotomous/options/methodPunif/LN1MINP.title
@@ -1623,8 +1914,20 @@ msgstr ""
 msgid "fisher's z transformed correlation coefficient"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Fitted"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Fitted maximum"
+msgstr ""
+
 #: R/mzSynthesisStaticPlots.R
 msgid "Fitted model maximum"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Fitted parameter"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -1646,6 +1949,7 @@ msgstr ""
 msgid "fixed-effects"
 msgstr ""
 
+#: R/mzSynthesisPlots.R
 #: R/mzSynthesisResults.R
 msgid "Fixed-Effects Model"
 msgstr ""
@@ -1712,6 +2016,14 @@ msgstr ""
 msgid "Frequencies of the Event"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Frequency"
+msgstr ""
+
+#: R/mzSynthesisStaticPlots.R
+msgid "Function"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzField_selModelType/selModelType.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzField_selModelType/selModelType.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzField_selModelType/selModelType.label
@@ -1719,6 +2031,13 @@ msgstr ""
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzField_selModelType/selModelType.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzField_selModelType/selModelType.label
 msgid "Function:"
+msgstr ""
+
+#: R/mzSynthesisClassic.R
+msgid ""
+"Function: {function}; alternative: {alternative}; estimation: ML. "
+"Heterogeneity refers to the selection model, not to the original "
+"meta-analysis."
 msgstr ""
 
 #: mzAlphas/options/uiSection/funnel.title
@@ -1782,6 +2101,15 @@ msgstr ""
 msgid "generalized Q-statistic"
 msgstr ""
 
+#: mzAlphas/options/genericMeasure/GEN.title
+#: mzCorrelations/options/genericMeasure/GEN.title
+#: mzDichotomous/options/genericMeasure/GEN.title
+#: mzEffectSizes/options/genericMeasure/GEN.title
+#: mzMeanDifferences/options/genericMeasure/GEN.title
+#: mzProportions/options/genericMeasure/GEN.title
+msgid "Generic effect"
+msgstr ""
+
 #: package/analyses/mzEffectSizes.menuTitle
 #: mzEffectSizes/options.menuTitle
 msgid "Generic Effect Sizes"
@@ -1824,17 +2152,17 @@ msgstr ""
 msgid "GOSH plot"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzAlphas/results/gosh.title
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzCorrelations/results/gosh.title
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzDichotomous/results/gosh.title
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzEffectSizes/results/gosh.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzMeanDifferences/results/gosh.title
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh.label
 #: mzProportions/results/gosh.title
 msgid "GOSH Plot"
 msgstr ""
@@ -1876,7 +2204,7 @@ msgstr ""
 #: mzDichotomous/options/labbePlotGrid.title
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
-#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/mzLabbeGridRow/labbePlotGrid.label
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotGrid.label
 #: mzEffectSizes/options/scatterPlotGrid.title
 #: mzEffectSizes/options/baujatPlotGrid.title
 #: mzEffectSizes/options/labbePlotGrid.title
@@ -1909,6 +2237,15 @@ msgstr ""
 msgid "Group Two"
 msgstr ""
 
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+msgid "Grouping moderator"
+msgstr ""
+
 #: mzAlphas/options/goshPlotHet/H2.title
 #: mzAlphas/results/heterogeneity.columns.title
 #: mzCorrelations/options/goshPlotHet/H2.title
@@ -1928,6 +2265,7 @@ msgstr ""
 msgid "Hakstian–Whalen alpha"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selModelType/halfnorm.title
 #: mzCorrelations/options/selModelType/halfnorm.title
 #: mzDichotomous/options/selModelType/halfnorm.title
@@ -2049,12 +2387,12 @@ msgstr ""
 msgid "Heterogeneity Statistics"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/mzField_goshPlotHet/goshPlotHet.label
 msgid "Heterogeneity:"
 msgstr ""
 
@@ -2066,6 +2404,7 @@ msgstr ""
 msgid "Heteroscedastic standardized mean difference (Group 2 SD)"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisRob.R
 msgid "High risk"
 msgstr ""
@@ -2079,12 +2418,12 @@ msgstr ""
 msgid "Highlight study (0 = none)"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotOut/goshPlotOut.label
 msgid "Highlight:"
 msgstr ""
 
@@ -2340,6 +2679,7 @@ msgstr ""
 msgid "Input variance"
 msgstr ""
 
+#: R/mzSynthesisClassic.R
 #: R/mzSynthesisResults.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Intercept"
@@ -2347,6 +2687,10 @@ msgstr ""
 
 #: R/mzSynthesisClassic.R
 msgid "Intercept ({measure})"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Intercept test statistic"
 msgstr ""
 
 #: mzAlphas/results/tostIntervals.columns.title
@@ -2400,6 +2744,15 @@ msgstr ""
 msgid "Inverse Logit"
 msgstr ""
 
+#: mzAlphas/options/asymmetryMethod/ninv.title
+#: mzCorrelations/options/asymmetryMethod/ninv.title
+#: mzDichotomous/options/asymmetryMethod/ninv.title
+#: mzEffectSizes/options/asymmetryMethod/ninv.title
+#: mzMeanDifferences/options/asymmetryMethod/ninv.title
+#: mzProportions/options/asymmetryMethod/ninv.title
+msgid "Inverse N (LM)"
+msgstr ""
+
 #: mzAlphas/options/radialPlotTransf/iprobit.title
 #: mzCorrelations/options/radialPlotTransf/iprobit.title
 #: mzDichotomous/options/radialPlotTransf/iprobit.title
@@ -2409,6 +2762,27 @@ msgstr ""
 msgid "Inverse Probit"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Inverse sample size"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Inverse sample-size regression (1/N)"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Inverse square-root sample size"
+msgstr ""
+
+#: mzAlphas/options/pooling/inverse.title
+#: mzCorrelations/options/pooling/inverse.title
+#: mzDichotomous/options/pooling/inverse.title
+#: mzEffectSizes/options/pooling/inverse.title
+#: mzMeanDifferences/options/pooling/inverse.title
+#: mzProportions/options/pooling/inverse.title
+msgid "Inverse variance"
+msgstr ""
+
 #: mzAlphas/options/yaxisInv.title
 #: mzCorrelations/options/yaxisInv.title
 #: mzDichotomous/options/yaxisInv.title
@@ -2416,6 +2790,10 @@ msgstr ""
 #: mzMeanDifferences/options/yaxisInv.title
 #: mzProportions/options/yaxisInv.title
 msgid "Inverse vertical axis"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Inverse-N regression requires log odds ratios and study sample sizes."
 msgstr ""
 
 #: R/mzSynthesisForestModerators.R
@@ -2515,12 +2893,16 @@ msgstr ""
 msgid "Labels:"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo.label
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Largest absolute residuals"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo.label
 msgid "Leave-one-out"
 msgstr ""
 
@@ -2589,7 +2971,7 @@ msgstr ""
 #: mzDichotomous/options/scatterPlotLegend.title
 #: mzDichotomous/options/labbePlotLegend.title
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
-#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/mzLabbeLegendRow/labbePlotLegend.label
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotLegend.label
 #: mzEffectSizes/options/scatterPlotLegend.title
 #: mzEffectSizes/options/labbePlotLegend.title
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
@@ -2734,6 +3116,7 @@ msgstr ""
 msgid "LL"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/results/selectionFit.columns.title
 #: mzCorrelations/results/selectionFit.columns.title
 #: mzDichotomous/results/selectionFit.columns.title
@@ -2752,6 +3135,12 @@ msgid "log odds"
 msgstr ""
 
 #: R/mzSynthesisInputs.R
+#: mzAlphas/options/genericMeasure/OR.title
+#: mzCorrelations/options/genericMeasure/OR.title
+#: mzDichotomous/options/genericMeasure/OR.title
+#: mzEffectSizes/options/genericMeasure/OR.title
+#: mzMeanDifferences/options/genericMeasure/OR.title
+#: mzProportions/options/genericMeasure/OR.title
 msgid "Log odds ratio"
 msgstr ""
 
@@ -2801,6 +3190,12 @@ msgid "Log risk"
 msgstr ""
 
 #: R/mzSynthesisInputs.R
+#: mzAlphas/options/genericMeasure/RR.title
+#: mzCorrelations/options/genericMeasure/RR.title
+#: mzDichotomous/options/genericMeasure/RR.title
+#: mzEffectSizes/options/genericMeasure/RR.title
+#: mzMeanDifferences/options/genericMeasure/RR.title
+#: mzProportions/options/genericMeasure/RR.title
 msgid "Log risk ratio"
 msgstr ""
 
@@ -2847,6 +3242,7 @@ msgstr ""
 msgid "log-likelihood"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selModelType/logistic.title
 #: mzCorrelations/options/selModelType/logistic.title
 #: mzDichotomous/options/selModelType/logistic.title
@@ -2857,6 +3253,12 @@ msgid "Logistic"
 msgstr ""
 
 #: R/mzSynthesisInputs.R
+#: mzAlphas/options/genericMeasure/PLO.title
+#: mzCorrelations/options/genericMeasure/PLO.title
+#: mzDichotomous/options/genericMeasure/PLO.title
+#: mzEffectSizes/options/genericMeasure/PLO.title
+#: mzMeanDifferences/options/genericMeasure/PLO.title
+#: mzProportions/options/genericMeasure/PLO.title
 msgid "Logit proportion"
 msgstr ""
 
@@ -2864,6 +3266,7 @@ msgstr ""
 msgid "Logit transformed"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisRob.R
 msgid "Low risk"
 msgstr ""
@@ -2940,6 +3343,22 @@ msgstr ""
 msgid "Main title:"
 msgstr ""
 
+#: mzDichotomous/options/pooling/mh.title
+msgid "Mantel–Haenszel"
+msgstr ""
+
+#: R/mzSynthesisEngine.R
+msgid ""
+"Mantel–Haenszel and Peto pooling do not support moderators. Use "
+"inverse-variance pooling for meta-regression."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid ""
+"Mantel–Haenszel pooling; z inference. Study continuity corrections and "
+"corrections to the MH pooled estimator are selected separately."
+msgstr ""
+
 #: mzAlphas/results/tesPower.columns.title
 #: mzCorrelations/results/tesPower.columns.title
 #: mzDichotomous/results/tesPower.columns.title
@@ -2949,12 +3368,12 @@ msgstr ""
 msgid "Max"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshBottomRow/mzField_goshPlotSubsets/goshPlotSubsets.label
 msgid "Max subsets:"
 msgstr ""
 
@@ -3011,6 +3430,12 @@ msgid "Mean — Group 2"
 msgstr ""
 
 #: R/mzSynthesisInputs.R
+#: mzAlphas/options/genericMeasure/MD.title
+#: mzCorrelations/options/genericMeasure/MD.title
+#: mzDichotomous/options/genericMeasure/MD.title
+#: mzEffectSizes/options/genericMeasure/MD.title
+#: mzMeanDifferences/options/genericMeasure/MD.title
+#: mzProportions/options/genericMeasure/MD.title
 msgid "Mean difference"
 msgstr ""
 
@@ -3068,12 +3493,27 @@ msgstr ""
 msgid "MetaSynthesis on GitHub"
 msgstr ""
 
+#: mzAlphas/results/asymmetryTable.columns.title
+#: mzCorrelations/results/asymmetryTable.columns.title
+#: mzDichotomous/results/asymmetryTable.columns.title
+#: mzEffectSizes/results/asymmetryTable.columns.title
+#: mzMeanDifferences/results/asymmetryTable.columns.title
+#: mzProportions/results/asymmetryTable.columns.title
+msgid "Method"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/asymmetryMethod.label
 msgid "Method:"
 msgstr ""
 
@@ -3094,6 +3534,11 @@ msgstr ""
 msgid "Min"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Missing"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisRob.R
 msgid "Missing / Unrecognized"
 msgstr ""
@@ -3158,6 +3603,24 @@ msgstr ""
 msgid "Model fit"
 msgstr ""
 
+#: mzAlphas/results/vifTable.columns.title
+#: mzCorrelations/results/vifTable.columns.title
+#: mzDichotomous/results/vifTable.columns.title
+#: mzEffectSizes/results/vifTable.columns.title
+#: mzMeanDifferences/results/vifTable.columns.title
+#: mzProportions/results/vifTable.columns.title
+msgid "Moderator"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+msgid "Moderator diagnostics"
+msgstr ""
+
 #: R/mzSynthesisResults.R
 msgid "Moderator labels do not match the fitted model coefficients."
 msgstr ""
@@ -3175,6 +3638,68 @@ msgstr ""
 #: mzProportions/options/scatterPlotShow.title
 #: mzProportions/results/scatter.title
 msgid "Moderator plot"
+msgstr ""
+
+#: mzAlphas/options/predictionPlotShow.title
+#: mzCorrelations/options/predictionPlotShow.title
+#: mzDichotomous/options/predictionPlotShow.title
+#: mzEffectSizes/options/predictionPlotShow.title
+#: mzMeanDifferences/options/predictionPlotShow.title
+#: mzProportions/options/predictionPlotShow.title
+msgid "Moderator prediction plot"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Moderator prediction plots currently require inverse-variance pooling."
+msgstr ""
+
+#: mzAlphas/options/predictionTableShow.title
+#: mzCorrelations/options/predictionTableShow.title
+#: mzDichotomous/options/predictionTableShow.title
+#: mzEffectSizes/options/predictionTableShow.title
+#: mzMeanDifferences/options/predictionTableShow.title
+#: mzProportions/options/predictionTableShow.title
+msgid "Moderator prediction table"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzAlphas/results/predictionPlot.title
+#: mzAlphas/results/predictionTable.title
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzCorrelations/results/predictionPlot.title
+#: mzCorrelations/results/predictionTable.title
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzDichotomous/results/predictionPlot.title
+#: mzDichotomous/results/predictionTable.title
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzEffectSizes/results/predictionPlot.title
+#: mzEffectSizes/results/predictionTable.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzMeanDifferences/results/predictionPlot.title
+#: mzMeanDifferences/results/predictionTable.title
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzProportions/results/predictionPlot.title
+#: mzProportions/results/predictionTable.title
+msgid "Moderator predictions"
+msgstr ""
+
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "Moderator value"
+msgstr ""
+
+#: mzAlphas/results/vifTable.title
+#: mzCorrelations/results/vifTable.title
+#: mzDichotomous/results/vifTable.title
+#: mzEffectSizes/results/vifTable.title
+#: mzMeanDifferences/results/vifTable.title
+#: mzProportions/results/vifTable.title
+msgid "Moderator VIF/GVIF"
 msgstr ""
 
 #: R/mzSynthesisHelp.R
@@ -3215,10 +3740,64 @@ msgstr ""
 msgid "N — Group 2"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Native likelihood profile for free selection parameter δ{parameter}; "
+"{failed} evaluations failed. A flat or irregular profile may indicate weak "
+"identification. No confidence interval is inferred from this grid."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Native metafor VIF/GVIF and SIF/GSIF, grouped by moderator term; reestimate "
+"= FALSE. For a term with m coefficients, GSIF = GVIF^(1/(2m)); for one "
+"coefficient, SIF = sqrt(VIF)."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Native permutation distribution; seed {seed}; {n} evaluated statistics. The "
+"observed statistic is highlighted. Permutation p-values are reported in the "
+"native table; exchangeability is a study-design assumption."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Native permutation tests: sign permutations for intercept-only models; "
+"moderator-row permutations otherwise. Exchangeability must be justified by "
+"the study design. No permutation confidence intervals are computed."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Native profile log-likelihood"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Native regtest model: {model}; predictor: {predictor}."
+msgstr ""
+
+#: R/mzSynthesisStaticPlots.R
+msgid "Native relative weights"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Native standardized marginal residuals on the analysis scale. The reference "
+"values ±2 are descriptive screening guides, not multiplicity-adjusted tests "
+"or confidence limits. This diagnostic does not establish publication bias."
+msgstr ""
+
+#: R/mzSynthesisStaticPlots.R
+msgid ""
+"Nearly constant fitted weights: see the numeric values and "
+"selection-parameter uncertainty."
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "negative"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selModelType/negexp.title
 #: mzCorrelations/options/selModelType/negexp.title
 #: mzDichotomous/options/selModelType/negexp.title
@@ -3242,6 +3821,19 @@ msgstr ""
 
 #: R/mzSynthesisOptional.R
 msgid "NHST ({level}% CI)"
+msgstr ""
+
+#: mzAlphas/options/continuityTo/none.title
+#: mzCorrelations/options/continuityTo/none.title
+#: mzDichotomous/options/continuityTo/none.title
+#: mzEffectSizes/options/continuityTo/none.title
+#: mzMeanDifferences/options/continuityTo/none.title
+#: mzProportions/options/continuityTo/none.title
+msgid "No correction"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "No estimable moderator coefficients are available."
 msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
@@ -3351,8 +3943,49 @@ msgstr ""
 msgid "O / E"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Observed (CI)"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "Observed %1$s values ranged from %2$s to %3$s,"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Observed effect with Wald CI"
+msgstr ""
+
+#: mzAlphas/options/blupPlotShow.title
+#: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+#: mzCorrelations/options/blupPlotShow.title
+#: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+#: mzDichotomous/options/blupPlotShow.title
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+#: mzEffectSizes/options/blupPlotShow.title
+#: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+#: mzMeanDifferences/options/blupPlotShow.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+#: mzProportions/options/blupPlotShow.title
+#: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/blupPlotShow.label
+msgid "Observed effects and BLUPs"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/results/blupPlot.title
+#: mzCorrelations/results/blupPlot.title
+#: mzDichotomous/results/blupPlot.title
+#: mzEffectSizes/results/blupPlot.title
+#: mzMeanDifferences/results/blupPlot.title
+#: mzProportions/results/blupPlot.title
+msgid "Observed effects and study-specific BLUPs"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Observed intervals are normal Wald confidence intervals from the study "
+"sampling variances. BLUPs and their prediction intervals describe "
+"study-specific true effects and come from metafor::blup. Positions use the "
+"analysis scale; numeric labels follow the selected display scale."
 msgstr ""
 
 #: R/mzSynthesisReport.R
@@ -3370,6 +4003,10 @@ msgstr ""
 #: mzMeanDifferences/results/tesTable.columns.title
 #: mzProportions/results/tesTable.columns.title
 msgid "Observed significant"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Observed statistic"
 msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
@@ -3406,6 +4043,10 @@ msgstr ""
 msgid "Omitted study"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Omnibus moderator statistic"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "One study"
 msgstr ""
@@ -3416,21 +4057,34 @@ msgstr ""
 
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[4]/genericN.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzMeanDifferences/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzMeanDifferences/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzProportions/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzProportions/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 msgid "optional"
 msgstr ""
@@ -3464,6 +4118,22 @@ msgid ""
 "Year is descriptive and is not added as a moderator automatically."
 msgstr ""
 
+#: mzAlphas/options/genericN.title
+#: mzCorrelations/options/genericN.title
+#: mzDichotomous/options/genericN.title
+#: mzEffectSizes/options/genericN.title
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[4].label
+#: mzMeanDifferences/options/genericN.title
+#: mzProportions/options/genericN.title
+msgid "Optional sample size"
+msgstr ""
+
+#: R/mzSynthesisInputs.R
+msgid ""
+"Optional sample sizes must be non-missing integers of at least two for all "
+"included studies."
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion.label
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion.label
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion.label
@@ -3473,17 +4143,17 @@ msgstr ""
 msgid "Optional variables"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzField_leave1outOrder/leave1outOrder.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder.label
 msgid "Order:"
 msgstr ""
@@ -3537,6 +4207,10 @@ msgstr ""
 #: mzProportions/options/fsntype/Orwin.title
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzFsnMethods/mzFsntypeOrwin.label
 msgid "Orwin"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Other moderators held at:"
 msgstr ""
 
 #: mzAlphas/options/addfit.title
@@ -3727,6 +4401,7 @@ msgstr ""
 msgid "Palette:"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/results/heterogeneityCI.columns.title
 #: mzAlphas/results/selectionTable.columns.title
 #: mzCorrelations/results/heterogeneityCI.columns.title
@@ -3740,6 +4415,15 @@ msgstr ""
 #: mzProportions/results/heterogeneityCI.columns.title
 #: mzProportions/results/selectionTable.columns.title
 msgid "Parameter"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/mzSelectionProfileParameters/selectionProfileParameter.label
+msgid "Parameter:"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -3759,11 +4443,103 @@ msgstr ""
 msgid "Percentage of test results"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/options/permutationPlotShow.title
+#: mzAlphas/results/permutationPlot.title
+#: mzCorrelations/options/permutationPlotShow.title
+#: mzCorrelations/results/permutationPlot.title
+#: mzDichotomous/options/permutationPlotShow.title
+#: mzDichotomous/results/permutationPlot.title
+#: mzEffectSizes/options/permutationPlotShow.title
+#: mzEffectSizes/results/permutationPlot.title
+#: mzMeanDifferences/options/permutationPlotShow.title
+#: mzMeanDifferences/results/permutationPlot.title
+#: mzProportions/options/permutationPlotShow.title
+#: mzProportions/results/permutationPlot.title
+msgid "Permutation distribution"
+msgstr ""
+
+#: mzAlphas/results/permutationTable.columns.title
+#: mzCorrelations/results/permutationTable.columns.title
+#: mzDichotomous/results/permutationTable.columns.title
+#: mzEffectSizes/results/permutationTable.columns.title
+#: mzMeanDifferences/results/permutationTable.columns.title
+#: mzProportions/results/permutationTable.columns.title
+msgid "Permutation p"
+msgstr ""
+
+#: mzAlphas/options/permutationTableShow.title
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzAlphas/results/permutationTable.title
+#: mzCorrelations/options/permutationTableShow.title
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzCorrelations/results/permutationTable.title
+#: mzDichotomous/options/permutationTableShow.title
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzDichotomous/results/permutationTable.title
+#: mzEffectSizes/options/permutationTableShow.title
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzEffectSizes/results/permutationTable.title
+#: mzMeanDifferences/options/permutationTableShow.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzMeanDifferences/results/permutationTable.title
+#: mzProportions/options/permutationTableShow.title
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations.label
+#: mzProportions/results/permutationTable.title
+msgid "Permutation tests"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Permutation tests require an inverse-variance model with a native metafor "
+"estimator; SJ2 is not supported."
+msgstr ""
+
+#: mzAlphas/options/permutationIterations.title
+#: mzCorrelations/options/permutationIterations.title
+#: mzDichotomous/options/permutationIterations.title
+#: mzEffectSizes/options/permutationIterations.title
+#: mzMeanDifferences/options/permutationIterations.title
+#: mzProportions/options/permutationIterations.title
+msgid "Permutations"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationIterations.label
+msgid "Permutations:"
+msgstr ""
+
+#: mzDichotomous/options/pooling/peto.title
+msgid "Peto pooling"
+msgstr ""
+
 #: R/mzSynthesisResults.R
 msgid ""
 "Peto study log odds ratios are pooled by the selected inverse-variance "
 "model; this is not rma.peto pooling. No continuity correction; double-zero "
 "and double-all-event studies are excluded."
+msgstr ""
+
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "PI LL"
+msgstr ""
+
+#: mzAlphas/results/predictionTable.columns.title
+#: mzCorrelations/results/predictionTable.columns.title
+#: mzDichotomous/results/predictionTable.columns.title
+#: mzEffectSizes/results/predictionTable.columns.title
+#: mzMeanDifferences/results/predictionTable.columns.title
+#: mzProportions/results/predictionTable.columns.title
+msgid "PI UL"
 msgstr ""
 
 #: mzAlphas/options/pchForest.title
@@ -3797,10 +4573,29 @@ msgstr ""
 msgid "Pooled effect"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Pooled estimate"
+msgstr ""
+
+#: mzAlphas/options/pooling.title
+#: mzCorrelations/options/pooling.title
+#: mzDichotomous/options/pooling.title
+#: mzEffectSizes/options/pooling.title
+#: mzMeanDifferences/options/pooling.title
+#: mzProportions/options/pooling.title
+msgid "Pooling"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/mzMeasureRow_dichotomous/pooling.label
+#: mzProportions/ui/mzPanel/mzMeasureRow_proportions/pooling.label
+msgid "Pooling:"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "positive"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: R/mzSynthesisSunset.R
 #: mzAlphas/options/sunsetFunnel.title
 #: mzAlphas/options/selModelType/power.title
@@ -3870,24 +4665,37 @@ msgstr ""
 msgid "Predicted Value (Fitted)"
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid "Prediction"
+msgstr ""
+
+#: mzAlphas/options/predictionBy.title
+#: mzCorrelations/options/predictionBy.title
+#: mzDichotomous/options/predictionBy.title
+#: mzEffectSizes/options/predictionBy.title
+#: mzMeanDifferences/options/predictionBy.title
+#: mzProportions/options/predictionBy.title
+msgid "Prediction grouping moderator"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/mzLabbeGridRow/labbePlotPI.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotPI.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 msgid "Prediction int."
 msgstr ""
@@ -3931,6 +4739,34 @@ msgstr ""
 msgid "Prediction interval"
 msgstr ""
 
+#: mzAlphas/options/predictionModerator.title
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzCorrelations/options/predictionModerator.title
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzDichotomous/options/predictionModerator.title
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzEffectSizes/options/predictionModerator.title
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzMeanDifferences/options/predictionModerator.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzProportions/options/predictionModerator.title
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+msgid "Prediction moderator"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Prediction plots support at most twelve grouping levels."
+msgstr ""
+
+#: mzAlphas/options/predictionPoints.title
+#: mzCorrelations/options/predictionPoints.title
+#: mzDichotomous/options/predictionPoints.title
+#: mzEffectSizes/options/predictionPoints.title
+#: mzMeanDifferences/options/predictionPoints.title
+#: mzProportions/options/predictionPoints.title
+msgid "Prediction points"
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "Probit proportion"
 msgstr ""
@@ -3943,6 +4779,16 @@ msgstr ""
 msgid "probit transformed proportion"
 msgstr ""
 
+#: mzAlphas/options/selectionProfileSteps.title
+#: mzCorrelations/options/selectionProfileSteps.title
+#: mzDichotomous/options/selectionProfileSteps.title
+#: mzEffectSizes/options/selectionProfileSteps.title
+#: mzMeanDifferences/options/selectionProfileSteps.title
+#: mzProportions/options/selectionProfileSteps.title
+msgid "Profile evaluation points"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Profile log-likelihood"
 msgstr ""
@@ -4071,6 +4917,7 @@ msgstr ""
 msgid "Random-effects model"
 msgstr ""
 
+#: R/mzSynthesisPlots.R
 #: R/mzSynthesisResults.R
 #: mzAlphas/results/model.title
 #: mzCorrelations/results/model.title
@@ -4114,6 +4961,65 @@ msgstr ""
 #: mzMeanDifferences/options/sunsetPalette/red-yellow-green.title
 #: mzProportions/options/sunsetPalette/red-yellow-green.title
 msgid "Red-Yellow-Green"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Reference ±2"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzAlphas/results/asymmetryPlot.title
+#: mzAlphas/results/asymmetryTable.title
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzCorrelations/results/asymmetryPlot.title
+#: mzCorrelations/results/asymmetryTable.title
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzDichotomous/results/asymmetryPlot.title
+#: mzDichotomous/results/asymmetryTable.title
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzEffectSizes/results/asymmetryPlot.title
+#: mzEffectSizes/results/asymmetryTable.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzMeanDifferences/results/asymmetryPlot.title
+#: mzMeanDifferences/results/asymmetryTable.title
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry.label
+#: mzProportions/results/asymmetryPlot.title
+#: mzProportions/results/asymmetryTable.title
+msgid "Regression asymmetry"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Regression asymmetry does not establish publication bias. Effect–SE "
+"associations may also arise from the effect measure."
+msgstr ""
+
+#: mzAlphas/options/asymmetryMethod.title
+#: mzCorrelations/options/asymmetryMethod.title
+#: mzDichotomous/options/asymmetryMethod.title
+#: mzEffectSizes/options/asymmetryMethod.title
+#: mzMeanDifferences/options/asymmetryMethod.title
+#: mzProportions/options/asymmetryMethod.title
+msgid "Regression asymmetry method"
+msgstr ""
+
+#: mzAlphas/options/asymmetryPlotShow.title
+#: mzCorrelations/options/asymmetryPlotShow.title
+#: mzDichotomous/options/asymmetryPlotShow.title
+#: mzEffectSizes/options/asymmetryPlotShow.title
+#: mzMeanDifferences/options/asymmetryPlotShow.title
+#: mzProportions/options/asymmetryPlotShow.title
+msgid "Regression asymmetry plot"
+msgstr ""
+
+#: mzAlphas/options/asymmetryTableShow.title
+#: mzCorrelations/options/asymmetryTableShow.title
+#: mzDichotomous/options/asymmetryTableShow.title
+#: mzEffectSizes/options/asymmetryTableShow.title
+#: mzMeanDifferences/options/asymmetryTableShow.title
+#: mzProportions/options/asymmetryTableShow.title
+msgid "Regression asymmetry table"
 msgstr ""
 
 #: package/analyses/mzCorrelations.menuSubgroup
@@ -4224,6 +5130,10 @@ msgstr ""
 msgid "required (upper CI limit)"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Residual"
+msgstr ""
+
 #: mzAlphas/options/forestOrder/rstandard.title
 #: mzCorrelations/options/forestOrder/rstandard.title
 #: mzDichotomous/options/forestOrder/rstandard.title
@@ -4252,6 +5162,31 @@ msgstr ""
 
 #: R/mzSynthesisForestColumns.R
 msgid "Residual heterogeneity: "
+msgstr ""
+
+#: mzAlphas/options/residualPlotShow.title
+#: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+#: mzCorrelations/options/residualPlotShow.title
+#: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+#: mzDichotomous/options/residualPlotShow.title
+#: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+#: mzEffectSizes/options/residualPlotShow.title
+#: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+#: mzMeanDifferences/options/residualPlotShow.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+#: mzProportions/options/residualPlotShow.title
+#: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRoadmapDiagnostics/mzRoadmapDiagnosticsBody/mzResidualChecks/residualPlotShow.label
+msgid "Residuals versus fitted"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/results/residualPlot.title
+#: mzCorrelations/results/residualPlot.title
+#: mzDichotomous/results/residualPlot.title
+#: mzEffectSizes/results/residualPlot.title
+#: mzMeanDifferences/results/residualPlot.title
+#: mzProportions/results/residualPlot.title
+msgid "Residuals versus fitted values"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -4368,12 +5303,50 @@ msgstr ""
 msgid "Risk-of-bias annotations could not be prepared:"
 msgstr ""
 
+#: mzDichotomous/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzHeading_mzRoadmapRob.label
+#: mzEffectSizes/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzHeading_mzRoadmapRob.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzHeading_mzRoadmapRob.label
+msgid "Risk-of-bias plots"
+msgstr ""
+
 #: R/mzSynthesisRob.R
 msgid "Risk-of-bias ratings are unavailable for the selected dataset columns."
 msgstr ""
 
 #: R/mzSynthesisRob.R
 msgid "Risk-of-bias rows do not match the native forest plot."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/options/robSummaryShow.title
+#: mzAlphas/results/robSummary.title
+#: mzCorrelations/options/robSummaryShow.title
+#: mzCorrelations/results/robSummary.title
+#: mzDichotomous/options/robSummaryShow.title
+#: mzDichotomous/results/robSummary.title
+#: mzEffectSizes/options/robSummaryShow.title
+#: mzEffectSizes/results/robSummary.title
+#: mzMeanDifferences/options/robSummaryShow.title
+#: mzMeanDifferences/results/robSummary.title
+#: mzProportions/options/robSummaryShow.title
+#: mzProportions/results/robSummary.title
+msgid "Risk-of-bias summary"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/options/robTrafficShow.title
+#: mzAlphas/results/robTraffic.title
+#: mzCorrelations/options/robTrafficShow.title
+#: mzCorrelations/results/robTraffic.title
+#: mzDichotomous/options/robTrafficShow.title
+#: mzDichotomous/results/robTraffic.title
+#: mzEffectSizes/options/robTrafficShow.title
+#: mzEffectSizes/results/robTraffic.title
+#: mzMeanDifferences/options/robTrafficShow.title
+#: mzMeanDifferences/results/robTraffic.title
+#: mzProportions/options/robTrafficShow.title
+#: mzProportions/results/robTraffic.title
+msgid "Risk-of-bias traffic light"
 msgstr ""
 
 #: mzAlphas/options/fsntype/Rosenberg.title
@@ -4406,10 +5379,6 @@ msgstr ""
 msgid "Rosenthal"
 msgstr ""
 
-#: R/mzSynthesisResults.R
-msgid "rows excluded for missing or non-estimable analysis inputs."
-msgstr ""
-
 #: R/mzSynthesisForestColumns.R
 msgid "Sample"
 msgstr ""
@@ -4437,6 +5406,10 @@ msgid ""
 "for generic effects."
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid "Sample-size regression (1/sqrt N)"
+msgstr ""
+
 #: mzAlphas/options/yaxis/vi.title
 #: mzCorrelations/options/yaxis/vi.title
 #: mzDichotomous/options/yaxis/vi.title
@@ -4445,6 +5418,16 @@ msgstr ""
 #: mzMeanDifferences/options/yaxis/vi.title
 #: mzProportions/options/yaxis/vi.title
 msgid "Sampling Variance"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/options/asymmetryMethod/variance.title
+#: mzCorrelations/options/asymmetryMethod/variance.title
+#: mzDichotomous/options/asymmetryMethod/variance.title
+#: mzEffectSizes/options/asymmetryMethod/variance.title
+#: mzMeanDifferences/options/asymmetryMethod/variance.title
+#: mzProportions/options/asymmetryMethod/variance.title
+msgid "Sampling variance"
 msgstr ""
 
 #: mzEffectSizes/options/vi.title
@@ -4492,6 +5475,7 @@ msgid "SD — Group 2"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/meaType/seimt.title
 #: mzAlphas/results/model.columns.title
 #: mzAlphas/results/estimatorComparison.columns.title
@@ -4544,8 +5528,43 @@ msgstr ""
 msgid "SE (Tau²)"
 msgstr ""
 
+#: mzAlphas/results/selectionFit.columns.title
+#: mzCorrelations/results/selectionFit.columns.title
+#: mzDichotomous/results/selectionFit.columns.title
+#: mzEffectSizes/results/selectionFit.columns.title
+#: mzMeanDifferences/results/selectionFit.columns.title
+#: mzProportions/results/selectionFit.columns.title
+msgid "SE (τ²)"
+msgstr ""
+
+#: mzAlphas/options/permutationSeed.title
+#: mzCorrelations/options/permutationSeed.title
+#: mzDichotomous/options/permutationSeed.title
+#: mzEffectSizes/options/permutationSeed.title
+#: mzMeanDifferences/options/permutationSeed.title
+#: mzProportions/options/permutationSeed.title
+msgid "Seed"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationSettings/permutationSeed.label
+msgid "Seed:"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Seed: {seed}; evaluated permutations: {n}."
+msgstr ""
+
 #: R/mzSynthesisSensitivity.R
 msgid "Select a cumulative ordering variable."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Select a free selection parameter for the current function."
 msgstr ""
 
 #: R/mzSynthesisRob.R
@@ -4628,13 +5647,45 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid ""
-"Selection models use maximum likelihood (ML); fixed-effect models retain "
-"zero heterogeneity. Weights describe the fitted selection mechanism and do "
-"not establish publication bias. No confidence band is shown."
+"Selection models use ML. The curve contains relative weights from the public "
+"metafor plot method, not absolute selection probabilities. No confidence "
+"band is shown. Parameters and intervals below are on the analysis scale."
 msgstr ""
 
 #: R/mzSynthesisClassic.R
+#: mzAlphas/options/selectionProfileParameter.title
+#: mzCorrelations/options/selectionProfileParameter.title
+#: mzDichotomous/options/selectionProfileParameter.title
+#: mzEffectSizes/options/selectionProfileParameter.title
+#: mzMeanDifferences/options/selectionProfileParameter.title
+#: mzProportions/options/selectionProfileParameter.title
 msgid "Selection parameter"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+#: mzAlphas/options/selectionProfileShow.title
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzAlphas/results/selectionProfile.title
+#: mzCorrelations/options/selectionProfileShow.title
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzCorrelations/results/selectionProfile.title
+#: mzDichotomous/options/selectionProfileShow.title
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzDichotomous/results/selectionProfile.title
+#: mzEffectSizes/options/selectionProfileShow.title
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzEffectSizes/results/selectionProfile.title
+#: mzMeanDifferences/options/selectionProfileShow.title
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzMeanDifferences/results/selectionProfile.title
+#: mzProportions/options/selectionProfileShow.title
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile.label
+#: mzProportions/results/selectionProfile.title
+msgid "Selection parameter profile"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Selection-model profiles require inverse-variance pooling."
 msgstr ""
 
 #: mzAlphas/options/uiSection/sensitivity.title
@@ -4670,37 +5721,37 @@ msgstr ""
 #: mzAlphas/options/leave1outShade.title
 #: mzAlphas/options/cumulativeShade.title
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 #: mzCorrelations/options/shadeRows.title
 #: mzCorrelations/options/leave1outShade.title
 #: mzCorrelations/options/cumulativeShade.title
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 #: mzDichotomous/options/shadeRows.title
 #: mzDichotomous/options/leave1outShade.title
 #: mzDichotomous/options/cumulativeShade.title
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 #: mzEffectSizes/options/shadeRows.title
 #: mzEffectSizes/options/leave1outShade.title
 #: mzEffectSizes/options/cumulativeShade.title
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 #: mzMeanDifferences/options/shadeRows.title
 #: mzMeanDifferences/options/leave1outShade.title
 #: mzMeanDifferences/options/cumulativeShade.title
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 #: mzProportions/options/shadeRows.title
 #: mzProportions/options/leave1outShade.title
 #: mzProportions/options/cumulativeShade.title
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/shadeRows.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooOptionsRow/leave1outShade.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativeShade.label
 msgid "Shade rows"
 msgstr ""
@@ -4717,32 +5768,41 @@ msgstr ""
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzAlphas/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzAlphas/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRadial/mzRadialChecksRow/radialPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzCorrelations/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzCorrelations/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRadial/mzRadialChecksRow/radialPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzDichotomous/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzDichotomous/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -4750,49 +5810,64 @@ msgstr ""
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzEffectSizes/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzEffectSizes/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRadial/mzRadialChecksRow/radialPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRadial/mzRadialChecksRow/radialPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzProportions/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzProportions/ui/mzPanel/uiSection/funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzRadial/mzRadialChecksRow/radialPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/baujatPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profilePlotShow.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativePlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzGosh/mzGoshBody/mzGoshTopRow/goshPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/selectionPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapSelectionProfile/selectionProfileShow.label
 msgid "Show plot"
 msgstr ""
 
@@ -4801,11 +5876,11 @@ msgstr ""
 #: mzCorrelations/options/forestRobShow.title
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestRobShow.label
 #: mzDichotomous/options/forestRobShow.title
-#: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestRobShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/forestRobShow.label
 #: mzEffectSizes/options/forestRobShow.title
-#: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestRobShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/forestRobShow.label
 #: mzMeanDifferences/options/forestRobShow.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestRobShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/forestRobShow.label
 #: mzProportions/options/forestRobShow.title
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestRobShow.label
 msgid "Show RoB"
@@ -4831,58 +5906,76 @@ msgstr ""
 
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzAlphas/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzCorrelations/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzDichotomous/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzEffectSizes/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeShowRow/cumulativeTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzRoadmapPermutations/mzPermutationChecks/permutationTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/showTes.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzProportions/ui/mzPanel/uiSection/bias/mzRoadmapBiasGrid/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
 msgid "Show table"
 msgstr ""
 
@@ -4893,6 +5986,15 @@ msgstr ""
 #: mzMeanDifferences/options/trimfillPlotShow.title
 #: mzProportions/options/trimfillPlotShow.title
 msgid "Show trim-and-fill plot"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzRoadmapChecks/vifTableShow.label
+msgid "Show VIF/GVIF table"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -4914,6 +6016,15 @@ msgstr ""
 
 #: R/mzSynthesisResults.R
 msgid "Sidik–Jonkman with a Hedges initial estimate, as in Metafora Classic."
+msgstr ""
+
+#: mzAlphas/results/vifTable.columns.title
+#: mzCorrelations/results/vifTable.columns.title
+#: mzDichotomous/results/vifTable.columns.title
+#: mzEffectSizes/results/vifTable.columns.title
+#: mzMeanDifferences/results/vifTable.columns.title
+#: mzProportions/results/vifTable.columns.title
+msgid "SIF/GSIF"
 msgstr ""
 
 #: mzAlphas/options/enhanceFunnel.title
@@ -4973,6 +6084,13 @@ msgstr ""
 msgid "SMD (Heteroscedastic)"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"Solid estimates and dashed confidence limits are native model predictions at "
+"the stated moderator combinations."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisRob.R
 msgid "Some concerns / Unclear"
 msgstr ""
@@ -4994,6 +6112,7 @@ msgstr ""
 msgid "Standard Error"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Standard error"
 msgstr ""
@@ -5011,6 +6130,10 @@ msgstr ""
 msgid "Standard metrics"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Standardized marginal residual"
+msgstr ""
+
 #: mzMeanDifferences/options/measureMeans/SMD.title
 msgid "Standardized Mean Difference"
 msgstr ""
@@ -5019,21 +6142,42 @@ msgstr ""
 msgid "standardized mean difference"
 msgstr ""
 
+#: mzAlphas/options/genericMeasure/SMD.title
+#: mzCorrelations/options/genericMeasure/SMD.title
+#: mzDichotomous/options/genericMeasure/SMD.title
+#: mzEffectSizes/options/genericMeasure/SMD.title
+#: mzMeanDifferences/options/genericMeasure/SMD.title
+#: mzProportions/options/genericMeasure/SMD.title
+msgid "Standardized mean difference"
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "Standardized mean difference (Group 2 SD)"
 msgstr ""
 
 #: mzAlphas/results/model.columns.title
+#: mzAlphas/results/permutationTable.columns.title
+#: mzAlphas/results/asymmetryTable.columns.title
 #: mzAlphas/results/tesTable.columns.title
 #: mzCorrelations/results/model.columns.title
+#: mzCorrelations/results/permutationTable.columns.title
+#: mzCorrelations/results/asymmetryTable.columns.title
 #: mzCorrelations/results/tesTable.columns.title
 #: mzDichotomous/results/model.columns.title
+#: mzDichotomous/results/permutationTable.columns.title
+#: mzDichotomous/results/asymmetryTable.columns.title
 #: mzDichotomous/results/tesTable.columns.title
 #: mzEffectSizes/results/model.columns.title
+#: mzEffectSizes/results/permutationTable.columns.title
+#: mzEffectSizes/results/asymmetryTable.columns.title
 #: mzEffectSizes/results/tesTable.columns.title
 #: mzMeanDifferences/results/model.columns.title
+#: mzMeanDifferences/results/permutationTable.columns.title
+#: mzMeanDifferences/results/asymmetryTable.columns.title
 #: mzMeanDifferences/results/tesTable.columns.title
 #: mzProportions/results/model.columns.title
+#: mzProportions/results/permutationTable.columns.title
+#: mzProportions/results/asymmetryTable.columns.title
 #: mzProportions/results/tesTable.columns.title
 msgid "Statistic"
 msgstr ""
@@ -5062,6 +6206,7 @@ msgstr ""
 msgid "Step"
 msgstr ""
 
+#: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/selModelType/stepfun.title
 #: mzCorrelations/options/selModelType/stepfun.title
 #: mzDichotomous/options/selModelType/stepfun.title
@@ -5086,6 +6231,7 @@ msgid ""
 "studies may be outliers and/or influential in the context of the model %s."
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
 #: mzAlphas/results/cumulativeTable.columns.title
 #: mzCorrelations/results/cumulativeTable.columns.title
 #: mzDichotomous/results/cumulativeTable.columns.title
@@ -5093,6 +6239,10 @@ msgstr ""
 #: mzMeanDifferences/results/cumulativeTable.columns.title
 #: mzProportions/results/cumulativeTable.columns.title
 msgid "Studies"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Studies (%)"
 msgstr ""
 
 #: R/mzSynthesisReport.R
@@ -5109,7 +6259,18 @@ msgid ""
 "studies included in the meta-analysis)."
 msgstr ""
 
+#: mzAlphas/options/continuityTo/only0.title
+#: mzCorrelations/options/continuityTo/only0.title
+#: mzDichotomous/options/continuityTo/only0.title
+#: mzEffectSizes/options/continuityTo/only0.title
+#: mzMeanDifferences/options/continuityTo/only0.title
+#: mzProportions/options/continuityTo/only0.title
+msgid "Studies with zero cells"
+msgstr ""
+
 #: R/mzSynthesisHelp.R
+#: R/mzSynthesisPlots.R
+#: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisSunset.R
 #: mzAlphas/options/cumulativeOrder/study.title
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder/study.title
@@ -5393,22 +6554,22 @@ msgid "Subgroup Order"
 msgstr ""
 
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/ordSubgr.label
-#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/leave1outGroupOrder.label
+#: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzLoo/mzLooBody/leave1outGroupOrder.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzCumulative/mzCumulativeBody/cumulativeGroupOrder.label
 msgid "Subgroup order"
 msgstr ""
@@ -5426,7 +6587,10 @@ msgstr ""
 #: R/mzSynthesisPlots.R
 #: package/analyses/mzProportions.menuSubgroup
 #: package/analyses/mzEffectSizes.menuSubgroup
+#: mzDichotomous/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robSummaryShow.label
 #: mzEffectSizes/options.menuSubgroup
+#: mzEffectSizes/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robSummaryShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robSummaryShow.label
 #: mzProportions/options.menuSubgroup
 msgid "Summary"
 msgstr ""
@@ -5455,8 +6619,21 @@ msgstr ""
 msgid "Sunset plot"
 msgstr ""
 
+#: mzAlphas/options/genericMeasure.title
+#: mzCorrelations/options/genericMeasure.title
+#: mzDichotomous/options/genericMeasure.title
+#: mzEffectSizes/options/genericMeasure.title
+#: mzMeanDifferences/options/genericMeasure.title
+#: mzProportions/options/genericMeasure.title
+msgid "Supplied effect measure"
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "Supplied effect scale"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzGenericMeasureRow/genericMeasure.label
+msgid "Supplied measure:"
 msgstr ""
 
 #: R/mzSynthesisHelp.R
@@ -5527,6 +6704,15 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "Tau² remains on the analysis scale."
+msgstr ""
+
+#: mzAlphas/results/permutationTable.columns.title
+#: mzCorrelations/results/permutationTable.columns.title
+#: mzDichotomous/results/permutationTable.columns.title
+#: mzEffectSizes/results/permutationTable.columns.title
+#: mzMeanDifferences/results/permutationTable.columns.title
+#: mzProportions/results/permutationTable.columns.title
+msgid "Term"
 msgstr ""
 
 #: mzAlphas/results/tostTests.columns.title
@@ -5629,6 +6815,12 @@ msgstr ""
 msgid "The between-groups F test uses df1 = {df1} and df2 = {df2}."
 msgstr ""
 
+#: R/mzSynthesisModels.R
+msgid ""
+"The between-groups test is not available for this pooling method; subgroup "
+"estimates are fitted separately."
+msgstr ""
+
 #: R/mzSynthesisOptional.R
 msgid ""
 "The confidence limit is outside the numerical search range; metafor reports "
@@ -5685,6 +6877,13 @@ msgid ""
 "runtime or report this incompatibility."
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"The line connects fitted values from the native regression test, on the "
+"analysis scale. The test coefficient is reported in the table; this is not "
+"proof of publication bias."
+msgstr ""
+
 #: R/mzSynthesisOptional.R
 msgid "The lower equivalence bound must be smaller than the upper bound."
 msgstr ""
@@ -5716,6 +6915,12 @@ msgid ""
 "The p-value tests the adjusted pooled effect against zero on the analysis "
 "scale. It does not test the number of imputed studies or establish "
 "publication bias."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"The prediction grouping variable must be another moderator in the fitted "
+"model."
 msgstr ""
 
 #: R/mzSynthesisReport.R
@@ -5771,6 +6976,12 @@ msgid ""
 "comparison is a sensitivity analysis, not a ranking of estimators."
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"The sample-size regression requires standardized mean differences and sample "
+"sizes."
+msgstr ""
+
 #: R/mzSynthesisClassic.R
 msgid ""
 "The scatter / bubble plot requires at least one estimable Continuous "
@@ -5783,6 +6994,10 @@ msgstr ""
 msgid "The selected dataset contains no rows."
 msgstr ""
 
+#: R/mzSynthesisEngine.R
+msgid "The selected pooling method is not supported for this model."
+msgstr ""
+
 #: R/mzSynthesisClassic.R
 msgid ""
 "The selected radial transformation does not apply to this effect measure; "
@@ -5791,6 +7006,10 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "The selection function has no finite values."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "The selection profile has fewer than two converged evaluations."
 msgstr ""
 
 #: R/mzSynthesisHelp.R
@@ -5809,8 +7028,16 @@ msgid ""
 "bias."
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid "This regression asymmetry test requires inverse-variance pooling."
+msgstr ""
+
 #: R/mzSynthesisHelp.R
 msgid "Three columns: mean, standard deviation and sample size."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Too few finite permutation statistics are available."
 msgstr ""
 
 #: R/mzSynthesisOptional.R
@@ -5909,6 +7136,12 @@ msgstr ""
 #: mzProportions/options/propN.title
 #: mzProportions/ui/mzPanel/supplier_proportions[2].label
 msgid "Total Sample Sizes"
+msgstr ""
+
+#: mzDichotomous/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robTrafficShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robTrafficShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzRoadmapRob/mzRoadmapRobBody/mzRobPlotChecks/robTrafficShow.label
+msgid "Traffic light"
 msgstr ""
 
 #: mzAlphas/options/measureAlpha/ABT.title
@@ -6078,8 +7311,31 @@ msgstr ""
 msgid "Unbiased Correlation"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Unclear"
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid ""
+"Unestimable individual effects are left blank in study displays; their raw "
+"counts remain in the Mantel–Haenszel pooled calculation. Q uses only "
+"estimable individual effects."
+msgstr ""
+
+#: R/mzSynthesisStaticPlots.R
+msgid "Unit relative weight"
+msgstr ""
+
 #: R/mzSynthesisClassicPlots.R
 msgid "Unknown native plot."
+msgstr ""
+
+#: R/mzSynthesisInputs.R
+msgid "Unknown pooling method."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Unknown regression asymmetry method."
 msgstr ""
 
 #: mzAlphas/results/tostSummary.columns.title
@@ -6144,6 +7400,12 @@ msgid ""
 "sample size of at least 2. A ratio of means requires positive means."
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid ""
+"User-supplied ratings: + low risk; ? some concerns or unclear; − high risk; "
+"grey dot missing or unrecognized. No assessment is inferred by the module."
+msgstr ""
+
 #: mzAlphas/results/biasTests.columns.title
 #: mzCorrelations/results/biasTests.columns.title
 #: mzDichotomous/results/biasTests.columns.title
@@ -6178,6 +7440,10 @@ msgstr ""
 msgid "Variance"
 msgstr ""
 
+#: R/mzSynthesisRoadmap.R
+msgid "Variance regression"
+msgstr ""
+
 #: R/mzSynthesisHelp.R
 msgid "Variance, standard error or confidence interval"
 msgstr ""
@@ -6204,6 +7470,25 @@ msgstr ""
 #: mzMeanDifferences/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelAxisCell/yaxis.label
 #: mzProportions/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelAxisCell/yaxis.label
 msgid "Vertical axis:"
+msgstr ""
+
+#: mzAlphas/options/vifTableShow.title
+#: mzAlphas/results/vifTable.columns.title
+#: mzCorrelations/options/vifTableShow.title
+#: mzCorrelations/results/vifTable.columns.title
+#: mzDichotomous/options/vifTableShow.title
+#: mzDichotomous/results/vifTable.columns.title
+#: mzEffectSizes/options/vifTableShow.title
+#: mzEffectSizes/results/vifTable.columns.title
+#: mzMeanDifferences/options/vifTableShow.title
+#: mzMeanDifferences/results/vifTable.columns.title
+#: mzProportions/options/vifTableShow.title
+#: mzProportions/results/vifTable.columns.title
+msgid "VIF/GVIF"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "VIF/GVIF requires moderators."
 msgstr ""
 
 #: mzAlphas/options/sunsetPalette/viridis.title
@@ -6315,6 +7600,10 @@ msgstr ""
 msgid "Zero on the analysis scale"
 msgstr ""
 
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Zero residual"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
@@ -6336,6 +7625,42 @@ msgstr ""
 msgid "α value:"
 msgstr ""
 
+#: mzAlphas/options/selectionProfileParameter/1.title
+#: mzCorrelations/options/selectionProfileParameter/1.title
+#: mzDichotomous/options/selectionProfileParameter/1.title
+#: mzEffectSizes/options/selectionProfileParameter/1.title
+#: mzMeanDifferences/options/selectionProfileParameter/1.title
+#: mzProportions/options/selectionProfileParameter/1.title
+msgid "δ1"
+msgstr ""
+
+#: mzAlphas/options/selectionProfileParameter/2.title
+#: mzCorrelations/options/selectionProfileParameter/2.title
+#: mzDichotomous/options/selectionProfileParameter/2.title
+#: mzEffectSizes/options/selectionProfileParameter/2.title
+#: mzMeanDifferences/options/selectionProfileParameter/2.title
+#: mzProportions/options/selectionProfileParameter/2.title
+msgid "δ2"
+msgstr ""
+
+#: mzAlphas/options/selectionProfileParameter/3.title
+#: mzCorrelations/options/selectionProfileParameter/3.title
+#: mzDichotomous/options/selectionProfileParameter/3.title
+#: mzEffectSizes/options/selectionProfileParameter/3.title
+#: mzMeanDifferences/options/selectionProfileParameter/3.title
+#: mzProportions/options/selectionProfileParameter/3.title
+msgid "δ3"
+msgstr ""
+
+#: mzAlphas/options/selectionProfileParameter/4.title
+#: mzCorrelations/options/selectionProfileParameter/4.title
+#: mzDichotomous/options/selectionProfileParameter/4.title
+#: mzEffectSizes/options/selectionProfileParameter/4.title
+#: mzMeanDifferences/options/selectionProfileParameter/4.title
+#: mzProportions/options/selectionProfileParameter/4.title
+msgid "δ4"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/mzTesParameters/mzTesThetaCell/tesH0.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/mzTesParameters/mzTesThetaCell/tesH0.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzTes/mzTesBody/mzTesParameters/mzTesThetaCell/tesH0.label
@@ -6348,24 +7673,42 @@ msgstr ""
 #: mzAlphas/results/estimatorComparison.columns.title
 #: mzAlphas/results/cumulativeTable.columns.title
 #: mzAlphas/results/looTable.columns.title
+#: mzAlphas/results/selectionFit.columns.title
 #: mzCorrelations/results/estimatorComparison.columns.title
 #: mzCorrelations/results/cumulativeTable.columns.title
 #: mzCorrelations/results/looTable.columns.title
+#: mzCorrelations/results/selectionFit.columns.title
 #: mzDichotomous/results/estimatorComparison.columns.title
 #: mzDichotomous/results/cumulativeTable.columns.title
 #: mzDichotomous/results/looTable.columns.title
+#: mzDichotomous/results/selectionFit.columns.title
 #: mzEffectSizes/results/estimatorComparison.columns.title
 #: mzEffectSizes/results/cumulativeTable.columns.title
 #: mzEffectSizes/results/looTable.columns.title
+#: mzEffectSizes/results/selectionFit.columns.title
 #: mzMeanDifferences/results/estimatorComparison.columns.title
 #: mzMeanDifferences/results/cumulativeTable.columns.title
 #: mzMeanDifferences/results/looTable.columns.title
+#: mzMeanDifferences/results/selectionFit.columns.title
 #: mzProportions/results/estimatorComparison.columns.title
 #: mzProportions/results/cumulativeTable.columns.title
 #: mzProportions/results/looTable.columns.title
+#: mzProportions/results/selectionFit.columns.title
 msgid "τ²"
 msgstr ""
 
-#: jamovi/js/main.js:56
+#: jamovi/js/extended.js:22
+msgid "Peto Log Odds Ratio"
+msgstr ""
+
+#: jamovi/js/extended.js:29
+msgid "Arcsine transformed"
+msgstr ""
+
+#: jamovi/js/extended.js:30
+msgid "Freeman–Tukey transformed"
+msgstr ""
+
+#: jamovi/js/main.js:60
 msgid "Arcsine scale"
 msgstr ""
