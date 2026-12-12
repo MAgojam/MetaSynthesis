@@ -1,11 +1,11 @@
 # <img src="jamovi/analysis-metasynthesis.svg" alt="" width="48" /> MetaSynthesis
 
-**Version 2.0.0 — six independent native meta-analysis models for jamovi.**
+**Version 2.1.0 — seven independent native meta-analysis models for jamovi.**
 
 MetaSynthesis brings effect estimation, meta-regression, diagnostic plots,
 sensitivity analysis and publication-bias methods to jamovi. Its statistical
 engine is **metafor**. Native jamovi controls, tables, figures, references and
-persistent notices provide a consistent workflow across the six models.
+persistent notices provide a consistent workflow across the seven models.
 
 Developed by **Maurizio Agosti**, the module combines these native components
 with the author's Italian design signature: carefully aligned columns, compact
@@ -17,14 +17,14 @@ variable selectors and clearly grouped options, refined through CSS and JavaScri
 
 ## Ribbon menu
 
-Open **Analyses → MetaSynthesis**. The ribbon popup arranges the six model
+Open **Analyses → MetaSynthesis**. The ribbon popup arranges the seven model
 entries in three groups:
 
-| Group | First model entry | Second model entry |
-| --- | --- | --- |
-| **Relationships** | Correlation Models | Reliability Generalization |
-| **Comparative** | Dichotomous Models | Mean Difference Models |
-| **Summary** | Proportion Models | Generic Effect Sizes |
+| Group | Model entries |
+| --- | --- |
+| **Relationships** | Correlation Models; Reliability Generalization |
+| **Comparative** | Dichotomous Models; Mean Difference Models |
+| **Summary** | Proportion Models; Generic Effect Sizes; Single Means |
 
 Each entry opens an independent analysis with its own inputs, settings and
 results. Several models, and several instances of the same model, can coexist
@@ -36,6 +36,7 @@ in one `.omv` file. **Remove** in the Results menu deletes the selected analysis
 | --- | --- | --- |
 | **Dichotomous** | Events and non-events in experimental and control groups | Odds ratio, risk ratio, Peto odds ratio, risk difference and arcsine difference |
 | **Mean differences** | Sample size, mean and standard deviation in each group | Raw and standardized mean differences, including unequal-variance variants, and ratio of means |
+| **Single means** | Mean, standard deviation and sample size in one group | Raw mean and log-transformed mean |
 | **Correlations** | Correlation coefficient and sample size | Raw, bias-corrected and Fisher's z-transformed correlations |
 | **Reliability** | Cronbach's alpha, number of items and sample size | Raw alpha, Hakstian–Whalen and Bonett transformations |
 | **Proportions** | Event count and total sample size | Raw, log, logit, arcsine, Freeman–Tukey and probit proportions |
@@ -44,6 +45,13 @@ in one `.omv` file. **Remove** in the Results menu deletes the selected analysis
 A **Study label** is required for every model. Generic effects can be entered
 with sampling variances, standard errors or confidence limits. The input CI
 level is specified independently of the confidence level requested for results.
+
+**Single Means** opens a separate native analysis, with its own inputs,
+settings and Results. It does not import assignments or settings from Mean
+Differences. Both analyses can coexist and can be removed independently.
+For log means, positive study means are required. Back-transform exponentiates
+the fitted log mean and its interval limits; SEs, tests and heterogeneity remain
+on the log scale. A zero null on that scale corresponds to a mean of one.
 
 ## Analysis options
 
@@ -115,7 +123,7 @@ Regression asymmetry choices state the native model and predictor; inverse-N and
 inverse-square-root-N regressions are labelled by that specification.
 
 Risk-of-bias annotations and standalone plots display ratings supplied by the user for Dichotomous,
-Mean differences and Effect sizes; they do not assess study quality automatically.
+Mean differences, Single means and Effect sizes; they do not assess study quality automatically.
 The accepted vocabulary is `low/l/yes/+/1`, `unclear/some concerns/moderate/u/?/2`,
 and `high/h/no/-/3`. Other values appear as missing/unrecognized. Recode
 instrument-specific judgments to explicit risk labels before plotting.
@@ -126,14 +134,14 @@ facilities.
 
 ## Requirements and installation
 
-**MetaSynthesis 2.0.0 requires jamovi 28.21.0 or later.** The current statistical
+**MetaSynthesis 2.1.0 requires jamovi 28.21.0 or later.** The current statistical
 engine is **metafor 5.0-1** from the jamovi package snapshot. This revision has
 been tested against the official Windows jamovi 28.21.0.0 runtime. Build and
 validate separately for each target platform.
 
 Install a compatible `.jmo` using the module library's **Sideload** tab. This
 repository distributes source code; compiled `.jmo` packages remain local.
-The Data Library includes six synthetic teaching datasets, each with a saved
+The Data Library includes seven synthetic teaching datasets, each with a saved
 native analysis and selected tables and plots:
 
 | Example | Saved analysis |
@@ -144,6 +152,7 @@ native analysis and selected tables and plots:
 | `Example_Alpha` | Bonett-transformed reliability, heterogeneity intervals, estimator comparison and profile |
 | `Example_Proportion` | Back-transformed logit proportions, heterogeneity intervals and leave-one-out analysis |
 | `Example_EffectSizes` | Generic effects, estimator comparison, trim-and-fill and Egger regression diagnostics |
+| `Example_SingleMean` | Single-group means, forest, heterogeneity intervals, estimator comparison and leave-one-out analysis |
 
 Each example contains 24 synthetic studies. Risk-of-bias ratings are illustrative;
 these datasets are for learning the analyses and do not provide clinical evidence.

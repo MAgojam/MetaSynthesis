@@ -7,6 +7,7 @@ mzSynthesisForestColumns <- function(context,options,mzTranslate=mzSynthesisIden
         reliability=c(ni=.('Sample'),mi=.('Items'),ai=.('Alpha')),
         dichotomous=c(ai='(+)',bi='(-)',ci='(+)',di='(-)'),
         means=c(n1i='N',m1i='M',sd1i='SD',n2i='N',m2i='M',sd2i='SD'),
+        singleMean=c(ni='N',mi='M',sdi='SD'),
         proportions=c(xi=.('Events'),ni=.('Sample')),character())
     if(length(map))values <- stats::setNames(lapply(names(map),function(n)inputs[[n]]),names(map)) else
         values <- list(ES=context$yi,Variance=context$vi)
@@ -32,6 +33,7 @@ mzSynthesisForestColumns <- function(context,options,mzTranslate=mzSynthesisIden
         switch(family,
             correlations=c(mzWeighted(inputs$ri,inputs$ni),sum(inputs$ni[indices])),
             reliability=c(sum(inputs$ni[indices]),stats::median(inputs$mi[indices]),mzWeighted(inputs$ai,inputs$ni)),
+            singleMean=c(sum(inputs$ni[indices]),mzWeighted(inputs$mi,inputs$ni),mzSD(inputs$sdi,inputs$ni)),
             dichotomous=vapply(values,function(x)sum(x[indices]),numeric(1)),
             means=c(sum(inputs$n1i[indices]),mzWeighted(inputs$m1i,inputs$n1i),mzSD(inputs$sd1i,inputs$n1i),
                 sum(inputs$n2i[indices]),mzWeighted(inputs$m2i,inputs$n2i),mzSD(inputs$sd2i,inputs$n2i)),

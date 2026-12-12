@@ -41,7 +41,7 @@ module.exports=function mzExtendedOptions(ui){
                 if(!forestChoices.has(c))forestChoices.set(c,c.getPropertyValue('options'));
                 choices(c,inverse?forestChoices.get(c):forestChoices.get(c).filter(v=>!['rstandard','abs.rstandard'].includes(v.name)));
             }
-            const measure=({dichotomous:ui.measureDich,means:ui.measureMeans,correlations:ui.measureCor,
+            const measure=({dichotomous:ui.measureDich,means:ui.measureMeans,singleMean:ui.measureSingleMean,correlations:ui.measureCor,
                 reliability:ui.measureAlpha,proportions:ui.measureProp,generic:ui.genericMeasure}[family])?.value()||'GEN';
             enable(ui,['backTransform_generic'],['OR','RR','ZCOR','PLO'].includes(measure));
             enable(ui,['continuityAdd','continuityTo'],pool!=='glmm'&&measure!=='PETO');
@@ -70,7 +70,7 @@ module.exports=function mzExtendedOptions(ui){
             enable(ui,['showTextRepo'],inverse&&!mods&&['z','knha'].includes(ui.test.value()));
             enable(ui,['asymmetryTableShow','asymmetryMethod'],inverse);
             enable(ui,['asymmetryPlotShow'],inverse&&!mods);
-            enable(ui,['robSummaryShow','robTrafficShow'],['dichotomous','means','generic'].includes(family)&&(ui.robDomains?.value()||[]).length>0);
+            enable(ui,['robSummaryShow','robTrafficShow'],['dichotomous','means','singleMean','generic'].includes(family)&&(ui.robDomains?.value()||[]).length>0);
             if(ui.asymmetryMethod){
                 const c=ui.asymmetryMethod;
                 const values=[{name:'egger',title:c.translate('Egger (SE)')},{name:'variance',title:c.translate('Sampling variance')}];

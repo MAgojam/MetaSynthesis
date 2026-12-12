@@ -45,12 +45,12 @@ test('SVG identifiers remain unique when saved plots already occupy the document
 });
 
 
-test('Six independent native analyses replace the unified model selector',()=>{
-    const names=['mzCorrelations','mzAlphas','mzDichotomous','mzMeanDifferences','mzProportions','mzEffectSizes'];
+test('Independent native analyses use separate backend contracts',()=>{
+    const names=['mzCorrelations','mzAlphas','mzDichotomous','mzMeanDifferences','mzProportions','mzEffectSizes','mzSingleMean'];
     const menu=fs.readFileSync(path.join(root,'jamovi/0000.yaml'),'utf8');
     assert.equal((menu.match(/menuSubgroup: Relationships/g)||[]).length,2);
     assert.equal((menu.match(/menuSubgroup: Comparative/g)||[]).length,2);
-    assert.equal((menu.match(/menuSubgroup: Summary/g)||[]).length,2);
+    assert.equal((menu.match(/menuSubgroup: Summary/g)||[]).length,3);
     const namespace=fs.readFileSync(path.join(root,'NAMESPACE'),'utf8');
     for(const name of names){
         assert.match(namespace,new RegExp('export\\('+name+'\\)'));
@@ -92,7 +92,7 @@ test('Moderator diagnostics reserves one column even without its model-specific 
     assert.match(css,/\.mz-ms-paired-grid\s*>\s*\.mz-ms-moderator-diagnostics-cell\s*\{[^}]*grid-column:\s*1\s*\/\s*span\s+2/);
     const main=fs.readFileSync(path.join(root,'jamovi/js/main.js'),'utf8');
     assert.match(main,/mzRoadmapChecks\?\.el\)ui\.mzRoadmapChecks\.el\.parentElement\.classList\.add\('mz-ms-moderator-diagnostics-cell'\)/);
-    for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes']){
+    for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes','mzSingleMean']){
         const source=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8');
         assert.match(source,/name: mzRoadmapModelBottom/);
         assert.match(source,/name: mzRoadmapChecks/);

@@ -6,6 +6,7 @@ const instances = new WeakMap();
 const required = {
     dichotomous: ['study_dichotomous','ai','bi','ci','di'],
     means: ['study_means','n1i','m1i','sd1i','n2i','m2i','sd2i'],
+    singleMean: ['study_singleMean','n','mean','sd'],
     correlations: ['study_correlations','ri','corN'],
     reliability: ['study_reliability','alpha','items','alphaN'],
     proportions: ['study_proportions','xi','propN'],

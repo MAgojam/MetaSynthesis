@@ -177,6 +177,10 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         .('An arcsine difference has no unique back-transformation to a risk difference without a reference risk.'))
     if(measure=='PFT')fitNote <- c(fitNote,
         .('Freeman–Tukey results remain on the transformed scale; no reference sample size is chosen implicitly for an inverse.'))
+    if(key$family=='singleMean')fitNote <- c(fitNote,
+        if(measure=='MNLN')
+            .('One-group log means: the zero null on the analysis scale corresponds to a mean of 1. Back-transformation exponentiates the fitted log mean; SEs, tests and heterogeneity remain on the log scale.') else
+            .('One-group means: estimates and intervals use the original outcome units; tests refer to a mean of zero.'))
     if(o$method=='SJ2')fitNote <- c(fitNote,
         .('Sidik–Jonkman with a Hedges initial estimate, as in Metafora Classic.'))
     if(!is.null(key$pooling) && key$pooling!='inverse')fitNote <- c(fitNote,

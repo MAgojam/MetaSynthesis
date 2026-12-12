@@ -34,6 +34,7 @@ mzSynthesisGettingStarted <- function(options) {
         reliability=.('Getting Started with Reliability Generalization'),
         dichotomous=.('Getting Started with Dichotomous Meta-Analysis'),
         means=.('Getting Started with Mean Differences Meta-Analysis'),
+        singleMean=.('Getting Started with One-Group Means Meta-Analysis'),
         proportions=.('Getting Started with Proportions Meta-Analysis'),
         generic=.('Getting Started with Effect Size Meta-Analysis'))
     mzItem <- mzSynthesisHelpItem
@@ -47,6 +48,7 @@ mzSynthesisGettingStarted <- function(options) {
             mzItem(.('Control Group'),.('Two columns: number of events and number of non-events.'))),
         means=c(mzItem(.('Group One'),.('Three columns: mean, standard deviation and sample size.')),
             mzItem(.('Group Two'),.('Three columns: mean, standard deviation and sample size.'))),
+        singleMean=mzItem(.('One Group'),.('Three columns: mean, standard deviation and sample size.')),
         proportions=c(mzItem(.('Events'),.('The number of participants with the outcome.')),
             mzItem(.('Total sample size'),.('The number of participants observed. Events cannot exceed this total.'))),
         generic=c(mzItem(.('Effect size'),.('The study estimate on the analysis scale.')),
@@ -57,6 +59,7 @@ mzSynthesisGettingStarted <- function(options) {
         reliability=.('Alpha must be below 1. Negative estimates are permitted. Use at least 2 items and integer sample sizes of at least 3.'),
         dichotomous=.('Supply non-negative integer counts. Both groups must have a positive total. Non-events are counts, not the total group sizes.'),
         means=.('Use standard deviations, not standard errors. Each group needs an integer sample size of at least 2. A ratio of means requires positive means.'),
+        singleMean=.('Use standard deviations, not standard errors, and integer sample sizes of at least 2. Log mean requires positive study means. Back-transform exponentiates fitted log means; SEs, tests and heterogeneity remain on the log scale.'),
         proportions=.('Use integer counts and a positive total sample size. Select the effect measure before interpreting the analysis scale.'),
         generic=.('Input effects and confidence limits must use the same analysis scale; use logarithms for ratio measures. CI mode assumes normal Wald intervals. Input CI (%) and the output confidence level are independent.'))
     paste0('<style>',

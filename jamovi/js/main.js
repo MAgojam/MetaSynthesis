@@ -9,7 +9,7 @@ const mzExtendedOptions = require('./extended');
 const mzRobTargets = ['robDomains'];
 const mzOptional = new Set(['year', 'subgroup', 'moderator',
     'cumulativeSortVariable','genericN','predictionModerator','predictionBy', ...mzRobTargets]);
-const mzTargets = ['study_dichotomous','study_means','study_correlations','study_reliability',
+const mzTargets = ['study_dichotomous','study_means','study_singleMean','mean','sd','n','study_correlations','study_reliability',
     'study_proportions','study_generic_vimt','study_generic_seimt','study_generic_cimt',
     'year', 'subgroup', 'moderator',
     'ri', 'corN', 'alpha', 'items', 'alphaN', 'ai', 'bi', 'ci', 'di',
@@ -27,12 +27,13 @@ function mzRadialOptions(ui) {
     queueMicrotask(()=>{
         try {
             const family=ui.modelType.value();
-            const measure=({dichotomous:ui.measureDich,means:ui.measureMeans,
+            const measure=({dichotomous:ui.measureDich,means:ui.measureMeans,singleMean:ui.measureSingleMean,
                 correlations:ui.measureCor,reliability:ui.measureAlpha,proportions:ui.measureProp,generic:ui.genericMeasure}[family])?.value();
             const allowed=family==='generic'?(measure==='GEN'?['exp','ilogit','ztor']:
                 ({OR:['exp'],RR:['exp'],ZCOR:['ztor'],PLO:['ilogit']}[measure]||[])):
                 family==='dichotomous'&&['OR','RR','PETO'].includes(measure)?['exp']:
                 family==='means'&&measure==='ROM'?['exp']:
+                family==='singleMean'&&measure==='MNLN'?['exp']:
                 family==='correlations'&&measure==='ZCOR'?['ztor']:
                 family==='reliability'?({AHW:['iahw'],ABT:['iabt']}[measure]||[]):
                 family==='proportions'?({PLN:['exp'],PLO:['ilogit'],PAS:['iarcsin'],PRZ:['iprobit']}[measure]||[]):[];
@@ -104,7 +105,7 @@ function mzCumulativeOrdering(ui) {
 
 function mzForestVisibility(ui) {
     if (!ui.modelType || !ui.forestRobShow) return;
-    const mzSupported = ['dichotomous', 'means', 'generic'].includes(ui.modelType.value());
+    const mzSupported = ['dichotomous', 'means', 'singleMean', 'generic'].includes(ui.modelType.value());
     const mzRob = ui.mzRobOptionalTarget;
     if (mzRob) {
         // TargetLayoutBox occupa tre celle native, senza un unico elemento radice.
@@ -136,7 +137,7 @@ function mzStyleSupplier(ui) {
     if (ui.supplier_common && ui.supplier_common.el)
         ui.supplier_common.el.classList.add('mz-ms-optional-variables');
     mzStyleAccordion.style(ui.mzOptionalVariablesAccordion);
-    ['correlations','reliability','dichotomous','means','proportions','generic'].forEach(mzFamily => {
+    ['correlations','reliability','dichotomous','means','singleMean','proportions','generic'].forEach(mzFamily => {
         const mzRow = ui['mzMeasureRow_' + mzFamily];
         if (mzRow && mzRow.el) {
             mzRow.el.classList.add('mz-ms-measure-row');
@@ -269,7 +270,7 @@ function mzStyleSupplier(ui) {
     // Distacco richiesto dopo i due checkbox, limitato alla loro riga.
     if (ui.mzStandardBiasChecks && ui.mzStandardBiasChecks.el)
         ui.mzStandardBiasChecks.el.classList.add('mz-ms-standard-checks');
-    ['correlations','reliability','dichotomous','means','proportions','generic'].forEach(mzFamily =>
+    ['correlations','reliability','dichotomous','means','singleMean','proportions','generic'].forEach(mzFamily =>
         mzToggle(ui['backTransform_' + mzFamily]));
     if (!mzRoot.querySelector('style[data-mz-ms-style]')) {
         const mzStyle = mzRoot.ownerDocument.createElement('style');

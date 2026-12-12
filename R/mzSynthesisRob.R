@@ -11,7 +11,7 @@ mzSynthesisForestState <- function(image,key) {
 }
 
 mzSynthesisRobCollect <- function(context, options, data,requested=isTRUE(options$forestRobShow)) {
-    if(!isTRUE(requested) || !options$modelType %in% c('dichotomous','means','generic') ||
+    if(!isTRUE(requested) || !options$modelType %in% c('dichotomous','means','singleMean','generic') ||
        !length(options$robDomains))return(NULL)
     . <- options$translate
     variables <- options$robDomains

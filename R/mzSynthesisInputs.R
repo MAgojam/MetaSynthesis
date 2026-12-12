@@ -7,6 +7,7 @@ mzSynthesisContract <- function(options) {
         reliability=c(ai='alpha',mi='items',ni='alphaN'),
         dichotomous=c(ai='ai',bi='bi',ci='ci',di='di'),
         means=c(m1i='m1i',sd1i='sd1i',n1i='n1i',m2i='m2i',sd2i='sd2i',n2i='n2i'),
+        singleMean=c(mi='mean',sdi='sd',ni='n'),
         proportions=c(xi='xi',ni='propN'), generic=if(options$meaType=='cimt')
             c(yi='yi',ciLower='ciLower',ciUpper='ciUpper') else c(yi='yi',vi='vi'))
 }
@@ -48,9 +49,11 @@ mzSynthesisRequest <- function(options, data) {
     if(length(setdiff(moderators,c(covariates,factors))))stop(
         .('Use continuous numeric or nominal/ordinal variables for moderators.'),call.=FALSE)
     measure <- switch(family,correlations=o$measureCor,reliability=o$measureAlpha,
-        dichotomous=o$measureDich,means=o$measureMeans,proportions=o$measureProp,
+        dichotomous=o$measureDich,means=o$measureMeans,singleMean=o$measureSingleMean,proportions=o$measureProp,
         generic=mzSynthesisOption(o,'genericMeasure','GEN'))
     pooling <- mzSynthesisPooling(o)
+    if(family=='singleMean' && (!measure %in% c('MN','MNLN') || pooling!='inverse'))
+        stop(.('Choose Mean or Log mean with inverse-variance pooling for a one-group mean analysis.'),call.=FALSE)
     if((pooling=='mh' && (family!='dichotomous' || !measure %in% c('OR','RR','RD'))) ||
        (pooling=='peto' && (family!='dichotomous' || measure!='PETO')) ||
        (pooling=='glmm' && (family!='proportions' || measure!='PLO')))
@@ -158,6 +161,11 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
         if(!all(vapply(inputs,mzIntegerN,logical(1),minimum=0)) ||
             any(inputs$ai+inputs$bi<=0 | inputs$ci+inputs$di<=0))
             mzFail(.('Counts must be non-negative integers with positive totals in both groups.'))
+    } else if(key$family=='singleMean') {
+        if(!mzIntegerN(inputs$ni,2) || any(inputs$sdi<0))
+            mzFail(.('Sample sizes must be integers of at least 2 and SDs must be non-negative.'))
+        if(key$measure=='MNLN' && any(inputs$mi<=0))
+            mzFail(.('The log mean requires positive study means.'))
     } else if(key$family=='means') {
         if(!mzIntegerN(inputs$n1i,2) || !mzIntegerN(inputs$n2i,2) || any(inputs$sd1i<0|inputs$sd2i<0))
             mzFail(.('Sample sizes must be integers of at least 2 and SDs must be non-negative.'))
@@ -217,7 +225,7 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     list(yi=yi, vi=vi, labels=labels[rows], year=years, rows=rows,
          excluded=nrow(data)-length(rows), moderators=moderators, mods=mods,
          inputs=lapply(inputs,function(x)x[good]),
-         ni=if(key$family %in% c('correlations','reliability','proportions'))inputs$ni[good] else
+         ni=if(key$family %in% c('correlations','reliability','proportions','singleMean'))inputs$ni[good] else
             if(key$family=='means')(inputs$n1i+inputs$n2i)[good] else
             if(key$family=='dichotomous')Reduce(`+`,inputs)[good] else genericN,
          grouping=if(length(key$subgroup))data[[key$subgroup]][rows] else NULL,
@@ -251,6 +259,7 @@ mzSynthesisScale <- function(measure, mzTranslate=mzSynthesisIdentity) {
         AHW=.('Hakstian–Whalen alpha'),ARAW=.('Cronbach alpha'),ABT=.('Bonett transformed alpha'),
         RR=.('Log risk ratio'),OR=.('Log odds ratio'),PETO=.('Log odds ratio (Peto)'),
         RD=.('Risk difference'),AS=.('Arcsine difference'),MD=.('Mean difference'),
+        MN=.('Mean'),MNLN=.('Log mean'),
         SMD=.('Hedges g'),SMDH=.('Heteroscedastic standardized mean difference'),
         SMD1=.('Standardized mean difference (Group 2 SD)'),
         SMD1H=.('Heteroscedastic standardized mean difference (Group 2 SD)'),ROM=.('Log ratio of means'),
