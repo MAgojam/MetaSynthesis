@@ -141,6 +141,19 @@ module.exports = `
     border: 1px solid rgba(62,109,169,.45); border-radius: 6px;
     background: rgba(62,109,169,.05); box-shadow: 0 1px 3px rgba(62,109,169,.12);
 }
+/* Interactions use only the native menu button; native target double-click
+   remains available to remove a selected term. Main effects already exist. */
+.mz-ms-panel .mz-ms-interactions-supplier .jmv-variable-transfer,
+.mz-ms-interactions-menu [data-name="maineffects"] { display:none !important; }
+/* Keep native sticky fillers inside their own lists, below body-level menus. */
+.mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-target,
+.mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-source { isolation: isolate; }
+.mz-ms-panel .mz-ms-transfer.jmv-variable-interaction-transfer {
+    display: flex; align-items: center; justify-content: center; gap: 1px;
+}
+.mz-ms-panel .mz-ms-transfer.jmv-variable-interaction-transfer > .jmv-toolbar-button-icon {
+    width: 20px; flex: 0 0 20px;
+}
 .mz-ms-panel .mz-ms-transfer:hover {
     border-color: var(--mz-ms-accent); background: rgba(62,109,169,.1);
 }
@@ -148,7 +161,8 @@ module.exports = `
     width: 22px; height: 22px; background-position: center;
     background-repeat: no-repeat; opacity: .8;
 }
-.mz-ms-panel .jmv-toolbar.arrow-right .jmv-toolbar-button.mz-ms-transfer > .jmv-toolbar-button-icon {
+.mz-ms-panel .jmv-toolbar.arrow-right .jmv-toolbar-button.mz-ms-transfer > .jmv-toolbar-button-icon,
+.mz-ms-panel .mz-ms-interactions-supplier .jmv-toolbar.arrow-left .jmv-variable-interaction-transfer.mz-ms-transfer > .jmv-toolbar-button-icon {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M11 6.3 16.7 12 11 17.7' stroke='%233E6DA9' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5.3 6.3 11 12 5.3 17.7' stroke='%23ECA038' stroke-width='3.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .mz-ms-panel .jmv-toolbar.arrow-left .jmv-toolbar-button.mz-ms-transfer > .jmv-toolbar-button-icon {
@@ -199,7 +213,6 @@ module.exports = `
 .mz-ms-panel .mz-ms-info-accordion:not(.view-colapsed) { row-gap: 3px; }
 .mz-ms-panel .mz-ms-info-accordion .mz-ms-section-heading { margin-top: 3px; margin-bottom: 3px; }
 .mz-ms-panel .mz-ms-accordion-body { grid-template-rows: repeat(4, minmax(2.4em, max-content)) !important; }
-.mz-ms-panel .mz-ms-bias-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 /* Due corpi della stessa riga: ingombro stabile anche se uno resta chiuso.
    Il minimo comune include la pila di tre radio e le due righe parametri TES. */
 .mz-ms-panel .mz-ms-bias-accordion-body { min-height: 14em; box-sizing: border-box; align-content: start; }
@@ -218,7 +231,6 @@ module.exports = `
 .mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-labbe-cell { grid-column: 1 / span 2 !important; }
 .mz-ms-panel .mz-ms-diagnostics-grid > .mz-ms-profile-cell { grid-column: 1 / span 2 !important; }
 .mz-ms-panel .mz-ms-options-grid select.mz-ms-compact-axis { width: 130px; max-width: 100%; }
-.mz-ms-panel .mz-ms-sensitivity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 /* Righe comuni: plot/tabella, ordine, direzione, sottogruppi, opzioni grafiche. */
 .mz-ms-panel .mz-ms-sensitivity-body { grid-template-rows: repeat(4, minmax(2.4em, max-content)) !important; }
 .mz-ms-panel .mz-ms-cumulative-order-row {
@@ -286,7 +298,6 @@ module.exports = `
 .mz-ms-panel input.mz-ms-compact-radialPlotSteps { width: 25px; min-width: 0; max-width: 25px; }
 /* Solo il supplier dell'ordine cumulativo: quattro elementi e scroll nativo. */
 .mz-ms-panel .mz-ms-paired-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-.mz-ms-panel .mz-ms-paired-grid > .mz-ms-moderator-diagnostics-cell { grid-column:1 / span 2 !important; min-width:0; }
 .mz-ms-panel .mz-ms-paired-grid .mz-ms-section-heading,
 .mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-section-heading { min-height: 2.1em; margin-top: 0; }
 .mz-ms-panel .mz-ms-corrections-body {
@@ -334,7 +345,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-ordering-supplier .silky-variable-type-img,
 .mz-ms-panel .mz-ms-ordering-supplier .silky-variablelist-icons { display: none !important; }
 
-.mz-ms-panel .mz-ms-sensitivity-left { align-self: start; align-content: start; }
+.mz-ms-panel .mz-ms-independent-column { align-self: start; align-content: start; }
 .mz-ms-panel .mz-ms-gosh-body input.mz-ms-gosh-highlight { width: 28px; }
 
 .mz-ms-panel .mz-ms-gosh-top { grid-template-columns: repeat(2,minmax(0,.7fr)) repeat(2,minmax(0,1.3fr)) !important; }
@@ -348,5 +359,62 @@ module.exports = `
 @media (forced-colors: active) {
  .mz-ms-panel { --mz-ms-accent: LinkText; --mz-ms-text: LinkText; --mz-ms-hover: Highlight; --mz-ms-rule: ButtonText; --mz-ms-rule-strong: ButtonText; }
  .mz-ms-panel .silky-layout-cell.selected { color: HighlightText !important; }
+}
+
+/* Shared additions keep labels on one line and respect the two-column panel. */
+.mz-ms-panel .mz-ms-paired-grid > .layout-cell { min-width:0; align-self:start; }
+.mz-ms-panel .mz-ms-paired-grid label,
+.mz-ms-panel .mz-ms-summary-supplier label { white-space:nowrap; }
+.mz-ms-panel .mz-ms-summary-supplier .mz-ms-source { height:280px !important; min-height:0 !important; max-height:280px !important; overflow-y:auto; }
+
+/* Native model selectors: matched compact lists, and the contrast controls
+   form the four-element stack beside their supplier. */
+.mz-ms-panel .mz-ms-compact-model-supplier .silky-variable-supplier,
+.mz-ms-panel .mz-ms-compact-model-supplier .silky-list,
+.mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-source,
+.mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-target.multi-item {
+    /* Five native rows (24px), plus the two 2px borders. */
+    height:124px !important; min-height:124px !important; max-height:124px !important;
+    box-sizing:border-box; overflow-y:auto;
+}
+.mz-ms-panel .mz-ms-compact-model-supplier .silky-list-item {
+    height:24px; min-height:24px; box-sizing:border-box;
+}
+.mz-ms-panel .mz-ms-contrast-stack { align-content:start; }
+.mz-ms-panel .mz-ms-contrast-stack label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-forest-grid > .mz-ms-forest-rob-cell { grid-column:1 / span 4 !important; }
+.mz-ms-panel .mz-ms-funnel-grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; }
+.mz-ms-panel .mz-ms-funnel-grid > .mz-ms-funnel-trimfill-cell { grid-column:1 / span 4 !important; }
+.mz-ms-panel .mz-ms-trimfill-side-cell { grid-column:1 / -1 !important; }
+.mz-ms-panel .mz-ms-independent-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+.mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-left-cell { grid-column:1 / span 2 !important; min-width:0; align-self:start; }
+.mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-right-cell { grid-column:3 / span 2 !important; min-width:0; align-self:start; }
+.mz-ms-panel .mz-ms-independent-column > .mz-ms-hc-cell { grid-column:1 / -1 !important; }
+/* Equal collapsed first-row slots: heading plus one checkbox, not expanded body height. */
+.mz-ms-panel .mz-ms-moderator-column { grid-template-rows:minmax(calc(2.1em + 33px),max-content) max-content max-content !important; }
+.mz-ms-panel .mz-ms-hc-cell > .mz-ms-one-line-group { margin-inline-end:5px !important; }
+/* Collapsed native groups reserve only their header; expanded bodies share rows. */
+.mz-ms-panel .mz-ms-sensitivity-pair-cell { min-height:0; align-self:start; }
+.mz-ms-panel .mz-ms-sensitivity-pair-body { grid-template-rows:repeat(2,36px) !important; align-content:start; }
+.mz-ms-panel .mz-ms-sensitivity-pair-row { min-height:36px; grid-template-rows:36px !important; align-items:center !important; }
+.mz-ms-panel .mz-ms-sensitivity-pair-row > .layout-cell { align-self:center; }
+.mz-ms-panel .mz-ms-sensitivity-pair-row label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-aligned-fields { grid-template-columns:var(--mz-ms-label-width) minmax(0,1fr) !important; }
+.mz-ms-panel .mz-ms-aligned-fields label { white-space:nowrap !important; }
+
+/* Keep the two Model groups side by side, including compact/zoomed panels. */
+.mz-ms-panel .mz-ms-advanced-group-cell {
+    min-width:0; align-self:start;
+}
+.mz-ms-panel .mz-ms-compact-model-supplier {
+    grid-template-columns:minmax(0,1fr) 34px minmax(130px,1fr) !important;
+}
+.mz-ms-panel .mz-ms-compact-model-supplier .jmv-toolbar-button.jmv-variable-transfer,
+.mz-ms-panel .mz-ms-compact-model-supplier .jmv-toolbar-button.jmv-variable-interaction-transfer {
+    width:30px; margin-inline:2px; box-sizing:border-box;
+}
+
+.mz-ms-panel .mz-ms-options-grid .mz-ms-inline-parameters .multi-cell-wrapper {
+    grid-template-columns:max-content minmax(0,1fr) !important; column-gap:3px;
 }
 `;

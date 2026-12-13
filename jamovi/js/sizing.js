@@ -29,4 +29,14 @@ module.exports=function sizeNativeCombos(ui){
         for(const e of paired){e.style.setProperty('--mz-ms-select-width',preferred+'px');
             const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-forest-order-pair');grid.style.setProperty('--mz-ms-forest-label-width',labelWidth+'px');}}
     }
+    const selection=[ui.selModelType?.input,ui.selectionAlternative?.input].filter(Boolean);
+    if(selection.length===2){
+        let width=0;
+        for(const e of selection){const label=e.parentElement?.parentElement?.querySelector('label');
+            if(label){const style=root.ownerDocument.defaultView.getComputedStyle(label);context.font=style.font;
+                const extra=['marginLeft','marginRight','paddingLeft','paddingRight'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
+                width=Math.max(width,Math.ceil(context.measureText(label.textContent).width+extra+2));}}
+        for(const e of selection){const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-aligned-fields');grid.style.setProperty('--mz-ms-label-width',width+'px');}}
+    }
+
 };

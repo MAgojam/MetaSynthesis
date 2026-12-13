@@ -128,6 +128,65 @@ items:
   - name: sif
     title: SIF/GSIF
     type: number
+- name: moderatorTests
+  title: Joint tests of moderator terms
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: term
+    title: Term
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df1
+    title: df1
+    type: integer
+  - name: df2
+    title: df2
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: contrastTable
+  title: Pairwise moderator contrasts
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: comparison
+    title: Comparison
+    type: text
+  - name: estimate
+    title: Difference
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: Adjusted p
+    type: number
+    format: zto,pvalue
 - name: subgroups
   title: Subgroup Analysis
   type: Table
@@ -820,6 +879,31 @@ items:
     title: Permutation p
     type: number
     format: zto,pvalue
+- name: hcTable
+  title: Henmi–Copas sensitivity
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - henmiCopas
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE (analysis scale)
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
 - name: tost
   title: TOST plot
   type: Image

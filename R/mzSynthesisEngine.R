@@ -9,7 +9,7 @@ mzSynthesisPooling <- function(options)mzSynthesisOption(options,'pooling','inve
 mzSynthesisEffectCorrection <- function(options,family,measure,pooling='inverse') {
     if(!family %in% c('dichotomous','proportions'))return(NULL)
     if(measure=='PETO')return(list(add=0,to='none',drop00=TRUE))
-    if(pooling=='glmm')return(list(add=.5,to='only0',drop00=FALSE))
+    if(pooling=='glmm')return(list(add=.5,to='only0',drop00=family=='dichotomous' && isTRUE(mzSynthesisOption(options,'dropDoubleZero',TRUE))))
     list(add=mzSynthesisOption(options,'continuityAdd',.5),
          to=mzSynthesisOption(options,'continuityTo','only0'),
          drop00=family=='dichotomous' && measure %in% c('OR','RR') &&
@@ -33,7 +33,12 @@ mzSynthesisEngineFit <- function(prepared,key,mzTranslate=mzSynthesisIdentity) {
     }
     if(pooling=='peto')return(do.call('rma.peto',c(args,list(add=0,to='none',drop00=c(TRUE,TRUE))),envir=asNamespace('metafor')))
     if(pooling=='glmm') {
-        args$measure <- 'PLO';args$mi <- NULL
+        args$measure <- key$measure
+        if(key$family=='proportions')args$mi <- NULL
+        if(key$family=='dichotomous') {
+            args$model <- key$glmmModel;args$nAGQ <- key$glmmPoints
+            args$drop00 <- correction$drop00
+        }
         args$method <- 'ML';args$test <- 'z'
         args$add <- .5;args$to <- 'only0'
         if(length(prepared$moderators))args$mods <- stats::reformulate(names(prepared$mods),env=baseenv())

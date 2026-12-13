@@ -8,6 +8,40 @@ items:
   visible: false
   clearWith: []
   refs: []
+- name: conversionTable
+  title: Estimated means and standard deviations
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - summaryLuo
+  - summaryWan
+  - summaryShi
+  - summarySkew
+  columns:
+  - name: study
+    title: Study
+    type: text
+  - name: group
+    title: Group
+    type: text
+  - name: source
+    title: Summary source
+    type: text
+  - name: n
+    title: N
+    type: integer
+  - name: mean
+    title: Estimated mean
+    type: number
+  - name: sd
+    title: Estimated SD
+    type: number
+  - name: status
+    title: Status
+    type: text
 - name: model
   title: Random-Effects Model
   type: Table
@@ -127,6 +161,65 @@ items:
   - name: sif
     title: SIF/GSIF
     type: number
+- name: moderatorTests
+  title: Joint tests of moderator terms
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: term
+    title: Term
+    type: text
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df1
+    title: df1
+    type: integer
+  - name: df2
+    title: df2
+    type: number
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: contrastTable
+  title: Pairwise moderator contrasts
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  columns:
+  - name: comparison
+    title: Comparison
+    type: text
+  - name: estimate
+    title: Difference
+    type: number
+  - name: se
+    title: SE
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
+  - name: statistic
+    title: Statistic
+    type: number
+  - name: df
+    title: df
+    type: number
+  - name: p
+    title: Adjusted p
+    type: number
+    format: zto,pvalue
 - name: subgroups
   title: Subgroup Analysis
   type: Table
@@ -855,6 +948,31 @@ items:
     title: Permutation p
     type: number
     format: zto,pvalue
+- name: hcTable
+  title: Henmi–Copas sensitivity
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - metaforPackage
+  - henmiCopas
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: SE (analysis scale)
+    type: number
+  - name: lower
+    title: CI LL
+    type: number
+  - name: upper
+    title: CI UL
+    type: number
 - name: tost
   title: TOST plot
   type: Image

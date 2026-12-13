@@ -10,18 +10,21 @@ mzSynthesisFit <- function(prepared, key, mzTranslate=mzSynthesisIdentity) {
     fitArgs$data <- mods
     if(length(moderators)) {
         # La formula contiene soltanto nomi generati internamente.
-        fitArgs$mods <- stats::reformulate(names(mods),env=baseenv())
+        fitArgs$mods <- mzSynthesisModeratorFormula(mods,key)
     }
     # Il nome della funzione evita di incorporarne il corpo nella call salvata.
     fit <- if(is.null(key$pooling) || key$pooling=='inverse')mzSynthesisRma(fitArgs) else
         mzSynthesisEngineFit(prepared,key,mzTranslate)
     subgroups <- mzSynthesisSubgroups(prepared, key, mzTranslate)
-    list(fit=fit, yi=yi, vi=vi, labels=prepared$labels, year=prepared$year,
+    value <- list(fit=fit, yi=yi, vi=vi, labels=prepared$labels, year=prepared$year,
          inputs=prepared$inputs,ni=prepared$ni,grouping=prepared$grouping,
          rows=prepared$rows, excluded=prepared$excluded, scale=prepared$scale,
          moderators=moderators, groups=subgroups$groups,
          subgroupTest=subgroups$test,
          groupsMissing=subgroups$messages)
+    if(length(prepared$conversions))value$conversions <- prepared$conversions
+    if(length(key$interactions) || length(key$quadratics))value$modelFormula <- fitArgs$mods
+    value
 }
 
 mzSynthesisSubgroups <- function(prepared, key, mzTranslate=mzSynthesisIdentity) {
@@ -92,7 +95,7 @@ mzSynthesisRma <- function(args) {
 # Associazione termini/colonne del design, condivisa da etichette e regplot.
 mzSynthesisModeratorTerms <- function(context) {
     fit <- context$fit
-    design <- stats::model.matrix(stats::reformulate(names(fit$data),env=baseenv()),data=fit$data)
+    design <- stats::model.matrix(mzSynthesisDesignFormula(context),data=fit$data)
     list(assignment=attr(design,'assign'),
         keep=if(length(fit$coef.na)==ncol(design))!fit$coef.na else rep(TRUE,ncol(design)))
 }

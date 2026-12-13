@@ -968,5 +968,51 @@ options:
   - name: PLO
     title: Logit proportion
   default: GEN
+- name: moderatorInteractions
+  title: Interaction terms
+  type: Terms
+  default: []
+- name: quadraticModerators
+  title: Quadratic covariates
+  type: Variables
+  default: []
+  suggested:
+  - continuous
+  permitted:
+  - numeric
+- name: moderatorTestsShow
+  title: Joint tests by term
+  type: Bool
+  default: false
+- name: contrastTableShow
+  title: Pairwise contrasts
+  type: Bool
+  default: false
+- name: contrastModerator
+  title: Contrast moderator
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+- name: contrastAdjust
+  title: P-value adjustment
+  type: List
+  default: holm
+  options:
+  - name: none
+    title: None
+  - name: holm
+    title: Holm
+  - name: bonferroni
+    title: Bonferroni
+  - name: BH
+    title: Benjamini–Hochberg
+- name: hcTableShow
+  title: Henmi–Copas sensitivity
+  type: Bool
+  default: false
 menuSubgroup: Summary
 menuTitle: Generic Effect Sizes

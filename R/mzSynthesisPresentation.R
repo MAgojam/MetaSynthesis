@@ -46,7 +46,7 @@ mzSynthesisRestorePresentation <- function(results,options) {
             for(column in intersect(names(meta$columns),names(item$columns))) {
                 # Titoli dinamici del forest e della scala del confronto.
                 # I titoli statici restano quelli del contratto corrente, anche dopo upgrade.
-                if(name %in% c('forestTable','estimatorComparison','predictionTable') || (name=='model' && column=='statistic') ||
+                if(name %in% c('forestTable','estimatorComparison','predictionTable','hcTable','moderatorTests','contrastTable') || (name=='model' && column=='statistic') ||
                    (name=='subgroups' && column=='Q'))
                     item$columns[[column]]$setTitle(meta$columns[[column]]$title)
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)

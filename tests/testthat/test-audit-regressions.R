@@ -116,7 +116,7 @@ test_that('Model results identify native z or t inference and its degrees of fre
         m <- mz_fit_model(family,extra=list(test=inference,subgroup='group',backTransform=FALSE,
             scatterPlotShow=FALSE,leave1outPlotShow=FALSE,leave1outTableShow=FALSE,
             cumulativePlotShow=FALSE,cumulativeTableShow=FALSE))
-        results <- mz_test_results(options=mz_test_options())
+        results <- mz_test_results(options=mz_test_options(family))
         mz_service('mzSynthesisPresent')(results,m$options,list(key=m$key,context=m$context),mz_model_data())
         expect_identical(results$model$columns$statistic$title,if(inference=='z')'z' else 't')
         expect_equal(results$model$state$rows[[1]]$statistic,m$context$fit$zval[1])

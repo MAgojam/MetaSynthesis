@@ -7,9 +7,9 @@ const mzStyleAccordion = require('./accordion');
 const mzRequiredSupplier = require('./supplier');
 const mzExtendedOptions = require('./extended');
 const mzRobTargets = ['robDomains'];
-const mzOptional = new Set(['year', 'subgroup', 'moderator',
+const mzOptional = new Set(['moderatorInteractions','summaryMedian1','summaryQ11','summaryQ31','summaryMin1','summaryMax1','summaryMedian2','summaryQ12','summaryQ32','summaryMin2','summaryMax2','contrastModerator','quadraticModerators','year', 'subgroup', 'moderator',
     'cumulativeSortVariable','genericN','predictionModerator','predictionBy', ...mzRobTargets]);
-const mzTargets = ['study_dichotomous','study_means','study_singleMean','mean','sd','n','study_correlations','study_reliability',
+const mzTargets = ['moderatorInteractions','summaryMedian1','summaryQ11','summaryQ31','summaryMin1','summaryMax1','summaryMedian2','summaryQ12','summaryQ32','summaryMin2','summaryMax2','contrastModerator','quadraticModerators','study_dichotomous','study_means','study_singleMean','mean','sd','n','study_correlations','study_reliability',
     'study_proportions','study_generic_vimt','study_generic_seimt','study_generic_cimt',
     'year', 'subgroup', 'moderator',
     'ri', 'corN', 'alpha', 'items', 'alphaN', 'ai', 'bi', 'ci', 'di',
@@ -19,6 +19,7 @@ const mzTargets = ['study_dichotomous','study_means','study_singleMean','mean','
 
 // Study ammette No Order; gli altri criteri richiedono un verso esplicito.
 const mzCumulativeBusy = new WeakSet();
+const mzInteractionMenus = new WeakSet();
 const mzRadialBusy = new WeakSet();
 function mzRadialOptions(ui) {
     const control=ui.radialPlotTransf;
@@ -121,7 +122,48 @@ function mzForestVisibility(ui) {
     ui.forestRobShow.setPropertyValue('enable', mzSupported && Array.isArray(mzDomains) && mzDomains.length > 0);
 }
 
+// Preserve native suggested-type icons; Terms needs the same native hint strip.
+function mzModeratorTypeHints(ui) {
+    const types={moderator:['continuous','nominal','ordinal'],
+        predictionModerator:['continuous','nominal','ordinal'],predictionBy:['continuous','nominal','ordinal'],
+        moderatorInteractions:['continuous','nominal','ordinal'],quadraticModerators:['continuous'],
+        contrastModerator:['nominal','ordinal']};
+    for (const [name,allowed] of Object.entries(types)) {
+        const control=ui[name];
+        if (!control?.el) continue;
+        let icons=control.el.querySelector('.silky-variablelist-icons');
+        if (!icons && name==='moderatorInteractions') {
+            const doc=control.el.ownerDocument;
+            icons=doc.createElement('div');icons.className='silky-variablelist-icons mz-ms-term-type-icons';
+            for (const type of allowed) {
+                const icon=doc.createElement('div');
+                icon.className='silky-variable-type-img silky-variable-type-'+type;
+                icon.style.display='inline-block';icon.style.overflow='hidden';
+                icons.appendChild(icon);
+            }
+            control.el.appendChild(icons);
+        }
+        if (!icons) continue;
+        const hint=name==='moderatorInteractions'?control.translate('Interaction between at least two assigned moderators: continuous, nominal or ordinal.'):
+            name==='quadraticModerators'?control.translate('Assigned continuous numeric covariate.'):
+            name==='contrastModerator'?control.translate('Assigned categorical moderator: nominal or ordinal.'):
+            name==='moderator'?control.translate('Continuous covariates; nominal or ordinal factors.'):
+            control.translate('Assigned moderator: continuous, nominal or ordinal.');
+        icons.title=hint;icons.setAttribute('role','img');icons.setAttribute('aria-label',hint);
+        for (const icon of icons.children) icon.setAttribute('aria-hidden','true');
+    }
+}
+
+function mzKeepInteractions(ui) {
+    const control=ui.moderatorInteractions;
+    if (!control) return;
+    const variables=ui.moderator.value()||[], terms=control.value()||[];
+    const kept=terms.filter(t=>Array.isArray(t)&&t.length>=2&&new Set(t).size===t.length&&t.every(v=>variables.includes(v)));
+    if (JSON.stringify(kept)!==JSON.stringify(terms)) control.setValue(kept);
+}
+
 function mzStyleSupplier(ui) {
+    mzKeepInteractions(ui);
     mzExtendedOptions(ui);
     mzRequiredSupplier(ui);
     mzRadialOptions(ui);
@@ -148,7 +190,7 @@ function mzStyleSupplier(ui) {
         const mzGrid = ui['mzOptionsGrid_' + mzSection];
         if (mzGrid && mzGrid.el) mzGrid.el.classList.add('mz-ms-options-grid');
     });
-    ['mzRoadmapModelGrid','mzRoadmapModelBottom','mzRoadmapBiasGrid','mzEffectCorrections','mzRoadmapDiagnostics','mzRoadmapPermutations','mzRoadmapRob'].forEach(name => {
+    ['mzRoadmapModelGrid','mzRoadmapModelBottom','mzEffectCorrections','mzRoadmapDiagnostics','mzRoadmapPermutations','mzRoadmapRob'].forEach(name => {
         if(ui[name]?.el)ui[name].el.classList.add('mz-ms-options-grid');
     });
     for(const [name,control] of Object.entries(ui)){
@@ -182,7 +224,7 @@ function mzStyleSupplier(ui) {
         ui.mzOptionsGrid_sensitivity.el.classList.toggle('mz-ms-ordering-variable',
             ui.cumulativeOrder.value() === 'variable');
     }
-    ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes',
+    ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes','mzSelection','mzPuniform',
         'mzLabbe','mzTrimfill','mzEffectCorrections',
         'mzLoo','mzCumulative','mzGosh', 'mzRoadmapPredictions',
         'mzRoadmapPermutations','mzRoadmapAsymmetry','mzRoadmapSelectionProfile'].forEach(name => mzStyleAccordion.style(ui[name]));
@@ -191,7 +233,6 @@ function mzStyleSupplier(ui) {
     if(ui.mzEffectCorrections?.el)ui.mzEffectCorrections.el.classList.add('mz-ms-corrections-section');
     if(ui.mzEffectCorrectionsBody?.el)ui.mzEffectCorrectionsBody.el.classList.add('mz-ms-corrections-body');
     if(ui.mzRoadmapModelBottom?.el)ui.mzRoadmapModelBottom.el.classList.add('mz-ms-paired-grid');
-    if(ui.mzRoadmapChecks?.el)ui.mzRoadmapChecks.el.parentElement.classList.add('mz-ms-moderator-diagnostics-cell');
     if(ui.mzRobPlotChecks?.el)ui.mzRobPlotChecks.el.classList.add('mz-ms-inline-checks');
     if(ui.mzSelectionProfileParameters?.el){
         ui.mzSelectionProfileParameters.el.classList.add('mz-ms-inline-parameters');
@@ -212,7 +253,13 @@ function mzStyleSupplier(ui) {
         if(ui[name] && ui[name].el) ui[name].el.classList.add(name==='mzGoshTopRow'?'mz-ms-gosh-top':'mz-ms-gosh-bottom');
     });
     if(ui.mzCumulativeBody && ui.mzCumulativeBody.el) ui.mzCumulativeBody.el.classList.add('mz-ms-cumulative-body');
-    if(ui.mzSensitivityLeft && ui.mzSensitivityLeft.el) ui.mzSensitivityLeft.el.classList.add('mz-ms-sensitivity-left');
+    for (const [name,side] of [['mzSensitivityLeft','left'],['mzSensitivityRight','right'],['mzModeratorLeftColumn','left'],['mzModeratorRightColumn','right'],['mzBiasLeftColumn','left'],['mzBiasRightColumn','right']]) {
+        if (!ui[name]?.el) continue;
+        ui[name].el.classList.add('mz-ms-independent-column');
+        if(name.startsWith('mzModerator'))ui[name].el.classList.add('mz-ms-moderator-column');
+        ui[name].el.parentElement.classList.add('mz-ms-independent-'+side+'-cell');
+        ui[name].el.parentElement.parentElement.classList.add('mz-ms-independent-grid');
+    }
     if (ui.mzGoshBody && ui.mzGoshBody.el)
         ui.mzGoshBody.el.classList.add('mz-ms-gosh-body');
     if (ui.mzCumulativeOrderingRow && ui.mzCumulativeOrderingRow.el)
@@ -244,7 +291,7 @@ function mzStyleSupplier(ui) {
     if(ui.mzBaujat && ui.mzBaujat.el) {
         ui.mzBaujat.el.classList.add('mz-ms-baujat-section');
     }
-    ['mzSelection','mzPuniform','mzBaujat','mzRadial','mzProfile','mzEstimatorComparison','mzRoadmapChecks','mzEffectCorrections','mzRoadmapRob','mzRoadmapDiagnostics'].forEach(mzGroup => {
+    ['mzHenmiCopas','mzBaujat','mzRadial','mzProfile','mzEstimatorComparison','mzRoadmapChecks','mzEffectCorrections','mzRoadmapRob','mzRoadmapDiagnostics'].forEach(mzGroup => {
         const mzHeading = ui['mzHeading_' + mzGroup];
         if (mzHeading && mzHeading.el) mzHeading.el.classList.add('mz-ms-section-heading');
     });
@@ -281,8 +328,48 @@ function mzStyleSupplier(ui) {
     // Gli unici selettori nativi sono cercati dentro il supplier del modulo.
     mzRoot.querySelectorAll('jmv-selectgrid.silky-variable-supplier').forEach(mzSource =>
         mzSource.classList.add('mz-ms-source'));
-    mzRoot.querySelectorAll('button.jmv-variable-transfer').forEach(mzButton =>
+    mzRoot.querySelectorAll('button.jmv-variable-transfer, button.jmv-variable-interaction-transfer').forEach(mzButton =>
         mzButton.classList.add('mz-ms-transfer'));
+    if (ui.mzTermSupplier?.el) {
+        ui.mzTermSupplier.el.classList.add('mz-ms-interactions-supplier');
+        const button=ui.mzTermSupplier.el.querySelector('.jmv-variable-interaction-transfer');
+        if (button) {
+            const label=ui.moderatorInteractions.translate('Add interactions');
+            button.setAttribute('aria-label',label);
+            button.setAttribute('title',label);
+        }
+        if (button && !mzInteractionMenus.has(button)) {
+            mzInteractionMenus.add(button);
+            // Native menu is connected to this iframe's body when first opened.
+            const mark=()=>queueMicrotask(()=>{
+                const menu=button.ownerDocument.getElementById(button.getAttribute('aria-controls'));
+                if(menu)menu.classList.add('mz-ms-interactions-menu');
+            });
+            button.addEventListener('mousedown',mark);
+            button.addEventListener('keydown',mark);
+        }
+    }
+    ['mzSummaryInputGrid'].forEach(n=>{if(ui[n]?.el)ui[n].el.classList.add('mz-ms-paired-grid');});
+    ['mzModeratorTerms','mzModeratorTests','mzGlmmOptions','mzSummaryInputs'].forEach(n=>mzStyleAccordion.style(ui[n]));
+    for(const name of ['mzTermSupplier','supplier_quadratic','supplier_contrasts']){
+        if(ui[name]?.el)ui[name].el.classList.add('mz-ms-compact-model-supplier');
+    }
+    if(ui.mzTermSupplier?.el){
+        ui.mzTermSupplier.el.querySelectorAll('jmv-selectgrid.silky-variable-supplier').forEach(e=>e.classList.add('mz-ms-source'));
+    }
+    if(ui.mzRoadmapModelBottom?.el)ui.mzRoadmapModelBottom.el.classList.add('mz-ms-advanced-model-grid');
+    if(ui.mzModeratorSummarySpacer?.el){ui.mzModeratorSummarySpacer.el.style.visibility='hidden';ui.mzModeratorSummarySpacer.el.setAttribute('aria-hidden','true');}
+    for(const n of ['mzModeratorTerms','mzModeratorTests','mzGlmmOptions'])if(ui[n]?.el)ui[n].el.parentElement.classList.add('mz-ms-advanced-group-cell');
+    const mzSpanCells=[['mzRoadmapRob','mz-ms-forest-rob-cell'],['mzTrimfill','mz-ms-funnel-trimfill-cell'],['mzHenmiCopas','mz-ms-hc-cell']];
+    for(const [name,style] of mzSpanCells)if(ui[name]?.el)ui[name].el.parentElement.classList.add(style);
+    if(ui.mzOptionsGrid_funnel?.el)ui.mzOptionsGrid_funnel.el.classList.add('mz-ms-funnel-grid');
+    for(const name of ['mzGosh','mzRoadmapPermutations'])if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-sensitivity-pair-cell');
+    for(const name of ['mzGoshBody','mzPermutationBody'])if(ui[name]?.el)ui[name].el.classList.add('mz-ms-sensitivity-pair-body');
+    for(const name of ['mzGoshTopRow','mzGoshBottomRow','mzPermutationChecks','mzPermutationSettings'])if(ui[name]?.el)ui[name].el.classList.add('mz-ms-sensitivity-pair-row');
+    if(ui.trimfillSide?.el)ui.trimfillSide.el.parentElement.classList.add('mz-ms-trimfill-side-cell');
+    if(ui.mzContrastTargetStack?.el)ui.mzContrastTargetStack.el.classList.add('mz-ms-contrast-stack');
+    // One-line sensitivity group: a heading, without a collapsible container.
+    if(ui.mzHenmiCopas?.el)ui.mzHenmiCopas.el.classList.add('mz-ms-one-line-group');
     mzTargets.forEach(mzName => {
         const mzControl = ui[mzName];
         if (!mzControl || !mzControl.el) return;
@@ -291,17 +378,29 @@ function mzStyleSupplier(ui) {
         const mzValue = mzControl.value();
         const mzFilled = Array.isArray(mzValue) ? mzValue.length > 0 : mzValue != null && mzValue !== '';
         mzControl.el.classList.add('mz-ms-target');
-        mzControl.el.classList.toggle('mz-ms-required', !mzOptional.has(mzName));
-        mzControl.el.classList.toggle('mz-ms-optional', mzOptional.has(mzName));
+        const mzRequired=['means','singleMean'].includes(ui.modelType.value())?
+            mzRequiredSupplier.requiredTargets(ui).includes(mzName):!mzOptional.has(mzName);
+        mzControl.el.classList.toggle('mz-ms-required',mzRequired);
+        mzControl.el.classList.toggle('mz-ms-optional',!mzRequired);
         mzControl.el.classList.toggle('mz-ms-filled', mzFilled);
         mzControl.el.classList.toggle('mz-ms-empty', !mzFilled);
     });
+    mzModeratorTypeHints(ui);
 }
 
+function mzTermsUpdated(ui){
+    const variables=ui.moderator.value()||[];
+    mzRequiredSupplier.updateModeratorSources(ui);
+    mzKeepInteractions(ui);
+    const quadratics=ui.quadraticModerators.value()||[],keptQuadratics=quadratics.filter(v=>variables.includes(v));
+    if(JSON.stringify(keptQuadratics)!==JSON.stringify(quadratics))ui.quadraticModerators.setValue(keptQuadratics);
+}
 const mzBaseStyleSupplier=mzStyleSupplier;
 function mzStyleAndSize(ui){mzBaseStyleSupplier(ui);queueMicrotask(()=>mzSizeCombos(ui));}
 
 module.exports = {
+    mzModeratorSourcesUpdated: mzRequiredSupplier.updateModeratorSources,
+    mzTermsUpdated,
     mzLoaded: mzStyleAndSize,
     mzUpdate: mzStyleAndSize
 };

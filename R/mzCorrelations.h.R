@@ -141,7 +141,14 @@ mzCorrelationsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
             mhCorrection = FALSE,
             genericN = NULL,
             pooling = "inverse",
-            genericMeasure = "GEN", ...) {
+            genericMeasure = "GEN",
+            moderatorInteractions = list(),
+            quadraticModerators = list(),
+            moderatorTestsShow = FALSE,
+            contrastTableShow = FALSE,
+            contrastModerator = NULL,
+            contrastAdjust = "holm",
+            hcTableShow = FALSE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -976,6 +983,48 @@ mzCorrelationsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
                     "PLO"),
                 default="GEN",
                 hidden=TRUE)
+            private$..moderatorInteractions <- jmvcore::OptionTerms$new(
+                "moderatorInteractions",
+                moderatorInteractions,
+                default=list())
+            private$..quadraticModerators <- jmvcore::OptionVariables$new(
+                "quadraticModerators",
+                quadraticModerators,
+                default=list(),
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..moderatorTestsShow <- jmvcore::OptionBool$new(
+                "moderatorTestsShow",
+                moderatorTestsShow,
+                default=FALSE)
+            private$..contrastTableShow <- jmvcore::OptionBool$new(
+                "contrastTableShow",
+                contrastTableShow,
+                default=FALSE)
+            private$..contrastModerator <- jmvcore::OptionVariable$new(
+                "contrastModerator",
+                contrastModerator,
+                default=NULL,
+                suggested=list(
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "factor"))
+            private$..contrastAdjust <- jmvcore::OptionList$new(
+                "contrastAdjust",
+                contrastAdjust,
+                default="holm",
+                options=list(
+                    "none",
+                    "holm",
+                    "bonferroni",
+                    "BH"))
+            private$..hcTableShow <- jmvcore::OptionBool$new(
+                "hcTableShow",
+                hcTableShow,
+                default=FALSE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1113,6 +1162,13 @@ mzCorrelationsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
             self$.addOption(private$..genericN)
             self$.addOption(private$..pooling)
             self$.addOption(private$..genericMeasure)
+            self$.addOption(private$..moderatorInteractions)
+            self$.addOption(private$..quadraticModerators)
+            self$.addOption(private$..moderatorTestsShow)
+            self$.addOption(private$..contrastTableShow)
+            self$.addOption(private$..contrastModerator)
+            self$.addOption(private$..contrastAdjust)
+            self$.addOption(private$..hcTableShow)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1250,7 +1306,14 @@ mzCorrelationsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
         mhCorrection = function() private$..mhCorrection$value,
         genericN = function() private$..genericN$value,
         pooling = function() private$..pooling$value,
-        genericMeasure = function() private$..genericMeasure$value),
+        genericMeasure = function() private$..genericMeasure$value,
+        moderatorInteractions = function() private$..moderatorInteractions$value,
+        quadraticModerators = function() private$..quadraticModerators$value,
+        moderatorTestsShow = function() private$..moderatorTestsShow$value,
+        contrastTableShow = function() private$..contrastTableShow$value,
+        contrastModerator = function() private$..contrastModerator$value,
+        contrastAdjust = function() private$..contrastAdjust$value,
+        hcTableShow = function() private$..hcTableShow$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1387,7 +1450,14 @@ mzCorrelationsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
         ..mhCorrection = NA,
         ..genericN = NA,
         ..pooling = NA,
-        ..genericMeasure = NA)
+        ..genericMeasure = NA,
+        ..moderatorInteractions = NA,
+        ..quadraticModerators = NA,
+        ..moderatorTestsShow = NA,
+        ..contrastTableShow = NA,
+        ..contrastModerator = NA,
+        ..contrastAdjust = NA,
+        ..hcTableShow = NA)
 )
 
 mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1399,6 +1469,8 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
         heterogeneity = function() private$.items[["heterogeneity"]],
         heterogeneityCI = function() private$.items[["heterogeneityCI"]],
         vifTable = function() private$.items[["vifTable"]],
+        moderatorTests = function() private$.items[["moderatorTests"]],
+        contrastTable = function() private$.items[["contrastTable"]],
         subgroups = function() private$.items[["subgroups"]],
         estimatorPlot = function() private$.items[["estimatorPlot"]],
         estimatorComparison = function() private$.items[["estimatorComparison"]],
@@ -1425,6 +1497,7 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
         gosh = function() private$.items[["gosh"]],
         permutationPlot = function() private$.items[["permutationPlot"]],
         permutationTable = function() private$.items[["permutationTable"]],
+        hcTable = function() private$.items[["hcTable"]],
         tost = function() private$.items[["tost"]],
         tostSummary = function() private$.items[["tostSummary"]],
         tostTests = function() private$.items[["tostTests"]],
@@ -1610,6 +1683,80 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
                         `name`="sif", 
                         `title`="SIF/GSIF", 
                         `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="moderatorTests",
+                title="Joint tests of moderator terms",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Term", 
+                        `type`="text"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="df1", 
+                        `title`="df1", 
+                        `type`="integer"),
+                    list(
+                        `name`="df2", 
+                        `title`="df2", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="contrastTable",
+                title="Pairwise moderator contrasts",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="comparison", 
+                        `title`="Comparison", 
+                        `type`="text"),
+                    list(
+                        `name`="estimate", 
+                        `title`="Difference", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="CI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="upper", 
+                        `title`="CI UL", 
+                        `type`="number"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="Adjusted p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="subgroups",
@@ -2391,6 +2538,37 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
                         `title`="Permutation p", 
                         `type`="number", 
                         `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="hcTable",
+                title="Henmi\u2013Copas sensitivity",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "henmiCopas"),
+                columns=list(
+                    list(
+                        `name`="method", 
+                        `title`="Method", 
+                        `type`="text"),
+                    list(
+                        `name`="estimate", 
+                        `title`="Estimate", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE (analysis scale)", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="CI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="upper", 
+                        `title`="CI UL", 
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="tost",
@@ -3285,6 +3463,13 @@ mzCorrelationsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
 #' @param genericN .
 #' @param pooling .
 #' @param genericMeasure .
+#' @param moderatorInteractions .
+#' @param quadraticModerators .
+#' @param moderatorTestsShow .
+#' @param contrastTableShow .
+#' @param contrastModerator .
+#' @param contrastAdjust .
+#' @param hcTableShow .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
@@ -3292,6 +3477,8 @@ mzCorrelationsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneityCI} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$vifTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$moderatorTests} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$contrastTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$subgroups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$estimatorPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$estimatorComparison} \tab \tab \tab \tab \tab a table \cr
@@ -3318,6 +3505,7 @@ mzCorrelationsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
 #'   \code{results$gosh} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$permutationPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$permutationTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$hcTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tost} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tostSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tostTests} \tab \tab \tab \tab \tab a table \cr
@@ -3486,7 +3674,14 @@ mzCorrelations <- function(
     mhCorrection = FALSE,
     genericN = NULL,
     pooling = "inverse",
-    genericMeasure = "GEN") {
+    genericMeasure = "GEN",
+    moderatorInteractions = list(),
+    quadraticModerators = list(),
+    moderatorTestsShow = FALSE,
+    contrastTableShow = FALSE,
+    contrastModerator = NULL,
+    contrastAdjust = "holm",
+    hcTableShow = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzCorrelations requires jmvcore to be installed (restart may be required)")
@@ -3502,6 +3697,8 @@ mzCorrelations <- function(
     if ( ! missing(predictionModerator)) predictionModerator <- jmvcore::resolveQuo(jmvcore::enquo(predictionModerator))
     if ( ! missing(predictionBy)) predictionBy <- jmvcore::resolveQuo(jmvcore::enquo(predictionBy))
     if ( ! missing(genericN)) genericN <- jmvcore::resolveQuo(jmvcore::enquo(genericN))
+    if ( ! missing(quadraticModerators)) quadraticModerators <- jmvcore::resolveQuo(jmvcore::enquo(quadraticModerators))
+    if ( ! missing(contrastModerator)) contrastModerator <- jmvcore::resolveQuo(jmvcore::enquo(contrastModerator))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
@@ -3515,11 +3712,15 @@ mzCorrelations <- function(
             `if`( ! missing(robDomains), robDomains, NULL),
             `if`( ! missing(predictionModerator), predictionModerator, NULL),
             `if`( ! missing(predictionBy), predictionBy, NULL),
-            `if`( ! missing(genericN), genericN, NULL))
+            `if`( ! missing(genericN), genericN, NULL),
+            `if`( ! missing(quadraticModerators), quadraticModerators, NULL),
+            `if`( ! missing(contrastModerator), contrastModerator, NULL))
 
     for (v in study) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in subgroup) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in robDomains) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    for (v in contrastModerator) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    if (inherits(moderatorInteractions, "formula")) moderatorInteractions <- jmvcore::decomposeFormula(moderatorInteractions)
 
     options <- mzCorrelationsOptions$new(
         modelType = modelType,
@@ -3657,7 +3858,14 @@ mzCorrelations <- function(
         mhCorrection = mhCorrection,
         genericN = genericN,
         pooling = pooling,
-        genericMeasure = genericMeasure)
+        genericMeasure = genericMeasure,
+        moderatorInteractions = moderatorInteractions,
+        quadraticModerators = quadraticModerators,
+        moderatorTestsShow = moderatorTestsShow,
+        contrastTableShow = contrastTableShow,
+        contrastModerator = contrastModerator,
+        contrastAdjust = contrastAdjust,
+        hcTableShow = hcTableShow)
 
     analysis <- mzCorrelationsClass$new(
         options = options,

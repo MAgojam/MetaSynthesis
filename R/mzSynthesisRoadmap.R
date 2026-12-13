@@ -13,13 +13,14 @@ mzSynthesisVif <- function(context,options) {
     if(!length(context$moderators))stop(.('VIF/GVIF requires moderators.'),call.=FALSE)
     terms <- mzSynthesisModeratorTerms(context)
     assignment <- terms$assignment[terms$keep]
-    blocks <- lapply(seq_along(context$moderators),function(i)which(assignment==i))
+    labels <- mzSynthesisTermLabels(context)
+    blocks <- lapply(seq_along(labels),function(i)which(assignment==i))
     valid <- lengths(blocks)>0L
     if(!any(valid))stop(.('No estimable moderator coefficients are available.'),call.=FALSE)
     native <- metafor::vif(context$fit,btt=blocks[valid],reestimate=FALSE,sim=FALSE)
     rows <- lapply(seq_along(native$vif),function(i) {
         value <- native$vif[[i]]
-        list(term=context$moderators[valid][i],df=as.integer(value$m),
+        list(term=labels[valid][i],df=as.integer(value$m),
             vif=as.numeric(value$vif),sif=as.numeric(value$sif))
     })
     list(rows=rows,native=native)
@@ -100,7 +101,7 @@ mzSynthesisPredictions <- function(context,key,options,points=NULL) {
         grid[[name]] <- factor(grid[[name]],levels=levels(data[[name]]))
         stats::contrasts(grid[[name]]) <- stats::contrasts(data[[name]])
     }
-    design <- stats::model.matrix(stats::reformulate(names(data),env=baseenv()),grid)
+    design <- stats::model.matrix(mzSynthesisDesignFormula(context),grid)
     colnames(design)[colnames(design)=='(Intercept)'] <- 'intrcpt'
     keep <- setdiff(colnames(fit$X),'intrcpt')
     predicted <- stats::predict(fit,newmods=design[,keep,drop=FALSE],level=options$level)
@@ -158,13 +159,40 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
             })
     }
     for(name in c('vifTable','permutationPlot','permutationTable','residualPlot','blupPlot',
-        'predictionPlot','predictionTable','robSummary','robTraffic','asymmetryPlot','asymmetryTable','selectionProfile'))
+        'predictionPlot','predictionTable','robSummary','robTraffic','asymmetryPlot','asymmetryTable','selectionProfile','moderatorTests','contrastTable','hcTable'))
         results$get(name)$setVisible(FALSE)
     inverse <- mzSynthesisUnivariate(ctx)
     if(isTRUE(o$vifTableShow) && length(ctx$moderators)) {
         value <- calculate('vif',character(),function(){v <- mzSynthesisVif(ctx,o);v$native <- NULL;v})
         if(!is.null(value))mzSynthesisTable(results,'vifTable',value$rows,
             .('Native metafor VIF/GVIF and SIF/GSIF, grouped by moderator term; reestimate = FALSE. For a term with m coefficients, GSIF = GVIF^(1/(2m)); for one coefficient, SIF = sqrt(VIF).'))
+    }
+    if(inverse && length(ctx$moderators) && isTRUE(o$moderatorTestsShow)) {
+        value <- calculate('jointTests',character(),function()mzSynthesisJointTests(ctx,.))
+        if(!is.null(value)) {
+            results$moderatorTests$columns$statistic$setTitle(if(ctx$fit$test=='z').('Wald chi-square') else 'F')
+            mzSynthesisTable(results,'moderatorTests',value,
+            .('Native Wald tests for each model term, conditional on the other terms. Main-effect tests in models with interactions refer to the reference coding; individual coefficient tests and the global permutation test are separate results.'))
+        }
+    }
+    if(inverse && length(ctx$moderators) && isTRUE(o$contrastTableShow)) {
+        value <- calculate('contrasts',c('contrastModerator','contrastAdjust'),function()mzSynthesisContrasts(ctx,o))
+        if(!is.null(value)) {
+            for(n in c('lower','upper'))results$contrastTable$columns[[n]]$setSuperTitle(paste0(o$level,'% CI'))
+            results$contrastTable$columns$statistic$setTitle(if(ctx$fit$test=='z')'z' else 't')
+            mzSynthesisTable(results,'contrastTable',value$rows,c(
+            .('Contrasts are differences on the analysis scale. Confidence intervals are pointwise; p-values are adjusted across the displayed comparisons only.'),
+            paste(.('P-value adjustment:'),o$contrastAdjust),paste(.('Other moderators held at:'),value$reference)))
+        }
+    }
+    if(inverse && !length(ctx$moderators) && isTRUE(o$hcTableShow)) {
+        value <- calculate('henmiCopas','backTransform',function()mzSynthesisHenmiCopas(ctx,o,key))
+        if(!is.null(value)) {
+            for(n in c('lower','upper'))results$hcTable$columns[[n]]$setSuperTitle(paste0(o$level,'% CI'))
+            results$hcTable$columns$estimate$setTitle(mzSynthesisDisplay(key$measure,o$backTransform,.)$scale)
+            mzSynthesisTable(results,'hcTable',value,
+                .('Henmi–Copas is a separate sensitivity method using fixed-effect weights and DL heterogeneity in its uncertainty calculation. It does not replace the selected fit or provide evidence that publication bias is absent. SEs remain on the analysis scale.'))
+        }
     }
     if(inverse && key$method!='SJ2' && (isTRUE(o$permutationTableShow) || isTRUE(o$permutationPlotShow))) {
         value <- calculate('permutations',c('permutationIterations','permutationSeed'),

@@ -87,14 +87,72 @@ test('Dependent engine lists update before values, and hidden options are not tr
 });
 
 
-test('Moderator diagnostics reserves one column even without its model-specific neighbour',()=>{
+test('Moderator diagnostics stays in its independent left column in every model',()=>{
     const css=require(path.join(root,'jamovi/js/css.js'));
-    assert.match(css,/\.mz-ms-paired-grid\s*>\s*\.mz-ms-moderator-diagnostics-cell\s*\{[^}]*grid-column:\s*1\s*\/\s*span\s+2/);
-    const main=fs.readFileSync(path.join(root,'jamovi/js/main.js'),'utf8');
-    assert.match(main,/mzRoadmapChecks\?\.el\)ui\.mzRoadmapChecks\.el\.parentElement\.classList\.add\('mz-ms-moderator-diagnostics-cell'\)/);
+    assert.match(css,/\.mz-ms-independent-grid\s*>\s*\.mz-ms-independent-left-cell\s*\{[^}]*grid-column:\s*1\s*\/\s*span\s+2/);
     for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes','mzSingleMean']){
         const source=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8');
-        assert.match(source,/name: mzRoadmapModelBottom/);
-        assert.match(source,/name: mzRoadmapChecks/);
+        const left=source.indexOf('name: mzModeratorLeftColumn'),checks=source.indexOf('name: mzRoadmapChecks'),right=source.indexOf('name: mzModeratorRightColumn');
+        assert.ok(left>=0&&left<checks&&checks<right);
     }
+});
+
+test('The interactions target excludes main effects and invalid terms without changing valid combinations',()=>{
+    const source=fs.readFileSync(path.join(root,'jamovi/js/main.js'),'utf8');
+    const body=source.slice(source.indexOf('function mzKeepInteractions('),source.indexOf('function mzStyleSupplier('));
+    const apply=vm.runInNewContext(body+';mzKeepInteractions');
+    let terms=[['A'],['A','B'],['A','C'],['B','B'],['A','Z']];let updates=0;
+    const ui={moderator:{value:()=>['A','B','C']},moderatorInteractions:{value:()=>terms,setValue:v=>{terms=v;updates++;}}};
+    apply(ui);assert.deepEqual(JSON.parse(JSON.stringify(terms)),[['A','B'],['A','C']]);
+    apply(ui);assert.equal(updates,1);
+});
+
+
+test('Quadratic candidates follow continuous numeric moderators and clear invalid squared terms',()=>{
+    const update=require(path.join(root,'jamovi/js/supplier.js')).updateModeratorSources;
+    const columns=[['Age','continuous','decimal'],['Year','continuous','integer'],['Group','nominal','text'],['Code','nominal','integer'],['Other','continuous','decimal']]
+        .map(([value,measureType,dataType])=>({value,properties:{measureType,dataType}}));
+    let mods=['Age','Group','Code'], candidates=[], terms=['Age'];
+    const ui={supplier_common:{value:()=>columns},supplier_quadratic:{value:()=>candidates,setValue:v=>{candidates=v;}},moderator:{value:()=>mods},quadraticModerators:{value:()=>terms,setValue:v=>{terms=v;}}};
+    update(ui);assert.deepEqual(candidates.map(v=>v.value),['Age']);assert.deepEqual(terms,['Age']);
+    mods=['Year','Group'];update(ui);assert.deepEqual(candidates.map(v=>v.value),['Year']);assert.deepEqual(terms,[]);
+    terms=['Year'];columns[1].properties.measureType='ordinal';update(ui);assert.deepEqual(candidates,[]);assert.deepEqual(terms,[]);
+    mods=[];update(ui);assert.deepEqual(candidates,[]);
+});
+
+
+test('Contrast candidates are only assigned categorical moderators and stale contrasts are cleared',()=>{
+    const update=require(path.join(root,'jamovi/js/supplier.js')).updateModeratorSources;
+    const columns=[['Age','continuous','decimal'],['Group','nominal','text'],['Code','ordinal','integer'],['Other','nominal','text']]
+        .map(([value,measureType,dataType])=>({value,properties:{measureType,dataType}}));
+    let mods=['Age','Group','Code'], candidates=[], contrast='Group';
+    const ui={supplier_common:{value:()=>columns},supplier_contrasts:{value:()=>candidates,setValue:v=>{candidates=v;}},moderator:{value:()=>mods},contrastModerator:{value:()=>contrast,setValue:v=>{contrast=v;}}};
+    update(ui);assert.deepEqual(candidates.map(v=>v.value),['Group','Code']);assert.equal(contrast,'Group');
+    mods=['Age','Code'];update(ui);assert.deepEqual(candidates.map(v=>v.value),['Code']);assert.equal(contrast,null);
+    contrast='Code';columns[2].properties.measureType='continuous';update(ui);assert.deepEqual(candidates,[]);assert.equal(contrast,null);
+});
+
+
+test('Prediction selectors use only assigned moderators, allow continuous grouping and require distinct roles',()=>{
+    const update=require(path.join(root,'jamovi/js/supplier.js')).updateModeratorSources;
+    const columns=[['Age','continuous'],['Year','continuous'],['Group','nominal'],['Other','continuous']]
+        .map(([value,measureType])=>({value,properties:{measureType,dataType:measureType==='continuous'?'decimal':'text'}}));
+    let mods=['Age','Year','Group'], candidates=[], focal='Age', by='Year';
+    const ui={supplier_common:{value:()=>columns},supplier_predictions:{value:()=>candidates,setValue:v=>{candidates=v;}},moderator:{value:()=>mods},predictionModerator:{value:()=>focal,setValue:v=>{focal=v;}},predictionBy:{value:()=>by,setValue:v=>{by=v;}}};
+    update(ui);assert.deepEqual(candidates.map(v=>v.value),mods);assert.equal(by,'Year');
+    by='Age';update(ui);assert.equal(by,null);
+    focal='Group';by='Year';mods=['Age','Group'];update(ui);assert.equal(focal,'Group');assert.equal(by,null);
+    mods=['Age'];update(ui);assert.equal(focal,null);
+});
+
+
+test('Moderator terms retains native variable metadata for source-row icons across type changes',()=>{
+    const update=require(path.join(root,'jamovi/js/supplier.js')).updateModeratorSources;
+    const columns=[['Age','continuous','decimal'],['Group','nominal','text'],['Code','ordinal','integer'],['Other','continuous','decimal']]
+        .map(([value,measureType,dataType])=>({value,properties:{measureType,dataType}}));
+    let rows=[];
+    const ui={supplier_common:{value:()=>columns},moderator:{value:()=>['Age','Group','Code']},mzTermSupplier:{value:()=>rows,setValue:v=>{rows=v;}}};
+    update(ui);assert.deepEqual(rows.map(v=>[v.value,v.properties.measureType,v.properties.dataType]),[['Age','continuous','decimal'],['Group','nominal','text'],['Code','ordinal','integer']]);
+    assert.notEqual(rows[0].properties,columns[0].properties);
+    columns[0].properties.measureType='nominal';update(ui);assert.equal(rows[0].properties.measureType,'nominal');
 });

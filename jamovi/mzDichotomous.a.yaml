@@ -963,6 +963,8 @@ options:
     title: Mantel–Haenszel
   - name: peto
     title: Peto pooling
+  - name: glmm
+    title: GLMM
   default: inverse
 - name: genericMeasure
   title: Supplied effect measure
@@ -984,5 +986,70 @@ options:
     title: Logit proportion
   default: GEN
   hidden: true
+- name: moderatorInteractions
+  title: Interaction terms
+  type: Terms
+  default: []
+- name: quadraticModerators
+  title: Quadratic covariates
+  type: Variables
+  default: []
+  suggested:
+  - continuous
+  permitted:
+  - numeric
+- name: moderatorTestsShow
+  title: Joint tests by term
+  type: Bool
+  default: false
+- name: contrastTableShow
+  title: Pairwise contrasts
+  type: Bool
+  default: false
+- name: contrastModerator
+  title: Contrast moderator
+  type: Variable
+  default: null
+  suggested:
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+- name: contrastAdjust
+  title: P-value adjustment
+  type: List
+  default: holm
+  options:
+  - name: none
+    title: None
+  - name: holm
+    title: Holm
+  - name: bonferroni
+    title: Bonferroni
+  - name: BH
+    title: Benjamini–Hochberg
+- name: hcTableShow
+  title: Henmi–Copas sensitivity
+  type: Bool
+  default: false
+- name: glmmModel
+  title: GLMM model
+  type: List
+  default: UM.FS
+  options:
+  - name: UM.FS
+    title: Unconditional (fixed study effects)
+  - name: UM.RS
+    title: Unconditional (random study effects)
+  - name: CM.AL
+    title: Conditional (approximate likelihood)
+  - name: CM.EL
+    title: Conditional (exact likelihood)
+- name: glmmPoints
+  title: Quadrature points
+  type: Integer
+  default: 7
+  min: 1
+  max: 30
 menuSubgroup: Comparative
 menuTitle: Dichotomous Models

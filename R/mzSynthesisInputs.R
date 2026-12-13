@@ -6,8 +6,8 @@ mzSynthesisContract <- function(options) {
         correlations=c(ri='ri',ni='corN'),
         reliability=c(ai='alpha',mi='items',ni='alphaN'),
         dichotomous=c(ai='ai',bi='bi',ci='ci',di='di'),
-        means=c(m1i='m1i',sd1i='sd1i',n1i='n1i',m2i='m2i',sd2i='sd2i',n2i='n2i'),
-        singleMean=c(mi='mean',sdi='sd',ni='n'),
+        means=mzSynthesisMeanContract(options,'means'),
+        singleMean=mzSynthesisMeanContract(options,'singleMean'),
         proportions=c(xi='xi',ni='propN'), generic=if(options$meaType=='cimt')
             c(yi='yi',ciLower='ciLower',ciUpper='ciUpper') else c(yi='yi',vi='vi'))
 }
@@ -56,7 +56,7 @@ mzSynthesisRequest <- function(options, data) {
         stop(.('Choose Mean or Log mean with inverse-variance pooling for a one-group mean analysis.'),call.=FALSE)
     if((pooling=='mh' && (family!='dichotomous' || !measure %in% c('OR','RR','RD'))) ||
        (pooling=='peto' && (family!='dichotomous' || measure!='PETO')) ||
-       (pooling=='glmm' && (family!='proportions' || measure!='PLO')))
+       (pooling=='glmm' && !((family=='proportions' && measure=='PLO') || (family=='dichotomous' && measure=='OR'))))
         stop(.('Choose an effect measure supported by the selected pooling method.'),call.=FALSE)
     if(!pooling %in% c('inverse','mh','peto','glmm'))stop(.('Unknown pooling method.'),call.=FALSE)
     key <- list(engineVersion=1L,family=family,measure=measure,columns=columns,
@@ -67,6 +67,42 @@ mzSynthesisRequest <- function(options, data) {
     if(pooling!='inverse') {
         key$method <- if(pooling=='glmm')'ML' else 'FE'
         key$test <- 'z'
+    }
+    interactions <- mzSynthesisOption(o,'moderatorInteractions',list())
+    interactions <- Filter(function(term)length(term)>1L,interactions)
+    quadratics <- mzSynthesisOption(o,'quadraticModerators',character())
+    if(length(interactions) || length(quadratics)) {
+        if(pooling!='inverse')stop(.('Extended moderator terms require inverse-variance pooling.'),call.=FALSE)
+        if(any(!unlist(interactions,use.names=FALSE) %in% moderators) ||
+           any(vapply(interactions,function(term)anyDuplicated(term)>0L,logical(1))))
+            stop(.('Every interaction must contain distinct moderators assigned to this model.'),call.=FALSE)
+        if(any(!quadratics %in% covariates))
+            stop(.('Quadratic terms require Continuous covariates assigned as moderators.'),call.=FALSE)
+        if(length(interactions)) {
+            # Keep hierarchy: a three-way term also includes all two-way terms.
+            expanded <- list()
+            for(term in interactions)for(order in seq.int(2L,length(term)))
+                expanded <- c(expanded,utils::combn(term,order,simplify=FALSE))
+            canonical <- vapply(expanded,function(term)paste(sort(match(term,moderators)),collapse=':'),'')
+            key$interactions <- lapply(expanded[!duplicated(canonical)],function(term)moderators[sort(match(term,moderators))])
+        }
+        if(length(quadratics))key$quadratics <- quadratics
+    }
+    if(pooling=='glmm' && family=='dichotomous') {
+        key$glmmModel <- mzSynthesisOption(o,'glmmModel','UM.FS')
+        key$glmmPoints <- if(identical(key$glmmModel,'UM.RS'))1L else mzSynthesisOption(o,'glmmPoints',7L)
+        if(!key$glmmModel %in% c('UM.FS','UM.RS','CM.AL','CM.EL') ||
+           length(key$glmmPoints)!=1L || is.na(key$glmmPoints) || key$glmmPoints<1L ||
+           key$glmmPoints>30L || key$glmmPoints!=floor(key$glmmPoints))
+            stop(.('Choose a supported GLMM model and 1 to 30 quadrature points.'),call.=FALSE)
+    }
+    if(family %in% c('means','singleMean')) {
+        sources <- vapply(seq_len(if(family=='singleMean')1L else 2L),function(i)
+            mzSynthesisOption(o,paste0('meanSource',i),'reported'),'')
+        if(any(sources!='reported')) {
+            key$meanSources <- sources
+            key$summarySkewTest <- isTRUE(mzSynthesisOption(o,'summarySkewTest',TRUE))
+        }
     }
     key$effectCorrection <- mzSynthesisEffectCorrection(o,family,measure,pooling)
     if(pooling=='mh')key$mhCorrection <- isTRUE(o$mhCorrection)
@@ -149,6 +185,14 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     if(length(moderators))usable <- usable & stats::complete.cases(mods)
     if(sum(usable)<2L)stop(.('At least two complete studies are required.'),call.=FALSE)
     inputs <- lapply(inputs,function(x)x[usable])
+    conversions <- mzSynthesisConvertSummaries(inputs,key,labels[usable],which(usable),.)
+    inputs <- conversions$inputs
+    if(length(conversions$rows)) {
+        finite <- stats::complete.cases(as.data.frame(inputs))
+        if(sum(finite)<2L)stop(.('At least two studies must remain after summary conversion.'),call.=FALSE)
+        original <- which(usable);usable[original[!finite]] <- FALSE
+        inputs <- lapply(inputs,function(x)x[finite])
+    }
     mzIntegerN <- function(x,minimum=1)all(is.finite(x)&x>=minimum&x==floor(x))
     mzFail <- function(message)stop(message,call.=FALSE)
     if(key$family=='correlations') {
@@ -222,7 +266,7 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
             mzFail(.('Year must contain integers or text labels.'))
         years <- as.character(yearValues[rows])
     }
-    list(yi=yi, vi=vi, labels=labels[rows], year=years, rows=rows,
+    value <- list(yi=yi, vi=vi, labels=labels[rows], year=years, rows=rows,
          excluded=nrow(data)-length(rows), moderators=moderators, mods=mods,
          inputs=lapply(inputs,function(x)x[good]),
          ni=if(key$family %in% c('correlations','reliability','proportions','singleMean'))inputs$ni[good] else
@@ -230,6 +274,8 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
             if(key$family=='dichotomous')Reduce(`+`,inputs)[good] else genericN,
          grouping=if(length(key$subgroup))data[[key$subgroup]][rows] else NULL,
          scale=mzSynthesisScale(key$measure, mzTranslate))
+    if(length(conversions$rows))value$conversions <- conversions$rows
+    value
 }
 
 # Classify only rows actually omitted by preparation. This also supports saved

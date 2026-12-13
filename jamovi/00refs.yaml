@@ -68,7 +68,8 @@ refs:
     type: article
     author: Rücker, G., Schwarzer, G., Carpenter, J., & Olkin, I.
     year: 2009
-    title: Why add anything to nothing? The arcsine difference as a measure of treatment effect in meta-analysis with zero cells
+    title: Why add anything to nothing? The arcsine difference as a measure of treatment effect in meta-analysis
+      with zero cells
     publisher: Statistics in Medicine
     volume: 28
     issue: 5
@@ -217,8 +218,55 @@ refs:
     type: article
     author: Stijnen, T., Hamza, T. H., & Ozdemir, P.
     year: 2010
-    title: Random effects meta-analysis of event outcome in the framework of the generalized linear mixed model with applications in sparse data
+    title: Random effects meta-analysis of event outcome in the framework of the generalized linear mixed model
+      with applications in sparse data
     publisher: Statistics in Medicine
     volume: '29'
     pages: 3046–3067
     url: https://doi.org/10.1002/sim.4040
+  henmiCopas:
+    type: article
+    author: Henmi, M., & Copas, J. B.
+    year: 2010
+    title: Confidence intervals for random effects meta-analysis and robustness to publication bias
+    publisher: Statistics in Medicine
+    volume: '29'
+    pages: 2969–2983
+    url: https://doi.org/10.1002/sim.4029
+  summaryLuo:
+    type: article
+    author: Luo, D., Wan, X., Liu, J., & Tong, T.
+    year: 2016
+    title: Optimally estimating the sample mean from the sample size, median, mid-range, and/or mid-quartile range
+    publisher: Statistical Methods in Medical Research
+    volume: '27'
+    pages: 1785–1805
+    url: https://doi.org/10.1177/0962280216669183
+  summaryWan:
+    type: article
+    author: Wan, X., Wang, W., Liu, J., & Tong, T.
+    year: 2014
+    title: Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile
+      range
+    publisher: BMC Medical Research Methodology
+    volume: '14'
+    pages: '135'
+    url: https://doi.org/10.1186/1471-2288-14-135
+  summaryShi:
+    type: article
+    author: Shi, J., Luo, D., Weng, H., Zeng, X.-T., Lin, L., Chu, H., & Tong, T.
+    year: 2020
+    title: Optimally estimating the sample standard deviation from the five-number summary
+    publisher: Research Synthesis Methods
+    volume: '11'
+    pages: 641–654
+    url: https://doi.org/10.1002/jrsm.1429
+  summarySkew:
+    type: article
+    author: Shi, J., Luo, D., Wan, X., Liu, Y., Liu, J., Bian, Z., & Tong, T.
+    year: 2023
+    title: Detecting the skewness of data from the five-number summary and its application in meta-analysis
+    publisher: Statistical Methods in Medical Research
+    volume: '32'
+    pages: 1338–1360
+    url: https://doi.org/10.1177/09622802231172043

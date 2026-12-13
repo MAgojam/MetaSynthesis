@@ -21,7 +21,7 @@ module.exports=function mzExtendedOptions(ui){
                 const all=[{name:'RR',title:c.translate('Log Risk Ratio')},{name:'OR',title:c.translate('Log Odds Ratio')},
                     {name:'PETO',title:c.translate('Peto Log Odds Ratio')},{name:'RD',title:c.translate('Risk Difference')},
                     {name:'AS',title:c.translate('Arcsine Difference')}];
-                choices(c,pool==='peto'?all.filter(v=>v.name==='PETO'):pool==='mh'?all.filter(v=>['RR','OR','RD'].includes(v.name)):all);
+                choices(c,pool==='peto'?all.filter(v=>v.name==='PETO'):pool==='mh'?all.filter(v=>['RR','OR','RD'].includes(v.name)):pool==='glmm'?all.filter(v=>v.name==='OR'):all);
             }
             if(family==='proportions'&&ui.measureProp){
                 const c=ui.measureProp;
@@ -36,6 +36,12 @@ module.exports=function mzExtendedOptions(ui){
                 if(ui.test.value()!=='z')ui.test.setValue('z');
             }
             enable(ui,['method','test'],inverse);
+            enable(ui,['moderatorInteractions','quadraticModerators','moderatorTestsShow','contrastTableShow','contrastModerator','contrastAdjust'],inverse&&mods>0);
+            enable(ui,['hcTableShow'],inverse&&!mods);
+            enable(ui,['glmmModel'],pool==='glmm');
+            enable(ui,['glmmPoints'],pool==='glmm'&&ui.glmmModel?.value()!=='UM.RS');
+            if(pool==='glmm'&&ui.glmmModel?.value()==='UM.RS'&&ui.glmmPoints.value()!==1)ui.glmmPoints.setValue(1);
+            if(ui.mzGlmmOptions?.el)ui.mzGlmmOptions.el.parentElement.style.display=pool==='glmm'?'':'none';
             if(ui.forestOrder){
                 const c=ui.forestOrder;
                 if(!forestChoices.has(c))forestChoices.set(c,c.getPropertyValue('options'));
@@ -58,7 +64,7 @@ module.exports=function mzExtendedOptions(ui){
             enable(ui,['infDiagPlotShow','infQQPlotShow','lhPlotShow','baujatPlotShow','labbePlotShow','showHEC','estimatorPlotShow'],inverse);
             enable(ui,['radialPlotShow','goshPlotShow','leave1outPlotShow','leave1outTableShow',
                 'cumulativePlotShow','cumulativeTableShow','pcurvePlotShow','showPuniform'],inverse&&!mods);
-            enable(ui,['scatterPlotShow'],inverse&&mods>0);
+            enable(ui,['scatterPlotShow'],inverse&&mods>0&&!(ui.moderatorInteractions?.value()||[]).length&&!(ui.quadraticModerators?.value()||[]).length);
             enable(ui,['tostPlotShow','showTost','trimfillPlotShow'],inverse&&!mods);
             enable(ui,['heterogeneityCiShow'],inverse&&ui.method.value()!=='FE');
             enable(ui,['profilePlotShow'],inverse&&['ML','REML'].includes(ui.method.value()));
@@ -71,6 +77,18 @@ module.exports=function mzExtendedOptions(ui){
             enable(ui,['asymmetryTableShow','asymmetryMethod'],inverse);
             enable(ui,['asymmetryPlotShow'],inverse&&!mods);
             enable(ui,['robSummaryShow','robTrafficShow'],['dichotomous','means','singleMean','generic'].includes(family)&&(ui.robDomains?.value()||[]).length>0);
+            for(const i of [1,2]){
+                if(!ui['meanSource'+i])continue;
+                const mode=ui['meanSource'+i].value(), reported=mode==='reported';
+                const names=family==='singleMean'?['mean','sd']:['m'+i+'i','sd'+i+'i'];
+                enable(ui,names,reported);
+                for(const field of ['Median','Q1','Q3','Min','Max']){
+                    const active=!reported&&(field==='Median'||((mode==='five'||mode==='quartiles')&&['Q1','Q3'].includes(field))||((mode==='five'||mode==='range')&&['Min','Max'].includes(field)));
+                    enable(ui,['summary'+field+i],active);
+                }
+                const source=ui['supplier_summary'+i];
+                if(source?.el)source.el.classList.add('mz-ms-summary-supplier');
+            }
             if(ui.asymmetryMethod){
                 const c=ui.asymmetryMethod;
                 const values=[{name:'egger',title:c.translate('Egger (SE)')},{name:'variance',title:c.translate('Sampling variance')}];

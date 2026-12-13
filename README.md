@@ -59,11 +59,11 @@ Each analysis has six option tabs:
 
 | Tab | Main features |
 | --- | --- |
-| **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
+| **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, joint moderator-term tests, pairwise contrasts, interactions/quadratic terms, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
 | **Forest** | Study estimates and confidence intervals, weights, prediction intervals, subgroup summaries, study ordering and optional risk-of-bias annotations and standalone summary/traffic-light plots |
 | **Funnel** | Conventional funnel plots, significance contours, Sunset power plots and trim-and-fill plots |
 | **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial and heterogeneity-profile plots; L'Abbé for supported dichotomous measures |
-| **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions |
+| **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions and Henmi–Copas sensitivity |
 | **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable |
 
 Choose fixed/common-effect or random-effects estimation with **FE, DL, HE, HS,
@@ -92,6 +92,28 @@ estimator-comparison plots, together with the additional roadmap plots, use loca
 They are static. Numerical calculations remain in R; applicable choices follow
 the selected model, effect measure and data.
 
+Mean Differences and Single Means can explicitly estimate means and SDs from
+reported medians with quartiles, ranges or all five summary values. Select the
+source for each group under **Mean and SD from reported summaries**, above the
+option tabs. The conversion table identifies estimated values; the native
+Luo/Wan/Shi conversion assumes a normal distribution and can check skewness.
+Conversion uncertainty is not propagated into the sampling variance.
+
+**Moderator terms** retains the assigned main effects and adds the selected
+interactions and squared continuous covariates. Lower-order interactions are
+retained for hierarchy. **Moderator tests** reports conditional Wald tests by
+term and pairwise contrasts for a selected categorical moderator. Contrasts
+remain on the analysis scale; other moderators are held at stated reference
+values. P-value adjustment applies to the displayed contrasts; their CIs are
+pointwise.
+
+**Henmi–Copas** is a separate sensitivity table for inverse-variance models
+without moderators. Its weighting and uncertainty method do not replace the
+selected model. **Dichotomous → Pooling → GLMM** fits log odds ratios with ML/z
+inference, with unconditional or conditional likelihood choices. UM.RS uses
+one quadrature point (Laplace) with the included lme4 engine. Continuity additions
+are for descriptive study effects and do not alter the count likelihood.
+
 ## Interpretation and assumptions
 
 - **Back-transform** changes supported display estimates and interval limits.
@@ -114,7 +136,11 @@ the selected model, effect measure and data.
 
 VIF/GVIF diagnostics group coefficients by moderator term and report SIF/GSIF.
 Moderator prediction grids use native `predict` intervals, with the values of
-other moderators stated explicitly. BLUP prediction intervals describe the
+other moderators stated explicitly. Prediction and grouping variables are selected
+from the moderators already assigned to the model and must differ. Continuous
+grouping uses the mean and mean +/- SD, restricted to the observed range.
+The quadratic and contrast selectors likewise offer only assigned moderators:
+continuous covariates for squared terms, categorical factors for contrasts. BLUP prediction intervals describe the
 study-specific true effects, separately from observed-effect Wald CIs.
 Permutation results report their seed and actual number of evaluated permutations;
 exchangeability must be justified by the study design. Selection profiles report

@@ -606,6 +606,9 @@ children:
               verticalAlignment: center
           - type: VariableSupplier
             name: supplier_predictions
+            populate: manual
+            events:
+              updated: ./main::mzModeratorSourcesUpdated
             persistentItems: false
             stretchFactor: 1
             minHeight: 112
@@ -645,81 +648,272 @@ children:
         stretchFactor: 1
         children:
         - type: LayoutBox
-          name: mzRoadmapChecks
-          margin: small
+          name: mzModeratorLeftColumn
+          margin: none
           minWidth: 0
           stretchFactor: 1
-          children:
-          - type: Label
-            name: mzHeading_mzRoadmapChecks
-            label: Moderator diagnostics
-            heading: true
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-          - type: CheckBox
-            name: vifTableShow
-            label: Show VIF/GVIF table
-            margin: small
           verticalAlignment: top
           cell:
             row: 0
             column: 0
-        - type: CollapseBox
-          name: mzEffectCorrections
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
           children:
           - type: LayoutBox
-            name: mzEffectCorrectionsBody
+            name: mzModeratorLeftSummary
             margin: none
             minWidth: 0
             stretchFactor: 1
+            cell:
+              row: 0
+              column: 0
             children:
-            - type: TextBox
-              name: continuityAdd
-              label: 'Add:'
-              format: number
+            - type: LayoutBox
+              name: mzRoadmapChecks
               margin: small
-              maxWidth: 120
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: Label
+                name: mzHeading_mzRoadmapChecks
+                label: Moderator diagnostics
+                heading: true
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+              - type: CheckBox
+                name: vifTableShow
+                label: Show VIF/GVIF table
+                margin: small
+              verticalAlignment: top
               cell:
                 row: 0
                 column: 0
-              verticalAlignment: center
+          - type: CollapseBox
+            name: mzModeratorTerms
+            label: Moderator terms
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: Supplier
+              name: mzTermSupplier
+              label: Moderators
+              persistentItems: true
+              format: term
+              higherOrders: true
+              stretchFactor: 1
+              minWidth: 0
+              children:
+              - type: TargetLayoutBox
+                label: Interactions
+                transferAction: interactions
+                children:
+                - type: ListBox
+                  name: moderatorInteractions
+                  isTarget: true
+                  valueFilter: unique
+                  height: small
+                  template:
+                    type: TermLabel
+                  events:
+                    change: ./main::mzUpdate
+                  minHeight: 124
+                  maxHeight: 124
+                  ghostText: optional
+              events:
+                updated: ./main::mzTermsUpdated
+            - type: VariableSupplier
+              name: supplier_quadratic
+              label: Covariates
+              populate: manual
+              events:
+                updated: ./main::mzModeratorSourcesUpdated
+              persistentItems: false
+              stretchFactor: 1
+              minWidth: 0
+              permitted:
+              - numeric
+              children:
+              - type: TargetLayoutBox
+                label: Quadratic covariates
+                children:
+                - type: VariablesListBox
+                  name: quadraticModerators
+                  isTarget: true
+                  ghostText: optional
+                  events:
+                    change: ./main::mzUpdate
+                  minHeight: 124
+                  maxHeight: 124
+            cell:
+              row: 1
+              column: 0
+          - type: CollapseBox
+            name: mzGlmmOptions
+            label: GLMM
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
             - type: ComboBox
-              name: continuityTo
-              label: 'Apply to:'
+              name: glmmModel
+              label: 'Model:'
               margin: small
-              maxWidth: 220
-              cell:
-                row: 1
-                column: 0
-              verticalAlignment: center
               events:
                 change: ./main::mzUpdate
-            - type: CheckBox
-              name: dropDoubleZero
-              label: Exclude double-zero/all-event studies
+            - type: TextBox
+              name: glmmPoints
+              label: 'Quadrature points:'
+              format: number
               margin: small
-              cell:
-                row: 2
-                column: 0
-              verticalAlignment: center
-            - type: CheckBox
-              name: mhCorrection
-              label: Apply correction to MH pooled estimator
-              margin: small
-              cell:
-                row: 3
-                column: 0
-              verticalAlignment: center
+              events:
+                change: ./main::mzUpdate
+              enable: ({ return ui['pooling'].value() === 'glmm' && ui['glmmModel'].value() !== 'UM.RS'; })
+            cell:
+              row: 2
+              column: 0
+        - type: LayoutBox
+          name: mzModeratorRightColumn
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
           verticalAlignment: top
           cell:
             row: 0
             column: 1
-          label: Continuity corrections
-          collapsed: true
+          children:
+          - type: LayoutBox
+            name: mzModeratorRightSummary
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            cell:
+              row: 0
+              column: 0
+            children:
+            - type: CollapseBox
+              name: mzEffectCorrections
+              margin: small
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: LayoutBox
+                name: mzEffectCorrectionsBody
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: TextBox
+                  name: continuityAdd
+                  label: 'Add:'
+                  format: number
+                  margin: small
+                  maxWidth: 120
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: ComboBox
+                  name: continuityTo
+                  label: 'Apply to:'
+                  margin: small
+                  maxWidth: 220
+                  cell:
+                    row: 1
+                    column: 0
+                  verticalAlignment: center
+                  events:
+                    change: ./main::mzUpdate
+                - type: CheckBox
+                  name: dropDoubleZero
+                  label: Exclude double-zero/all-event studies
+                  margin: small
+                  cell:
+                    row: 2
+                    column: 0
+                  verticalAlignment: center
+                - type: CheckBox
+                  name: mhCorrection
+                  label: Apply correction to MH pooled estimator
+                  margin: small
+                  cell:
+                    row: 3
+                    column: 0
+                  verticalAlignment: center
+              verticalAlignment: top
+              cell:
+                row: 0
+                column: 0
+              label: Continuity corrections
+              collapsed: true
+          - type: CollapseBox
+            name: mzModeratorTests
+            label: Moderator tests
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: VariableSupplier
+              name: supplier_contrasts
+              populate: manual
+              events:
+                updated: ./main::mzModeratorSourcesUpdated
+              persistentItems: false
+              stretchFactor: 1
+              minWidth: 0
+              permitted:
+              - factor
+              children:
+              - type: TargetLayoutBox
+                label: Contrast moderator
+                children:
+                - type: VariablesListBox
+                  name: contrastModerator
+                  isTarget: true
+                  ghostText: optional
+                  maxItemCount: 1
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: CheckBox
+                  name: moderatorTestsShow
+                  label: Joint tests by term
+                  margin: small
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 1
+                    column: 0
+                  verticalAlignment: center
+                - type: CheckBox
+                  name: contrastTableShow
+                  label: Pairwise contrasts
+                  margin: small
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 2
+                    column: 0
+                  verticalAlignment: center
+                - type: ComboBox
+                  name: contrastAdjust
+                  label: 'Adjust p:'
+                  margin: small
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 3
+                    column: 0
+                  verticalAlignment: center
+                name: mzContrastTargetStack
+            cell:
+              row: 1
+              column: 0
     - type: Content
       name: forest
       children:
@@ -855,56 +1049,59 @@ children:
             row: 4
             column: 2
           label: Shade rows
-      - type: LayoutBox
-        name: mzRoadmapRob
-        margin: small
-        minWidth: 0
-        stretchFactor: 1
-        children:
-        - type: Label
-          name: mzHeading_mzRoadmapRob
-          label: Risk-of-bias plots
-          heading: true
-          margin: none
-          minWidth: 0
-          stretchFactor: 1
         - type: LayoutBox
-          name: mzRoadmapRobBody
-          margin: none
+          name: mzRoadmapRob
+          margin: small
           minWidth: 0
           stretchFactor: 1
           children:
-          - type: LayoutBox
-            name: mzRobPlotChecks
-            stretchFactor: 1
+          - type: Label
+            name: mzHeading_mzRoadmapRob
+            label: Risk-of-bias plots
+            heading: true
+            margin: none
             minWidth: 0
+            stretchFactor: 1
+          - type: LayoutBox
+            name: mzRoadmapRobBody
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
             children:
-            - type: CheckBox
-              name: forestRobShow
-              contentLink: ''
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 0
-                column: 0
-              label: Show RoB
-            - type: CheckBox
-              name: robSummaryShow
-              label: Summary
-              margin: small
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-            - type: CheckBox
-              name: robTrafficShow
-              label: Traffic light
-              margin: small
-              cell:
-                row: 0
-                column: 2
-              verticalAlignment: center
-        verticalAlignment: top
+            - type: LayoutBox
+              name: mzRobPlotChecks
+              stretchFactor: 1
+              minWidth: 0
+              children:
+              - type: CheckBox
+                name: forestRobShow
+                contentLink: ''
+                margin: small
+                verticalAlignment: center
+                cell:
+                  row: 0
+                  column: 0
+                label: Show RoB
+              - type: CheckBox
+                name: robSummaryShow
+                label: Summary
+                margin: small
+                cell:
+                  row: 0
+                  column: 1
+                verticalAlignment: center
+              - type: CheckBox
+                name: robTrafficShow
+                label: Traffic light
+                margin: small
+                cell:
+                  row: 0
+                  column: 2
+                verticalAlignment: center
+          verticalAlignment: top
+          cell:
+            row: 5
+            column: 0
     - type: Content
       name: funnel
       children:
@@ -978,52 +1175,57 @@ children:
             column: 2
           events:
             change: ./main::mzUpdate
-      - type: CollapseBox
-        name: mzTrimfill
-        label: Trim-and-fill
-        collapsed: true
-        margin: small
-        children:
-        - type: LayoutBox
-          name: mzTrimfillRow
-          margin: none
+        - type: CollapseBox
+          name: mzTrimfill
+          label: Trim-and-fill
+          collapsed: true
+          margin: small
+          children:
+          - type: LayoutBox
+            name: mzTrimfillRow
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: CheckBox
+              name: trimfillPlotShow
+              margin: small
+              verticalAlignment: center
+              label: Show plot
+              cell:
+                row: 0
+                column: 0
+            - type: ComboBox
+              name: trimfillMethod
+              margin: small
+              verticalAlignment: center
+              label: 'Estimator:'
+              minWidth: 0
+              maxWidth: 155
+              useSingleCell: false
+              cell:
+                row: 0
+                column: 1
+              events:
+                change: ./main::mzUpdate
+            - type: ComboBox
+              name: trimfillSide
+              margin: small
+              verticalAlignment: center
+              label: 'Missing studies:'
+              minWidth: 0
+              maxWidth: 155
+              useSingleCell: false
+              cell:
+                row: 1
+                column: 0
+              events:
+                change: ./main::mzUpdate
+          cell:
+            row: 2
+            column: 0
           minWidth: 0
           stretchFactor: 1
-          children:
-          - type: CheckBox
-            name: trimfillPlotShow
-            margin: small
-            verticalAlignment: center
-            label: Show plot
-            cell:
-              row: 0
-              column: 0
-          - type: ComboBox
-            name: trimfillMethod
-            margin: small
-            verticalAlignment: center
-            label: 'Estimator:'
-            minWidth: 0
-            maxWidth: 155
-            useSingleCell: false
-            cell:
-              row: 0
-              column: 1
-            events:
-              change: ./main::mzUpdate
-          - type: ComboBox
-            name: trimfillSide
-            margin: small
-            verticalAlignment: center
-            label: 'Missing studies:'
-            minWidth: 0
-            maxWidth: 155
-            useSingleCell: false
-            cell:
-              row: 0
-              column: 2
-            events:
-              change: ./main::mzUpdate
     - type: Content
       name: diagnostics
       children:
@@ -1221,7 +1423,8 @@ children:
               label: Show plot
               margin: small
               verticalAlignment: center
-              enable: ({ return ui['modelType'].value() === 'dichotomous' && ui['measureDich'].value() !== 'PETO' && (ui['moderator'].value() || []).length === 0; })
+              enable: ({ return ui['modelType'].value() === 'dichotomous' && ui['measureDich'].value() !== 'PETO'
+                && (ui['moderator'].value() || []).length === 0; })
               cell:
                 row: 0
                 column: 0
@@ -1373,446 +1576,521 @@ children:
         minWidth: 0
         stretchFactor: 1
         children:
-        - type: CollapseBox
-          name: mzLoo
-          margin: small
+        - type: LayoutBox
+          name: mzSensitivityLeft
+          margin: none
           minWidth: 0
           stretchFactor: 1
-          children:
-          - type: LayoutBox
-            name: mzLooBody
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            children:
-            - type: LayoutBox
-              margin: none
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: CheckBox
-                name: leave1outPlotShow
-                label: Show plot
-                margin: small
-                verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 3
-              - type: CheckBox
-                name: leave1outTableShow
-                label: Show table
-                margin: small
-                verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 2
-              name: mzLooShowRow
-              cell:
-                row: 0
-                column: 0
-            - type: LayoutBox
-              name: mzField_leave1outOrder
-              margin: none
-              minWidth: 0
-              maxWidth: 190
-              stretchFactor: 1
-              children:
-              - type: ComboBox
-                name: leave1outOrder
-                label: 'Order:'
-                margin: small
-                minWidth: 0
-                stretchFactor: 1
-                useSingleCell: false
-                maxWidth: 180
-                events:
-                  change: ./main::mzUpdate
-              cell:
-                row: 1
-                column: 0
-            - type: CheckBox
-              name: leave1outGroupOrder
-              enable: ({ return (ui['subgroup'].value() || []).length > 0; })
-              label: Subgroup order
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 2
-                column: 0
-            - type: LayoutBox
-              name: mzLooOptionsRow
-              margin: none
-              minWidth: 0
-              maxWidth: 260
-              stretchFactor: 1
-              children:
-              - type: CheckBox
-                name: leave1outPrediction
-                enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE'; })
-                label: Prediction int.
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                minWidth: 0
-                stretchFactor: 1
-              - type: CheckBox
-                name: leave1outShade
-                label: Shade rows
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-                minWidth: 0
-                stretchFactor: 1
-              cell:
-                row: 3
-                column: 0
-          label: Leave-one-out
-          collapsed: true
+          verticalAlignment: top
           cell:
             row: 0
             column: 0
-          verticalAlignment: top
-        - type: CollapseBox
-          name: mzCumulative
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
           children:
-          - type: LayoutBox
-            name: mzCumulativeBody
-            margin: none
+          - type: CollapseBox
+            name: mzLoo
+            margin: small
             minWidth: 0
             stretchFactor: 1
             children:
             - type: LayoutBox
-              margin: none
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: CheckBox
-                name: cumulativePlotShow
-                label: Show plot
-                margin: small
-                verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 3
-              - type: CheckBox
-                name: cumulativeTableShow
-                label: Show table
-                margin: small
-                verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 2
-              name: mzCumulativeShowRow
-              cell:
-                row: 0
-                column: 0
-            - type: LayoutBox
-              name: mzCumulativeOrderingRow
+              name: mzLooBody
               margin: none
               minWidth: 0
               stretchFactor: 1
               children:
               - type: LayoutBox
-                name: mzField_cumulativeDirection
                 margin: none
                 minWidth: 0
-                maxWidth: 100
                 stretchFactor: 1
                 children:
-                - type: ComboBox
-                  name: cumulativeDirection
-                  label: ''
+                - type: CheckBox
+                  name: leave1outPlotShow
+                  label: Show plot
                   margin: small
-                  minWidth: 0
-                  stretchFactor: 1
-                  useSingleCell: false
-                  maxWidth: 94
-                  events:
-                    change: ./main::mzUpdate
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 3
+                - type: CheckBox
+                  name: leave1outTableShow
+                  label: Show table
+                  margin: small
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 2
+                name: mzLooShowRow
                 cell:
                   row: 0
                   column: 0
-                verticalAlignment: center
               - type: LayoutBox
-                name: mzField_cumulativeOrder
+                name: mzField_leave1outOrder
                 margin: none
                 minWidth: 0
-                maxWidth: 136
+                maxWidth: 190
                 stretchFactor: 1
                 children:
                 - type: ComboBox
-                  name: cumulativeOrder
+                  name: leave1outOrder
                   label: 'Order:'
                   margin: small
                   minWidth: 0
                   stretchFactor: 1
                   useSingleCell: false
-                  maxWidth: 88
+                  maxWidth: 180
                   events:
                     change: ./main::mzUpdate
-                  options:
-                  - name: study
-                    title: Study
-                  - name: se
-                    title: Std. error
-                  - name: variable
-                    title: Variable
                 cell:
-                  row: 0
-                  column: 1
-                verticalAlignment: center
-              cell:
-                row: 1
-                column: 0
-            - type: CheckBox
-              name: cumulativeGroupOrder
-              enable: ({ return (ui['subgroup'].value() || []).length > 0; })
-              label: Subgroup order
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 2
-                column: 0
-            - type: VariableSupplier
-              name: supplier_cumulativeSortVariable
-              permitted:
-              - numeric
-              - factor
-              persistentItems: false
-              stretchFactor: 1
-              children:
-              - type: TargetLayoutBox
-                label: Ordering variable
-                children:
-                - type: VariablesListBox
-                  name: cumulativeSortVariable
-                  isTarget: true
-                  maxItemCount: 1
-                  ghostText: optional
-                  events:
-                    change: ./main::mzUpdate
-              contentLink: (cumulativeOrder:variable)
-              cell:
-                row: 4
-                column: 0
-            - type: LayoutBox
-              name: mzCumulativeOptionsRow
-              margin: none
-              minWidth: 0
-              maxWidth: 260
-              stretchFactor: 1
-              children:
+                  row: 1
+                  column: 0
               - type: CheckBox
-                name: cumulativePrediction
-                enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE'; })
-                label: Prediction int.
+                name: leave1outGroupOrder
+                enable: ({ return (ui['subgroup'].value() || []).length > 0; })
+                label: Subgroup order
                 margin: small
                 verticalAlignment: center
+                cell:
+                  row: 2
+                  column: 0
+              - type: LayoutBox
+                name: mzLooOptionsRow
+                margin: none
+                minWidth: 0
+                maxWidth: 260
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: leave1outPrediction
+                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE';
+                    })
+                  label: Prediction int.
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  minWidth: 0
+                  stretchFactor: 1
+                - type: CheckBox
+                  name: leave1outShade
+                  label: Shade rows
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  minWidth: 0
+                  stretchFactor: 1
+                cell:
+                  row: 3
+                  column: 0
+            label: Leave-one-out
+            collapsed: true
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzGosh
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: LayoutBox
+              name: mzGoshBody
+              margin: none
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: LayoutBox
+                name: mzGoshTopRow
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
                 cell:
                   row: 0
                   column: 0
+                children:
+                - type: CheckBox
+                  name: goshPlotShow
+                  label: Show plot
+                  margin: small
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 0
+                - type: LayoutBox
+                  name: mzField_goshPlotHet
+                  margin: none
+                  minWidth: 0
+                  maxWidth: 160
+                  stretchFactor: 1
+                  children:
+                  - type: ComboBox
+                    name: goshPlotHet
+                    label: 'Heterogeneity:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 1
+                    useSingleCell: false
+                    maxWidth: 52
+                    events:
+                      change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 1
+                  verticalAlignment: center
+              - type: LayoutBox
+                name: mzGoshBottomRow
+                margin: none
                 minWidth: 0
                 stretchFactor: 1
-              - type: CheckBox
-                name: cumulativeShade
-                label: Shade rows
-                margin: small
-                verticalAlignment: center
                 cell:
-                  row: 0
-                  column: 1
-                minWidth: 0
-                stretchFactor: 1
-              cell:
-                row: 3
-                column: 0
-          label: Cumulative analysis
-          collapsed: true
+                  row: 1
+                  column: 0
+                children:
+                - type: LayoutBox
+                  name: mzField_goshPlotSubsets
+                  margin: none
+                  minWidth: 0
+                  maxWidth: 140
+                  stretchFactor: 1
+                  children:
+                  - type: TextBox
+                    name: goshPlotSubsets
+                    label: 'Max subsets:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: LayoutBox
+                  name: mzField_goshPlotOut
+                  margin: none
+                  minWidth: 0
+                  maxWidth: 125
+                  stretchFactor: 1
+                  children:
+                  - type: TextBox
+                    name: goshPlotOut
+                    label: 'Highlight:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  cell:
+                    row: 0
+                    column: 1
+                  verticalAlignment: center
+            label: GOSH Plot
+            collapsed: true
+            cell:
+              row: 1
+              column: 0
+            verticalAlignment: top
+          - type: LayoutBox
+            name: mzHenmiCopas
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: Label
+              name: mzHeading_mzHenmiCopas
+              label: Henmi–Copas
+              heading: true
+              stretchFactor: 1
+              minWidth: 0
+            - type: CheckBox
+              name: hcTableShow
+              label: Show table
+              margin: small
+              events:
+                change: ./main::mzUpdate
+            cell:
+              row: 2
+              column: 0
+        - type: LayoutBox
+          name: mzSensitivityRight
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
+          verticalAlignment: top
           cell:
             row: 0
             column: 1
-          verticalAlignment: top
-        - type: CollapseBox
-          name: mzGosh
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
           children:
-          - type: LayoutBox
-            name: mzGoshBody
-            margin: none
+          - type: CollapseBox
+            name: mzCumulative
+            margin: small
             minWidth: 0
             stretchFactor: 1
             children:
             - type: LayoutBox
-              name: mzGoshTopRow
+              name: mzCumulativeBody
               margin: none
               minWidth: 0
               stretchFactor: 1
-              cell:
-                row: 0
-                column: 0
               children:
+              - type: LayoutBox
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: cumulativePlotShow
+                  label: Show plot
+                  margin: small
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 3
+                - type: CheckBox
+                  name: cumulativeTableShow
+                  label: Show table
+                  margin: small
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 2
+                name: mzCumulativeShowRow
+                cell:
+                  row: 0
+                  column: 0
+              - type: LayoutBox
+                name: mzCumulativeOrderingRow
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: LayoutBox
+                  name: mzField_cumulativeDirection
+                  margin: none
+                  minWidth: 0
+                  maxWidth: 100
+                  stretchFactor: 1
+                  children:
+                  - type: ComboBox
+                    name: cumulativeDirection
+                    label: ''
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 1
+                    useSingleCell: false
+                    maxWidth: 94
+                    events:
+                      change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: LayoutBox
+                  name: mzField_cumulativeOrder
+                  margin: none
+                  minWidth: 0
+                  maxWidth: 136
+                  stretchFactor: 1
+                  children:
+                  - type: ComboBox
+                    name: cumulativeOrder
+                    label: 'Order:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 1
+                    useSingleCell: false
+                    maxWidth: 88
+                    events:
+                      change: ./main::mzUpdate
+                    options:
+                    - name: study
+                      title: Study
+                    - name: se
+                      title: Std. error
+                    - name: variable
+                      title: Variable
+                  cell:
+                    row: 0
+                    column: 1
+                  verticalAlignment: center
+                cell:
+                  row: 1
+                  column: 0
               - type: CheckBox
-                name: goshPlotShow
-                label: Show plot
+                name: cumulativeGroupOrder
+                enable: ({ return (ui['subgroup'].value() || []).length > 0; })
+                label: Subgroup order
                 margin: small
                 verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
                 cell:
-                  row: 0
+                  row: 2
                   column: 0
-              - type: LayoutBox
-                name: mzField_goshPlotHet
-                margin: none
-                minWidth: 0
-                maxWidth: 160
+              - type: VariableSupplier
+                name: supplier_cumulativeSortVariable
+                permitted:
+                - numeric
+                - factor
+                persistentItems: false
                 stretchFactor: 1
                 children:
-                - type: ComboBox
-                  name: goshPlotHet
-                  label: 'Heterogeneity:'
+                - type: TargetLayoutBox
+                  label: Ordering variable
+                  children:
+                  - type: VariablesListBox
+                    name: cumulativeSortVariable
+                    isTarget: true
+                    maxItemCount: 1
+                    ghostText: optional
+                    events:
+                      change: ./main::mzUpdate
+                contentLink: (cumulativeOrder:variable)
+                cell:
+                  row: 4
+                  column: 0
+              - type: LayoutBox
+                name: mzCumulativeOptionsRow
+                margin: none
+                minWidth: 0
+                maxWidth: 260
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: cumulativePrediction
+                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE';
+                    })
+                  label: Prediction int.
                   margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
                   minWidth: 0
                   stretchFactor: 1
-                  useSingleCell: false
-                  maxWidth: 52
-                  events:
-                    change: ./main::mzUpdate
+                - type: CheckBox
+                  name: cumulativeShade
+                  label: Shade rows
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  minWidth: 0
+                  stretchFactor: 1
                 cell:
-                  row: 0
-                  column: 1
-                verticalAlignment: center
+                  row: 3
+                  column: 0
+            label: Cumulative analysis
+            collapsed: true
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzRoadmapPermutations
+            label: Permutation tests
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
             - type: LayoutBox
-              name: mzGoshBottomRow
+              name: mzPermutationBody
               margin: none
               minWidth: 0
               stretchFactor: 1
-              cell:
-                row: 1
-                column: 0
               children:
               - type: LayoutBox
-                name: mzField_goshPlotSubsets
-                margin: none
-                minWidth: 0
-                maxWidth: 140
+                name: mzPermutationChecks
                 stretchFactor: 1
+                minWidth: 0
                 children:
-                - type: TextBox
-                  name: goshPlotSubsets
-                  label: 'Max subsets:'
+                - type: CheckBox
+                  name: permutationPlotShow
+                  label: Show plot
                   margin: small
-                  minWidth: 0
-                  stretchFactor: 0
-                  useSingleCell: false
-                  maxWidth: 150
-                  format: number
-                  width: normal
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: CheckBox
+                  name: permutationTableShow
+                  label: Show table
+                  margin: small
+                  cell:
+                    row: 0
+                    column: 1
+                  verticalAlignment: center
                 cell:
                   row: 0
                   column: 0
-                verticalAlignment: center
-              - type: LayoutBox
-                name: mzField_goshPlotOut
                 margin: none
-                minWidth: 0
-                maxWidth: 125
+              - type: LayoutBox
+                name: mzPermutationSettings
                 stretchFactor: 1
+                minWidth: 0
                 children:
-                - type: TextBox
-                  name: goshPlotOut
-                  label: 'Highlight:'
-                  margin: small
+                - type: LayoutBox
+                  name: mzField_permutationIterations
+                  margin: none
                   minWidth: 0
-                  stretchFactor: 0
-                  useSingleCell: false
-                  maxWidth: 150
-                  format: number
-                  width: normal
+                  stretchFactor: 1
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  children:
+                  - type: TextBox
+                    name: permutationIterations
+                    label: 'Permutations:'
+                    format: number
+                    margin: small
+                    maxWidth: 120
+                    verticalAlignment: center
+                    useSingleCell: false
+                    width: normal
+                - type: LayoutBox
+                  name: mzField_permutationSeed
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  children:
+                  - type: TextBox
+                    name: permutationSeed
+                    label: 'Seed:'
+                    format: number
+                    margin: small
+                    maxWidth: 120
+                    verticalAlignment: center
+                    useSingleCell: false
+                    width: normal
                 cell:
-                  row: 0
-                  column: 1
-                verticalAlignment: center
-          label: GOSH Plot
-          collapsed: true
-          cell:
-            row: 1
-            column: 0
-          verticalAlignment: top
-        - type: CollapseBox
-          name: mzRoadmapPermutations
-          label: Permutation tests
-          collapsed: true
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: LayoutBox
-            name: mzPermutationChecks
-            stretchFactor: 1
-            minWidth: 0
-            children:
-            - type: CheckBox
-              name: permutationPlotShow
-              label: Show plot
-              margin: small
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: CheckBox
-              name: permutationTableShow
-              label: Show table
-              margin: small
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-          - type: LayoutBox
-            name: mzPermutationSettings
-            stretchFactor: 1
-            minWidth: 0
-            children:
-            - type: TextBox
-              name: permutationIterations
-              label: 'Permutations:'
-              format: number
-              margin: small
-              maxWidth: 120
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: TextBox
-              name: permutationSeed
-              label: 'Seed:'
-              format: number
-              margin: small
-              maxWidth: 120
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-          cell:
-            row: 1
-            column: 1
-          verticalAlignment: top
+                  row: 1
+                  column: 0
+                margin: none
+            cell:
+              row: 1
+              column: 0
+            verticalAlignment: top
     - type: Content
       name: bias
       children:
@@ -1822,169 +2100,417 @@ children:
         minWidth: 0
         stretchFactor: 1
         children:
-        - type: CollapseBox
-          name: mzStandardBias
-          margin: small
+        - type: LayoutBox
+          name: mzBiasLeftColumn
+          margin: none
           minWidth: 0
           stretchFactor: 1
+          verticalAlignment: top
+          cell:
+            row: 0
+            column: 0
           children:
-          - type: LayoutBox
-            name: mzStandardBiasBody
-            margin: none
+          - type: CollapseBox
+            name: mzStandardBias
+            margin: small
             minWidth: 0
             stretchFactor: 1
             children:
             - type: LayoutBox
-              name: mzStandardBiasChecks
+              name: mzStandardBiasBody
               margin: none
               minWidth: 0
               stretchFactor: 1
               children:
-              - type: CheckBox
-                name: distabPBA
-                label: Show table
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 3
-              - type: CheckBox
-                name: pcurvePlotShow
-                label: p-curve
-                margin: small
-                verticalAlignment: center
-                enable: ({ return (ui['moderator'].value() || []).length === 0; })
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 2
-            - type: Label
-              label: 'Fail-safe N method:'
-              margin: small
-            - type: LayoutBox
-              name: mzFsnMethods
-              margin: none
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: RadioButton
-                name: mzFsntypeRosenthal
-                optionName: fsntype
-                optionPart: Rosenthal
-                label: Rosenthal
-                margin: small
-                verticalAlignment: center
-              - type: RadioButton
-                name: mzFsntypeOrwin
-                optionName: fsntype
-                optionPart: Orwin
-                label: Orwin
-                margin: small
-                verticalAlignment: center
-              - type: RadioButton
-                name: mzFsntypeRosenberg
-                optionName: fsntype
-                optionPart: Rosenberg
-                label: Rosenberg
-                margin: small
-                verticalAlignment: center
               - type: LayoutBox
-                name: mzFsnGeneralRow
+                name: mzStandardBiasChecks
                 margin: none
                 minWidth: 0
                 stretchFactor: 1
                 children:
-                - type: RadioButton
-                  name: mzFsntypeGeneral
-                  optionName: fsntype
-                  optionPart: General
-                  label: General
+                - type: CheckBox
+                  name: distabPBA
+                  label: Show table
                   margin: small
                   verticalAlignment: center
                   cell:
                     row: 0
                     column: 0
+                  stretchFactor: 3
                 - type: CheckBox
-                  name: fsnExact
-                  label: Exact
-                  enable: (fsntype:General)
+                  name: pcurvePlotShow
+                  label: p-curve
+                  margin: small
+                  verticalAlignment: center
+                  enable: ({ return (ui['moderator'].value() || []).length === 0; })
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 2
+              - type: Label
+                label: 'Fail-safe N method:'
+                margin: small
+              - type: LayoutBox
+                name: mzFsnMethods
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: RadioButton
+                  name: mzFsntypeRosenthal
+                  optionName: fsntype
+                  optionPart: Rosenthal
+                  label: Rosenthal
+                  margin: small
+                  verticalAlignment: center
+                - type: RadioButton
+                  name: mzFsntypeOrwin
+                  optionName: fsntype
+                  optionPart: Orwin
+                  label: Orwin
+                  margin: small
+                  verticalAlignment: center
+                - type: RadioButton
+                  name: mzFsntypeRosenberg
+                  optionName: fsntype
+                  optionPart: Rosenberg
+                  label: Rosenberg
+                  margin: small
+                  verticalAlignment: center
+                - type: LayoutBox
+                  name: mzFsnGeneralRow
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  children:
+                  - type: RadioButton
+                    name: mzFsntypeGeneral
+                    optionName: fsntype
+                    optionPart: General
+                    label: General
+                    margin: small
+                    verticalAlignment: center
+                    cell:
+                      row: 0
+                      column: 0
+                  - type: CheckBox
+                    name: fsnExact
+                    label: Exact
+                    enable: (fsntype:General)
+                    margin: small
+                    verticalAlignment: center
+                    cell:
+                      row: 0
+                      column: 1
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+            label: Standard metrics
+            collapsed: true
+          - type: CollapseBox
+            name: mzSelection
+            label: Selection model
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: LayoutBox
+              name: mzSelectionShowRow
+              margin: none
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: CheckBox
+                name: showSelmodel
+                margin: small
+                label: Show table
+                cell:
+                  row: 0
+                  column: 0
+              - type: CheckBox
+                name: selectionPlotShow
+                margin: small
+                label: Show plot
+                cell:
+                  row: 0
+                  column: 1
+            - type: LayoutBox
+              name: mzField_selModelType
+              margin: none
+              minWidth: 0
+              maxWidth: 220
+              stretchFactor: 1
+              children:
+              - type: ComboBox
+                name: selModelType
+                label: 'Function:'
+                margin: small
+                minWidth: 0
+                stretchFactor: 1
+                useSingleCell: false
+                maxWidth: 145
+                events:
+                  change: ./main::mzUpdate
+            - type: ComboBox
+              name: selectionAlternative
+              margin: small
+              label: 'Alternative:'
+              minWidth: 0
+              maxWidth: 155
+              useSingleCell: false
+              events:
+                change: ./main::mzUpdate
+            cell:
+              row: 1
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzRoadmapAsymmetry
+            label: Regression asymmetry
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: LayoutBox
+              name: mzAsymmetryChecks
+              stretchFactor: 1
+              minWidth: 0
+              children:
+              - type: CheckBox
+                name: asymmetryPlotShow
+                label: Show plot
+                margin: small
+                cell:
+                  row: 0
+                  column: 0
+                verticalAlignment: center
+              - type: CheckBox
+                name: asymmetryTableShow
+                label: Show table
+                margin: small
+                cell:
+                  row: 0
+                  column: 1
+                verticalAlignment: center
+            - type: ComboBox
+              name: asymmetryMethod
+              label: 'Method:'
+              margin: small
+              maxWidth: 220
+              events:
+                change: ./main::mzUpdate
+            cell:
+              row: 2
+              column: 0
+            verticalAlignment: center
+        - type: LayoutBox
+          name: mzBiasRightColumn
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
+          verticalAlignment: top
+          cell:
+            row: 0
+            column: 1
+          children:
+          - type: CollapseBox
+            name: mzTes
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            children:
+            - type: LayoutBox
+              name: mzTesBody
+              margin: none
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: CheckBox
+                name: showTes
+                label: Show table
+                margin: small
+                verticalAlignment: center
+              - type: ComboBox
+                name: tesThetaSource
+                label: 'Assumed effect:'
+                margin: small
+                minWidth: 0
+                maxWidth: 250
+                useSingleCell: false
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+              - type: LayoutBox
+                name: mzTesParameters
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: LayoutBox
+                  name: mzTesAlphaCell
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 0
+                  children:
+                  - type: TextBox
+                    name: tesAlpha
+                    label: 'α value:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  horizontalAlignment: left
+                  useSingleCell: true
+                  cell:
+                    row: 0
+                    column: 0
+                  verticalAlignment: center
+                - type: LayoutBox
+                  name: mzTesThetaCell
+                  contentLink: (tesThetaSource:custom)
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 0
+                  children:
+                  - type: TextBox
+                    name: tesH0
+                    label: 'θ value:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  horizontalAlignment: right
+                  useSingleCell: true
+                  cell:
+                    row: 0
+                    column: 1
+                  verticalAlignment: center
+              - type: Label
+                label: 'Test:'
+                margin: small
+              - type: LayoutBox
+                name: mzTesTestsRow
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: RadioButton
+                  name: mzTestestchi2
+                  optionName: tesTest
+                  optionPart: chi2
+                  label: χ²
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                - type: RadioButton
+                  name: mzTestestbinom
+                  optionName: tesTest
+                  optionPart: binom
+                  label: Binom
                   margin: small
                   verticalAlignment: center
                   cell:
                     row: 0
                     column: 1
-          cell:
-            row: 0
-            column: 0
-          verticalAlignment: top
-          label: Standard metrics
-          collapsed: true
-        - type: CollapseBox
-          name: mzTes
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: LayoutBox
-            name: mzTesBody
-            margin: none
+                - type: RadioButton
+                  name: mzTestestexact
+                  optionName: tesTest
+                  optionPart: exact
+                  label: Exact
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 2
+              - type: Label
+                label: 'Study alternative:'
+                margin: small
+              - type: LayoutBox
+                name: mzTesHypothesisRow
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: RadioButton
+                  name: mzTesalternativeless
+                  optionName: tesAlternative
+                  optionPart: less
+                  label: Less
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                - type: RadioButton
+                  name: mzTesalternativetwosided
+                  optionName: tesAlternative
+                  optionPart: two.sided
+                  label: Two sided
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                - type: RadioButton
+                  name: mzTesalternativegreater
+                  optionName: tesAlternative
+                  optionPart: greater
+                  label: Greater
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 2
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+            label: Excess significance
+            collapsed: true
+          - type: CollapseBox
+            name: mzPuniform
+            label: p-uniform
+            collapsed: true
+            margin: small
             minWidth: 0
             stretchFactor: 1
             children:
-            - type: CheckBox
-              name: showTes
-              label: Show table
-              margin: small
-              verticalAlignment: center
-            - type: ComboBox
-              name: tesThetaSource
-              label: 'Assumed effect:'
-              margin: small
-              minWidth: 0
-              maxWidth: 250
-              useSingleCell: false
-              verticalAlignment: center
-              events:
-                change: ./main::mzUpdate
             - type: LayoutBox
-              name: mzTesParameters
+              name: mzPuniformParameters
               margin: none
               minWidth: 0
               stretchFactor: 1
               children:
-              - type: LayoutBox
-                name: mzTesAlphaCell
-                margin: none
-                minWidth: 0
-                stretchFactor: 0
-                children:
-                - type: TextBox
-                  name: tesAlpha
-                  label: 'α value:'
-                  margin: small
-                  minWidth: 0
-                  stretchFactor: 0
-                  useSingleCell: false
-                  maxWidth: 150
-                  format: number
-                  width: normal
-                horizontalAlignment: left
-                useSingleCell: true
+              - type: CheckBox
+                name: showPuniform
+                label: Show table
+                margin: small
+                verticalAlignment: center
+                enable: ({ return (ui['moderator'].value() || []).length === 0; })
                 cell:
                   row: 0
                   column: 0
-                verticalAlignment: center
+                stretchFactor: 1
               - type: LayoutBox
-                name: mzTesThetaCell
-                contentLink: (tesThetaSource:custom)
+                name: mzPuniformAlphaCell
                 margin: none
                 minWidth: 0
                 stretchFactor: 0
                 children:
                 - type: TextBox
-                  name: tesH0
-                  label: 'θ value:'
+                  name: alphaPunif
+                  label: 'α value:'
                   margin: small
                   minWidth: 0
                   stretchFactor: 0
@@ -1998,343 +2524,100 @@ children:
                   row: 0
                   column: 1
                 verticalAlignment: center
-            - type: Label
-              label: 'Test:'
-              margin: small
             - type: LayoutBox
-              name: mzTesTestsRow
+              name: mzPuniformDirectionRow
               margin: none
               minWidth: 0
               stretchFactor: 1
               children:
-              - type: RadioButton
-                name: mzTestestchi2
-                optionName: tesTest
-                optionPart: chi2
-                label: χ²
+              - type: Label
+                label: 'Direction:'
                 margin: small
-                verticalAlignment: center
                 cell:
                   row: 0
                   column: 0
+                verticalAlignment: center
               - type: RadioButton
-                name: mzTestestbinom
-                optionName: tesTest
-                optionPart: binom
-                label: Binom
+                name: mzPuniformsideleft
+                optionName: puniformSide
+                optionPart: left
+                label: Left
                 margin: small
                 verticalAlignment: center
                 cell:
                   row: 0
                   column: 1
               - type: RadioButton
-                name: mzTestestexact
-                optionName: tesTest
-                optionPart: exact
-                label: Exact
+                name: mzPuniformsideright
+                optionName: puniformSide
+                optionPart: right
+                label: Right
                 margin: small
                 verticalAlignment: center
                 cell:
                   row: 0
                   column: 2
-            - type: Label
-              label: 'Study alternative:'
-              margin: small
             - type: LayoutBox
-              name: mzTesHypothesisRow
+              name: mzField_methodPunif
               margin: none
               minWidth: 0
+              maxWidth: 260
               stretchFactor: 1
               children:
-              - type: RadioButton
-                name: mzTesalternativeless
-                optionName: tesAlternative
-                optionPart: less
-                label: Less
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-              - type: RadioButton
-                name: mzTesalternativetwosided
-                optionName: tesAlternative
-                optionPart: two.sided
-                label: Two sided
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-              - type: RadioButton
-                name: mzTesalternativegreater
-                optionName: tesAlternative
-                optionPart: greater
-                label: Greater
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 2
-          cell:
-            row: 0
-            column: 1
-          verticalAlignment: top
-          label: Excess significance
-          collapsed: true
-        - type: LayoutBox
-          name: mzSelection
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: Label
-            label: Selection model
-            margin: small
-            heading: true
-            name: mzHeading_mzSelection
-            stretchFactor: 1
-            minWidth: 0
-          - type: LayoutBox
-            name: mzSelectionShowRow
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            children:
-            - type: CheckBox
-              name: showSelmodel
-              margin: small
-              label: Show table
-              cell:
-                row: 0
-                column: 0
-            - type: CheckBox
-              name: selectionPlotShow
-              margin: small
-              label: Show plot
-              cell:
-                row: 0
-                column: 1
-          - type: LayoutBox
-            name: mzField_selModelType
-            margin: none
-            minWidth: 0
-            maxWidth: 220
-            stretchFactor: 1
-            children:
-            - type: ComboBox
-              name: selModelType
-              label: 'Function:'
-              margin: small
-              minWidth: 0
-              stretchFactor: 1
-              useSingleCell: false
-              maxWidth: 145
-              events:
-                change: ./main::mzUpdate
-          - type: ComboBox
-            name: selectionAlternative
-            margin: small
-            label: 'Alternative:'
-            minWidth: 0
-            maxWidth: 155
-            useSingleCell: false
-            events:
-              change: ./main::mzUpdate
-          cell:
-            row: 1
-            column: 0
-          verticalAlignment: top
-        - type: LayoutBox
-          name: mzPuniform
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: Label
-            label: p-uniform
-            margin: small
-            heading: true
-            name: mzHeading_mzPuniform
-            stretchFactor: 1
-            minWidth: 0
-          - type: LayoutBox
-            name: mzPuniformParameters
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            children:
-            - type: CheckBox
-              name: showPuniform
-              label: Show table
-              margin: small
-              verticalAlignment: center
-              enable: ({ return (ui['moderator'].value() || []).length === 0; })
-              cell:
-                row: 0
-                column: 0
-              stretchFactor: 1
-            - type: LayoutBox
-              name: mzPuniformAlphaCell
-              margin: none
-              minWidth: 0
-              stretchFactor: 0
-              children:
-              - type: TextBox
-                name: alphaPunif
-                label: 'α value:'
+              - type: ComboBox
+                name: methodPunif
+                label: 'Method:'
                 margin: small
                 minWidth: 0
-                stretchFactor: 0
+                stretchFactor: 1
                 useSingleCell: false
-                maxWidth: 150
-                format: number
-                width: normal
-              horizontalAlignment: right
-              useSingleCell: true
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-          - type: LayoutBox
-            name: mzPuniformDirectionRow
-            margin: none
+                maxWidth: 145
+                events:
+                  change: ./main::mzUpdate
+            cell:
+              row: 1
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzRoadmapSelectionProfile
+            label: Selection parameter profile
+            collapsed: true
+            margin: small
             minWidth: 0
             stretchFactor: 1
-            children:
-            - type: Label
-              label: 'Direction:'
-              margin: small
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: RadioButton
-              name: mzPuniformsideleft
-              optionName: puniformSide
-              optionPart: left
-              label: Left
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 0
-                column: 1
-            - type: RadioButton
-              name: mzPuniformsideright
-              optionName: puniformSide
-              optionPart: right
-              label: Right
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 0
-                column: 2
-          - type: LayoutBox
-            name: mzField_methodPunif
-            margin: none
-            minWidth: 0
-            maxWidth: 260
-            stretchFactor: 1
-            children:
-            - type: ComboBox
-              name: methodPunif
-              label: 'Method:'
-              margin: small
-              minWidth: 0
-              stretchFactor: 1
-              useSingleCell: false
-              maxWidth: 145
-              events:
-                change: ./main::mzUpdate
-          cell:
-            row: 1
-            column: 1
-          verticalAlignment: top
-      - type: LayoutBox
-        name: mzRoadmapBiasGrid
-        stretchFactor: 1
-        minWidth: 0
-        children:
-        - type: CollapseBox
-          name: mzRoadmapAsymmetry
-          label: Regression asymmetry
-          collapsed: true
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: LayoutBox
-            name: mzAsymmetryChecks
-            stretchFactor: 1
-            minWidth: 0
             children:
             - type: CheckBox
-              name: asymmetryPlotShow
+              name: selectionProfileShow
               label: Show plot
               margin: small
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: CheckBox
-              name: asymmetryTableShow
-              label: Show table
-              margin: small
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-          - type: ComboBox
-            name: asymmetryMethod
-            label: 'Method:'
-            margin: small
-            maxWidth: 220
-            events:
-              change: ./main::mzUpdate
-          cell:
-            row: 0
-            column: 0
-          verticalAlignment: center
-        - type: CollapseBox
-          name: mzRoadmapSelectionProfile
-          label: Selection parameter profile
-          collapsed: true
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
-          children:
-          - type: CheckBox
-            name: selectionProfileShow
-            label: Show plot
-            margin: small
-          - type: LayoutBox
-            name: mzSelectionProfileParameters
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            children:
-            - type: ComboBox
-              name: selectionProfileParameter
-              label: 'Parameter:'
+            - type: LayoutBox
+              name: mzSelectionProfileParameters
               margin: none
-              cell:
-                row: 0
-                column: 0
-              useSingleCell: true
-              verticalAlignment: center
-              events:
-                change: ./main::mzUpdate
-            - type: TextBox
-              name: selectionProfileSteps
-              label: 'Eval points:'
-              format: number
-              margin: none
-              cell:
-                row: 0
-                column: 1
-              useSingleCell: true
-              verticalAlignment: center
-          cell:
-            row: 0
-            column: 1
-          verticalAlignment: center
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: ComboBox
+                name: selectionProfileParameter
+                label: 'Parameter:'
+                margin: none
+                cell:
+                  row: 0
+                  column: 0
+                useSingleCell: true
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+              - type: TextBox
+                name: selectionProfileSteps
+                label: 'Eval points:'
+                format: number
+                margin: none
+                cell:
+                  row: 0
+                  column: 1
+                useSingleCell: true
+                verticalAlignment: center
+            cell:
+              row: 2
+              column: 0
+            verticalAlignment: center

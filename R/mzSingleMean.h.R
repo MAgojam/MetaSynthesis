@@ -142,7 +142,21 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
             mhCorrection = FALSE,
             genericN = NULL,
             pooling = "inverse",
-            genericMeasure = "GEN", ...) {
+            genericMeasure = "GEN",
+            moderatorInteractions = list(),
+            quadraticModerators = list(),
+            moderatorTestsShow = FALSE,
+            contrastTableShow = FALSE,
+            contrastModerator = NULL,
+            contrastAdjust = "holm",
+            hcTableShow = FALSE,
+            meanSource1 = "reported",
+            summaryMedian1 = NULL,
+            summaryQ11 = NULL,
+            summaryQ31 = NULL,
+            summaryMin1 = NULL,
+            summaryMax1 = NULL,
+            summarySkewTest = TRUE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -982,6 +996,101 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                     "PLO"),
                 default="GEN",
                 hidden=TRUE)
+            private$..moderatorInteractions <- jmvcore::OptionTerms$new(
+                "moderatorInteractions",
+                moderatorInteractions,
+                default=list())
+            private$..quadraticModerators <- jmvcore::OptionVariables$new(
+                "quadraticModerators",
+                quadraticModerators,
+                default=list(),
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..moderatorTestsShow <- jmvcore::OptionBool$new(
+                "moderatorTestsShow",
+                moderatorTestsShow,
+                default=FALSE)
+            private$..contrastTableShow <- jmvcore::OptionBool$new(
+                "contrastTableShow",
+                contrastTableShow,
+                default=FALSE)
+            private$..contrastModerator <- jmvcore::OptionVariable$new(
+                "contrastModerator",
+                contrastModerator,
+                default=NULL,
+                suggested=list(
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "factor"))
+            private$..contrastAdjust <- jmvcore::OptionList$new(
+                "contrastAdjust",
+                contrastAdjust,
+                default="holm",
+                options=list(
+                    "none",
+                    "holm",
+                    "bonferroni",
+                    "BH"))
+            private$..hcTableShow <- jmvcore::OptionBool$new(
+                "hcTableShow",
+                hcTableShow,
+                default=FALSE)
+            private$..meanSource1 <- jmvcore::OptionList$new(
+                "meanSource1",
+                meanSource1,
+                default="reported",
+                options=list(
+                    "reported",
+                    "quartiles",
+                    "range",
+                    "five"))
+            private$..summaryMedian1 <- jmvcore::OptionVariable$new(
+                "summaryMedian1",
+                summaryMedian1,
+                default=NULL,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..summaryQ11 <- jmvcore::OptionVariable$new(
+                "summaryQ11",
+                summaryQ11,
+                default=NULL,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..summaryQ31 <- jmvcore::OptionVariable$new(
+                "summaryQ31",
+                summaryQ31,
+                default=NULL,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..summaryMin1 <- jmvcore::OptionVariable$new(
+                "summaryMin1",
+                summaryMin1,
+                default=NULL,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..summaryMax1 <- jmvcore::OptionVariable$new(
+                "summaryMax1",
+                summaryMax1,
+                default=NULL,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
+            private$..summarySkewTest <- jmvcore::OptionBool$new(
+                "summarySkewTest",
+                summarySkewTest,
+                default=TRUE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1120,6 +1229,20 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
             self$.addOption(private$..genericN)
             self$.addOption(private$..pooling)
             self$.addOption(private$..genericMeasure)
+            self$.addOption(private$..moderatorInteractions)
+            self$.addOption(private$..quadraticModerators)
+            self$.addOption(private$..moderatorTestsShow)
+            self$.addOption(private$..contrastTableShow)
+            self$.addOption(private$..contrastModerator)
+            self$.addOption(private$..contrastAdjust)
+            self$.addOption(private$..hcTableShow)
+            self$.addOption(private$..meanSource1)
+            self$.addOption(private$..summaryMedian1)
+            self$.addOption(private$..summaryQ11)
+            self$.addOption(private$..summaryQ31)
+            self$.addOption(private$..summaryMin1)
+            self$.addOption(private$..summaryMax1)
+            self$.addOption(private$..summarySkewTest)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1258,7 +1381,21 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
         mhCorrection = function() private$..mhCorrection$value,
         genericN = function() private$..genericN$value,
         pooling = function() private$..pooling$value,
-        genericMeasure = function() private$..genericMeasure$value),
+        genericMeasure = function() private$..genericMeasure$value,
+        moderatorInteractions = function() private$..moderatorInteractions$value,
+        quadraticModerators = function() private$..quadraticModerators$value,
+        moderatorTestsShow = function() private$..moderatorTestsShow$value,
+        contrastTableShow = function() private$..contrastTableShow$value,
+        contrastModerator = function() private$..contrastModerator$value,
+        contrastAdjust = function() private$..contrastAdjust$value,
+        hcTableShow = function() private$..hcTableShow$value,
+        meanSource1 = function() private$..meanSource1$value,
+        summaryMedian1 = function() private$..summaryMedian1$value,
+        summaryQ11 = function() private$..summaryQ11$value,
+        summaryQ31 = function() private$..summaryQ31$value,
+        summaryMin1 = function() private$..summaryMin1$value,
+        summaryMax1 = function() private$..summaryMax1$value,
+        summarySkewTest = function() private$..summarySkewTest$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1396,7 +1533,21 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
         ..mhCorrection = NA,
         ..genericN = NA,
         ..pooling = NA,
-        ..genericMeasure = NA)
+        ..genericMeasure = NA,
+        ..moderatorInteractions = NA,
+        ..quadraticModerators = NA,
+        ..moderatorTestsShow = NA,
+        ..contrastTableShow = NA,
+        ..contrastModerator = NA,
+        ..contrastAdjust = NA,
+        ..hcTableShow = NA,
+        ..meanSource1 = NA,
+        ..summaryMedian1 = NA,
+        ..summaryQ11 = NA,
+        ..summaryQ31 = NA,
+        ..summaryMin1 = NA,
+        ..summaryMax1 = NA,
+        ..summarySkewTest = NA)
 )
 
 mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1404,10 +1555,13 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
     inherit = jmvcore::Group,
     active = list(
         gettingStarted = function() private$.items[["gettingStarted"]],
+        conversionTable = function() private$.items[["conversionTable"]],
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
         heterogeneityCI = function() private$.items[["heterogeneityCI"]],
         vifTable = function() private$.items[["vifTable"]],
+        moderatorTests = function() private$.items[["moderatorTests"]],
+        contrastTable = function() private$.items[["contrastTable"]],
         subgroups = function() private$.items[["subgroups"]],
         estimatorPlot = function() private$.items[["estimatorPlot"]],
         estimatorComparison = function() private$.items[["estimatorComparison"]],
@@ -1434,6 +1588,7 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
         gosh = function() private$.items[["gosh"]],
         permutationPlot = function() private$.items[["permutationPlot"]],
         permutationTable = function() private$.items[["permutationTable"]],
+        hcTable = function() private$.items[["hcTable"]],
         tost = function() private$.items[["tost"]],
         tostSummary = function() private$.items[["tostSummary"]],
         tostTests = function() private$.items[["tostTests"]],
@@ -1472,6 +1627,48 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                 visible=FALSE,
                 clearWith=list(),
                 refs=list()))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="conversionTable",
+                title="Estimated means and standard deviations",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "summaryLuo",
+                    "summaryWan",
+                    "summaryShi",
+                    "summarySkew"),
+                columns=list(
+                    list(
+                        `name`="study", 
+                        `title`="Study", 
+                        `type`="text"),
+                    list(
+                        `name`="group", 
+                        `title`="Group", 
+                        `type`="text"),
+                    list(
+                        `name`="source", 
+                        `title`="Summary source", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="N", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Estimated mean", 
+                        `type`="number"),
+                    list(
+                        `name`="sd", 
+                        `title`="Estimated SD", 
+                        `type`="number"),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
+                        `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="model",
@@ -1619,6 +1816,80 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                         `name`="sif", 
                         `title`="SIF/GSIF", 
                         `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="moderatorTests",
+                title="Joint tests of moderator terms",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Term", 
+                        `type`="text"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="df1", 
+                        `title`="df1", 
+                        `type`="integer"),
+                    list(
+                        `name`="df2", 
+                        `title`="df2", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="contrastTable",
+                title="Pairwise moderator contrasts",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage"),
+                columns=list(
+                    list(
+                        `name`="comparison", 
+                        `title`="Comparison", 
+                        `type`="text"),
+                    list(
+                        `name`="estimate", 
+                        `title`="Difference", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="CI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="upper", 
+                        `title`="CI UL", 
+                        `type`="number"),
+                    list(
+                        `name`="statistic", 
+                        `title`="Statistic", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="Adjusted p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="subgroups",
@@ -2409,6 +2680,37 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                         `title`="Permutation p", 
                         `type`="number", 
                         `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="hcTable",
+                title="Henmi\u2013Copas sensitivity",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "metaforPackage",
+                    "henmiCopas"),
+                columns=list(
+                    list(
+                        `name`="method", 
+                        `title`="Method", 
+                        `type`="text"),
+                    list(
+                        `name`="estimate", 
+                        `title`="Estimate", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE (analysis scale)", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="CI LL", 
+                        `type`="number"),
+                    list(
+                        `name`="upper", 
+                        `title`="CI UL", 
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="tost",
@@ -3309,13 +3611,30 @@ mzSingleMeanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param genericN .
 #' @param pooling .
 #' @param genericMeasure .
+#' @param moderatorInteractions .
+#' @param quadraticModerators .
+#' @param moderatorTestsShow .
+#' @param contrastTableShow .
+#' @param contrastModerator .
+#' @param contrastAdjust .
+#' @param hcTableShow .
+#' @param meanSource1 .
+#' @param summaryMedian1 .
+#' @param summaryQ11 .
+#' @param summaryQ31 .
+#' @param summaryMin1 .
+#' @param summaryMax1 .
+#' @param summarySkewTest .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$conversionTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneityCI} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$vifTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$moderatorTests} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$contrastTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$subgroups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$estimatorPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$estimatorComparison} \tab \tab \tab \tab \tab a table \cr
@@ -3342,6 +3661,7 @@ mzSingleMeanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$gosh} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$permutationPlot} \tab \tab \tab \tab \tab a svg \cr
 #'   \code{results$permutationTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$hcTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tost} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$tostSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$tostTests} \tab \tab \tab \tab \tab a table \cr
@@ -3368,9 +3688,9 @@ mzSingleMeanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$model$asDF}
+#' \code{results$conversionTable$asDF}
 #'
-#' \code{as.data.frame(results$model)}
+#' \code{as.data.frame(results$conversionTable)}
 #'
 #' @export
 mzSingleMean <- function(
@@ -3511,7 +3831,21 @@ mzSingleMean <- function(
     mhCorrection = FALSE,
     genericN = NULL,
     pooling = "inverse",
-    genericMeasure = "GEN") {
+    genericMeasure = "GEN",
+    moderatorInteractions = list(),
+    quadraticModerators = list(),
+    moderatorTestsShow = FALSE,
+    contrastTableShow = FALSE,
+    contrastModerator = NULL,
+    contrastAdjust = "holm",
+    hcTableShow = FALSE,
+    meanSource1 = "reported",
+    summaryMedian1 = NULL,
+    summaryQ11 = NULL,
+    summaryQ31 = NULL,
+    summaryMin1 = NULL,
+    summaryMax1 = NULL,
+    summarySkewTest = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzSingleMean requires jmvcore to be installed (restart may be required)")
@@ -3528,6 +3862,13 @@ mzSingleMean <- function(
     if ( ! missing(predictionModerator)) predictionModerator <- jmvcore::resolveQuo(jmvcore::enquo(predictionModerator))
     if ( ! missing(predictionBy)) predictionBy <- jmvcore::resolveQuo(jmvcore::enquo(predictionBy))
     if ( ! missing(genericN)) genericN <- jmvcore::resolveQuo(jmvcore::enquo(genericN))
+    if ( ! missing(quadraticModerators)) quadraticModerators <- jmvcore::resolveQuo(jmvcore::enquo(quadraticModerators))
+    if ( ! missing(contrastModerator)) contrastModerator <- jmvcore::resolveQuo(jmvcore::enquo(contrastModerator))
+    if ( ! missing(summaryMedian1)) summaryMedian1 <- jmvcore::resolveQuo(jmvcore::enquo(summaryMedian1))
+    if ( ! missing(summaryQ11)) summaryQ11 <- jmvcore::resolveQuo(jmvcore::enquo(summaryQ11))
+    if ( ! missing(summaryQ31)) summaryQ31 <- jmvcore::resolveQuo(jmvcore::enquo(summaryQ31))
+    if ( ! missing(summaryMin1)) summaryMin1 <- jmvcore::resolveQuo(jmvcore::enquo(summaryMin1))
+    if ( ! missing(summaryMax1)) summaryMax1 <- jmvcore::resolveQuo(jmvcore::enquo(summaryMax1))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
@@ -3542,11 +3883,20 @@ mzSingleMean <- function(
             `if`( ! missing(robDomains), robDomains, NULL),
             `if`( ! missing(predictionModerator), predictionModerator, NULL),
             `if`( ! missing(predictionBy), predictionBy, NULL),
-            `if`( ! missing(genericN), genericN, NULL))
+            `if`( ! missing(genericN), genericN, NULL),
+            `if`( ! missing(quadraticModerators), quadraticModerators, NULL),
+            `if`( ! missing(contrastModerator), contrastModerator, NULL),
+            `if`( ! missing(summaryMedian1), summaryMedian1, NULL),
+            `if`( ! missing(summaryQ11), summaryQ11, NULL),
+            `if`( ! missing(summaryQ31), summaryQ31, NULL),
+            `if`( ! missing(summaryMin1), summaryMin1, NULL),
+            `if`( ! missing(summaryMax1), summaryMax1, NULL))
 
     for (v in study) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in subgroup) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in robDomains) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    for (v in contrastModerator) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    if (inherits(moderatorInteractions, "formula")) moderatorInteractions <- jmvcore::decomposeFormula(moderatorInteractions)
 
     options <- mzSingleMeanOptions$new(
         modelType = modelType,
@@ -3685,7 +4035,21 @@ mzSingleMean <- function(
         mhCorrection = mhCorrection,
         genericN = genericN,
         pooling = pooling,
-        genericMeasure = genericMeasure)
+        genericMeasure = genericMeasure,
+        moderatorInteractions = moderatorInteractions,
+        quadraticModerators = quadraticModerators,
+        moderatorTestsShow = moderatorTestsShow,
+        contrastTableShow = contrastTableShow,
+        contrastModerator = contrastModerator,
+        contrastAdjust = contrastAdjust,
+        hcTableShow = hcTableShow,
+        meanSource1 = meanSource1,
+        summaryMedian1 = summaryMedian1,
+        summaryQ11 = summaryQ11,
+        summaryQ31 = summaryQ31,
+        summaryMin1 = summaryMin1,
+        summaryMax1 = summaryMax1,
+        summarySkewTest = summarySkewTest)
 
     analysis <- mzSingleMeanClass$new(
         options = options,

@@ -56,7 +56,7 @@ mzSynthesisTable <- function(results, name, rows, note=NULL, footnotes=NULL) {
     signature <- list(rows=rows,note=note)
     if(length(footnotes))signature$footnotes <- footnotes
     nativeMissing <- name %in% c('model','forestTable','vifTable','permutationTable','predictionTable','asymmetryTable','heterogeneity','subgroups','looTable','cumulativeTable','biasTests','trimfillTable','tesTable','tesPower',
-        'selectionTable','selectionFit','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
+        'selectionTable','selectionFit','moderatorTests','contrastTable','hcTable','conversionTable','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
     if(nativeMissing)signature$missingPolicy <- 1L
     if(identical(table$state,signature) && table$rowCount==length(rows)) {
         table$setVisible(length(rows)>0L)
@@ -118,6 +118,7 @@ mzSynthesisCoefficientLabels <- function(context,mzTranslate=mzSynthesisIdentity
     if(!length(context$moderators))return(rep(.('Intercept'),length(fit$b)))
     design <- mzSynthesisModeratorTerms(context)
     assignment <- design$assignment
+    if(!is.null(context$modelFormula))return(mzSynthesisExtendedCoefficientLabels(context,.)[design$keep])
     labels <- rep(.('Intercept'),length(assignment))
     for(i in seq_along(context$moderators)) {
         columns <- which(assignment==i)
@@ -163,6 +164,10 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         estimator=unname(estimatorNames[o$method])),
         if(o$method=='FE').('Test statistics: z-test (Fixed-Effects)') else
             jmvcore::format(.('Test statistics: {test}-test'),test=key$test))
+    if(identical(key$pooling,'glmm'))fitNote <- c(
+        .('Generalized linear mixed model; ML estimation and z inference.'),
+        if(key$family=='dichotomous')paste(.('GLMM model:'),key$glmmModel),
+        .('Continuity additions apply only to descriptive study effects, not to the likelihood fitted to the counts.'))
     if(!identical(fit$test,'z'))fitNote <- c(fitNote,
         jmvcore::format(.('t-test degrees of freedom: {df}.'),df=fit$ddf))
     if(key$family=='generic' && !is.null(key$uncertainty) && key$uncertainty$type=='cimt')fitNote <- c(fitNote,
@@ -190,6 +195,9 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     if(identical(key$pooling,'mh') && anyNA(ctx$yi))fitNote <- c(fitNote,
         .('Unestimable individual effects are left blank in study displays; their raw counts remain in the Mantel–Haenszel pooled calculation. Q uses only estimable individual effects.'))
     mzSynthesisTable(results, 'model',coefficientRows,fitNote)
+    if(key$family %in% c('means','singleMean'))mzSynthesisTable(results,'conversionTable',
+        if(length(ctx$conversions))ctx$conversions else list(),
+        .('Means and SDs are estimated by native conv.fivenum (Luo/Wan/Shi methods), assuming a normal distribution. They are not reported study means/SDs. Conversion uncertainty is not propagated into the sampling variance; inspect skewness and sensitivity to the input assumptions.'))
     mzSynthesisTable(results,'heterogeneity',mzSynthesisHeterogeneityRows(ctx))
     # Identica presentazione di mzPopulateSubgroupTable in Metafora.
     mzSynthesisTable(results, 'subgroups',mzSynthesisSubgroupRows(ctx,display,options$translate),

@@ -45,7 +45,7 @@ test_that('Heterogeneity and subgroup tables contain native numeric values witho
         m <- mz_fit_model(family,extra=list(subgroup='group',moderator='mod',test=inference,
             backTransform=FALSE,scatterPlotShow=FALSE,leave1outPlotShow=FALSE,
             leave1outTableShow=FALSE,cumulativePlotShow=FALSE,cumulativeTableShow=FALSE))
-        results <- mz_test_results(options=mz_test_options())
+        results <- mz_test_results(options=mz_test_options(family))
         mz_service('mzSynthesisPresent')(results,m$options,list(key=m$key,context=m$context),mz_model_data())
         row <- results$heterogeneity$state$rows[[1]]
         for(name in c('tau2','I2','H2','R2','Q')) {
@@ -105,7 +105,7 @@ test_that('Legacy text tables migrate from saved fits without refitting or losin
         m <- mz_fit_model(family,extra=list(subgroup='group',backTransform=FALSE,
             scatterPlotShow=FALSE,leave1outPlotShow=FALSE,leave1outTableShow=FALSE,
             cumulativePlotShow=FALSE,cumulativeTableShow=FALSE))
-        results <- mz_test_results(options=mz_test_options())
+        results <- mz_test_results(options=mz_test_options(family))
         state <- list(key=m$key,context=m$context)
         mz_service('mzSynthesisPresent')(results,m$options,state,mz_model_data())
         state$presentation <- mz_service('mzSynthesisPresentationSnapshot')(results)
