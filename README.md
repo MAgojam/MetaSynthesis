@@ -154,6 +154,12 @@ The accepted vocabulary is `low/l/yes/+/1`, `unclear/some concerns/moderate/u/?/
 and `high/h/no/-/3`. Other values appear as missing/unrecognized. Recode
 instrument-specific judgments to explicit risk labels before plotting.
 
+Columns with no available values in any row are omitted from native tables and
+return when values become available, including inference-specific degrees of freedom.
+Moderator prediction grids require a full-rank design. Converted means and SDs are
+identified as estimated inputs; a failure in an optional SVG report leaves the
+fitted model and its other results available.
+
 Method and software citations accompany the results. Set **References → Visible**
 in jamovi to display them. Use jamovi's native copy, export and figure-resizing
 facilities.

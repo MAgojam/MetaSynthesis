@@ -89,15 +89,20 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         }
         entry$value
     }
+    mzPlot <- function(name,analysis,compute) {
+        notes <<- c(notes,mzSynthesisOptionalPresentation(results$get(name),analysis,compute,.))
+    }
     for(name in c('trimfillPlot','selectionPlot','heterogeneityProfile','estimatorPlot'))results$get(name)$setVisible(FALSE)
     trimModel <- NULL
     if((isTRUE(o$distabPBA) && !length(ctx$moderators)) || isTRUE(o$trimfillPlotShow))
         trimModel <- mzCalculate('trimfill',c('trimfillMethod','trimfillSide'),function()mzSynthesisTrimfill(fit,key,o))
     if(isTRUE(o$trimfillPlotShow) && !is.null(trimModel))
-        mzSynthesisStaticPresent(results$get('trimfillPlot'),'trimfill',trimModel,fit,key,o)
+        mzPlot('trimfillPlot',.('Trim-and-fill'),function()
+            mzSynthesisStaticPresent(results$get('trimfillPlot'),'trimfill',trimModel,fit,key,o))
     if(isTRUE(o$profilePlotShow)) {
         profile <- mzCalculate('profile','profileSteps',function()mzSynthesisProfile(fit,o))
-        if(!is.null(profile))mzSynthesisStaticPresent(results$get('heterogeneityProfile'),'profile',profile,fit,key,o)
+        if(!is.null(profile))mzPlot('heterogeneityProfile',.('Heterogeneity profile'),function()
+            mzSynthesisStaticPresent(results$get('heterogeneityProfile'),'profile',profile,fit,key,o))
     }
     mzTable <- function(name, rows, note=NULL) mzSynthesisTable(results,name,rows,note)
     results$get('heterogeneityCI')$setVisible(FALSE)
@@ -183,8 +188,8 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 table$columns$se$setTitle(if(comparisonDisplay$active).('SE (analysis scale)') else .('SE'))
                 mzTable('estimatorComparison',rows,note)
             }
-            if(isTRUE(o$estimatorPlotShow))mzSynthesisEstimatorPresent(
-                results$get('estimatorPlot'),comparison,ctx,key,o)
+            if(isTRUE(o$estimatorPlotShow))mzPlot('estimatorPlot',.('Estimator comparison'),function()
+                mzSynthesisEstimatorPresent(results$get('estimatorPlot'),comparison,ctx,key,o))
         }
     }
     if(isTRUE(o$showTextRepo) && !length(ctx$moderators) && key$test %in% c('z','knha')) {
@@ -358,9 +363,9 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     if(isTRUE(o$showSelmodel) || isTRUE(o$selectionPlotShow)) {
         selection <- mzCalculate('selection',c('selModelType','selectionAlternative'),function() {
             r <- mzSynthesisSelectionFit(ctx,o)
-            rows <- lapply(seq_along(r$b),function(i)list(term=if(rownames(r$b)[i]=='intrcpt').('Intercept') else rownames(r$b)[i],estimate=as.numeric(r$b[i]),
+            rows <- lapply(seq_along(r$b),function(i)list(term=rownames(r$b)[i],estimate=as.numeric(r$b[i]),
                 se=r$se[i],lower=r$ci.lb[i],upper=r$ci.ub[i],p=r$pval[i]))
-            for(i in seq_along(r$delta))rows[[length(rows)+1L]] <- list(term=paste(.('Selection parameter'),i),
+            for(i in seq_along(r$delta))rows[[length(rows)+1L]] <- list(term=paste('delta',i),
                 estimate=r$delta[i],se=r$se.delta[i],lower=r$ci.lb.delta[i],upper=r$ci.ub.delta[i],p=r$pval.delta[i])
             # Conserva solo numeri: wi.fun del modello nativo cattura l'intero ambiente di fit.
             curve <- tryCatch(mzSynthesisSelectionCurve(r),error=function(e)list(mzError=conditionMessage(e)))
@@ -369,15 +374,16 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         })
         if(!is.null(selection)) {
             if(isTRUE(o$showSelmodel)) {
-                mzTable('selectionTable',selection$rows,.('Selection model parameters are on the analysis scale. Selection models use maximum likelihood (ML); fixed-effect models retain zero heterogeneity.'))
+                mzTable('selectionTable',mzSynthesisSelectionRows(ctx,selection$rows,.),.('Selection model parameters are on the analysis scale. Selection models use maximum likelihood (ML); fixed-effect models retain zero heterogeneity.'))
                 mzTable('selectionFit',list(selection$fit),jmvcore::format(.('Function: {function}; alternative: {alternative}; estimation: ML. Heterogeneity refers to the selection model, not to the original meta-analysis.'),`function`=o$selModelType,alternative=o$selectionAlternative))
             }
             if(isTRUE(o$selectionPlotShow)) {
                 curve <- selection$curve
-                attr(curve,'summary') <- list(type=o$selModelType,parameters=selection$rows,fit=selection$fit,level=o$level)
+                attr(curve,'summary') <- list(type=o$selModelType,parameters=mzSynthesisSelectionRows(ctx,selection$rows,.),fit=selection$fit,level=o$level)
                 if(!is.null(curve$mzError))notes <- c(notes,jmvcore::format(
                     .('{analysis} could not be computed: {reason}'),analysis=.('Selection function'),reason=curve$mzError)) else
-                    mzSynthesisStaticPresent(results$get('selectionPlot'),'selection',curve,fit,key,o)
+                    mzPlot('selectionPlot',.('Selection function'),function()
+                        mzSynthesisStaticPresent(results$get('selectionPlot'),'selection',curve,fit,key,o))
             }
         }
     }

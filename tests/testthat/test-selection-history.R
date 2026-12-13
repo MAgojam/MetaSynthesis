@@ -46,7 +46,8 @@ test_that('Selection report and native fit table expose the same selection-model
     native <- metafor::selmodel(m$context$fit,type='halfnorm',alternative='greater')
     expect_equal(v$fit$k,native$k);expect_equal(v$fit$tau2,native$tau2);expect_equal(v$fit$seTau2,native$se.tau2)
     expect_equal(results$selectionFit$state$rows[[1]]$tau2,native$tau2)
-    curve <- v$curve;attr(curve,'summary') <- list(type='halfnorm',parameters=v$rows,fit=v$fit,level=95)
+    # The numeric cache keeps engine terms; the presenter supplies readable labels.
+    curve <- v$curve;attr(curve,'summary') <- list(type='halfnorm',parameters=results$selectionTable$state$rows,fit=v$fit,level=95)
     p <- mz_service('mzSynthesisStaticPayload')('selection',curve,m$context$fit,m$key,m$options)
     expect_true(p$noTitle);expect_identical(p$xRange,c(0,1));expect_equal(p$yRange[1],0)
     for(i in seq_len(nrow(p$weightValues))) {

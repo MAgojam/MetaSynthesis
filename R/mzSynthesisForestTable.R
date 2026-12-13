@@ -63,6 +63,19 @@ mzSynthesisForestInputSummary <- function(inputs, family, indices) {
         dichotomous=,proportions=lapply(values,sum),list())
 }
 
+# Converted summaries must not be labelled as the disabled reported-mean inputs.
+mzSynthesisForestSummaryHeaders <- function(table,key,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    if(!key$family %in% c('means','singleMean') || !length(key$meanSources))return(invisible(NULL))
+    for(i in seq_along(key$meanSources))if(key$meanSources[i]!='reported') {
+        table$columns[[paste0('inputMean',i)]]$setTitle(if(key$family=='singleMean').('Estimated mean') else
+            jmvcore::format(.('Estimated mean — Group {group}'),group=i))
+        table$columns[[paste0('inputSD',i)]]$setTitle(if(key$family=='singleMean').('Estimated SD') else
+            jmvcore::format(.('Estimated SD — Group {group}'),group=i))
+    }
+    invisible(NULL)
+}
+
 mzSynthesisForestTable <- function(results, options, state) {
     . <- options$translate
     ctx <- state$context; key <- state$key; fit <- ctx$fit
@@ -112,6 +125,7 @@ mzSynthesisForestTable <- function(results, options, state) {
         value <- options[[headerRoles[[name]]]]
         if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)
     }
+    mzSynthesisForestSummaryHeaders(table,key,.)
     for(name in c('study','year','subgroup')) {
         value <- options[[name]]
         if(length(value)==1L && !is.na(value) && nzchar(value))table$columns[[name]]$setTitle(value)

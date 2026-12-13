@@ -168,3 +168,12 @@ mzSynthesisConvertSummaries <- function(inputs,key,labels,rows,mzTranslate=mzSyn
     }
     list(inputs=inputs,rows=converted)
 }
+
+# Apply human-readable labels also to persisted numerical selection-model rows.
+mzSynthesisSelectionRows <- function(context,rows,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    labels <- mzSynthesisCoefficientLabels(context,mzTranslate)
+    for(i in seq_along(rows))rows[[i]]$term <- if(i<=length(labels))labels[i] else
+        paste(.('Selection parameter'),i-length(labels))
+    rows
+}

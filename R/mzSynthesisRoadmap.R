@@ -84,6 +84,7 @@ mzSynthesisPredictions <- function(context,key,options,points=NULL) {
         stop(.('The prediction grouping variable must be another moderator in the fitted model.'),call.=FALSE)
     columns <- stats::setNames(paste0('mod',seq_along(context$moderators)),context$moderators)
     fit <- context$fit;data <- fit$data
+    if(any(fit$coef.na))stop(.('Moderator predictions require a full-rank moderator design; remove redundant terms first.'),call.=FALSE)
     reference <- lapply(data,function(v)if(is.factor(v))levels(v)[which.max(tabulate(v))] else mean(v))
     focalColumn <- columns[[focal]];byColumn <- if(length(by))columns[[by]] else NULL
     if(is.null(points))points <- options$predictionPoints
@@ -130,6 +131,11 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
     base <- mzSynthesisCacheKey(key)
     cache <- results$roadmapState$state
     if(is.null(cache) || !identical(cache$key,base))cache <- list(key=base,entries=list())
+    # Reject legacy conditional grids calculated from a rank-deficient design.
+    if(!identical(cache$predictionVersion,1L)) {
+        cache$entries[c('predictions','predictionCurve')] <- NULL
+        cache$predictionVersion <- 1L
+    }
     notes <- character()
     calculate <- function(name,fields,compute,extra=NULL) {
         signature <- c(stats::setNames(lapply(fields,function(n)o[[n]]),fields),list(extra=extra,locale=mzSynthesisLocaleKey()))
@@ -182,7 +188,8 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
             results$contrastTable$columns$statistic$setTitle(if(ctx$fit$test=='z')'z' else 't')
             mzSynthesisTable(results,'contrastTable',value$rows,c(
             .('Contrasts are differences on the analysis scale. Confidence intervals are pointwise; p-values are adjusted across the displayed comparisons only.'),
-            paste(.('P-value adjustment:'),o$contrastAdjust),paste(.('Other moderators held at:'),value$reference)))
+            paste(.('P-value adjustment:'),o$contrastAdjust),
+            if(nzchar(value$reference))paste(.('Other moderators held at:'),value$reference)))
         }
     }
     if(inverse && !length(ctx$moderators) && isTRUE(o$hcTableShow)) {

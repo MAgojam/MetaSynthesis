@@ -15,6 +15,7 @@ msgid "(median-unbiased) Paule-Mandel"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
+#: R/mzSynthesisResults.R
 msgid "{analysis} could not be computed: {reason}"
 msgstr ""
 
@@ -294,8 +295,8 @@ msgstr ""
 msgid "According to the Q-test, the true outcomes appear to be heterogeneous"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/continuityAdd.label
 msgid "Add:"
 msgstr ""
 
@@ -510,7 +511,7 @@ msgstr ""
 msgid "Apply correction to"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/mhCorrection.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/mhCorrection.label
 msgid "Apply correction to MH pooled estimator"
 msgstr ""
 
@@ -524,8 +525,8 @@ msgstr ""
 msgid "Apply correction to MH pooling"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/continuityTo.label
 msgid "Apply to:"
 msgstr ""
 
@@ -897,7 +898,7 @@ msgstr ""
 #: mzMeanDifferences/options/summarySkewTest.title
 #: mzMeanDifferences/ui/mzPanel/mzSummaryInputs/summarySkewTest.label
 #: mzSingleMean/options/summarySkewTest.title
-#: mzSingleMean/ui/mzPanel/mzSummaryInputs/summarySkewTest.label
+#: mzSingleMean/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/mzSingleSummarySourceRow/summarySkewTest.label
 msgid "Check skewness before conversion"
 msgstr ""
 
@@ -1050,14 +1051,14 @@ msgstr ""
 msgid "Conditional (exact likelihood)"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotCI.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotCI.label
 msgid "Confidence int."
 msgstr ""
 
@@ -1128,8 +1129,8 @@ msgstr ""
 msgid "Continuity correction"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections.label
 msgid "Continuity corrections"
 msgstr ""
 
@@ -1239,13 +1240,13 @@ msgstr ""
 msgid "Counts must be non-negative integers with positive totals in both groups."
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
 msgid "Covariates"
 msgstr ""
 
@@ -1712,24 +1713,24 @@ msgstr ""
 msgid "equal-effects"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzHeading_tostBounds.label
 msgid "Equivalence bounds"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion.label
 msgid "Equivalence test (TOST)"
 msgstr ""
 
@@ -1851,9 +1852,14 @@ msgstr ""
 msgid "Estimated"
 msgstr ""
 
+#: R/mzSynthesisForestTable.R
 #: mzMeanDifferences/results/conversionTable.columns.title
 #: mzSingleMean/results/conversionTable.columns.title
 msgid "Estimated mean"
+msgstr ""
+
+#: R/mzSynthesisForestTable.R
+msgid "Estimated mean — Group {group}"
 msgstr ""
 
 #: mzMeanDifferences/results/conversionTable.title
@@ -1861,9 +1867,14 @@ msgstr ""
 msgid "Estimated means and standard deviations"
 msgstr ""
 
+#: R/mzSynthesisForestTable.R
 #: mzMeanDifferences/results/conversionTable.columns.title
 #: mzSingleMean/results/conversionTable.columns.title
 msgid "Estimated SD"
+msgstr ""
+
+#: R/mzSynthesisForestTable.R
+msgid "Estimated SD — Group {group}"
 msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
@@ -1925,6 +1936,7 @@ msgstr ""
 msgid "Estimator"
 msgstr ""
 
+#: R/mzSynthesisClassic.R
 #: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/showHEC.title
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzHeading_mzEstimatorComparison.label
@@ -2004,6 +2016,16 @@ msgstr ""
 msgid "Eval points:"
 msgstr ""
 
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionPointsRow/predictionPoints.label
+msgid "Eval. points:"
+msgstr ""
+
 #: R/mzSynthesisStaticPlots.R
 #: mzAlphas/options/profileSteps.title
 #: mzCorrelations/options/profileSteps.title
@@ -2015,19 +2037,12 @@ msgstr ""
 msgid "Evaluation points"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPoints.label
 #: mzSingleMean/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzProfile/profileSteps.label
 msgid "Evaluation points:"
 msgstr ""
@@ -2167,7 +2182,7 @@ msgstr ""
 #: mzAlphas/options/dropDoubleZero.title
 #: mzCorrelations/options/dropDoubleZero.title
 #: mzDichotomous/options/dropDoubleZero.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorRightSummary/mzEffectCorrections/mzEffectCorrectionsBody/dropDoubleZero.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzEffectCorrections/mzEffectCorrectionsBody/dropDoubleZero.label
 #: mzEffectSizes/options/dropDoubleZero.title
 #: mzMeanDifferences/options/dropDoubleZero.title
 #: mzProportions/options/dropDoubleZero.title
@@ -2559,7 +2574,7 @@ msgid "Getting Started with Reliability Generalization"
 msgstr ""
 
 #: mzDichotomous/options/pooling/glmm.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzGlmmOptions.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzGlmmOptions.label
 msgid "GLMM"
 msgstr ""
 
@@ -2630,38 +2645,38 @@ msgstr ""
 #: mzAlphas/options/scatterPlotGrid.title
 #: mzAlphas/options/baujatPlotGrid.title
 #: mzAlphas/options/labbePlotGrid.title
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzAlphas/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzCorrelations/options/scatterPlotGrid.title
 #: mzCorrelations/options/baujatPlotGrid.title
 #: mzCorrelations/options/labbePlotGrid.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzCorrelations/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzDichotomous/options/scatterPlotGrid.title
 #: mzDichotomous/options/baujatPlotGrid.title
 #: mzDichotomous/options/labbePlotGrid.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotGrid.label
 #: mzEffectSizes/options/scatterPlotGrid.title
 #: mzEffectSizes/options/baujatPlotGrid.title
 #: mzEffectSizes/options/labbePlotGrid.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzEffectSizes/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzMeanDifferences/options/scatterPlotGrid.title
 #: mzMeanDifferences/options/baujatPlotGrid.title
 #: mzMeanDifferences/options/labbePlotGrid.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzProportions/options/scatterPlotGrid.title
 #: mzProportions/options/baujatPlotGrid.title
 #: mzProportions/options/labbePlotGrid.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzProportions/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 #: mzSingleMean/options/scatterPlotGrid.title
 #: mzSingleMean/options/baujatPlotGrid.title
 #: mzSingleMean/options/labbePlotGrid.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotGrid.label
 #: mzSingleMean/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzBaujatLabelsRow/baujatPlotGrid.label
 msgid "Grid"
 msgstr ""
@@ -2748,13 +2763,13 @@ msgstr ""
 msgid "Group Two"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1].label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionGroupingLabel.label
 msgid "Grouping moderator"
 msgstr ""
 
@@ -3286,17 +3301,16 @@ msgstr ""
 msgid "Interaction terms"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0].label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0].label
 msgid "Interactions"
 msgstr ""
 
-#: R/mzSynthesisClassic.R
 #: R/mzSynthesisResults.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Intercept"
@@ -3638,26 +3652,26 @@ msgstr ""
 
 #: mzAlphas/options/scatterPlotLegend.title
 #: mzAlphas/options/labbePlotLegend.title
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzCorrelations/options/scatterPlotLegend.title
 #: mzCorrelations/options/labbePlotLegend.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzDichotomous/options/scatterPlotLegend.title
 #: mzDichotomous/options/labbePlotLegend.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotLegend.label
 #: mzEffectSizes/options/scatterPlotLegend.title
 #: mzEffectSizes/options/labbePlotLegend.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzMeanDifferences/options/scatterPlotLegend.title
 #: mzMeanDifferences/options/labbePlotLegend.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzProportions/options/scatterPlotLegend.title
 #: mzProportions/options/labbePlotLegend.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 #: mzSingleMean/options/scatterPlotLegend.title
 #: mzSingleMean/options/labbePlotLegend.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterLegendRow/scatterPlotLegend.label
 msgid "Legend"
 msgstr ""
 
@@ -4011,13 +4025,13 @@ msgstr ""
 msgid "Lower Limit"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostLower/tostLower.label
 msgid "Lower:"
 msgstr ""
 
@@ -4401,7 +4415,7 @@ msgstr ""
 msgid "Model fit"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzGlmmOptions/glmmModel.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzGlmmOptions/glmmModel.label
 msgid "Model:"
 msgstr ""
 
@@ -4415,13 +4429,13 @@ msgstr ""
 msgid "Moderator"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/mzHeading_mzRoadmapChecks.label
 msgid "Moderator diagnostics"
 msgstr ""
 
@@ -4471,37 +4485,43 @@ msgid "Moderator prediction table"
 msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzAlphas/results/predictionPlot.title
 #: mzAlphas/results/predictionTable.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzCorrelations/results/predictionPlot.title
 #: mzCorrelations/results/predictionTable.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzDichotomous/results/predictionPlot.title
 #: mzDichotomous/results/predictionTable.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzEffectSizes/results/predictionPlot.title
 #: mzEffectSizes/results/predictionTable.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzMeanDifferences/results/predictionPlot.title
 #: mzMeanDifferences/results/predictionTable.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzProportions/results/predictionPlot.title
 #: mzProportions/results/predictionTable.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions.label
 #: mzSingleMean/results/predictionPlot.title
 #: mzSingleMean/results/predictionTable.title
 msgid "Moderator predictions"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms.label
+#: R/mzSynthesisRoadmap.R
+msgid ""
+"Moderator predictions require a full-rank moderator design; remove redundant "
+"terms first."
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms.label
 msgid "Moderator terms"
 msgstr ""
 
@@ -4538,25 +4558,25 @@ msgstr ""
 #: R/mzSynthesisHelp.R
 #: mzAlphas/options/moderator.title
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzCorrelations/options/moderator.title
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzDichotomous/options/moderator.title
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzEffectSizes/options/moderator.title
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzMeanDifferences/options/moderator.title
 #: mzMeanDifferences/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzProportions/options/moderator.title
 #: mzProportions/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 #: mzSingleMean/options/moderator.title
 #: mzSingleMean/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[2].label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier.label
 msgid "Moderators"
 msgstr ""
 
@@ -4960,59 +4980,59 @@ msgstr ""
 
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[4]/genericN.ghostText
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzMeanDifferences/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzMeanDifferences/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzProportions/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzProportions/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 #: mzSingleMean/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzSingleMean/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0]/predictionModerator.ghostText
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[1]/predictionBy.ghostText
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/mzTermSupplier[0]/moderatorInteractions.ghostText
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionBy.ghostText
 #: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastModerator.ghostText
 #: mzSingleMean/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/supplier_cumulativeSortVariable[0]/cumulativeSortVariable.ghostText
 msgid "optional"
@@ -5557,6 +5577,16 @@ msgstr ""
 msgid "PI UL"
 msgstr ""
 
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionPlotShow.label
+msgid "Plot"
+msgstr ""
+
 #: mzAlphas/options/pchForest.title
 #: mzCorrelations/options/pchForest.title
 #: mzDichotomous/options/pchForest.title
@@ -5614,6 +5644,7 @@ msgstr ""
 msgid "positive"
 msgstr ""
 
+#: R/mzSynthesisResults.R
 #: R/mzSynthesisStaticPlots.R
 #: R/mzSynthesisSunset.R
 #: mzAlphas/options/sunsetFunnel.title
@@ -5648,6 +5679,12 @@ msgstr ""
 msgid "Power requires a standard-error axis and a model without moderators."
 msgstr ""
 
+#: R/mzSynthesisSunset.R
+msgid ""
+"Power requires finite study effects and positive finite sampling variances "
+"for every included study."
+msgstr ""
+
 #: R/mzSynthesisClassic.R
 msgid "Power uses the model-fitted effects on the analysis scale."
 msgstr ""
@@ -5670,13 +5707,13 @@ msgstr ""
 msgid "Precision (Inverse Variance)"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
 msgid "Precision wt."
 msgstr ""
 
@@ -5704,26 +5741,26 @@ msgstr ""
 msgid "Prediction grouping moderator"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzDichotomous/ui/mzPanel/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzLabbe/mzLabbeBody/labbePlotPI.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterIntervalsRow/scatterPlotPI.label
 #: mzSingleMean/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooOptionsRow/leave1outPrediction.label
 #: mzSingleMean/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOptionsRow/cumulativePrediction.label
 msgid "Prediction int."
@@ -5775,19 +5812,19 @@ msgid "Prediction interval"
 msgstr ""
 
 #: mzAlphas/options/predictionModerator.title
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzCorrelations/options/predictionModerator.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzDichotomous/options/predictionModerator.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzEffectSizes/options/predictionModerator.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzMeanDifferences/options/predictionModerator.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzProportions/options/predictionModerator.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 #: mzSingleMean/options/predictionModerator.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/supplier_predictions[0].label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack.label
 msgid "Prediction moderator"
 msgstr ""
 
@@ -5923,19 +5960,19 @@ msgid "Q₃"
 msgstr ""
 
 #: mzAlphas/options/quadraticModerators.title
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzCorrelations/options/quadraticModerators.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzDichotomous/options/quadraticModerators.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzEffectSizes/options/quadraticModerators.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzMeanDifferences/options/quadraticModerators.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzProportions/options/quadraticModerators.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzProportions/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 #: mzSingleMean/options/quadraticModerators.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorTerms/supplier_quadratic[0].label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0].label
 msgid "Quadratic covariates"
 msgstr ""
 
@@ -5947,7 +5984,7 @@ msgstr ""
 msgid "Quadrature points"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzGlmmOptions/glmmPoints.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzGlmmOptions/glmmPoints.label
 msgid "Quadrature points:"
 msgstr ""
 
@@ -6601,13 +6638,13 @@ msgstr ""
 msgid "Scale points by precision"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion.label
 msgid "Scatter / bubble plot"
 msgstr ""
 
@@ -6849,7 +6886,7 @@ msgid ""
 "band is shown. Parameters and intervals below are on the analysis scale."
 msgstr ""
 
-#: R/mzSynthesisClassic.R
+#: R/mzSynthesisExtensions.R
 #: mzAlphas/options/selectionProfileParameter.title
 #: mzCorrelations/options/selectionProfileParameter.title
 #: mzDichotomous/options/selectionProfileParameter.title
@@ -6981,9 +7018,8 @@ msgid "Show heterogeneity profile"
 msgstr ""
 
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzAlphas/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzAlphas/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -6998,9 +7034,8 @@ msgstr ""
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzCorrelations/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzCorrelations/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7015,9 +7050,8 @@ msgstr ""
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzDichotomous/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzDichotomous/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7033,9 +7067,8 @@ msgstr ""
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzEffectSizes/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzEffectSizes/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7050,9 +7083,8 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7067,9 +7099,8 @@ msgstr ""
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzProportions/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzProportions/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7084,9 +7115,8 @@ msgstr ""
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
 #: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionPlotShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
 #: mzSingleMean/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forest.label
 #: mzSingleMean/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/funnel.label
 #: mzSingleMean/ui/mzPanel/uiSection/funnel/mzOptionsGrid_funnel/mzTrimfill/mzTrimfillRow/trimfillPlotShow.label
@@ -7141,8 +7171,7 @@ msgid "Show Table"
 msgstr ""
 
 #: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzAlphas/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzAlphas/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7154,8 +7183,7 @@ msgstr ""
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzCorrelations/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzCorrelations/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7167,8 +7195,7 @@ msgstr ""
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzDichotomous/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzDichotomous/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7180,8 +7207,7 @@ msgstr ""
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzEffectSizes/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzEffectSizes/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7193,8 +7219,7 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7206,8 +7231,7 @@ msgstr ""
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzProportions/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzProportions/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7219,8 +7243,7 @@ msgstr ""
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
 #: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelGrid/mzRoadmapPredictions/mzPredictionChecks/predictionTableShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzSingleMean/ui/mzPanel/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
 #: mzSingleMean/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzLoo/mzLooBody/mzLooShowRow/leave1outTableShow.label
 #: mzSingleMean/ui/mzPanel/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityLeft/mzHenmiCopas/hcTableShow.label
@@ -7244,13 +7267,13 @@ msgstr ""
 msgid "Show trim-and-fill plot"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzModeratorLeftSummary/mzRoadmapChecks/vifTableShow.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_model/mzRoadmapChecks/vifTableShow.label
 msgid "Show VIF/GVIF table"
 msgstr ""
 
@@ -7359,7 +7382,7 @@ msgstr ""
 
 #: mzMeanDifferences/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/meanSource1.label
 #: mzMeanDifferences/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup2/meanSource2.label
-#: mzSingleMean/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/meanSource1.label
+#: mzSingleMean/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/mzSingleSummarySourceRow/meanSource1.label
 msgid "Source:"
 msgstr ""
 
@@ -7709,25 +7732,25 @@ msgstr ""
 
 #: mzAlphas/options/scatterPlotLabel.title
 #: mzAlphas/options/baujatPlotSymbol.title
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzCorrelations/options/scatterPlotLabel.title
 #: mzCorrelations/options/baujatPlotSymbol.title
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzDichotomous/options/scatterPlotLabel.title
 #: mzDichotomous/options/baujatPlotSymbol.title
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzEffectSizes/options/scatterPlotLabel.title
 #: mzEffectSizes/options/baujatPlotSymbol.title
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzMeanDifferences/options/scatterPlotLabel.title
 #: mzMeanDifferences/options/baujatPlotSymbol.title
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzProportions/options/scatterPlotLabel.title
 #: mzProportions/options/baujatPlotSymbol.title
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 #: mzSingleMean/options/scatterPlotLabel.title
 #: mzSingleMean/options/baujatPlotSymbol.title
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotLabel.label
 msgid "Study labels"
 msgstr ""
 
@@ -8065,6 +8088,16 @@ msgstr ""
 
 #: R/mzSynthesisResults.R
 msgid "t-test degrees of freedom: {df}."
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/mzPredictionShowRow/predictionTableShow.label
+msgid "Table"
 msgstr ""
 
 #: mzAlphas/options/goshPlotHet/tau.title
@@ -8834,13 +8867,13 @@ msgstr ""
 msgid "Upper Limit"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostBoundsFields/mzTostUpper/tostUpper.label
 msgid "Upper:"
 msgstr ""
 
@@ -9104,25 +9137,25 @@ msgstr ""
 msgid "Zero residual"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzAlphas/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzAlphas/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzCorrelations/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzCorrelations/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzCorrelations/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzDichotomous/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzDichotomous/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzDichotomous/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzEffectSizes/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzEffectSizes/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzEffectSizes/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzMeanDifferences/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzMeanDifferences/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzProportions/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzProportions/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzProportions/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
-#: mzSingleMean/ui/mzPanel/uiSection/model/mzOptionsGrid_modelAdditional/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
+#: mzSingleMean/ui/mzPanel/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostAlphaRow/tostAlpha.label
 #: mzSingleMean/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/mzTesParameters/mzTesAlphaCell/tesAlpha.label
 #: mzSingleMean/ui/mzPanel/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/mzPuniformAlphaCell/alphaPunif.label
 msgid "α value:"
@@ -9245,6 +9278,6 @@ msgstr ""
 msgid "Assigned moderator: continuous, nominal or ordinal."
 msgstr ""
 
-#: jamovi/js/main.js:337
+#: jamovi/js/main.js:348
 msgid "Add interactions"
 msgstr ""

@@ -63,13 +63,13 @@ D3 asset; generated JMO packages remain local, outside the public repository.
 Example data
 ------------
 Example_*.omv files supplied by the module author contain synthetic teaching
-data and retain the module license. The current manifest has no registered
-Data Library entries; local files may be maintained separately by the author.
+data and retain the module license. The current manifest registers seven Data Library examples, each with a saved
+native analysis. Additional local files may be maintained separately by the author.
 They are not clinical datasets or evidence supporting a scientific claim.
 
 Scientific citations
 --------------------
 Scientific citations are declared in jamovi/00refs.yaml and attached to native
-results in the six jamovi/mz*.r.yaml contracts or by the corresponding R presenter.
+results in the seven jamovi/mz*.r.yaml contracts or by the corresponding R presenter.
 In jamovi they are shown when References is set to Visible. Citations identify
 methods and software; they do not replace copyright or license notices.

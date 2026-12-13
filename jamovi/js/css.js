@@ -43,7 +43,10 @@ module.exports = `
 .mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
 }
-.mz-ms-panel .mz-ms-options-grid > .mz-ms-model-summary-cell { grid-column: 1 / -1 !important; }
+/* The fixed header follows two logical rows; Confidence stays below Inference. */
+.mz-ms-panel .mz-ms-model-header-grid { grid-template-columns:repeat(2,minmax(0,3fr)) repeat(2,minmax(0,2fr)) !important; }
+.mz-ms-panel .mz-ms-model-header-left-cell { grid-column:1 / span 2 !important; min-width:0; align-self:start; }
+.mz-ms-panel .mz-ms-model-header-right-cell { grid-column:3 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-model-field .multi-cell-wrapper,
 .mz-ms-panel .mz-ms-model-summary .multi-cell-wrapper {
     grid-template-columns: max-content minmax(0, 1fr) !important;
@@ -53,7 +56,7 @@ module.exports = `
     display: flex !important; justify-content: center; align-items: center;
     width: 100%; gap: 16px;
 }
-.mz-ms-panel .mz-ms-model-summary-check { margin-inline-start: 12px; }
+.mz-ms-panel .mz-ms-model-summary-check { margin-inline-start: 6px; }
 .mz-ms-panel .mz-ms-estimator-section .mz-ms-section-heading {
     margin: 0; min-height: 2.1em;
 }
@@ -316,14 +319,6 @@ module.exports = `
     max-width: calc(100% - var(--mz-ms-select-margins)) !important;
     min-width: 0; flex: 0 1 auto; box-sizing: border-box;
 }
-.mz-ms-panel .mz-ms-prediction-checks {
-    grid-template-columns: repeat(4,minmax(0,1fr)) repeat(2,minmax(0,2fr)) !important;
-    align-items:center; column-gap:4px;
-}
-.mz-ms-panel .mz-ms-prediction-checks .multi-cell-wrapper {
-    grid-template-columns:max-content minmax(0,1fr) !important; column-gap:5px;
-}
-.mz-ms-panel .mz-ms-prediction-checks input { width:44px; min-width:35px; max-width:52px; }
 .mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-labbe-body {
     grid-template-columns: repeat(2,max-content) repeat(2,minmax(0,1fr)) !important;
     grid-template-rows: repeat(3,minmax(2.4em,max-content)) !important;
@@ -331,10 +326,13 @@ module.exports = `
 }
 .mz-ms-panel .mz-ms-forest-order-pair { grid-template-columns:var(--mz-ms-forest-label-width) minmax(0,1fr) !important; }
 .mz-ms-panel .mz-ms-options-grid .mz-ms-forest-order-pair .silky-option-combo-label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-prediction-supplier { grid-template-columns:minmax(0,1fr) 34px minmax(130px,1.3fr) !important; }
+.mz-ms-panel .mz-ms-prediction-supplier label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-prediction-supplier .jmv-toolbar-button.jmv-variable-transfer { width:30px; margin-inline:2px; box-sizing:border-box; }
 /* The prediction source must fit the two single-variable targets, rather than
    overflowing its native supplier and covering controls in following rows. */
 .mz-ms-panel .mz-ms-prediction-supplier .mz-ms-source {
-    height: 112px !important; min-height: 0 !important; max-height: 112px !important;
+    height: 124px !important; min-height: 124px !important; max-height: 124px !important;
     overflow-y: auto !important; box-sizing: border-box;
 }
 .mz-ms-panel .mz-ms-ordering-supplier .mz-ms-source {
@@ -379,6 +377,15 @@ module.exports = `
 .mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox input { flex-shrink:0; }
 .mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
+/* Labels in the approved Model grid remain on a single line. */
+.mz-ms-panel .mz-ms-options-grid.mz-ms-model-header-grid label,
+.mz-ms-panel .mz-ms-advanced-model-grid .mz-ms-moderator-column label { white-space:nowrap !important; }
+
+/* Match the diagnostic label/check to the Confidence/Heterogeneity rows. */
+.mz-ms-panel .mz-ms-model-diagnostics-section { margin-block:0 !important; }
+.mz-ms-panel .mz-ms-model-diagnostics-section .mz-ms-section-heading { margin:0 !important; min-height:23px; }
+.mz-ms-panel .mz-ms-model-header-grid .mz-ms-section-heading > span { white-space:nowrap; }
+
 /* Native model selectors: matched compact lists, and the contrast controls
    form the four-element stack beside their supplier. */
 .mz-ms-panel .mz-ms-compact-model-supplier .silky-variable-supplier,
@@ -402,8 +409,30 @@ module.exports = `
 .mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-left-cell { grid-column:1 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-right-cell { grid-column:3 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-independent-column > .mz-ms-hc-cell { grid-column:1 / -1 !important; }
-/* Equal collapsed first-row slots: heading plus one checkbox, not expanded body height. */
-.mz-ms-panel .mz-ms-moderator-column { grid-template-rows:minmax(calc(2.1em + 33px),max-content) max-content max-content !important; }
+/* Equal closed header slots; expanding a group grows only its own column. */
+.mz-ms-panel .mz-ms-moderator-column { grid-template-rows:repeat(2,minmax(calc(2.1em + 18px),max-content)) !important; grid-auto-rows:max-content; }
+/* The full-width Terms group contains two matched supplier pairs. */
+.mz-ms-panel .mz-ms-moderator-terms-body { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+.mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell { min-width:0; align-self:start; }
+.mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell:nth-child(1) { grid-column:1 / span 2 !important; }
+.mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell:nth-child(2) { grid-column:3 / span 2 !important; }
+/* Six source rows match the shared five-row target/control stack. */
+.mz-ms-panel .mz-ms-side-stack-supplier .silky-variable-supplier,
+.mz-ms-panel .mz-ms-side-stack-supplier .mz-ms-source {
+    height:148px !important; min-height:148px !important; max-height:148px !important;
+    margin-block-start:1.2em; box-sizing:border-box; overflow-y:auto !important;
+}
+.mz-ms-panel .mz-ms-side-stack-supplier .silky-list-item { height:24px; min-height:24px; box-sizing:border-box; }
+.mz-ms-panel .mz-ms-side-stack { grid-template-rows:30px 22px 30px 33px 33px !important; row-gap:0 !important; align-content:start; }
+.mz-ms-panel .mz-ms-side-stack > .layout-cell { align-self:stretch !important; align-items:center !important; min-width:0; }
+.mz-ms-panel .mz-ms-side-stack label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-side-stack-row { align-items:center !important; }
+.mz-ms-panel .mz-ms-side-stack-row > .layout-cell { align-self:center; min-width:0; }
+.mz-ms-panel .mz-ms-prediction-points-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+.mz-ms-panel .mz-ms-side-stack .mz-ms-prediction-points { width:100% !important; max-width:100% !important; margin-inline:0 !important; box-sizing:border-box; grid-template-columns:minmax(0,1fr) 49px !important; column-gap:4px; }
+.mz-ms-panel .mz-ms-prediction-points input { width:44px; min-width:0; max-width:44px; margin-inline:0 !important; box-sizing:border-box; }
+.mz-ms-panel .mz-ms-prediction-points label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+
 .mz-ms-panel .mz-ms-hc-cell > .mz-ms-one-line-group { margin-inline-end:5px !important; }
 /* Collapsed native groups reserve only their header; expanded bodies share rows. */
 .mz-ms-panel .mz-ms-sensitivity-pair-cell { min-height:0; align-self:start; }

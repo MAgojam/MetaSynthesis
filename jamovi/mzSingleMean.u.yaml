@@ -287,6 +287,7 @@ children:
             children:
             - type: ComboBox
               name: method
+              enable: (pooling:inverse)
               label: 'Estimator:'
               margin: small
               minWidth: 0
@@ -303,7 +304,7 @@ children:
             children:
             - type: ComboBox
               name: test
-              enable: (!(method:FE))
+              enable: (pooling:inverse)
               label: 'Inference:'
               margin: small
               minWidth: 0
@@ -387,339 +388,100 @@ children:
             cell:
               row: 1
               column: 1
-      - type: LayoutBox
-        name: mzOptionsGrid_modelAdditional
-        margin: none
-        minWidth: 0
-        stretchFactor: 1
-        children:
-        - type: CollapseBox
-          name: mzScatterAccordion
-          label: Scatter / bubble plot
-          collapsed: true
+        - type: LayoutBox
+          name: mzRoadmapChecks
           margin: small
           minWidth: 0
           stretchFactor: 1
-          cell:
-            row: 0
-            column: 0
           children:
-          - type: LayoutBox
-            name: mzScatterAccordionBody
+          - type: Label
+            name: mzHeading_mzRoadmapChecks
+            label: Moderator diagnostics
+            heading: true
             margin: none
             minWidth: 0
             stretchFactor: 1
-            children:
-            - type: CheckBox
-              name: scatterPlotShow
-              label: Show plot
-              margin: small
-              verticalAlignment: center
-              cell:
-                row: 0
-                column: 0
-            - type: LayoutBox
-              name: mzScatterStudyRow
-              margin: small
-              minWidth: 0
-              maxWidth: 250
-              stretchFactor: 1
-              verticalAlignment: center
-              children:
-              - type: CheckBox
-                name: scatterPlotLabel
-                label: Study labels
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 1
-                minWidth: 0
-              - type: CheckBox
-                name: scatterPlotScale
-                label: Precision wt.
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 1
-                minWidth: 0
-              cell:
-                row: 1
-                column: 0
-            - type: LayoutBox
-              name: mzScatterLegendRow
-              margin: small
-              minWidth: 0
-              maxWidth: 250
-              stretchFactor: 1
-              verticalAlignment: center
-              children:
-              - type: CheckBox
-                name: scatterPlotLegend
-                label: Legend
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 1
-                minWidth: 0
-              - type: CheckBox
-                name: scatterPlotCI
-                label: Confidence int.
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 1
-                minWidth: 0
-              cell:
-                row: 2
-                column: 0
-            - type: LayoutBox
-              name: mzScatterIntervalsRow
-              margin: small
-              minWidth: 0
-              maxWidth: 250
-              stretchFactor: 1
-              verticalAlignment: center
-              children:
-              - type: CheckBox
-                name: scatterPlotGrid
-                label: Grid
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 1
-                minWidth: 0
-              - type: CheckBox
-                name: scatterPlotPI
-                label: Prediction int.
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 1
-                minWidth: 0
-              cell:
-                row: 3
-                column: 0
-        - type: CollapseBox
-          name: mzTostAccordion
-          label: Equivalence test (TOST)
-          collapsed: true
-          margin: small
-          minWidth: 0
-          stretchFactor: 1
+          - type: CheckBox
+            name: vifTableShow
+            label: Show VIF/GVIF table
+            margin: small
+          verticalAlignment: top
           cell:
-            row: 0
+            row: 1
             column: 1
-          children:
-          - type: LayoutBox
-            name: mzTostAccordionBody
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            children:
-            - type: LayoutBox
-              name: mzTostShowRow
-              margin: none
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: CheckBox
-                name: tostPlotShow
-                label: Show plot
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 0
-                stretchFactor: 3
-              - type: CheckBox
-                name: showTost
-                label: Show table
-                margin: small
-                verticalAlignment: center
-                cell:
-                  row: 0
-                  column: 1
-                stretchFactor: 2
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: Label
-              name: mzHeading_tostBounds
-              label: Equivalence bounds
-              heading: true
-              margin: small
-              minWidth: 0
-              stretchFactor: 1
-              cell:
-                row: 1
-                column: 0
-              verticalAlignment: center
-            - type: LayoutBox
-              name: mzTostBoundsFields
-              margin: none
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: LayoutBox
-                name: mzTostLower
-                margin: none
-                minWidth: 0
-                stretchFactor: 1
-                children:
-                - type: TextBox
-                  name: tostLower
-                  label: 'Lower:'
-                  margin: small
-                  minWidth: 0
-                  stretchFactor: 0
-                  useSingleCell: false
-                  maxWidth: 150
-                  format: number
-                  width: normal
-                cell:
-                  row: 0
-                  column: 0
-                maxWidth: 150
-              - type: LayoutBox
-                name: mzTostUpper
-                margin: none
-                minWidth: 0
-                stretchFactor: 1
-                children:
-                - type: TextBox
-                  name: tostUpper
-                  label: 'Upper:'
-                  margin: small
-                  minWidth: 0
-                  stretchFactor: 0
-                  useSingleCell: false
-                  maxWidth: 150
-                  format: number
-                  width: normal
-                cell:
-                  row: 0
-                  column: 1
-                maxWidth: 150
-                verticalAlignment: center
-              cell:
-                row: 2
-                column: 0
-              verticalAlignment: center
-            - type: LayoutBox
-              name: mzTostAlphaRow
-              margin: small
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: TextBox
-                name: tostAlpha
-                label: 'α value:'
-                margin: small
-                minWidth: 0
-                stretchFactor: 0
-                useSingleCell: false
-                maxWidth: 150
-                format: number
-                width: normal
-              cell:
-                row: 3
-                column: 0
-              verticalAlignment: center
-      - type: LayoutBox
-        name: mzRoadmapModelGrid
-        stretchFactor: 1
+      - type: CollapseBox
+        name: mzModeratorTerms
+        label: Moderator terms
+        collapsed: true
+        margin: small
         minWidth: 0
+        stretchFactor: 1
         children:
-        - type: CollapseBox
-          name: mzRoadmapPredictions
-          label: Moderator predictions
-          collapsed: true
-          margin: small
+        - type: LayoutBox
+          name: mzModeratorTermsBody
+          margin: none
           minWidth: 0
           stretchFactor: 1
           children:
-          - type: LayoutBox
-            name: mzPredictionChecks
+          - type: Supplier
+            name: mzTermSupplier
+            label: Moderators
+            persistentItems: true
+            format: term
+            higherOrders: true
             stretchFactor: 1
             minWidth: 0
             children:
-            - type: CheckBox
-              name: predictionPlotShow
-              label: Show plot
-              margin: small
-              cell:
-                row: 0
-                column: 0
-              verticalAlignment: center
-            - type: CheckBox
-              name: predictionTableShow
-              label: Show table
-              margin: small
-              cell:
-                row: 0
-                column: 1
-              verticalAlignment: center
-            - type: TextBox
-              name: predictionPoints
-              label: 'Evaluation points:'
-              format: number
-              margin: small
-              maxWidth: 210
-              cell:
-                row: 0
-                column: 2
-              useSingleCell: true
-              verticalAlignment: center
+            - type: TargetLayoutBox
+              label: Interactions
+              transferAction: interactions
+              children:
+              - type: ListBox
+                name: moderatorInteractions
+                isTarget: true
+                valueFilter: unique
+                height: small
+                template:
+                  type: TermLabel
+                events:
+                  change: ./main::mzUpdate
+                minHeight: 124
+                maxHeight: 124
+                ghostText: optional
+            events:
+              updated: ./main::mzTermsUpdated
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
           - type: VariableSupplier
-            name: supplier_predictions
+            name: supplier_quadratic
+            label: Covariates
             populate: manual
             events:
               updated: ./main::mzModeratorSourcesUpdated
             persistentItems: false
             stretchFactor: 1
-            minHeight: 112
-            maxHeight: 112
+            minWidth: 0
             permitted:
             - numeric
-            - factor
             children:
             - type: TargetLayoutBox
-              label: Prediction moderator
+              label: Quadratic covariates
               children:
               - type: VariablesListBox
-                name: predictionModerator
+                name: quadraticModerators
                 isTarget: true
-                maxItemCount: 1
                 ghostText: optional
                 events:
                   change: ./main::mzUpdate
-            - type: TargetLayoutBox
-              label: Grouping moderator
-              children:
-              - type: VariablesListBox
-                name: predictionBy
-                isTarget: true
-                maxItemCount: 1
-                ghostText: optional
-                events:
-                  change: ./main::mzUpdate
-          cell:
-            row: 0
-            column: 0
-          verticalAlignment: center
+                minHeight: 124
+                maxHeight: 124
+            cell:
+              row: 0
+              column: 1
+            verticalAlignment: top
+        verticalAlignment: top
       - type: LayoutBox
         name: mzRoadmapModelBottom
         margin: none
@@ -736,97 +498,226 @@ children:
             row: 0
             column: 0
           children:
-          - type: LayoutBox
-            name: mzModeratorLeftSummary
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            cell:
-              row: 0
-              column: 0
-            children:
-            - type: LayoutBox
-              name: mzRoadmapChecks
-              margin: small
-              minWidth: 0
-              stretchFactor: 1
-              children:
-              - type: Label
-                name: mzHeading_mzRoadmapChecks
-                label: Moderator diagnostics
-                heading: true
-                margin: none
-                minWidth: 0
-                stretchFactor: 1
-              - type: CheckBox
-                name: vifTableShow
-                label: Show VIF/GVIF table
-                margin: small
-              verticalAlignment: top
-              cell:
-                row: 0
-                column: 0
           - type: CollapseBox
-            name: mzModeratorTerms
-            label: Moderator terms
+            name: mzRoadmapPredictions
+            label: Moderator predictions
             collapsed: true
             margin: small
             minWidth: 0
             stretchFactor: 1
             children:
-            - type: Supplier
-              name: mzTermSupplier
-              label: Moderators
-              persistentItems: true
-              format: term
-              higherOrders: true
-              stretchFactor: 1
-              minWidth: 0
-              children:
-              - type: TargetLayoutBox
-                label: Interactions
-                transferAction: interactions
-                children:
-                - type: ListBox
-                  name: moderatorInteractions
-                  isTarget: true
-                  valueFilter: unique
-                  height: small
-                  template:
-                    type: TermLabel
-                  events:
-                    change: ./main::mzUpdate
-                  minHeight: 124
-                  maxHeight: 124
-                  ghostText: optional
-              events:
-                updated: ./main::mzTermsUpdated
             - type: VariableSupplier
-              name: supplier_quadratic
-              label: Covariates
+              name: supplier_predictions
               populate: manual
               events:
                 updated: ./main::mzModeratorSourcesUpdated
               persistentItems: false
               stretchFactor: 1
-              minWidth: 0
               permitted:
               - numeric
+              - factor
               children:
               - type: TargetLayoutBox
-                label: Quadratic covariates
+                name: mzPredictionTargetStack
+                label: Prediction moderator
                 children:
                 - type: VariablesListBox
-                  name: quadraticModerators
+                  name: predictionModerator
                   isTarget: true
+                  maxItemCount: 1
                   ghostText: optional
                   events:
                     change: ./main::mzUpdate
-                  minHeight: 124
-                  maxHeight: 124
+                  cell:
+                    row: 0
+                    column: 0
+                - type: Label
+                  name: mzPredictionGroupingLabel
+                  label: Grouping moderator
+                  margin: none
+                  cell:
+                    row: 1
+                    column: 0
+                - type: VariablesListBox
+                  name: predictionBy
+                  isTarget: true
+                  maxItemCount: 1
+                  ghostText: optional
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 2
+                    column: 0
+                - type: LayoutBox
+                  name: mzPredictionPointsRow
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  children:
+                  - type: TextBox
+                    name: predictionPoints
+                    label: 'Eval. points:'
+                    format: number
+                    margin: small
+                    maxWidth: 210
+                    cell:
+                      row: 0
+                      column: 0
+                    useSingleCell: true
+                    verticalAlignment: center
+                  cell:
+                    row: 3
+                    column: 0
+                  verticalAlignment: top
+                - type: LayoutBox
+                  name: mzPredictionShowRow
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  children:
+                  - type: CheckBox
+                    name: predictionPlotShow
+                    label: Plot
+                    margin: small
+                    cell:
+                      row: 0
+                      column: 0
+                    verticalAlignment: center
+                  - type: CheckBox
+                    name: predictionTableShow
+                    label: Table
+                    margin: small
+                    cell:
+                      row: 0
+                      column: 1
+                    verticalAlignment: center
+                  cell:
+                    row: 4
+                    column: 0
+                  verticalAlignment: top
+            cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzScatterAccordion
+            label: Scatter / bubble plot
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
             cell:
               row: 1
               column: 0
+            children:
+            - type: LayoutBox
+              name: mzScatterAccordionBody
+              margin: none
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: CheckBox
+                name: scatterPlotShow
+                label: Show plot
+                margin: small
+                verticalAlignment: center
+                cell:
+                  row: 0
+                  column: 0
+              - type: LayoutBox
+                name: mzScatterStudyRow
+                margin: small
+                minWidth: 0
+                maxWidth: 250
+                stretchFactor: 1
+                verticalAlignment: center
+                children:
+                - type: CheckBox
+                  name: scatterPlotLabel
+                  label: Study labels
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 1
+                  minWidth: 0
+                - type: CheckBox
+                  name: scatterPlotScale
+                  label: Precision wt.
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 1
+                  minWidth: 0
+                cell:
+                  row: 1
+                  column: 0
+              - type: LayoutBox
+                name: mzScatterLegendRow
+                margin: small
+                minWidth: 0
+                maxWidth: 250
+                stretchFactor: 1
+                verticalAlignment: center
+                children:
+                - type: CheckBox
+                  name: scatterPlotLegend
+                  label: Legend
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 1
+                  minWidth: 0
+                - type: CheckBox
+                  name: scatterPlotCI
+                  label: Confidence int.
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 1
+                  minWidth: 0
+                cell:
+                  row: 2
+                  column: 0
+              - type: LayoutBox
+                name: mzScatterIntervalsRow
+                margin: small
+                minWidth: 0
+                maxWidth: 250
+                stretchFactor: 1
+                verticalAlignment: center
+                children:
+                - type: CheckBox
+                  name: scatterPlotGrid
+                  label: Grid
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 1
+                  minWidth: 0
+                - type: CheckBox
+                  name: scatterPlotPI
+                  label: Prediction int.
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 1
+                  minWidth: 0
+                cell:
+                  row: 3
+                  column: 0
+            verticalAlignment: top
         - type: LayoutBox
           name: mzModeratorRightColumn
           margin: none
@@ -837,19 +728,6 @@ children:
             row: 0
             column: 1
           children:
-          - type: LayoutBox
-            name: mzModeratorRightSummary
-            margin: none
-            minWidth: 0
-            stretchFactor: 1
-            cell:
-              row: 0
-              column: 0
-            children:
-            - type: Label
-              name: mzModeratorSummarySpacer
-              label: ''
-              margin: none
           - type: CollapseBox
             name: mzModeratorTests
             label: Moderator tests
@@ -883,6 +761,16 @@ children:
                     row: 0
                     column: 0
                   verticalAlignment: center
+                - type: ComboBox
+                  name: contrastAdjust
+                  label: 'Adjust p:'
+                  margin: small
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 2
+                    column: 0
+                  verticalAlignment: center
                 - type: CheckBox
                   name: moderatorTestsShow
                   label: Joint tests by term
@@ -890,7 +778,7 @@ children:
                   events:
                     change: ./main::mzUpdate
                   cell:
-                    row: 1
+                    row: 3
                     column: 0
                   verticalAlignment: center
                 - type: CheckBox
@@ -900,23 +788,142 @@ children:
                   events:
                     change: ./main::mzUpdate
                   cell:
-                    row: 2
-                    column: 0
-                  verticalAlignment: center
-                - type: ComboBox
-                  name: contrastAdjust
-                  label: 'Adjust p:'
-                  margin: small
-                  events:
-                    change: ./main::mzUpdate
-                  cell:
-                    row: 3
+                    row: 4
                     column: 0
                   verticalAlignment: center
                 name: mzContrastTargetStack
             cell:
+              row: 0
+              column: 0
+            verticalAlignment: top
+          - type: CollapseBox
+            name: mzTostAccordion
+            label: Equivalence test (TOST)
+            collapsed: true
+            margin: small
+            minWidth: 0
+            stretchFactor: 1
+            cell:
               row: 1
               column: 0
+            children:
+            - type: LayoutBox
+              name: mzTostAccordionBody
+              margin: none
+              minWidth: 0
+              stretchFactor: 1
+              children:
+              - type: LayoutBox
+                name: mzTostShowRow
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: tostPlotShow
+                  label: Show plot
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 0
+                  stretchFactor: 3
+                - type: CheckBox
+                  name: showTost
+                  label: Show table
+                  margin: small
+                  verticalAlignment: center
+                  cell:
+                    row: 0
+                    column: 1
+                  stretchFactor: 2
+                cell:
+                  row: 0
+                  column: 0
+                verticalAlignment: center
+              - type: Label
+                name: mzHeading_tostBounds
+                label: Equivalence bounds
+                heading: true
+                margin: small
+                minWidth: 0
+                stretchFactor: 1
+                cell:
+                  row: 1
+                  column: 0
+                verticalAlignment: center
+              - type: LayoutBox
+                name: mzTostBoundsFields
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: LayoutBox
+                  name: mzTostLower
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  children:
+                  - type: TextBox
+                    name: tostLower
+                    label: 'Lower:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  cell:
+                    row: 0
+                    column: 0
+                  maxWidth: 150
+                - type: LayoutBox
+                  name: mzTostUpper
+                  margin: none
+                  minWidth: 0
+                  stretchFactor: 1
+                  children:
+                  - type: TextBox
+                    name: tostUpper
+                    label: 'Upper:'
+                    margin: small
+                    minWidth: 0
+                    stretchFactor: 0
+                    useSingleCell: false
+                    maxWidth: 150
+                    format: number
+                    width: normal
+                  cell:
+                    row: 0
+                    column: 1
+                  maxWidth: 150
+                  verticalAlignment: center
+                cell:
+                  row: 2
+                  column: 0
+                verticalAlignment: center
+              - type: LayoutBox
+                name: mzTostAlphaRow
+                margin: small
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: TextBox
+                  name: tostAlpha
+                  label: 'α value:'
+                  margin: small
+                  minWidth: 0
+                  stretchFactor: 0
+                  useSingleCell: false
+                  maxWidth: 150
+                  format: number
+                  width: normal
+                cell:
+                  row: 3
+                  column: 0
+                verticalAlignment: center
+            verticalAlignment: top
     - type: Content
       name: forest
       children:
@@ -1580,8 +1587,7 @@ children:
                 children:
                 - type: CheckBox
                   name: leave1outPrediction
-                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE';
-                    })
+                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE'; })
                   label: Prediction int.
                   margin: small
                   verticalAlignment: center
@@ -1887,8 +1893,7 @@ children:
                 children:
                 - type: CheckBox
                   name: cumulativePrediction
-                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE';
-                    })
+                  enable: ({ return (ui['moderator'].value() || []).length === 0 && ui['method'].value() !== 'FE'; })
                   label: Prediction int.
                   margin: small
                   verticalAlignment: center

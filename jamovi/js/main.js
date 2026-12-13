@@ -197,6 +197,11 @@ function mzStyleSupplier(ui) {
         if((name.startsWith('mzField_')||name.startsWith('mzForestCell_'))&&control?.el)control.el.classList.add('mz-ms-native-field');
     }
     if(ui.mzRadialParametersRow?.el)ui.mzRadialParametersRow.el.classList.add('mz-ms-radial-parameters');
+    if(ui.mzOptionsGrid_model?.el)ui.mzOptionsGrid_model.el.classList.add('mz-ms-model-header-grid');
+    if(ui.mzRoadmapChecks?.el)ui.mzRoadmapChecks.el.classList.add('mz-ms-model-diagnostics-section');
+    for(const [name,side] of [['mzModelEstimation','left'],['mzModelSummaryRow','left'],['mzEstimatorComparison','right'],['mzRoadmapChecks','right']]) {
+        if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-model-header-'+side+'-cell');
+    }
     if (ui.mzModelSummaryRow && ui.mzModelSummaryRow.el) {
         ui.mzModelSummaryRow.el.classList.add('mz-ms-model-summary');
         ui.mzModelSummaryRow.el.parentElement.classList.add('mz-ms-model-summary-cell');
@@ -241,8 +246,14 @@ function mzStyleSupplier(ui) {
     ['dropDoubleZero','mhCorrection'].forEach(name => {
         if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-correction-checkbox-cell');
     });
-    if(ui.mzPredictionChecks?.el)ui.mzPredictionChecks.el.classList.add('mz-ms-prediction-checks');
     if(ui.supplier_predictions?.el)ui.supplier_predictions.el.classList.add('mz-ms-prediction-supplier');
+    if(ui.mzModeratorTermsBody?.el)ui.mzModeratorTermsBody.el.classList.add('mz-ms-moderator-terms-body');
+    for(const n of ['supplier_predictions','supplier_contrasts'])if(ui[n]?.el)ui[n].el.classList.add('mz-ms-side-stack-supplier');
+    for(const n of ['predictionModerator','contrastModerator'])if(ui[n]?.el)ui[n].el.parentElement.parentElement.classList.add('mz-ms-side-stack');
+    if(ui.mzPredictionPointsRow?.el)ui.mzPredictionPointsRow.el.classList.add('mz-ms-prediction-points-row');
+    for(const n of ['mzPredictionShowRow','mzPredictionPointsRow'])if(ui[n]?.el)ui[n].el.classList.add('mz-ms-side-stack-row');
+    if(ui.predictionPoints?.el)ui.predictionPoints.el.classList.add('mz-ms-prediction-points');
+    if(ui.predictionPoints?.label)ui.predictionPoints.label.title=ui.predictionPoints.label.textContent;
     if(ui.supplier_cumulativeSortVariable && ui.supplier_cumulativeSortVariable.el)
         ui.supplier_cumulativeSortVariable.el.classList.add('mz-ms-ordering-supplier');
     ['mzLooBody','mzCumulativeBody'].forEach(name => {

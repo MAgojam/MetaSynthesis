@@ -87,13 +87,31 @@ test('Dependent engine lists update before values, and hidden options are not tr
 });
 
 
-test('Moderator diagnostics stays in its independent left column in every model',()=>{
+test('Model groups follow the approved order with diagnostics in the right header',()=>{
     const css=require(path.join(root,'jamovi/js/css.js'));
     assert.match(css,/\.mz-ms-independent-grid\s*>\s*\.mz-ms-independent-left-cell\s*\{[^}]*grid-column:\s*1\s*\/\s*span\s+2/);
     for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes','mzSingleMean']){
         const source=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8');
-        const left=source.indexOf('name: mzModeratorLeftColumn'),checks=source.indexOf('name: mzRoadmapChecks'),right=source.indexOf('name: mzModeratorRightColumn');
-        assert.ok(left>=0&&left<checks&&checks<right);
+        const header=source.indexOf('name: mzOptionsGrid_model'),summary=source.indexOf('name: mzModelSummaryRow'),checks=source.indexOf('name: mzRoadmapChecks'),bottom=source.indexOf('name: mzRoadmapModelBottom');
+        assert.ok(header<summary&&summary<checks&&checks<bottom,name);
+        const left=source.slice(source.indexOf('name: mzModeratorLeftColumn'),source.indexOf('name: mzModeratorRightColumn'));
+        assert.ok(source.indexOf('name: mzModeratorTerms')<bottom);
+        assert.ok(source.indexOf('name: mzTermSupplier')<source.indexOf('name: supplier_quadratic'));
+        assert.ok(left.indexOf('name: supplier_predictions')<left.indexOf('name: mzPredictionTargetStack'));
+        assert.ok(left.indexOf('name: predictionBy')<left.indexOf('name: predictionPoints'));
+        assert.ok(left.indexOf('name: predictionPoints')<left.indexOf('name: predictionPlotShow'));
+        assert.match(left,/name: predictionPoints\r?\n\s+label: 'Eval\. points:'/);
+        assert.match(left,/name: predictionPlotShow\r?\n\s+label: Plot/);
+        assert.match(left,/name: predictionTableShow\r?\n\s+label: Table/);
+        assert.doesNotMatch(left,/label: Moderators/);
+        assert.match(left,/name: supplier_predictions\r?\n\s+populate: manual\r?\n\s+events:/);
+        assert.ok(left.indexOf('name: mzRoadmapPredictions')<left.indexOf('name: mzScatterAccordion'));
+        const right=source.slice(source.indexOf('name: mzModeratorRightColumn'),source.indexOf('name: forest\n'));
+        assert.ok(right.indexOf('name: mzModeratorTests')<right.indexOf('name: mzTostAccordion'));
+        assert.ok(right.indexOf('name: contrastAdjust')<right.indexOf('name: moderatorTestsShow'));
+        assert.ok(right.indexOf('name: moderatorTestsShow')<right.indexOf('name: contrastTableShow'));
+        assert.doesNotMatch(right,/label: Moderators/);
+        assert.doesNotMatch(source,/name: mzModelPredictionSpacer/);
     }
 });
 
@@ -155,4 +173,45 @@ test('Moderator terms retains native variable metadata for source-row icons acro
     update(ui);assert.deepEqual(rows.map(v=>[v.value,v.properties.measureType,v.properties.dataType]),[['Age','continuous','decimal'],['Group','nominal','text'],['Code','ordinal','integer']]);
     assert.notEqual(rows[0].properties,columns[0].properties);
     columns[0].properties.measureType='nominal';update(ui);assert.equal(rows[0].properties.measureType,'nominal');
+});
+
+
+test('Inference uses the native pooling condition in all seven panels, including fixed effects',()=>{
+    const names=['mzDichotomous','mzMeanDifferences','mzSingleMean','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes'];
+    for(const name of names){
+        const source=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8');
+        assert.match(source,/name: method\r?\n\s+enable: \(pooling:inverse\)\r?\n\s+label: 'Estimator:'/);
+        assert.match(source,/name: test\r?\n\s+enable: \(pooling:inverse\)\r?\n\s+label: 'Inference:'/);
+    }
+});
+
+test('Fixed-effect inference remains editable while count-based engines enforce z inference',async()=>{
+    const apply=require(path.join(root,'jamovi/js/extended.js'));
+    const control=value=>{
+        const properties={enable:true,options:[]};
+        return {el:{},value:()=>value,setValue:v=>value=v,translate:x=>x,
+            getPropertyValue:n=>properties[n],setPropertyValue:(n,v)=>properties[n]=v};
+    };
+    for(const family of ['dichotomous','means','singleMean','correlations','reliability','proportions','generic']){
+        const ui={modelType:control(family),pooling:control('inverse'),method:control('FE'),test:control('z'),moderator:control([])};
+        const refresh=async()=>{apply(ui);await new Promise(resolve=>setImmediate(resolve));};
+        for(const inference of ['t','z','knha','adhoc']){
+            ui.test.setValue(inference);await refresh();
+            assert.equal(ui.test.getPropertyValue('enable'),true,family);
+            assert.equal(ui.test.value(),inference,family);
+            assert.equal(ui.method.value(),'FE',family);
+        }
+        const pools=family==='dichotomous'?['mh','peto','glmm']:family==='proportions'?['glmm']:[];
+        for(const pool of pools){
+            ui.pooling.setValue(pool);await refresh();
+            assert.equal(ui.test.getPropertyValue('enable'),false);
+            assert.equal(ui.method.getPropertyValue('enable'),false);
+            assert.equal(ui.test.value(),'z');
+            assert.equal(ui.method.value(),pool==='glmm'?'ML':'FE');
+            ui.pooling.setValue('inverse');await refresh();
+            ui.method.setValue('FE');ui.test.setValue('t');await refresh();
+            assert.equal(ui.test.getPropertyValue('enable'),true);
+            assert.equal(ui.test.value(),'t');
+        }
+    }
 });

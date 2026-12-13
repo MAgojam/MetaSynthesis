@@ -24,6 +24,8 @@ mzSynthesisSunsetData <- function(state,options) {
     ctx <- state$context
     if(!mzSynthesisSunsetAvailable(options,ctx))stop(
         .('Power requires a standard-error axis and a model without moderators.'),call.=FALSE)
+    if(any(!is.finite(ctx$yi) | !is.finite(ctx$vi) | ctx$vi<=0))stop(
+        .('Power requires finite study effects and positive finite sampling variances for every included study.'),call.=FALSE)
     effect <- as.numeric(ctx$fit$b[1])
     se <- sqrt(ctx$vi)
     # Mantiene alpha=.05 come Metafora: non confonderlo con il livello CI del modello.

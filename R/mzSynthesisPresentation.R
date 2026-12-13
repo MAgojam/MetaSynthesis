@@ -42,6 +42,13 @@ mzSynthesisRestorePresentation <- function(results,options) {
             }
             if(name=='heterogeneity' && length(cached$rows) && !is.numeric(cached$rows[[1]]$tau2))
                 cached <- list(rows=mzSynthesisHeterogeneityRows(results$state$context),note=cached$note)
+            if(name=='model' && results$state$key$method=='FE' &&
+               !identical(results$state$context$fit$test,'z') && length(cached$note)) {
+                previous <- cached$note==options$translate('Test statistics: z-test (Fixed-Effects)')
+                cached$note[previous] <- mzSynthesisInferenceNote(results$state$context$fit,results$state$key,options$translate)
+            }
+            if(name=='selectionTable' && length(cached$rows))cached$rows <-
+                mzSynthesisSelectionRows(results$state$context,cached$rows,options$translate)
             if(!is.null(cached$rows))mzSynthesisTable(results,name,cached$rows,cached$note,cached$footnotes)
             for(column in intersect(names(meta$columns),names(item$columns))) {
                 # Titoli dinamici del forest e della scala del confronto.
@@ -52,6 +59,7 @@ mzSynthesisRestorePresentation <- function(results,options) {
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
             }
         }
+        if(name=='forestTable')mzSynthesisForestSummaryHeaders(item,results$state$key,options$translate)
         if(name=='model')item$setTitle(meta$title)
         refs <- meta$refs
         # Le cache della prima revisione non salvavano refs nello snapshot.
@@ -70,6 +78,8 @@ mzSynthesisRestorePresentation <- function(results,options) {
         if(!is.null(showOption) && !isTRUE(options[[showOption]]))item$setVisible(FALSE)
         if(name=='funnel' && mzSynthesisPooling(options)=='glmm' && length(options$moderator))item$setVisible(FALSE)
         if(name=='heterogeneityCI' && identical(options$method,'FE'))item$setVisible(FALSE)
+        if(name %in% c('predictionPlot','predictionTable') && any(results$state$context$fit$coef.na))
+            item$setVisible(FALSE)
         if(length(options$moderator) && name %in% c('radial','gosh','loo','looTable','cumulative',
             'cumulativeTable','pcurve','puniformBias','puniformEstimate','labbe'))item$setVisible(FALSE)
         if(name=='labbe' && (options$modelType!='dichotomous' || options$measureDich=='PETO'))item$setVisible(FALSE)

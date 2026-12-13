@@ -36,6 +36,18 @@ mzSynthesisInvalidateImage <- function(image,mzTranslate=mzSynthesisIdentity) {
     invisible(NULL)
 }
 
+# Optional rendering failures must leave the fitted model and other Results intact.
+mzSynthesisOptionalPresentation <- function(result,analysis,compute,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    result$setVisible(FALSE)
+    tryCatch({compute();character()},error=function(e) {
+        if(identical(e$code,'restart'))stop(e)
+        result$setVisible(FALSE)
+        jmvcore::format(.('{analysis} could not be computed: {reason}'),
+            analysis=analysis,reason=conditionMessage(e))
+    })
+}
+
 # Un cambio del renderer non deve riusare l'immagine persistita della versione precedente.
 mzSynthesisFunnelState <- function(image,key) {
     if(identical(image$state,key))return(invisible(FALSE))
@@ -210,6 +222,12 @@ mzSynthesisCoefficientLabels <- function(context,mzTranslate=mzSynthesisIdentity
     labels
 }
 
+mzSynthesisInferenceNote <- function(fit,key,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    if(key$method=='FE' && identical(fit$test,'z')).('Test statistics: z-test (Fixed-Effects)') else
+        jmvcore::format(.('Test statistics: {test}-test'),test=fit$test)
+}
+
 mzSynthesisPresent <- function(results, options, state, data=NULL) {
     . <- options$translate
     o <- options
@@ -241,8 +259,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         REML=.('Restricted Maximum-Likelihood'),EB=.('Empirical Bayes'),PM=.('Paule-Mandel'))
     fitNote <- c(if(o$method!='FE')jmvcore::format(.('Tau² Estimator: {estimator}'),
         estimator=unname(estimatorNames[o$method])),
-        if(o$method=='FE').('Test statistics: z-test (Fixed-Effects)') else
-            jmvcore::format(.('Test statistics: {test}-test'),test=key$test))
+        mzSynthesisInferenceNote(fit,key,.))
     if(identical(key$pooling,'glmm'))fitNote <- c(
         .('Generalized linear mixed model; ML estimation and z inference.'),
         if(key$family=='dichotomous')paste(.('GLMM model:'),key$glmmModel),
@@ -310,13 +327,15 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     }
     mzSunset <- mzSynthesisSunsetAvailable(o,ctx)
     # Power e Show plot governano due risultati indipendenti.
+    sunsetNotes <- character()
     if(mzSunset) {
-        mzSynthesisSunsetPresent(results$sunset,state,o)
+        sunsetNotes <- mzSynthesisOptionalPresentation(results$sunset,.('Power'),
+            function()mzSynthesisSunsetPresent(results$sunset,state,o),.)
     } else results$sunset$setVisible(FALSE)
     mzExtraNotes <- mzSynthesisClassic(results,options,state,data)
     mzExtraNotes <- c(mzExtraNotes,mzSynthesisRoadmap(results,options,state,data))
     notes <- state$messages
-    notes <- c(notes,mzExtraNotes,robNotes)
+    notes <- c(notes,mzExtraNotes,robNotes,sunsetNotes)
     if(length(ctx$groupsMissing))notes <- c(notes,ctx$groupsMissing)
     notes <- c(notes,mzSynthesisExclusionNotes(ctx,key,data,.))
     if(length(notes))mzSynthesisNotice(results,options,unique(notes),jmvcore::NoticeType$WARNING)
