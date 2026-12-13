@@ -51,9 +51,88 @@ mzSynthesisHide <- function(results,keepHelp=FALSE) {
         !(keepHelp && item$name=='gettingStarted'))item$setVisible(FALSE)
 }
 
+# Contract visibility rules remain active when empty columns reappear. Keep in
+# sync with all seven .r.yaml files; contract checks exercise this registry.
+mzSynthesisTableColumnRules <- function(results,name) {
+    rules <- switch(name,
+    heterogeneity=c(
+        tau="(method != 'FE')",
+        tau2="(method != 'FE')",
+        tau2Se="(method != 'FE')",
+        R2="(length(moderator) > 0)"),
+    forestTable=c(
+        year="(year)",
+        subgroup="(subgroup)",
+        inputR="(modelType:correlations)",
+        inputN="(modelType:correlations)",
+        inputAlpha="(modelType:reliability)",
+        inputItems="(modelType:reliability)",
+        inputAlphaN="(modelType:reliability)",
+        inputA="(modelType:dichotomous)",
+        inputB="(modelType:dichotomous)",
+        inputC="(modelType:dichotomous)",
+        inputD="(modelType:dichotomous)",
+        inputN1="(modelType:means)",
+        inputMean1="(modelType:means)",
+        inputSD1="(modelType:means)",
+        inputN2="(modelType:means)",
+        inputMean2="(modelType:means)",
+        inputSD2="(modelType:means)",
+        inputEvents="(modelType:proportions)",
+        inputTotal="(modelType:proportions)",
+        inputEffect="(modelType:generic)",
+        inputVariance="(modelType:generic && meaType:vimt)",
+        inputSE="(modelType:generic && meaType:seimt)",
+        inputLower="(modelType:generic && meaType:cimt)",
+        inputUpper="(modelType:generic && meaType:cimt)"),
+    cumulativeTable=c(
+        group="(length(subgroup) > 0)",
+        tau="(method != 'FE')",
+        tau2="(method != 'FE')",
+        piLower="(cumulativePrediction)",
+        piUpper="(cumulativePrediction)"),
+    looTable=c(
+        group="(length(subgroup) > 0)",
+        tau="(method != 'FE')",
+        tau2="(method != 'FE')",
+        piLower="(leave1outPrediction)",
+        piUpper="(leave1outPrediction)"),
+    character())
+    if(name=='forestTable' && inherits(results,'mzSingleMeanResults'))
+        rules[c('inputN1','inputMean1','inputSD1')] <- '(modelType:singleMean)'
+    rules
+}
+
+mzSynthesisTableColumns <- function(results,name,rows) {
+    table <- results$get(name)
+    rules <- mzSynthesisTableColumnRules(results,name)
+    hasValue <- function(value) {
+        if(inherits(value,'Cell'))value <- value$value
+        if(!length(value))return(FALSE)
+        if(is.character(value) || is.factor(value))
+            return(any(!is.na(value) & nzchar(trimws(as.character(value)))))
+        any(!is.na(value))
+    }
+    presentNames <- character()
+    columnNames <- names(table$columns)
+    for(row in rows) {
+        pending <- setdiff(intersect(names(row),columnNames),presentNames)
+        presentNames <- c(presentNames,pending[vapply(row[pending],hasValue,logical(1))])
+        if(length(presentNames)==length(columnNames))break
+    }
+    for(column in table$columns) {
+        present <- column$name %in% presentNames
+        rule <- unname(rules[column$name])
+        if(!length(rule) || is.na(rule))rule <- TRUE
+        column$setVisible(if(present)rule else FALSE)
+    }
+    invisible(table)
+}
+
 mzSynthesisTable <- function(results, name, rows, note=NULL, footnotes=NULL) {
     table <- results$get(name)
-    signature <- list(rows=rows,note=note)
+    signature <- list(rows=rows,note=note,columnPolicy=1L)
+    mzSynthesisTableColumns(results,name,rows)
     if(length(footnotes))signature$footnotes <- footnotes
     nativeMissing <- name %in% c('model','forestTable','vifTable','permutationTable','predictionTable','asymmetryTable','heterogeneity','subgroups','looTable','cumulativeTable','biasTests','trimfillTable','tesTable','tesPower',
         'selectionTable','selectionFit','moderatorTests','contrastTable','hcTable','conversionTable','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')

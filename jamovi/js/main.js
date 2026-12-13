@@ -350,6 +350,10 @@ function mzStyleSupplier(ui) {
         }
     }
     ['mzSummaryInputGrid'].forEach(n=>{if(ui[n]?.el)ui[n].el.classList.add('mz-ms-paired-grid');});
+    if(ui.mzSingleSummarySourceRow?.el){
+        ui.mzSingleSummarySourceRow.el.classList.add('mz-ms-single-summary-source-row');
+        ui.summarySkewTest.el.title=ui.summarySkewTest.translate('Check skewness before conversion');
+    }
     ['mzModeratorTerms','mzModeratorTests','mzGlmmOptions','mzSummaryInputs'].forEach(n=>mzStyleAccordion.style(ui[n]));
     for(const name of ['mzTermSupplier','supplier_quadratic','supplier_contrasts']){
         if(ui[name]?.el)ui[name].el.classList.add('mz-ms-compact-model-supplier');

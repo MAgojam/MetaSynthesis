@@ -107,12 +107,31 @@ children:
         - type: Label
           label: One group
           heading: true
-        - type: ComboBox
-          name: meanSource1
-          label: 'Source:'
-          margin: small
-          events:
-            change: ./main::mzUpdate
+        - type: LayoutBox
+          name: mzSingleSummarySourceRow
+          margin: none
+          minWidth: 0
+          stretchFactor: 1
+          children:
+          - type: ComboBox
+            name: meanSource1
+            label: 'Source:'
+            margin: small
+            useSingleCell: true
+            verticalAlignment: center
+            cell:
+              row: 0
+              column: 0
+            events:
+              change: ./main::mzUpdate
+          - type: CheckBox
+            name: summarySkewTest
+            label: Check skewness before conversion
+            margin: none
+            verticalAlignment: center
+            cell:
+              row: 0
+              column: 1
         - type: VariableSupplier
           name: supplier_summary1
           persistentItems: false
@@ -171,10 +190,6 @@ children:
               ghostText: required for selected summary
               events:
                 change: ./main::mzUpdate
-    - type: CheckBox
-      name: summarySkewTest
-      label: Check skewness before conversion
-      margin: small
   - type: CollapseBox
     name: mzOptionalVariablesAccordion
     label: Optional variables

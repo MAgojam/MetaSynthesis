@@ -367,6 +367,18 @@ module.exports = `
 .mz-ms-panel .mz-ms-summary-supplier label { white-space:nowrap; }
 .mz-ms-panel .mz-ms-summary-supplier .mz-ms-source { height:280px !important; min-height:0 !important; max-height:280px !important; overflow-y:auto; }
 
+/* Match the native summary supplier's two columns and 54px transfer lane. */
+.mz-ms-panel .mz-ms-single-summary-source-row {
+    grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) !important;
+    column-gap:0 !important; align-items:center;
+}
+.mz-ms-panel .mz-ms-single-summary-source-row > .layout-cell:last-child { grid-column:3 / span 1 !important; }
+.mz-ms-panel .mz-ms-single-summary-source-row > .layout-cell { min-width:0; padding-inline:0 !important; }
+.mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox { min-width:0; max-width:100%; }
+.mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox label { display:flex; align-items:center; min-width:0; max-width:100%; white-space:nowrap; }
+.mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox input { flex-shrink:0; }
+.mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
 /* Native model selectors: matched compact lists, and the contrast controls
    form the four-element stack beside their supplier. */
 .mz-ms-panel .mz-ms-compact-model-supplier .silky-variable-supplier,
