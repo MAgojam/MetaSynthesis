@@ -12,8 +12,7 @@ mzCorrelationsClass <- R6::R6Class('mzCorrelationsClass', inherit=mzCorrelations
             mzSynthesisUpdateHelp(self$results,self$options)
         },
         .run=function() {
-            for(item in self$results$items)if(grepl('^analysisNotice[0-9]*$',item$name))
-                self$results$remove(item$name)
+            mzSynthesisClearNotices(self$results)
             mzSynthesisUpdateHelp(self$results,self$options)
             tryCatch({
                 request <- mzSynthesisRequest(self$options, self$data)

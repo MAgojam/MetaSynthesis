@@ -2,7 +2,25 @@
 'use strict';
 // One sizing rule for native combos: longest translated option plus native
 // padding/arrow; the cell remains the upper bound. Never use width:0.
-const contexts=new WeakMap();
+const contexts=new WeakMap(), alignments=new WeakMap();
+function alignModelChecks(ui,root){
+    const group=ui.mzEstimatorChecks?.el,diagnostics=ui.mzRoadmapChecks?.el,vif=ui.vifTableShow?.el;
+    if(!group||!diagnostics||!vif)return;
+    let alignment=alignments.get(root);
+    if(!alignment){
+        const update=()=>{
+            const plot=group.querySelector('input[type="checkbox"]'),input=vif.querySelector('input[type="checkbox"]'),cell=vif.parentElement;
+            if(!plot||!input||plot.getBoundingClientRect().width===0)return;
+            const previous=parseFloat(cell.style.getPropertyValue('--mz-ms-vif-offset'))||0;
+            const base=input.getBoundingClientRect().left-cell.getBoundingClientRect().left-previous;
+            const offset=plot.getBoundingClientRect().left-cell.getBoundingClientRect().left-base;
+            if(Math.abs(offset-previous)>.2)cell.style.setProperty('--mz-ms-vif-offset',offset+'px');
+        };
+        alignment={update,observer:new root.ownerDocument.defaultView.ResizeObserver(update)};
+        alignment.observer.observe(group);alignments.set(root,alignment);
+    }
+    alignment.update();
+}
 module.exports=function sizeNativeCombos(ui){
     const root=ui.mzPanel?.el;if(!root)return;
     let context=contexts.get(root);
@@ -38,5 +56,5 @@ module.exports=function sizeNativeCombos(ui){
                 width=Math.max(width,Math.ceil(context.measureText(label.textContent).width+extra+2));}}
         for(const e of selection){const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-aligned-fields');grid.style.setProperty('--mz-ms-label-width',width+'px');}}
     }
-
+    alignModelChecks(ui,root);
 };

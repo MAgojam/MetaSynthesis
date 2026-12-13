@@ -1016,5 +1016,9 @@ options:
   title: Henmi–Copas sensitivity
   type: Bool
   default: false
+- name: excludedStudiesShow
+  title: Excluded studies
+  type: Bool
+  default: false
 menuSubgroup: Relationships
 menuTitle: Correlation Models

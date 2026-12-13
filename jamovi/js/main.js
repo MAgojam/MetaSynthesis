@@ -196,6 +196,13 @@ function mzStyleSupplier(ui) {
     for(const [name,control] of Object.entries(ui)){
         if((name.startsWith('mzField_')||name.startsWith('mzForestCell_'))&&control?.el)control.el.classList.add('mz-ms-native-field');
     }
+    if(ui.mzTabbedOptions?.el)ui.mzTabbedOptions.el.classList.add('mz-ms-tab-report-layout');
+    if(ui.uiSection?.el){
+        ui.uiSection.el.classList.add('mz-ms-tab-selector');
+        ui.uiSection.el.parentElement.classList.add('mz-ms-tab-selector-cell');
+    }
+    if(ui.showTextRepo?.el)ui.showTextRepo.el.parentElement.classList.add('mz-ms-tab-report-cell');
+    if(ui.vifTableShow?.el)ui.vifTableShow.el.parentElement.classList.add('mz-ms-vif-cell');
     if(ui.mzRadialParametersRow?.el)ui.mzRadialParametersRow.el.classList.add('mz-ms-radial-parameters');
     if(ui.mzOptionsGrid_model?.el)ui.mzOptionsGrid_model.el.classList.add('mz-ms-model-header-grid');
     if(ui.mzRoadmapChecks?.el)ui.mzRoadmapChecks.el.classList.add('mz-ms-model-diagnostics-section');
@@ -213,7 +220,7 @@ function mzStyleSupplier(ui) {
         ui.mzEstimatorComparison.el.classList.add('mz-ms-estimator-section');
     if(ui.mzEstimatorChecks && ui.mzEstimatorChecks.el)
         ui.mzEstimatorChecks.el.classList.add('mz-ms-estimator-checks');
-    ['showModelFit','showTextRepo'].forEach(name => {
+    ['showModelFit','excludedStudiesShow'].forEach(name => {
         if(ui[name] && ui[name].el)ui[name].el.classList.add('mz-ms-model-summary-check');
     });
     if (ui.mzOptionsGrid_modelAdditional && ui.mzOptionsGrid_modelAdditional.el)

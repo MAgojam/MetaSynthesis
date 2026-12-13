@@ -59,12 +59,21 @@ Each analysis has six option tabs:
 
 | Tab | Main features |
 | --- | --- |
-| **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, joint moderator-term tests, pairwise contrasts, interactions/quadratic terms, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
+| **Model** | Estimator and inference, confidence level, model fit, excluded-study list, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, joint moderator-term tests, pairwise contrasts, interactions/quadratic terms, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
 | **Forest** | Study estimates and confidence intervals, weights, prediction intervals, subgroup summaries, study ordering and optional risk-of-bias annotations and standalone summary/traffic-light plots |
 | **Funnel** | Conventional funnel plots, significance contours, Sunset power plots and trim-and-fill plots |
 | **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial, heterogeneity-profile, residual-versus-fitted and observed-effect/BLUP plots; L'Abbé for supported dichotomous measures |
 | **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions and Henmi–Copas sensitivity |
 | **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable |
+
+**Text report** is available at the right of the six option tabs, subject to
+its model/inference requirements. In **Model**, enable **Excluded studies**
+below Model fit to list the input row, study label and reason for each study
+omitted from that fitted model. The list distinguishes missing inputs or
+moderators, failed summary conversions, non-estimable effects/variances and
+applicable double-zero/all-event policies. It appears before the model results;
+no exclusions produces an informational message. Dataset filters are separate
+from model exclusions. Invalid inputs that prevent estimation remain errors.
 
 Choose fixed/common-effect or random-effects estimation with **FE, DL, HE, HS,
 SJ, SJ with Hedges initialization, ML, REML, EB or PM**. Inference options

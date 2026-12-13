@@ -5,7 +5,7 @@ mz_test_source_root <- getOption('metasynthesis.test_source_root', '')
 mz_test_services <- if (nzchar(mz_test_source_root)) {
     services <- new.env(parent=baseenv())
     for (file in c('mzSynthesisExtensions.R','mzSynthesisInputs.R','mzSynthesisModels.R','mzSynthesisEngine.R',
-                   'mzSynthesisRoadmap.R','mzSynthesisRoadmapPlots.R',
+                   'mzSynthesisRoadmap.R','mzSynthesisRoadmapPlots.R','mzSynthesisExclusions.R',
                    'mzSynthesisDisplay.R','mzSynthesisHelp.R','mzSynthesisSensitivity.R',
                    'mzSynthesisClassic.R','mzSynthesisClassicPlots.R','mzSynthesisOptional.R',
                    'mzSynthesisPcurve.R','mzSynthesisStaticPlots.R',

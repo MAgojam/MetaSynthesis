@@ -11,6 +11,19 @@ module.exports = `
     flex: 0 0 auto; min-width: 0; font-size: 13px;
     margin: 2px; padding: 6px 8px; line-height: 1.35;
 }
+/* The native six-tab selector and report checkbox share one header row. */
+.mz-ms-panel .mz-ms-tab-report-layout { grid-template-columns:minmax(0,1fr) max-content !important; column-gap:8px; }
+.mz-ms-panel .mz-ms-tab-selector-cell,
+.mz-ms-panel .mz-ms-tab-selector { display:contents !important; }
+.mz-ms-panel .mz-ms-tab-selector > .layout-cell:first-child { grid-row:1 !important; grid-column:1 !important; min-width:0; }
+.mz-ms-panel .mz-ms-tab-selector > .layout-cell:last-child { grid-row:2 !important; grid-column:1 / -1 !important; min-width:0; }
+.mz-ms-panel .mz-ms-tab-report-cell { grid-row:1 !important; grid-column:2 !important; align-self:stretch !important; align-items:center !important; justify-content:flex-end !important; padding-inline:0 !important; }
+.mz-ms-panel .mz-ms-tab-report-cell label { white-space:nowrap !important; }
+.mz-ms-panel .mz-ms-tab-selector > .layout-cell:first-child .selector-body { border-bottom:none; }
+.mz-ms-panel .mz-ms-tab-selector > .layout-cell:first-child .tablist button { padding-inline:clamp(4px,1vw,8px); }
+.mz-ms-panel .mz-ms-tab-report-layout::before { content:''; grid-row:1; grid-column:1 / -1; align-self:end; border-bottom:1px solid #bdbbbb; pointer-events:none; }
+.mz-ms-panel .mz-ms-vif-cell { box-sizing:border-box; }
+.mz-ms-panel .mz-ms-vif-cell .silky-option-checkbox { margin-inline-start:var(--mz-ms-vif-offset,0px) !important; }
 .mz-ms-panel .mz-ms-measure-row select { width: clamp(110px, calc(100vw - 330px), 240px); }
 .mz-ms-panel .mz-ms-pooling-row {
     grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.48fr)) repeat(2, max-content) !important;

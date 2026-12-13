@@ -1163,5 +1163,9 @@ options:
   title: Check skewness before conversion
   type: Bool
   default: true
+- name: excludedStudiesShow
+  title: Excluded studies
+  type: Bool
+  default: false
 menuSubgroup: Comparative
 menuTitle: Mean Difference Models

@@ -148,7 +148,8 @@ mzProportionsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             contrastTableShow = FALSE,
             contrastModerator = NULL,
             contrastAdjust = "holm",
-            hcTableShow = FALSE, ...) {
+            hcTableShow = FALSE,
+            excludedStudiesShow = FALSE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -1027,6 +1028,10 @@ mzProportionsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 "hcTableShow",
                 hcTableShow,
                 default=FALSE)
+            private$..excludedStudiesShow <- jmvcore::OptionBool$new(
+                "excludedStudiesShow",
+                excludedStudiesShow,
+                default=FALSE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1171,6 +1176,7 @@ mzProportionsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..contrastModerator)
             self$.addOption(private$..contrastAdjust)
             self$.addOption(private$..hcTableShow)
+            self$.addOption(private$..excludedStudiesShow)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1315,7 +1321,8 @@ mzProportionsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         contrastTableShow = function() private$..contrastTableShow$value,
         contrastModerator = function() private$..contrastModerator$value,
         contrastAdjust = function() private$..contrastAdjust$value,
-        hcTableShow = function() private$..hcTableShow$value),
+        hcTableShow = function() private$..hcTableShow$value,
+        excludedStudiesShow = function() private$..excludedStudiesShow$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1459,7 +1466,8 @@ mzProportionsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..contrastTableShow = NA,
         ..contrastModerator = NA,
         ..contrastAdjust = NA,
-        ..hcTableShow = NA)
+        ..hcTableShow = NA,
+        ..excludedStudiesShow = NA)
 )
 
 mzProportionsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1467,6 +1475,7 @@ mzProportionsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
     inherit = jmvcore::Group,
     active = list(
         gettingStarted = function() private$.items[["gettingStarted"]],
+        excludedStudies = function() private$.items[["excludedStudies"]],
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
         heterogeneityCI = function() private$.items[["heterogeneityCI"]],
@@ -1538,6 +1547,26 @@ mzProportionsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 visible=FALSE,
                 clearWith=list(),
                 refs=list()))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="excludedStudies",
+                title="Excluded studies",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(),
+                columns=list(
+                    list(
+                        `name`="row", 
+                        `title`="Row", 
+                        `type`="integer"),
+                    list(
+                        `name`="study", 
+                        `title`="Study", 
+                        `type`="text"),
+                    list(
+                        `name`="reason", 
+                        `title`="Reason", 
+                        `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="model",
@@ -3473,9 +3502,11 @@ mzProportionsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param contrastModerator .
 #' @param contrastAdjust .
 #' @param hcTableShow .
+#' @param excludedStudiesShow .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$excludedStudies} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneityCI} \tab \tab \tab \tab \tab a table \cr
@@ -3535,9 +3566,9 @@ mzProportionsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$model$asDF}
+#' \code{results$excludedStudies$asDF}
 #'
-#' \code{as.data.frame(results$model)}
+#' \code{as.data.frame(results$excludedStudies)}
 #'
 #' @export
 mzProportions <- function(
@@ -3684,7 +3715,8 @@ mzProportions <- function(
     contrastTableShow = FALSE,
     contrastModerator = NULL,
     contrastAdjust = "holm",
-    hcTableShow = FALSE) {
+    hcTableShow = FALSE,
+    excludedStudiesShow = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzProportions requires jmvcore to be installed (restart may be required)")
@@ -3868,7 +3900,8 @@ mzProportions <- function(
         contrastTableShow = contrastTableShow,
         contrastModerator = contrastModerator,
         contrastAdjust = contrastAdjust,
-        hcTableShow = hcTableShow)
+        hcTableShow = hcTableShow,
+        excludedStudiesShow = excludedStudiesShow)
 
     analysis <- mzProportionsClass$new(
         options = options,

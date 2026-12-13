@@ -165,7 +165,8 @@ mzMeanDifferencesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
             summaryQ32 = NULL,
             summaryMin2 = NULL,
             summaryMax2 = NULL,
-            summarySkewTest = TRUE, ...) {
+            summarySkewTest = TRUE,
+            excludedStudiesShow = FALSE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -1178,6 +1179,10 @@ mzMeanDifferencesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
                 "summarySkewTest",
                 summarySkewTest,
                 default=TRUE)
+            private$..excludedStudiesShow <- jmvcore::OptionBool$new(
+                "excludedStudiesShow",
+                excludedStudiesShow,
+                default=FALSE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1339,6 +1344,7 @@ mzMeanDifferencesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
             self$.addOption(private$..summaryMin2)
             self$.addOption(private$..summaryMax2)
             self$.addOption(private$..summarySkewTest)
+            self$.addOption(private$..excludedStudiesShow)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1500,7 +1506,8 @@ mzMeanDifferencesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
         summaryQ32 = function() private$..summaryQ32$value,
         summaryMin2 = function() private$..summaryMin2$value,
         summaryMax2 = function() private$..summaryMax2$value,
-        summarySkewTest = function() private$..summarySkewTest$value),
+        summarySkewTest = function() private$..summarySkewTest$value,
+        excludedStudiesShow = function() private$..excludedStudiesShow$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1661,7 +1668,8 @@ mzMeanDifferencesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
         ..summaryQ32 = NA,
         ..summaryMin2 = NA,
         ..summaryMax2 = NA,
-        ..summarySkewTest = NA)
+        ..summarySkewTest = NA,
+        ..excludedStudiesShow = NA)
 )
 
 mzMeanDifferencesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1669,6 +1677,7 @@ mzMeanDifferencesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
     inherit = jmvcore::Group,
     active = list(
         gettingStarted = function() private$.items[["gettingStarted"]],
+        excludedStudies = function() private$.items[["excludedStudies"]],
         conversionTable = function() private$.items[["conversionTable"]],
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
@@ -1741,6 +1750,26 @@ mzMeanDifferencesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
                 visible=FALSE,
                 clearWith=list(),
                 refs=list()))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="excludedStudies",
+                title="Excluded studies",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(),
+                columns=list(
+                    list(
+                        `name`="row", 
+                        `title`="Row", 
+                        `type`="integer"),
+                    list(
+                        `name`="study", 
+                        `title`="Study", 
+                        `type`="text"),
+                    list(
+                        `name`="reason", 
+                        `title`="Reason", 
+                        `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="conversionTable",
@@ -3790,9 +3819,11 @@ mzMeanDifferencesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
 #' @param summaryMin2 .
 #' @param summaryMax2 .
 #' @param summarySkewTest .
+#' @param excludedStudiesShow .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$excludedStudies} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$conversionTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
@@ -3853,9 +3884,9 @@ mzMeanDifferencesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$conversionTable$asDF}
+#' \code{results$excludedStudies$asDF}
 #'
-#' \code{as.data.frame(results$conversionTable)}
+#' \code{as.data.frame(results$excludedStudies)}
 #'
 #' @export
 mzMeanDifferences <- function(
@@ -4019,7 +4050,8 @@ mzMeanDifferences <- function(
     summaryQ32 = NULL,
     summaryMin2 = NULL,
     summaryMax2 = NULL,
-    summarySkewTest = TRUE) {
+    summarySkewTest = TRUE,
+    excludedStudiesShow = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzMeanDifferences requires jmvcore to be installed (restart may be required)")
@@ -4248,7 +4280,8 @@ mzMeanDifferences <- function(
         summaryQ32 = summaryQ32,
         summaryMin2 = summaryMin2,
         summaryMax2 = summaryMax2,
-        summarySkewTest = summarySkewTest)
+        summarySkewTest = summarySkewTest,
+        excludedStudiesShow = excludedStudiesShow)
 
     analysis <- mzMeanDifferencesClass$new(
         options = options,

@@ -215,3 +215,18 @@ test('Fixed-effect inference remains editable while count-based engines enforce 
         }
     }
 });
+
+
+test('Text report uses the native TAB-header sibling and exclusions replace its summary cell in seven models',()=>{
+    for(const name of ['mzDichotomous','mzMeanDifferences','mzCorrelations','mzAlphas','mzProportions','mzEffectSizes','mzSingleMean']) {
+        const ui=fs.readFileSync(path.join(root,'jamovi',name+'.u.yaml'),'utf8').replace(/\r\n/g,'\n');
+        const options=fs.readFileSync(path.join(root,'jamovi',name+'.a.yaml'),'utf8').replace(/\r\n/g,'\n');
+        const results=fs.readFileSync(path.join(root,'jamovi',name+'.r.yaml'),'utf8').replace(/\r\n/g,'\n');
+        assert.match(ui,/name: mzTabbedOptions/);
+        assert.equal((ui.match(/name: showTextRepo\n/g)||[]).length,1);
+        assert.equal((ui.match(/name: excludedStudiesShow\n/g)||[]).length,1);
+        assert.match(ui,/name: excludedStudiesShow[\s\S]*?row: 1\n[ ]+column: 1/);
+        assert.match(options,/- name: excludedStudiesShow\n  title: Excluded studies\n  type: Bool\n  default: false/);
+        assert.ok(results.indexOf('- name: excludedStudies\n')<results.indexOf('- name: model\n'));
+    }
+});

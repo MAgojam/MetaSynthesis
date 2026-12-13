@@ -2,9 +2,26 @@
 mzSynthesisNotice <- function(results, options, text, type=jmvcore::NoticeType$INFO,position=1L) {
     messages <- unique(trimws(unlist(strsplit(text,'\n',fixed=TRUE))))
     messages <- messages[nzchar(messages)]
-    for(i in seq_along(messages))results$insert(position+i-1L,
-        jmvcore::Notice$new(options,name=if(i==1L)'analysisNotice' else paste0('analysisNotice',i),
-            type=type,content=messages[i],clearWith=character()))
+    for(i in seq_along(messages)) {
+        name <- if(i==1L)'analysisNotice' else paste0('analysisNotice',i)
+        notice <- results$get(name)
+        if(is.null(notice))results$insert(position+i-1L,
+            jmvcore::Notice$new(options,name=name,type=type,content=messages[i],clearWith=character()))
+        else {
+            notice$set(type,messages[i])
+            notice$setVisible(TRUE)
+        }
+    }
+}
+
+# Reuse native notices: Group$remove in the supported runtime retains the item,
+# so repeated insertions under the same name must be avoided.
+mzSynthesisClearNotices <- function(results) {
+    for(item in results$items)if(grepl('^analysisNotice[0-9]*$',item$name)) {
+        item$setContent('')
+        item$setVisible(FALSE)
+    }
+    invisible(NULL)
 }
 
 mzSynthesisExclusionNotes <- function(context,key,data=NULL,mzTranslate=mzSynthesisIdentity) {
@@ -59,6 +76,7 @@ mzSynthesisFunnelState <- function(image,key) {
 }
 
 mzSynthesisHide <- function(results,keepHelp=FALSE) {
+    mzSynthesisClearExclusionNotice(results)
     for(item in results$items)if(!inherits(item,'Notice') &&
         !(keepHelp && item$name=='gettingStarted'))item$setVisible(FALSE)
 }
@@ -290,6 +308,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
             glmm=.('Binomial logit GLMM fitted by ML with z inference. Counts enter the likelihood without a continuity correction; corrected study estimates are descriptive only. Inverse-variance study weights and the rma.uni Q test are not reported.')))
     if(identical(key$pooling,'mh') && anyNA(ctx$yi))fitNote <- c(fitNote,
         .('Unestimable individual effects are left blank in study displays; their raw counts remain in the Mantel–Haenszel pooled calculation. Q uses only estimable individual effects.'))
+    mzSynthesisPresentExclusions(results,options,state,data)
     mzSynthesisTable(results, 'model',coefficientRows,fitNote)
     if(key$family %in% c('means','singleMean'))mzSynthesisTable(results,'conversionTable',
         if(length(ctx$conversions))ctx$conversions else list(),

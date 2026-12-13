@@ -1077,5 +1077,9 @@ options:
   title: Check skewness before conversion
   type: Bool
   default: true
+- name: excludedStudiesShow
+  title: Excluded studies
+  type: Bool
+  default: false
 menuSubgroup: Summary
 menuTitle: Single Means

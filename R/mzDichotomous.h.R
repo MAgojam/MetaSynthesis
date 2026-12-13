@@ -152,7 +152,8 @@ mzDichotomousOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             contrastAdjust = "holm",
             hcTableShow = FALSE,
             glmmModel = "UM.FS",
-            glmmPoints = 7, ...) {
+            glmmPoints = 7,
+            excludedStudiesShow = FALSE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -1055,6 +1056,10 @@ mzDichotomousOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 default=7,
                 min=1,
                 max=30)
+            private$..excludedStudiesShow <- jmvcore::OptionBool$new(
+                "excludedStudiesShow",
+                excludedStudiesShow,
+                default=FALSE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1203,6 +1208,7 @@ mzDichotomousOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..hcTableShow)
             self$.addOption(private$..glmmModel)
             self$.addOption(private$..glmmPoints)
+            self$.addOption(private$..excludedStudiesShow)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1351,7 +1357,8 @@ mzDichotomousOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         contrastAdjust = function() private$..contrastAdjust$value,
         hcTableShow = function() private$..hcTableShow$value,
         glmmModel = function() private$..glmmModel$value,
-        glmmPoints = function() private$..glmmPoints$value),
+        glmmPoints = function() private$..glmmPoints$value,
+        excludedStudiesShow = function() private$..excludedStudiesShow$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1499,7 +1506,8 @@ mzDichotomousOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..contrastAdjust = NA,
         ..hcTableShow = NA,
         ..glmmModel = NA,
-        ..glmmPoints = NA)
+        ..glmmPoints = NA,
+        ..excludedStudiesShow = NA)
 )
 
 mzDichotomousResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1507,6 +1515,7 @@ mzDichotomousResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
     inherit = jmvcore::Group,
     active = list(
         gettingStarted = function() private$.items[["gettingStarted"]],
+        excludedStudies = function() private$.items[["excludedStudies"]],
         model = function() private$.items[["model"]],
         heterogeneity = function() private$.items[["heterogeneity"]],
         heterogeneityCI = function() private$.items[["heterogeneityCI"]],
@@ -1578,6 +1587,26 @@ mzDichotomousResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 visible=FALSE,
                 clearWith=list(),
                 refs=list()))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="excludedStudies",
+                title="Excluded studies",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(),
+                columns=list(
+                    list(
+                        `name`="row", 
+                        `title`="Row", 
+                        `type`="integer"),
+                    list(
+                        `name`="study", 
+                        `title`="Study", 
+                        `type`="text"),
+                    list(
+                        `name`="reason", 
+                        `title`="Reason", 
+                        `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="model",
@@ -3546,9 +3575,11 @@ mzDichotomousBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param hcTableShow .
 #' @param glmmModel .
 #' @param glmmPoints .
+#' @param excludedStudiesShow .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$excludedStudies} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heterogeneityCI} \tab \tab \tab \tab \tab a table \cr
@@ -3608,9 +3639,9 @@ mzDichotomousBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$model$asDF}
+#' \code{results$excludedStudies$asDF}
 #'
-#' \code{as.data.frame(results$model)}
+#' \code{as.data.frame(results$excludedStudies)}
 #'
 #' @export
 mzDichotomous <- function(
@@ -3761,7 +3792,8 @@ mzDichotomous <- function(
     contrastAdjust = "holm",
     hcTableShow = FALSE,
     glmmModel = "UM.FS",
-    glmmPoints = 7) {
+    glmmPoints = 7,
+    excludedStudiesShow = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzDichotomous requires jmvcore to be installed (restart may be required)")
@@ -3953,7 +3985,8 @@ mzDichotomous <- function(
         contrastAdjust = contrastAdjust,
         hcTableShow = hcTableShow,
         glmmModel = glmmModel,
-        glmmPoints = glmmPoints)
+        glmmPoints = glmmPoints,
+        excludedStudiesShow = excludedStudiesShow)
 
     analysis <- mzDichotomousClass$new(
         options = options,

@@ -8,6 +8,22 @@ items:
   visible: false
   clearWith: []
   refs: []
+- name: excludedStudies
+  title: Excluded studies
+  type: Table
+  visible: false
+  clearWith: []
+  refs: []
+  columns:
+  - name: row
+    title: Row
+    type: integer
+  - name: study
+    title: Study
+    type: text
+  - name: reason
+    title: Reason
+    type: text
 - name: model
   title: Random-Effects Model
   type: Table

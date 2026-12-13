@@ -13,6 +13,9 @@ mzSynthesisPresentationSnapshot <- function(results) {
 }
 
 mzSynthesisRestorePresentation <- function(results,options) {
+    mzSynthesisClearExclusionNotice(results)
+    excludedTable <- results$get('excludedStudies')
+    if(!is.null(excludedTable))excludedTable$setVisible(FALSE)
     saved <- results$state$presentation
     if(is.null(saved) || mzSynthesisNeedsHelp(options) ||
        !identical(results$state$key$family,options$modelType))return(invisible(FALSE))
@@ -70,7 +73,7 @@ mzSynthesisRestorePresentation <- function(results,options) {
         # Non mostrare nel Results intermedio il grafico appena disattivato.
         showOption <- switch(name,trimfillPlot='trimfillPlotShow',
             selectionPlot='selectionPlotShow',heterogeneityProfile='profilePlotShow',
-            estimatorPlot='estimatorPlotShow',heterogeneityCI='heterogeneityCiShow',
+            estimatorPlot='estimatorPlotShow',excludedStudies='excludedStudiesShow',heterogeneityCI='heterogeneityCiShow',
             vifTable='vifTableShow',permutationPlot='permutationPlotShow',permutationTable='permutationTableShow',
             residualPlot='residualPlotShow',blupPlot='blupPlotShow',predictionPlot='predictionPlotShow',
             predictionTable='predictionTableShow',robSummary='robSummaryShow',robTraffic='robTrafficShow',
@@ -92,5 +95,6 @@ mzSynthesisRestorePresentation <- function(results,options) {
             'asymmetryPlot','asymmetryTable','scatter','labbe','report'))item$setVisible(FALSE)
         if(!inherits(item,'Image'))item$setStatus('complete')
     }
+    mzSynthesisPresentExclusions(results,options,results$state)
     invisible(TRUE)
 }
