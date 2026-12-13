@@ -62,13 +62,15 @@ Each analysis has six option tabs:
 | **Model** | Estimator and inference, confidence level, model fit, heterogeneity confidence intervals, estimator comparison, VIF/GVIF, joint moderator-term tests, pairwise contrasts, interactions/quadratic terms, moderator predictions, scatter/bubble plots and TOST equivalence analysis |
 | **Forest** | Study estimates and confidence intervals, weights, prediction intervals, subgroup summaries, study ordering and optional risk-of-bias annotations and standalone summary/traffic-light plots |
 | **Funnel** | Conventional funnel plots, significance contours, Sunset power plots and trim-and-fill plots |
-| **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial and heterogeneity-profile plots; L'Abbé for supported dichotomous measures |
+| **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial, heterogeneity-profile, residual-versus-fitted and observed-effect/BLUP plots; L'Abbé for supported dichotomous measures |
 | **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions and Henmi–Copas sensitivity |
 | **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable |
 
 Choose fixed/common-effect or random-effects estimation with **FE, DL, HE, HS,
 SJ, SJ with Hedges initialization, ML, REML, EB or PM**. Inference options
-include **z, t, Knapp–Hartung and its ad hoc modification**.
+include **z, t, Knapp–Hartung and its ad hoc modification**. With inverse-variance
+pooling, inference remains selectable for fixed-effect models. Dedicated
+Mantel–Haenszel, Peto and GLMM pooling use their engine-specific z inference.
 
 Optional **Year**, **Subgroup Analysis** and **Moderators** variables supply
 study information, subgroup estimates and meta-regression. A moderator is a
@@ -79,7 +81,8 @@ Change the measurement level through **Data → Setup → Measure type**.
 The estimator-comparison plot displays estimates and their native confidence
 intervals alongside τ² and I², highlighting the selected estimator. Its table
 uses the same effect scale. With moderators, the comparison shows the intercept
-on the analysis scale; FE fixes τ² at zero and uses z inference.
+on the analysis scale. The FE row in this comparison fixes τ² at zero and uses
+z inference; this does not change the inference chosen for the main model.
 
 **Heterogeneity CI** reports native confidence intervals for τ², τ, I² and H².
 The **Heterogeneity profile** is a separate ML/REML likelihood plot, whose grid
@@ -106,6 +109,11 @@ term and pairwise contrasts for a selected categorical moderator. Contrasts
 remain on the analysis scale; other moderators are held at stated reference
 values. P-value adjustment applies to the displayed contrasts; their CIs are
 pointwise.
+
+**Moderator predictions** uses **Eval. points** (default 5) for the numerical
+table. Continuous prediction curves use a separate internal grid of 101 points
+per group. The assigned-moderator lists for predictions and tests show six rows
+with scrolling; the two groups expand independently.
 
 **Henmi–Copas** is a separate sensitivity table for inverse-variance models
 without moderators. Its weighting and uncertainty method do not replace the
