@@ -87,7 +87,7 @@ mzSynthesisForestGeometry <- function(args,columns,labels,context,robLayout=NULL
         cex <- cex-.025;size <- mzWidths(cex)
     }
     panel <- available-size$label-sum(size$data)-size$right-.18
-    if(panel<.75)stop('Increase the native forest figure width to display study data and confidence intervals.',call.=FALSE)
+    if(panel<.75)stop(.('Increase the native forest figure width to display study data and confidence intervals.'),call.=FALSE)
     scale <- span/panel
     left <- size$label+sum(size$data)+.12
     xlim <- c(limits[1]-left*scale,limits[2]+size$right*scale)

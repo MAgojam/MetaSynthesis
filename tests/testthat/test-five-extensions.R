@@ -1,6 +1,6 @@
 extensions_single_options <- function(...)get('mzSingleMeanOptions',asNamespace('MetaSynthesis'))$new(...)
 extensions_single_data <- function(){d<-mz_model_data();d$mean<-d$m1i;d$sd<-d$sd1i;d$n<-d$n1i;d}
-# Native reference comparisons for the five approved extensions.
+# Confronti con riferimenti nativi per le cinque estensioni approvate.
 extensions_fixture <- function(family='generic',extra=list()) {
     d <- mz_model_data();i <- seq_len(nrow(d));d$group <- factor(rep(c('A','B','C'),length.out=nrow(d)))
     mz_fit_model(family,d,utils::modifyList(list(moderator=c('mod','group')),extra))
@@ -165,8 +165,8 @@ test_that('All seven backends persist new results and invalidate only affected c
 test_that('New sensitivity tables disappear when their prerequisites are removed', {
     d<-mz_model_data();o<-mz_test_options(study='study',ai='ai',bi='bi',ci='ci',di='di',forest=FALSE,hcTableShow=TRUE)
     a<-mz_test_analysis(o,d);a$run();expect_true(a$results$hcTable$visible)
-    # Core projects fresh columns when variable assignments change: create a
-    # fixture with the updated projection, rather than reusing the old data view.
+    # Il Core rilegge le colonne al cambio delle assegnazioni: creare una fixture
+    # con la proiezione aggiornata senza riusare la precedente vista dei dati.
     o<-mz_test_options(study='study',ai='ai',bi='bi',ci='ci',di='di',forest=FALSE,
         moderator='mod',hcTableShow=TRUE,moderatorTestsShow=TRUE)
     a<-mz_test_analysis(o,d);a$run();expect_false(a$results$hcTable$visible)

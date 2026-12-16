@@ -98,13 +98,14 @@ test_that('All D3 SVGs share assets and skip constructing unchanged content', {
     payload <- list(text=list(title='<SVG & title>'))
     present <- mz_service('mzSynthesisSvgPresent')
     present(result,list(test=1L),payload,'','mz-ms-static')
-    expect_identical(result$scripts,c('extdata/d3.min.js','extdata/mz-svg.js'))
+    expect_identical(result$scripts,c('extdata/d3.min.js','extdata/mz-svg.js',
+        'extdata/mz-sunset.js','extdata/mz-static.js','extdata/mz-estimators.js'))
     expect_true(result$visible)
     expect_match(result$content,'&lt;SVG &amp; title&gt;',fixed=TRUE)
     before <- result$content
     present(result,list(test=1L),stop('Unchanged payload must not be evaluated'),stop('Unchanged script must not be evaluated'))
     expect_identical(result$content,before)
-    expect_identical(result$state$svgVersion,2L)
+    expect_identical(result$state$svgVersion,3L)
     present(result,list(test=2L),list(text=list(title='Updated')),'')
     expect_false(identical(result$content,before))
 })

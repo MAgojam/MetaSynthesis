@@ -1,4 +1,4 @@
-# Backend means: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di differenze tra medie: ciclo di vita, cache e servizi condivisi.
 mzMeanDifferencesClass <- R6::R6Class('mzMeanDifferencesClass', inherit=mzMeanDifferencesBase,
     private=list(
         .cache=NULL,

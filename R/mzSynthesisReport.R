@@ -326,7 +326,7 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
     }
   }
 
-  infres <- tryCatch(mzSynthesisDerived('influence',x,self$key), error = function(e) NULL)
+  infres <- tryCatch(mzSynthesisDerived(mzTranslate=.,'influence',x,self$key), error = function(e) NULL)
   if (!is.null(infres)) {
     zi <- infres$inf$rstudent
     abszi <- abs(zi)
@@ -366,7 +366,7 @@ mzSynthesisReportResults <- function(x, digits, measure, info, level, crit, self
 
   # --- paragrafo 4: bias di pubblicazione -----------------------------------
   ranktest_res <- tryCatch(suppressWarnings(metafor::ranktest(x)), error = function(e) NULL)
-  regtest_res  <- tryCatch(mzSynthesisDerived('regtest',x,self$key), error = function(e) NULL)
+  regtest_res  <- tryCatch(mzSynthesisDerived(mzTranslate=.,'regtest',x,self$key), error = function(e) NULL)
 
   if (!is.null(ranktest_res) && !is.null(regtest_res)) {
     rp <- ranktest_res$pval

@@ -1,4 +1,4 @@
-# Backend dichotomous: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di dati dicotomici: ciclo di vita, cache e servizi condivisi.
 mzDichotomousClass <- R6::R6Class('mzDichotomousClass', inherit=mzDichotomousBase,
     private=list(
         .cache=NULL,

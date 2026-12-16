@@ -179,7 +179,8 @@ mzSingleMeanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                 suggested=list(
                     "nominal"),
                 permitted=list(
-                    "factor"))
+                    "factor",
+                    "id"))
             private$..year <- jmvcore::OptionVariable$new(
                 "year",
                 year,
@@ -1725,6 +1726,10 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
                         `title`="Statistic", 
                         `type`="number"),
                     list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="number"),
+                    list(
                         `name`="p", 
                         `title`="p", 
                         `type`="number", 
@@ -2020,7 +2025,7 @@ mzSingleMeanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
             self$add(jmvcore::Table$new(
                 options=options,
                 name="fitStats",
-                title="Display model fit",
+                title="Model fit",
                 visible=FALSE,
                 clearWith=list(),
                 refs=list(
@@ -3924,7 +3929,6 @@ mzSingleMean <- function(
             `if`( ! missing(summaryMin1), summaryMin1, NULL),
             `if`( ! missing(summaryMax1), summaryMax1, NULL))
 
-    for (v in study) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in subgroup) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in robDomains) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in contrastModerator) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])

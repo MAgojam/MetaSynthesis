@@ -60,7 +60,7 @@ mzSynthesisBaujatPlot <- function(ctx,key,o) {
     args <- list(symbol=if(o$baujatPlotSymbol=='pch')19 else o$baujatPlotSymbol,
         grid=isTRUE(o$baujatPlotGrid),col='#3E6DA9',bg='#3E6DA9',col.lab='#3E6DA9',font.lab=3)
     if(key$family!='dichotomous') {args$las <- 1;args$bty <- 'l'}
-    do.call(mzSynthesisDerived,c(list(kind='baujat',fit=ctx$fit,key=key),args))
+    do.call(mzSynthesisDerived,c(list(kind='baujat',fit=ctx$fit,key=key,mzTranslate=.),args))
     graphics::mtext(jmvcore::format(.('Baujat Plot [{measure}]'),measure=key$measure),
         side=3,adj=1,cex=.85,col='#3E6DA9',line=.3)
     TRUE

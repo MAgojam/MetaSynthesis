@@ -1,6 +1,6 @@
-# Presentation-only provenance for rows actually omitted by the fitted model.
-# No escalc, summary conversion or model refit is performed here. The original
-# row names supplied by jamovi survive filtering (engine/readdf.cpp).
+# Provenienza delle righe effettivamente omesse dal modello, solo per la presentazione.
+# Qui non si eseguono escalc, conversioni o ristime. I nomi originali delle righe
+# forniti da jamovi sono conservati dopo i filtri (engine/readdf.cpp).
 mzSynthesisExcludedRows <- function(context,key,data=NULL,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     unavailable <- list(available=FALSE,rows=list())
@@ -26,8 +26,8 @@ mzSynthesisExcludedRows <- function(context,key,data=NULL,mzTranslate=mzSynthesi
     missingMods <- lapply(seq_len(nrow(data)),function(i)names(mods)[vapply(mods,function(x)is.na(x[i]),logical(1))])
     complete <- !missingLabel & lengths(missingInputs)==0L & lengths(missingMods)==0L
     conversionFailed <- rep(FALSE,nrow(data))
-    # conv.fivenum rows are stored in complete-input order for each converted
-    # group. Use positional mapping, not study labels, which may be duplicated.
+    # Le righe di conv.fivenum seguono l’ordine dei casi completi per ciascun gruppo
+    # convertito: usare le posizioni, poiché le etichette degli studi possono ripetersi.
     candidates <- which(complete)
     converted <- context$conversions
     if(length(candidates) && length(converted) && length(converted)%%length(candidates)==0L) {

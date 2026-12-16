@@ -1,4 +1,4 @@
-# Optional statistical extensions: native calculations, compact data and no UI code.
+# Estensioni statistiche opzionali: calcoli nativi, dati compatti e nessun codice UI.
 mzSynthesisWithSeed <- function(seed,compute) {
     had <- exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE)
     if(had)previous <- get('.Random.seed',envir=.GlobalEnv,inherits=FALSE)
@@ -46,7 +46,7 @@ mzSynthesisAsymmetry <- function(context,key,options) {
     predictor <- switch(method,egger='sei',variance='vi',ninv='ninv',sampleSE='sqrtninv',
         stop(.('Unknown regression asymmetry method.'),call.=FALSE))
     model <- if(method %in% c('ninv','sampleSE'))'lm' else 'rma'
-    value <- mzSynthesisDerived('regtest',context$fit,key,predictor=predictor,model=model,ret.fit=TRUE)
+    value <- mzSynthesisDerived(mzTranslate=.,'regtest',context$fit,key,predictor=predictor,model=model,ret.fit=TRUE)
     x <- switch(predictor,sei=sqrt(context$vi),vi=context$vi,ninv=1/context$ni,sqrtninv=1/sqrt(context$ni))
     list(statistic=value$zval,p=value$pval,df=if(length(value$ddf))value$ddf else NA_real_,
         x=x,y=context$yi,fitted=as.numeric(stats::fitted(value$fit)),model=model,predictor=predictor,
@@ -124,14 +124,14 @@ mzSynthesisPredictions <- function(context,key,options,points=NULL) {
         group=group,focal=focal,note=note,scale=display$scale,grid=grid,native=predicted)
 }
 
-# All added calculations are optional and have independent compact cache keys.
+# Tutti i calcoli aggiunti sono opzionali e hanno chiavi di cache compatte indipendenti.
 mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
     . <- options$translate
     o <- options;ctx <- state$context;key <- state$key
     base <- mzSynthesisCacheKey(key)
     cache <- results$roadmapState$state
     if(is.null(cache) || !identical(cache$key,base))cache <- list(key=base,entries=list())
-    # Reject legacy conditional grids calculated from a rank-deficient design.
+    # Scarta le vecchie griglie condizionali ottenute da un disegno di rango non pieno.
     if(!identical(cache$predictionVersion,1L)) {
         cache$entries[c('predictions','predictionCurve')] <- NULL
         cache$predictionVersion <- 1L
@@ -253,6 +253,7 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
     if(isTRUE(o$robSummaryShow) || isTRUE(o$robTrafficShow)) {
         ratings <- tryCatch(mzSynthesisRobCollect(ctx,o,data,requested=TRUE),error=function(e){notes <<- c(notes,conditionMessage(e));NULL})
         if(!is.null(ratings)) {
+            notes <- c(notes,ratings$notes)
             if(isTRUE(o$robSummaryShow))graph('robSummary',mzSynthesisRobPayload(ratings,ctx,o,FALSE))
             if(isTRUE(o$robTrafficShow))graph('robTraffic',mzSynthesisRobPayload(ratings,ctx,o,TRUE))
         }

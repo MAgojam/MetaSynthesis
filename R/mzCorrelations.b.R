@@ -1,4 +1,4 @@
-# Backend correlations: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di correlazioni: ciclo di vita, cache e servizi condivisi.
 mzCorrelationsClass <- R6::R6Class('mzCorrelationsClass', inherit=mzCorrelationsBase,
     private=list(
         .cache=NULL,

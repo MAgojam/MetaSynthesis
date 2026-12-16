@@ -122,7 +122,7 @@ function mzForestVisibility(ui) {
     ui.forestRobShow.setPropertyValue('enable', mzSupported && Array.isArray(mzDomains) && mzDomains.length > 0);
 }
 
-// Preserve native suggested-type icons; Terms needs the same native hint strip.
+// Conserva le icone native dei tipi suggeriti anche nei ricevitori dei termini.
 function mzModeratorTypeHints(ui) {
     const types={moderator:['continuous','nominal','ordinal'],
         predictionModerator:['continuous','nominal','ordinal'],predictionBy:['continuous','nominal','ordinal'],
@@ -162,7 +162,7 @@ function mzKeepInteractions(ui) {
     if (JSON.stringify(kept)!==JSON.stringify(terms)) control.setValue(kept);
 }
 
-function mzStyleSupplier(ui) {
+function mzUpdateNativeOptions(ui) {
     mzKeepInteractions(ui);
     mzExtendedOptions(ui);
     mzRequiredSupplier(ui);
@@ -171,6 +171,9 @@ function mzStyleSupplier(ui) {
     mzApplicableLists(ui);
     mzCumulativeOrdering(ui);
     mzForestVisibility(ui);
+}
+
+function mzStyleSupplier(ui) {
     const mzRoot = ui.mzPanel && ui.mzPanel.el;
     if (!mzRoot) return;
     mzRoot.classList.add('mz-ms-panel');
@@ -358,7 +361,7 @@ function mzStyleSupplier(ui) {
         }
         if (button && !mzInteractionMenus.has(button)) {
             mzInteractionMenus.add(button);
-            // Native menu is connected to this iframe's body when first opened.
+            // Alla prima apertura il menu nativo viene collegato al corpo di questo iframe.
             const mark=()=>queueMicrotask(()=>{
                 const menu=button.ownerDocument.getElementById(button.getAttribute('aria-controls'));
                 if(menu)menu.classList.add('mz-ms-interactions-menu');
@@ -390,7 +393,7 @@ function mzStyleSupplier(ui) {
     for(const name of ['mzGoshTopRow','mzGoshBottomRow','mzPermutationChecks','mzPermutationSettings'])if(ui[name]?.el)ui[name].el.classList.add('mz-ms-sensitivity-pair-row');
     if(ui.trimfillSide?.el)ui.trimfillSide.el.parentElement.classList.add('mz-ms-trimfill-side-cell');
     if(ui.mzContrastTargetStack?.el)ui.mzContrastTargetStack.el.classList.add('mz-ms-contrast-stack');
-    // One-line sensitivity group: a heading, without a collapsible container.
+    // Il gruppo di sensibilità su una riga usa un’etichetta senza contenitore collassabile.
     if(ui.mzHenmiCopas?.el)ui.mzHenmiCopas.el.classList.add('mz-ms-one-line-group');
     mzTargets.forEach(mzName => {
         const mzControl = ui[mzName];
@@ -418,7 +421,30 @@ function mzTermsUpdated(ui){
     if(JSON.stringify(keptQuadratics)!==JSON.stringify(quadratics))ui.quadraticModerators.setValue(keptQuadratics);
 }
 const mzBaseStyleSupplier=mzStyleSupplier;
-function mzStyleAndSize(ui){mzBaseStyleSupplier(ui);queueMicrotask(()=>mzSizeCombos(ui));}
+const mzOnDispose=require('./lifecycle'), mzUpdates=new WeakMap();
+function mzStyleAndSize(ui){
+    const owner=ui.mzPanel, win=owner?.el?.ownerDocument?.defaultView;
+    if(!win)return;
+    let state=mzUpdates.get(owner);
+    if(!state){
+        state={pending:false,disposed:false,frame:null};mzUpdates.set(owner,state);
+        mzOnDispose(owner,()=>{
+            state.disposed=true;
+            if(state.frame!==null)win.cancelAnimationFrame(state.frame);
+            mzUpdates.delete(owner);
+        });
+    }
+    if(state.disposed)return;
+    mzUpdateNativeOptions(ui);
+    if(state.pending)return;
+    state.pending=true;
+    state.frame=win.requestAnimationFrame(()=>{
+        state.pending=false;state.frame=null;
+        if(state.disposed)return;
+        mzBaseStyleSupplier(ui);
+        queueMicrotask(()=>{if(!state.disposed)mzSizeCombos(ui);});
+    });
+}
 
 module.exports = {
     mzModeratorSourcesUpdated: mzRequiredSupplier.updateModeratorSources,

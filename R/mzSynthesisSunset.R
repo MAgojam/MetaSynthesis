@@ -88,8 +88,8 @@ mzSynthesisSunsetData <- function(state,options) {
         referenceFunnel=reference,
         hasGroups=length(ctx$grouping)>0L,stats=stats,
         text=list(title=.('Sunset plot'),
-            model=if(state$key$method=='FE').('Fixed-Effect Model') else
-                paste0(.('Random-Effect Model'),' [',state$key$method,']'),x=display$scale,
+            model=paste0(mzSynthesisModelTitle(state$key,state$context$moderators,.),
+                if(state$key$method!='FE')paste0(' [',state$key$method,']')),x=display$scale,
             y=if(isTRUE(options$yaxisInv)).('Precision (1/SE)') else .('Standard Error'),
             power=.('Power'),pooled=.('Pooled effect'),study=.('Study'),se=.('Standard Error'),
             zero=.('Zero on the analysis scale'),

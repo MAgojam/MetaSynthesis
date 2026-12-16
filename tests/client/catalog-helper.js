@@ -1,6 +1,6 @@
 'use strict';
-// Supplemental extraction for native control.translate() calls. The official
-// compiler still extracts R/YAML. No second runtime translation mechanism.
+// Estrazione aggiuntiva delle chiamate native control.translate(); il compilatore
+// ufficiale continua a estrarre R/YAML, senza un secondo meccanismo di traduzione.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'../..');
 function nativeMessages() {

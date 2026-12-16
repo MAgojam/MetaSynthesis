@@ -1,4 +1,4 @@
-# Shared extensions: native inference and generated formulas; no user expressions evaluated.
+# Estensioni condivise: inferenza nativa e formule generate, senza valutare espressioni dell’utente.
 mzSynthesisModeratorFormula <- function(data,key=NULL) {
     terms <- names(data)
     if(length(key$interactions))for(term in key$interactions)
@@ -39,7 +39,7 @@ mzSynthesisExtendedCoefficientLabels <- function(context,mzTranslate=mzSynthesis
             if(!is.factor(data))return(context$moderators[index])
             suffix <- substring(parts[k],nchar(column)+1L)
             levelIndex <- match(suffix,colnames(stats::contrasts(data)))
-            # Preparation uses treatment coding with the first level as baseline.
+            # La preparazione usa contrasti di trattamento con il primo livello come riferimento.
             paste0(context$moderators[index],' [',levels(data)[levelIndex+1L],']')
         },'')
         paste(labels,collapse=' × ')
@@ -63,7 +63,7 @@ mzSynthesisJointTests <- function(context,mzTranslate=mzSynthesisIdentity) {
     Filter(Negate(is.null),rows)
 }
 
-# Contrasts are conditional on explicitly stated values of all other moderators.
+# I contrasti sono condizionati ai valori dichiarati di tutti gli altri moderatori.
 mzSynthesisContrasts <- function(context,options) {
     . <- options$translate;fit <- context$fit
     if(!mzSynthesisUnivariate(context))stop(.('Contrasts require inverse-variance meta-regression.'),call.=FALSE)
@@ -89,8 +89,8 @@ mzSynthesisContrasts <- function(context,options) {
     rows <- lapply(seq_len(ncol(pairs)),function(i) {
         pair <- pairs[,i];contrast <- X[pair[2],]-X[pair[1],]
         native <- stats::anova(fit,X=matrix(contrast,nrow=1))
-        # predict supplies the native CI for the linear combination; its
-        # intercept contribution is zero for a difference between two levels.
+        # predict fornisce il CI nativo della combinazione lineare; il contributo
+        # dell’intercetta è nullo nella differenza tra due livelli.
         prediction <- stats::predict(fit,newmods=matrix(contrast[-1L],nrow=1),
                                      intercept=FALSE,level=options$level)
         list(comparison=paste0(levels[pair[2]],' - ',levels[pair[1]]),
@@ -118,7 +118,7 @@ mzSynthesisHenmiCopas <- function(context,options,key) {
          row(.('Henmi–Copas'),native$beta,native$se,native$ci.lb,native$ci.ub))
 }
 
-# Contract generation keeps reported and converted summary inputs independent.
+# Il contratto mantiene indipendenti gli input osservati e quelli convertiti dai riepiloghi.
 mzSynthesisMeanContract <- function(options,family) {
     out <- character()
     count <- if(family=='singleMean')1L else 2L
@@ -169,7 +169,7 @@ mzSynthesisConvertSummaries <- function(inputs,key,labels,rows,mzTranslate=mzSyn
     list(inputs=inputs,rows=converted)
 }
 
-# Apply human-readable labels also to persisted numerical selection-model rows.
+# Applica etichette leggibili anche alle righe numeriche salvate del modello di selezione.
 mzSynthesisSelectionRows <- function(context,rows,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     labels <- mzSynthesisCoefficientLabels(context,mzTranslate)

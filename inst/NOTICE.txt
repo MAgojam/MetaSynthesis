@@ -4,10 +4,12 @@ MetaSynthesis is distributed under the GNU General Public License, version 2
 or any later version, as declared in DESCRIPTION. Copyright 2026 Maurizio
 Agosti. Authorship and contributor credits are recorded in DESCRIPTION.
 It includes adaptations of the author's Metafora module. Editable module
-sources are in R/ and jamovi/js/; the Sunset renderer is readable JavaScript
-inside R/mzSynthesisD3Svg.R. Static trim-and-fill, selection-function and
-heterogeneity-profile renderers are in R/mzSynthesisStaticPlots.R. These editable sources are distributed with
-the module; the third-party D3 release is identified separately below.
+sources are in R/ and jamovi/js/. Shared readable JavaScript renderers are in
+extdata/mz-sunset.js, extdata/mz-static.js and extdata/mz-estimators.js;
+extdata/mz-svg.js supplies common SVG presentation primitives. Statistical
+calculations and plot metadata remain in the R services. These editable sources
+are distributed with the module; the unmodified third-party D3 release is
+identified separately below.
 
 Full GPL version 2 and version 3 texts accompany this distribution in
 licenses/GPL-2.txt and licenses/GPL-3.txt. The license of a dependency is not

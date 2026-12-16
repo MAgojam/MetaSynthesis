@@ -17,7 +17,7 @@ test_that('All native backends save, restore and invalidate their own numerical 
         restored$run()
         expect_identical(restored$results$state$context$cacheProof,'saved-native-fit',info=family)
         expect_equal(restored$results$state$context$fit$b,first$results$state$context$fit$b)
-        # A display-only change reuses the saved fit; a data edit must refit.
+        # Un cambio di presentazione riusa il fit salvato; una modifica ai dati richiede una ristima.
         display <- restored$options$option('backTransform')
         display$value <- !restored$options$backTransform
         restored$run()
@@ -53,7 +53,7 @@ test_that('Remaining Classic callback branches execute through each native backe
             if(kind=='gosh')args <- c(args,list(goshPlotShow=TRUE,goshPlotSubsets=100))
             if(kind=='tost')args <- c(args,list(tostPlotShow=TRUE,tostLower=-2,tostUpper=2))
             if(kind=='pcurve') {
-                # Positive, significant synthetic effects for each input contract.
+                # Effetti sintetici positivi e significativi per ciascun contratto di input.
                 data$ai <- data$ai+100;data$ri <- .45+seq_len(nrow(data))*.003
                 data$m1i <- data$m2i+3;data$yi <- seq(.4,.6,length.out=nrow(data));data$vi <- .01
                 args$pcurvePlotShow <- TRUE

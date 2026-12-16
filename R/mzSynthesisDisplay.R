@@ -12,3 +12,11 @@ mzSynthesisDisplay <- function(measure, enabled=FALSE, mzTranslate=mzSynthesisId
         AHW=.('Cronbach alpha'),ABT=.('Cronbach alpha')) else mzSynthesisScale(measure,mzTranslate)
     list(active=active, transform=if(active)transform else identity, scale=scale)
 }
+
+
+# Titolo coerente per il modello effettivo, condiviso da tabelle e grafici.
+mzSynthesisModelTitle <- function(key,moderators=key$moderators,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    if(length(moderators)).('Mixed-Effects Model') else
+        if(key$method=='FE').('Fixed-Effects Model') else .('Random-Effects Model')
+}

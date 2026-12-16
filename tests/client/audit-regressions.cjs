@@ -1,4 +1,4 @@
-// Run from the repository with: node --test tests/client/*.cjs
+// Eseguire dal repository con: node --test tests/client/*.cjs
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');

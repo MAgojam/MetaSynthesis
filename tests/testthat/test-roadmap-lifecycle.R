@@ -69,8 +69,8 @@ test_that('Standalone risk-of-bias plots retain missing ratings in their denomin
 })
 
 test_that('Selection parameter profiles use the public native likelihood profile', {
-    # A stable weakly heterogeneous fixture avoids testing optimizer failures as
-    # expected behaviour. Native profile grid and ordinates are checked directly.
+    # Una fixture stabile e poco eterogenea evita di assumere errori dell’ottimizzatore
+    # come comportamento atteso. Verifica direttamente griglia e ordinate native del profilo.
     d <- mz_model_data();d$yi <- .25+seq(-.12,.12,length.out=nrow(d));d$vi <- seq(.01,.08,length.out=nrow(d))
     m <- mz_fit_model('generic',d,list(method='FE',selModelType='logistic',selectionAlternative='greater',
         selectionProfileParameter='1',selectionProfileSteps=5L))

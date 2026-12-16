@@ -2,6 +2,7 @@
 
 // Una riserva usa pullItem/pushItem del supplier nativo: il Core gestisce
 // visibilità, ricerca e selezione. Nessuna modifica alle opzioni dell'analisi.
+const onDispose=require('./lifecycle');
 const instances = new WeakMap();
 const required = {
     dichotomous: ['study_dichotomous','ai','bi','ci','di'],
@@ -32,14 +33,14 @@ function requiredTargets(ui){
     return names;
 }
 
-// Advanced sources are subsets of the assigned moderators, using the native
-// common supplier's metadata. These sources keep native drag/drop and selection.
+// Le sorgenti avanzate contengono solo i moderatori assegnati e usano i metadati
+// del supplier comune, conservando trascinamento e selezione nativi.
 function updateModeratorSources(ui) {
     const source=ui.supplier_common;
     if (!source || !ui.moderator) return;
     const selected=ui.moderator.value()||[], items=source.value()||[];
     const byName=new Map(items.map(item=>[item.value.toString(),item]));
-    // Do not clear saved assignments while native column metadata is loading.
+    // Non cancellare le assegnazioni salvate durante il caricamento dei metadati.
     if (selected.some(name=>!byName.has(name))) return;
     const candidates=selected.map(name=>byName.get(name));
     const definitions=[
@@ -52,7 +53,7 @@ function updateModeratorSources(ui) {
         if (target && signature(target.value()||[])!==signature(eligible))
             target.setValue(eligible.map(item=>({value:item.value,properties:{...item.properties,permitted:true}})));
     };
-    // Native variable rows draw their own type icons from these same metadata.
+    // Le righe native disegnano le icone dei tipi dagli stessi metadati.
     populate(ui.mzTermSupplier,candidates);
     for (const [sourceName,optionName,multiple,accept] of definitions) {
         const target=ui[sourceName], control=ui[optionName];
@@ -80,13 +81,11 @@ function update(ui) {
         const refresh = () => update(ui);
         const trigger = source.getTrigger('value');
         source.on(trigger,refresh);
-        const owner = ui.mzPanel, previous = owner.onDisposed;
-        owner.onDisposed = function(...args) {
+        onDispose(ui.mzPanel,()=>{
             state.disposed = true;
             source.off(trigger,refresh);
             instances.delete(source);
-            if (typeof previous === 'function') previous.apply(this,args);
-        };
+        });
     }
     if (state.disposed) return;
     updateModeratorSources(ui);

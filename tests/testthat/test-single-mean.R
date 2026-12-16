@@ -29,7 +29,7 @@ test_that('Single Means is a new empty native analysis, independent of MeanDiffe
     expect_identical(serialize(differences$results$state,NULL),before)
     expect_identical(a$asProtoBuf()$name,'mzSingleMean')
     expect_identical(differences$asProtoBuf()$name,'mzMeanDifferences')
-    # Explicit assignments belong only to the new native instance.
+    # Le assegnazioni esplicite appartengono solo alla nuova istanza nativa.
     o <- single_options(study='study',mean='mean',sd='sd',n='n',forest=FALSE)
     a <- single_analysis(o,d,analysisId=7L,datasetId='document');a$run()
     expect_true(a$results$model$visible)

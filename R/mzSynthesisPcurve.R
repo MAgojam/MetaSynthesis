@@ -151,8 +151,8 @@ mzSynthesisPcurveStats <- function(yi, vi, mzTranslate=mzSynthesisIdentity) {
          cleanp=cleanp)
 }
 
-# Independent exact convolution of Bernoulli probability masses. No code from
-# poibin is included. Only coefficients needed for P(S <= q) are retained.
+# Convoluzione esatta indipendente delle probabilità di Bernoulli, senza codice
+# derivato da poibin. Conserva solo i coefficienti necessari per P(S <= q).
 mzSynthesisPoissonBinomialCdf <- function(q,probabilities) {
     if(length(q)!=1L || is.na(q) || any(!is.finite(probabilities)) ||
        any(probabilities<0 | probabilities>1))stop('Invalid Poisson-binomial probabilities or quantile.')

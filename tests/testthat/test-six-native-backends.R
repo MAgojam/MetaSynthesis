@@ -21,14 +21,14 @@ test_that('All six native backends own their options, Results and numerical cach
         expect_identical(response$name,unname(mz_analysis_names[[family]]))
         expect_equal(response$analysisId,i)
     }
-    # One model's change must not mutate another model's options or stored fit.
+    # Cambiare un modello non deve alterare le opzioni o il fit salvato di un altro.
     level <- analyses$dichotomous$options$option('level');level$value <- 90
     analyses$dichotomous$run()
     for(family in setdiff(names(analyses),'dichotomous')) {
         expect_equal(analyses[[family]]$options$level,95)
         expect_identical(serialize(analyses[[family]]$results$state,NULL),expected[[family]])
     }
-    # Removing a native analysis instance leaves every other instance intact.
+    # Rimuovere una singola analisi nativa preserva tutte le altre istanze.
     analyses$correlations <- NULL
     expect_length(analyses,5L)
     for(family in c('means','reliability','proportions','generic'))
@@ -49,8 +49,8 @@ test_that('Native plot callbacks resolve shared services and render for all six 
         analysis <- mz_test_analysis(do.call(mz_test_options,args),mz_model_data())
         callbacks <- analysis$.__enclos_env__$private
         for(name in c('.mzForest','.mzFunnel','.mzClassic')) {
-            # Resolve callees on the actual native backend, rather than testing
-            # its shared renderers alone (the conversion regression).
+            # Verifica le funzioni richiamate sul backend nativo effettivo, non soltanto
+            # i renderer condivisi, per prevenire la regressione delle conversioni.
             calls <- all.names(body(callbacks[[name]]),functions=TRUE,unique=TRUE)
             for(callee in calls[startsWith(calls,'mz')])
                 expect_true(exists(callee,envir=ns,mode='function',inherits=TRUE),

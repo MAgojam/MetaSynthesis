@@ -42,6 +42,10 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         cache$entries['selection'] <- NULL;cache$selectionHistory <- NULL
         cache$selectionReportVersion <- 1L
     }
+    if(!identical(cache$labbeVersion,1L)) {
+        cache$entries['labbe'] <- NULL
+        cache$labbeVersion <- 1L
+    }
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
         signature <- stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames)
@@ -120,6 +124,8 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             }
             signature <- list(key=cacheKey,options=stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames),
                 computed=cache$entries[[name]]$options)
+            signature$renderMode <- mzSynthesisImageMode(name,fit$k)
+            image$setMode(signature$renderMode)
             signature$locale <- mzSynthesisLocaleKey()
             if(name %in% c('loo','cumulative'))
                 signature$layoutSize <- list(width=1040L,height=layout$height)
@@ -211,7 +217,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     }
     mzInfluence <- NULL
     if(isTRUE(o$infDiagPlotShow))mzInfluence <- mzCalculate('influence',character(),
-        function()mzSynthesisDerived('influence',fit,key))
+        function()mzSynthesisDerived(mzTranslate=.,'influence',fit,key))
     mzImage('influence',!is.null(mzInfluence))
     mzImage('qq',o$infQQPlotShow)
     if(isTRUE(o$lhPlotShow) && length(ctx$moderators))notes <- c(notes,
@@ -233,7 +239,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     mzImage('baujat',o$baujatPlotShow,c('baujatPlotSymbol','baujatPlotGrid'))
     mzGosh <- NULL
     if(isTRUE(o$goshPlotShow) && !length(ctx$moderators))mzGosh <- mzCalculate('gosh','goshPlotSubsets',
-        function()mzSynthesisDerived('gosh',fit,key,subsets=as.integer(o$goshPlotSubsets),
+        function()mzSynthesisDerived(mzTranslate=.,'gosh',fit,key,subsets=as.integer(o$goshPlotSubsets),
             progbar=FALSE,seed=20261129L))
     mzImage('gosh',!is.null(mzGosh),c('goshPlotSubsets','goshPlotHet','goshPlotOut'))
     mzTost <- NULL
@@ -271,7 +277,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         if(key$family!='dichotomous' || !key$measure %in% c('RR','OR','RD','AS') || length(ctx$moderators))
             stop(.('L’Abbé plots require a dichotomous model without moderators, using RR, OR, RD or AS.'),call.=FALSE)
         args <- c(list(measure=key$measure,method=key$method,test=key$test,level=key$level),ctx$inputs)
-        if(key$measure %in% c('RR','OR'))args <- c(args,list(add=.5,to='only0',drop00=TRUE))
+        if(length(key$effectCorrection))args <- c(args,key$effectCorrection)
         mzSynthesisRma(args)
     })
     labbeScaleValid <- !(key$measure=='RR' && o$labbeTransf=='plogis')
@@ -288,7 +294,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             }
         }
         mzAddBias('egger',function() {
-            r <- mzSynthesisDerived('regtest',fit,key)
+            r <- mzSynthesisDerived(mzTranslate=.,'regtest',fit,key)
             list(test=.('Egger regression'),statistic=r$zval,p=r$pval)
         })
         if(!length(ctx$moderators)) {
@@ -410,24 +416,25 @@ mzSynthesisRefit <- function(ctx,key,indices,moderators=TRUE) {
 }
 
 # Variante SJ2 per i refit interni: copie locali dei metodi, namespace intatti.
-mzSynthesisDerived <- function(kind,fit,key,...) {
+mzSynthesisDerived <- function(kind,fit,key,...,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
     if(kind=='gosh') {
         hadSeed <- exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE)
         if(hadSeed)seed <- get('.Random.seed',envir=.GlobalEnv)
         on.exit({if(hadSeed)assign('.Random.seed',seed,envir=.GlobalEnv) else
             if(exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE))rm('.Random.seed',envir=.GlobalEnv)},add=TRUE)
     }
-    # Ordinary models use exported generics; only the legacy SJ2 refit adapter
-    # needs a registered S3 method. GOSH uses public rma refits even for SJ2.
+    # I modelli ordinari usano le funzioni generiche esportate; solo l’adattatore SJ2
+    # richiede un metodo S3 registrato. GOSH usa ristime rma pubbliche anche per SJ2.
     if(key$method!='SJ2')return(switch(kind,
         influence=stats::influence(fit,...),gosh=metafor::gosh(fit,...),
         regtest=metafor::regtest(fit,...),trimfill=metafor::trimfill(fit,...),
         baujat=metafor::baujat(fit,...)))
     if(kind=='gosh')return(mzSynthesisGoshSJ2(fit,...))
-    # This local refit hook is intentionally limited to the engine validated by
-    # the regression suite. An engine upgrade must not silently change SJ2.
-    if(as.character(utils::packageVersion('metafor'))!='5.0.1')stop(
-        'SJ2 diagnostic adapters require revalidation for this metafor version; choose a native estimator.',call.=FALSE)
+    # L’aggancio locale alle ristime è limitato al motore verificato con i test
+    # di regressione: un aggiornamento non deve cambiare silenziosamente SJ2.
+    if(!as.character(utils::packageVersion('metafor')) %in% mzSynthesisVerifiedMetafor)stop(
+        .('SJ2 diagnostic adapters require revalidation for this metafor version; choose a native estimator.'),call.=FALSE)
     method <- switch(kind,influence=utils::getS3method('influence','rma.uni',envir=asNamespace('metafor')),
         regtest=metafor::regtest,trimfill=utils::getS3method('trimfill','rma.uni',envir=asNamespace('metafor')),
         baujat=utils::getS3method('baujat','rma',envir=asNamespace('metafor')))
@@ -445,8 +452,8 @@ mzSynthesisDerived <- function(kind,fit,key,...) {
     method(fit,...)
 }
 
-# Retain native subset sampling/output, then obtain every SJ2 result from the
-# public rma interface with its own HE initialization. No private profile helper.
+# Conserva campionamento e risultati nativi dei sottoinsiemi; ogni stima SJ2 usa
+# l’interfaccia rma pubblica con inizializzazione HE propria, senza funzioni private del profilo.
 mzSynthesisGoshSJ2 <- function(fit,...) {
     baseArgs <- list(yi=fit$yi,vi=fit$vi,mods=fit$X,intercept=FALSE,
         method='FE',test='z',level=fit$level,slab=fit$slab)

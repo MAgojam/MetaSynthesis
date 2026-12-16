@@ -79,6 +79,9 @@ items:
   - name: statistic
     title: Statistic
     type: number
+  - name: df
+    title: df
+    type: number
   - name: p
     title: p
     type: number
@@ -316,7 +319,7 @@ items:
     type: number
     format: pc
 - name: fitStats
-  title: Display model fit
+  title: Model fit
   type: Table
   visible: false
   clearWith: []

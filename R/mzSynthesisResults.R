@@ -14,8 +14,8 @@ mzSynthesisNotice <- function(results, options, text, type=jmvcore::NoticeType$I
     }
 }
 
-# Reuse native notices: Group$remove in the supported runtime retains the item,
-# so repeated insertions under the same name must be avoided.
+# Riusa gli avvisi nativi: Group$remove nel runtime supportato conserva l’elemento,
+# quindi occorre evitare inserimenti ripetuti con lo stesso nome.
 mzSynthesisClearNotices <- function(results) {
     for(item in results$items)if(grepl('^analysisNotice[0-9]*$',item$name)) {
         item$setContent('')
@@ -42,8 +42,8 @@ mzSynthesisExclusionNotes <- function(context,key,data=NULL,mzTranslate=mzSynthe
     notes
 }
 
-# Isolate the two runtime-specific Image operations. Validate both before
-# changing either field: an incompatible runtime must not reuse a stale plot.
+# Isola le due operazioni Image dipendenti dal runtime e le verifica entrambe
+# prima di modificare i campi: un runtime incompatibile non deve riusare grafici obsoleti.
 mzSynthesisInvalidateImage <- function(image,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     for(name in c('.setPath','.setPlot'))if(!is.function(image[[name]]))
@@ -53,7 +53,7 @@ mzSynthesisInvalidateImage <- function(image,mzTranslate=mzSynthesisIdentity) {
     invisible(NULL)
 }
 
-# Optional rendering failures must leave the fitted model and other Results intact.
+# Un errore grafico opzionale deve preservare il modello e gli altri risultati.
 mzSynthesisOptionalPresentation <- function(result,analysis,compute,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     result$setVisible(FALSE)
@@ -66,9 +66,15 @@ mzSynthesisOptionalPresentation <- function(result,analysis,compute,mzTranslate=
 }
 
 # Un cambio del renderer non deve riusare l'immagine persistita della versione precedente.
+# Likelihood genera una curva per studio: con molti studi usa il raster nativo.
+mzSynthesisImageMode <- function(name,studies) {
+    if(name=='gosh' || (name=='likelihood' && studies>=100L))'raster' else 'vector'
+}
+
 mzSynthesisFunnelState <- function(image,key) {
     if(identical(image$state,key))return(invisible(FALSE))
-    if(!identical(image$state$renderVersion,key$renderVersion)) {
+    if(!identical(image$state$renderVersion,key$renderVersion) ||
+       !identical(image$state$renderMode,key$renderMode)) {
         mzSynthesisInvalidateImage(image)
     }
     image$setState(key)
@@ -81,8 +87,8 @@ mzSynthesisHide <- function(results,keepHelp=FALSE) {
         !(keepHelp && item$name=='gettingStarted'))item$setVisible(FALSE)
 }
 
-# Contract visibility rules remain active when empty columns reappear. Keep in
-# sync with all seven .r.yaml files; contract checks exercise this registry.
+# Le regole di visibilità restano attive quando ricompaiono colonne prima vuote.
+# Mantenere questo registro allineato ai sette .r.yaml e verificarlo nei test dei contratti.
 mzSynthesisTableColumnRules <- function(results,name) {
     rules <- switch(name,
     heterogeneity=c(
@@ -261,8 +267,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     mzReferences <- mzSynthesisReferences(key)
     for(mzResult in c('model','heterogeneity','subgroups','forest','funnel'))
         results$get(mzResult)$setRefs(mzReferences)
-    modelTitle <- if(length(ctx$moderators)).('Mixed-Effects Model') else
-        if(key$method=='FE').('Fixed-Effects Model') else .('Random-Effects Model')
+    modelTitle <- mzSynthesisModelTitle(key,ctx$moderators,.)
     results$model$setTitle(jmvcore::format(.('{model} (k={k})'),model=modelTitle,k=fit$k))
     for(name in c('model','subgroups'))for(column in c('lower','upper'))
         results$get(name)$columns[[column]]$setSuperTitle(jmvcore::format(.('{level}% CI'),level=o$level))
@@ -270,6 +275,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     results$subgroups$columns$Q$setTitle(if(identical(fit$test,'z')).('Q') else .('Q / F'))
     coefficientRows <- lapply(seq_along(fit$b),function(i)list(term=terms[i],
         estimate=mzModelTransform(as.numeric(fit$b[i])),se=fit$se[i],statistic=fit$zval[i],
+        df=if(identical(fit$test,'z') || !length(fit$ddf))NA_real_ else rep_len(fit$ddf,length(fit$b))[i],
         p=fit$pval[i],lower=mzModelTransform(fit$ci.lb[i]),upper=mzModelTransform(fit$ci.ub[i])))
     results$model$columns$statistic$setTitle(if(identical(fit$test,'z'))'z' else 't')
     estimatorNames <- c(DL=.('DerSimonian-Laird'),HE=.('Hedges'),HS=.('Hunter-Schmidt'),
@@ -310,9 +316,14 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
         .('Unestimable individual effects are left blank in study displays; their raw counts remain in the Mantel–Haenszel pooled calculation. Q uses only estimable individual effects.'))
     mzSynthesisPresentExclusions(results,options,state,data)
     mzSynthesisTable(results, 'model',coefficientRows,fitNote)
-    if(key$family %in% c('means','singleMean'))mzSynthesisTable(results,'conversionTable',
-        if(length(ctx$conversions))ctx$conversions else list(),
-        .('Means and SDs are estimated by native conv.fivenum (Luo/Wan/Shi methods), assuming a normal distribution. They are not reported study means/SDs. Conversion uncertainty is not propagated into the sampling variance; inspect skewness and sensitivity to the input assumptions.'))
+    if(key$family %in% c('means','singleMean')) {
+        groupsConverted <- sum(key$meanSources!='reported')
+        mzSynthesisTable(results,'conversionTable',if(length(ctx$conversions))ctx$conversions else list(),c(
+        .('Means and SDs are estimated by native conv.fivenum (Luo/Wan/Shi methods), assuming a normal distribution. They are not reported study means/SDs. Conversion uncertainty is not propagated into the sampling variance; inspect skewness and sensitivity to the input assumptions.'),
+        if(groupsConverted>0L)jmvcore::format(
+            .('Summary conversion was attempted for {studies} studies and {groups} group(s) per study. Compare with an analysis restricted to reported means and SDs when available.'),
+            studies=length(ctx$conversions)/groupsConverted,groups=groupsConverted)))
+    }
     mzSynthesisTable(results,'heterogeneity',mzSynthesisHeterogeneityRows(ctx))
     # Identica presentazione di mzPopulateSubgroupTable in Metafora.
     mzSynthesisTable(results, 'subgroups',mzSynthesisSubgroupRows(ctx,display,options$translate),
@@ -339,6 +350,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
                 robNotes <<- paste(.('Risk-of-bias annotations could not be prepared:'),conditionMessage(e))
                 NULL
             })
+            if(name=='forest')robNotes <- c(robNotes,plotKey$rob$notes)
             if(name=='forest')mzSynthesisForestState(image,plotKey) else
                 mzSynthesisFunnelState(image,plotKey)
             image$setVisible(TRUE)

@@ -28,7 +28,21 @@ mzSynthesisRobCollect <- function(context, options, data,requested=isTRUE(option
     }
     values <- lapply(variables,function(name)
         unname(vapply(data[[name]][context$rows],mzClassify,character(1))))
-    list(names=variables,values=values,sourceRows=context$rows)
+    escape <- function(x) {
+        for(pair in list(c('&','&amp;'),c('<','&lt;'),c('>','&gt;'),c('"','&quot;')))
+            x <- gsub(pair[1],pair[2],x,fixed=TRUE)
+        x
+    }
+    notes <- character()
+    for(i in seq_along(variables)) {
+        raw <- as.character(data[[variables[i]]][context$rows])
+        unknown <- values[[i]]=='na' & !is.na(raw) & nzchar(trimws(raw))
+        if(any(unknown))notes <- c(notes,jmvcore::format(
+            .('Risk of bias: {count} unrecognised values in {domain} are shown as missing (examples: {values}).'),
+            count=sum(unknown),domain=escape(variables[i]),
+            values=escape(paste(utils::head(unique(raw[unknown]),3L),collapse=', '))))
+    }
+    list(names=variables,values=values,sourceRows=context$rows,notes=notes)
 }
 
 mzSynthesisRobLayout <- function(rob, mzTranslate=mzSynthesisIdentity) {

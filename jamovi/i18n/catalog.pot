@@ -1400,36 +1400,43 @@ msgstr ""
 msgid "Deviance"
 msgstr ""
 
+#: mzAlphas/results/model.columns.title
 #: mzAlphas/results/heterogeneity.columns.title
 #: mzAlphas/results/vifTable.columns.title
 #: mzAlphas/results/contrastTable.columns.title
 #: mzAlphas/results/asymmetryTable.columns.title
 #: mzAlphas/results/selectionFit.columns.title
+#: mzCorrelations/results/model.columns.title
 #: mzCorrelations/results/heterogeneity.columns.title
 #: mzCorrelations/results/vifTable.columns.title
 #: mzCorrelations/results/contrastTable.columns.title
 #: mzCorrelations/results/asymmetryTable.columns.title
 #: mzCorrelations/results/selectionFit.columns.title
+#: mzDichotomous/results/model.columns.title
 #: mzDichotomous/results/heterogeneity.columns.title
 #: mzDichotomous/results/vifTable.columns.title
 #: mzDichotomous/results/contrastTable.columns.title
 #: mzDichotomous/results/asymmetryTable.columns.title
 #: mzDichotomous/results/selectionFit.columns.title
+#: mzEffectSizes/results/model.columns.title
 #: mzEffectSizes/results/heterogeneity.columns.title
 #: mzEffectSizes/results/vifTable.columns.title
 #: mzEffectSizes/results/contrastTable.columns.title
 #: mzEffectSizes/results/asymmetryTable.columns.title
 #: mzEffectSizes/results/selectionFit.columns.title
+#: mzMeanDifferences/results/model.columns.title
 #: mzMeanDifferences/results/heterogeneity.columns.title
 #: mzMeanDifferences/results/vifTable.columns.title
 #: mzMeanDifferences/results/contrastTable.columns.title
 #: mzMeanDifferences/results/asymmetryTable.columns.title
 #: mzMeanDifferences/results/selectionFit.columns.title
+#: mzProportions/results/model.columns.title
 #: mzProportions/results/heterogeneity.columns.title
 #: mzProportions/results/vifTable.columns.title
 #: mzProportions/results/contrastTable.columns.title
 #: mzProportions/results/asymmetryTable.columns.title
 #: mzProportions/results/selectionFit.columns.title
+#: mzSingleMean/results/model.columns.title
 #: mzSingleMean/results/heterogeneity.columns.title
 #: mzSingleMean/results/vifTable.columns.title
 #: mzSingleMean/results/contrastTable.columns.title
@@ -1527,16 +1534,6 @@ msgstr ""
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformDirectionRow[0].label
 #: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformDirectionRow[0].label
 msgid "Direction:"
-msgstr ""
-
-#: mzAlphas/results/fitStats.title
-#: mzCorrelations/results/fitStats.title
-#: mzDichotomous/results/fitStats.title
-#: mzEffectSizes/results/fitStats.title
-#: mzMeanDifferences/results/fitStats.title
-#: mzProportions/results/fitStats.title
-#: mzSingleMean/results/fitStats.title
-msgid "Display model fit"
 msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R
@@ -2402,16 +2399,12 @@ msgstr ""
 msgid "Fixed-Effect"
 msgstr ""
 
-#: R/mzSynthesisSunset.R
-msgid "Fixed-Effect Model"
-msgstr ""
-
 #: R/mzSynthesisReport.R
 msgid "fixed-effects"
 msgstr ""
 
+#: R/mzSynthesisDisplay.R
 #: R/mzSynthesisPlots.R
-#: R/mzSynthesisResults.R
 msgid "Fixed-Effects Model"
 msgstr ""
 
@@ -3182,6 +3175,12 @@ msgstr ""
 msgid ""
 "Increase the forest figure width using the native resize handle to display "
 "residual heterogeneity."
+msgstr ""
+
+#: R/mzSynthesisForestColumns.R
+msgid ""
+"Increase the native forest figure width to display study data and confidence "
+"intervals."
 msgstr ""
 
 #: mzAlphas/options/test.title
@@ -4443,7 +4442,7 @@ msgid ""
 "model."
 msgstr ""
 
-#: R/mzSynthesisResults.R
+#: R/mzSynthesisDisplay.R
 msgid "Mixed-Effects Model"
 msgstr ""
 
@@ -4468,12 +4467,19 @@ msgid "Model estimate"
 msgstr ""
 
 #: mzAlphas/options/showModelFit.title
+#: mzAlphas/results/fitStats.title
 #: mzCorrelations/options/showModelFit.title
+#: mzCorrelations/results/fitStats.title
 #: mzDichotomous/options/showModelFit.title
+#: mzDichotomous/results/fitStats.title
 #: mzEffectSizes/options/showModelFit.title
+#: mzEffectSizes/results/fitStats.title
 #: mzMeanDifferences/options/showModelFit.title
+#: mzMeanDifferences/results/fitStats.title
 #: mzProportions/options/showModelFit.title
+#: mzProportions/results/fitStats.title
 #: mzSingleMean/options/showModelFit.title
+#: mzSingleMean/results/fitStats.title
 msgid "Model fit"
 msgstr ""
 
@@ -4773,6 +4779,10 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "No estimator has finite estimates and confidence limits."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "No finite coordinates are available for this plot."
 msgstr ""
 
 #: mzAlphas/options/cumulativeDirection/none.title
@@ -6098,10 +6108,6 @@ msgstr ""
 msgid "Radial plot"
 msgstr ""
 
-#: R/mzSynthesisSunset.R
-msgid "Random-Effect Model"
-msgstr ""
-
 #: R/mzSynthesisReport.R
 msgid "random-effects"
 msgstr ""
@@ -6110,8 +6116,8 @@ msgstr ""
 msgid "Random-effects model"
 msgstr ""
 
+#: R/mzSynthesisDisplay.R
 #: R/mzSynthesisPlots.R
-#: R/mzSynthesisResults.R
 #: mzAlphas/results/model.title
 #: mzCorrelations/results/model.title
 #: mzDichotomous/results/model.title
@@ -6343,9 +6349,6 @@ msgstr ""
 
 #: mzMeanDifferences/ui/mzPanel/supplier_means[3]/sd1i.ghostText
 #: mzMeanDifferences/ui/mzPanel/supplier_means[6]/sd2i.ghostText
-msgid "required (Sd)"
-msgstr ""
-
 #: mzSingleMean/ui/mzPanel/supplier_singleMean[3]/sd.ghostText
 msgid "required (SD)"
 msgstr ""
@@ -6537,6 +6540,12 @@ msgstr ""
 
 #: R/mzSynthesisRob.R
 msgid "Risk of bias:"
+msgstr ""
+
+#: R/mzSynthesisRob.R
+msgid ""
+"Risk of bias: {count} unrecognised values in {domain} are shown as missing "
+"(examples: {values})."
 msgstr ""
 
 #: R/mzSynthesisDisplay.R
@@ -7450,6 +7459,12 @@ msgstr ""
 msgid "SJ (Alternative Init.)"
 msgstr ""
 
+#: R/mzSynthesisClassic.R
+msgid ""
+"SJ2 diagnostic adapters require revalidation for this metafor version; "
+"choose a native estimator."
+msgstr ""
+
 #: mzMeanDifferences/options/measureMeans/SMD1H.title
 msgid "SMD (Group 2 SD, heteroscedastic)"
 msgstr ""
@@ -8082,6 +8097,13 @@ msgstr ""
 
 #: R/mzSynthesisExtensions.R
 msgid "Summary conversion requires integer sample sizes of at least two."
+msgstr ""
+
+#: R/mzSynthesisResults.R
+msgid ""
+"Summary conversion was attempted for {studies} studies and {groups} group(s) "
+"per study. Compare with an analysis restricted to reported means and SDs "
+"when available."
 msgstr ""
 
 #: mzMeanDifferences/results/conversionTable.columns.title
@@ -9385,6 +9407,6 @@ msgstr ""
 msgid "Assigned moderator: continuous, nominal or ordinal."
 msgstr ""
 
-#: jamovi/js/main.js:355
+#: jamovi/js/main.js:358
 msgid "Add interactions"
 msgstr ""

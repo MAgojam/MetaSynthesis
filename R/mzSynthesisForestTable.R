@@ -63,7 +63,7 @@ mzSynthesisForestInputSummary <- function(inputs, family, indices) {
         dichotomous=,proportions=lapply(values,sum),list())
 }
 
-# Converted summaries must not be labelled as the disabled reported-mean inputs.
+# I riepiloghi convertiti non devono usare le etichette degli input osservati disabilitati.
 mzSynthesisForestSummaryHeaders <- function(table,key,mzTranslate=mzSynthesisIdentity) {
     . <- mzTranslate
     if(!key$family %in% c('means','singleMean') || !length(key$meanSources))return(invisible(NULL))

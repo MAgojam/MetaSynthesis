@@ -1,4 +1,8 @@
-# Shared engine contracts. Backend classes never implement statistical formulas.
+mzSynthesisVerifiedMetafor <- c('5.0.1')
+
+# Contratti condivisi dei motori: i backend non implementano formule statistiche.
+# La validazione R è autorevole; YAML e JS anticipano i vincoli nella UI e devono
+# restare allineati tramite i test dei contratti e delle transizioni di pooling.
 mzSynthesisOption <- function(options,name,default=NULL) {
     value <- options[[name]]
     if(is.null(value) || !length(value))default else value
@@ -47,8 +51,8 @@ mzSynthesisEngineFit <- function(prepared,key,mzTranslate=mzSynthesisIdentity) {
     stop(.('The selected pooling method is not supported for this model.'),call.=FALSE)
 }
 
-# The GLMM predictor is X beta on the link scale. fitted.rma delegates to
-# predict(), which also requests unsupported predictive bounds for this class.
+# Il predittore GLMM è X beta sulla scala del legame. fitted.rma delega a
+# predict(), che richiede anche limiti predittivi non supportati da questa classe.
 mzSynthesisFitted <- function(context) {
     if(inherits(context$fit,'rma.glmm'))return(as.numeric(context$fit$X %*% context$fit$b))
     as.numeric(stats::fitted(context$fit))
@@ -73,8 +77,8 @@ mzSynthesisEffectiveOptions <- function(options,context) {
 }
 
 mzSynthesisPooledPresent <- function(results,options,state) {
-    # These methods have different likelihoods/classes. Never silently refit
-    # them as rma.uni merely to offer an incompatible optional diagnostic.
+    # Questi metodi hanno verosimiglianze e classi diverse: non ristimarli
+    # silenziosamente come rma.uni per offrire una diagnostica opzionale incompatibile.
     for(name in c('fitStats','estimatorComparison','estimatorPlot','trimfillPlot','trimfillTable',
         'selectionPlot','selectionTable','selectionFit','heterogeneityProfile','heterogeneityCI',
         'influence','qq','likelihood','scatter','radial','baujat','gosh','tost','tostSummary',

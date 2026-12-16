@@ -2,6 +2,12 @@
 
 **Version 2.1.0 — seven independent native meta-analysis models for jamovi.**
 
+**Review status:** awaiting assessment by the jamovi Core Team and an audit by
+their AI agent Claudia for acceptance into the official jamovi module library.
+Acceptance and inclusion are pending. New feature development is paused until their feedback
+is received; maintenance corrections follow reviewed audit findings. The pre-audit
+baseline is commit `f374e8d`.
+
 MetaSynthesis brings effect estimation, meta-regression, diagnostic plots,
 sensitivity analysis and publication-bias methods to jamovi. Its statistical
 engine is **metafor**. Native jamovi controls, tables, figures, references and
@@ -42,7 +48,7 @@ in one `.omv` file. **Remove** in the Results menu deletes the selected analysis
 | **Proportions** | Event count and total sample size | Raw, log, logit, arcsine, Freeman–Tukey and probit proportions |
 | **Effect sizes** | An effect estimate with its variance, standard error or confidence limits | Generic inverse-variance meta-analysis; identify supplied log OR, log RR, MD, SMD, Fisher z or logit proportion, or retain an unspecified scale |
 
-A **Study label** is required for every model. Generic effects can be entered
+A **Study label** is required for every model; nominal, ordinal and ID columns are supported. Generic effects can be entered
 with sampling variances, standard errors or confidence limits. The input CI
 level is specified independently of the confidence level requested for results.
 
@@ -241,6 +247,32 @@ node --test tests/client/*.cjs
 The tests cover numerical agreement with metafor, all supported measures and
 inference choices, native backend callbacks, independent instances, cache
 invalidation and state restoration. Maintainer desktop visual tests are separate.
+
+## Client compatibility and maintenance
+
+The supported client baseline is jamovi **28.21.0**. Option controls, data
+bindings and results remain native. The scoped layout uses client DOM structures
+such as `layout-cell`, `jmv-bordergrid`, native transfer menus and variable-type
+metadata. These are compatibility dependencies, not public stable APIs. Relevant
+adapters are `main.js` (layout and menu hints), `sizing.js` (measured widths and
+alignment), `supplier.js` (assigned-moderator sources), `extended.js` (client
+applicability) and `lifecycle.js` (resource disposal). Changes to the jamovi client
+require repeat testing across all seven analyses and the approved panel widths.
+
+R engine validation is authoritative; YAML bindings and JavaScript constrain the
+available UI choices and must agree with it. Shared-contract and pooling tests
+check that boundary. Hidden cross-family options are retained for existing saved
+analyses and shared services. Cache migrations preserve saved results instead of
+unconditionally discarding every fit. Development comments are Italian; displayed
+messages remain English and translatable. Consistent `Show plot`/`Show table`
+labels and compact statistical abbreviations are intentional UI choices.
+
+The SJ2 diagnostic refit adapter is validated against metafor **5.0-1**; its guard
+must be revalidated when the engine changes. Package citations identify the
+software without assuming a fixed installed version. Shared D3 renderers are
+JavaScript assets; saved SVG content contains data and a small renderer call.
+Likelihood uses native raster output from 100 studies to limit large vector
+files, retaining vector output below that threshold; GOSH remains raster.
 
 ## From Metafora to MetaSynthesis
 

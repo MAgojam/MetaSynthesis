@@ -1,4 +1,4 @@
-# Backend generic: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di effetti generici: ciclo di vita, cache e servizi condivisi.
 mzEffectSizesClass <- R6::R6Class('mzEffectSizesClass', inherit=mzEffectSizesBase,
     private=list(
         .cache=NULL,

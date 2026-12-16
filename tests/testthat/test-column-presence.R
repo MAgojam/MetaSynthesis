@@ -15,7 +15,7 @@ test_that('All seven result contracts hide wholly empty columns and restore thei
             filled <- lapply(table$columns,function(column)if(column$type=='text')'Value' else 0)
             populate(results,table$name,list(missing))
             expect_false(any(vapply(table$columns,function(column)isTRUE(column$visible),logical(1))),info=paste(name,table$name))
-            # Cached rows must also reapply the display policy before returning.
+            # Anche le righe in cache devono riapplicare la regola di visualizzazione.
             for(column in table$columns)column$setVisible(TRUE)
             populate(results,table$name,list(missing))
             expect_false(any(vapply(table$columns,function(column)isTRUE(column$visible),logical(1))))

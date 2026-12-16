@@ -42,7 +42,7 @@ test_that('Changing custom theta changes power and cached TES but never the fitt
     expect_false('tesH0' %in% names(model$options))
     m$options$tesH0 <- 100;run()
     expect_identical(results$classicState$state$entries$tes,model)
-    # A legacy entry must not preserve the old, ignored theta configuration.
+    # Una voce precedente non deve conservare la vecchia configurazione theta ignorata.
     cache <- results$classicState$state;cache$tesVersion <- NULL
     cache$entries$tes$value$theta <- -999;results$classicState$setState(cache)
     run()

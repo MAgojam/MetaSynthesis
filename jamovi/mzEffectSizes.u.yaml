@@ -52,6 +52,7 @@ children:
         permitted:
         - numeric
         - factor
+        - id
         children:
         - type: TargetLayoutBox
           label: Study Label
@@ -96,6 +97,7 @@ children:
         permitted:
         - numeric
         - factor
+        - id
         children:
         - type: TargetLayoutBox
           label: Study Label
@@ -145,6 +147,7 @@ children:
         permitted:
         - numeric
         - factor
+        - id
         children:
         - type: TargetLayoutBox
           label: Study Label

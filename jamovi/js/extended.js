@@ -1,5 +1,5 @@
 'use strict';
-// Applicability follows the selected native engine; values remain native options.
+// L’applicabilità segue il motore scelto; i valori restano opzioni native.
 const busy=new WeakSet(), forestChoices=new WeakMap();
 function enable(ui,names,value){
     for(const name of names){const c=ui[name];if(c&&c.el&&typeof c.setPropertyValue==='function'&&c.getPropertyValue('enable')!==value)c.setPropertyValue('enable',value);}

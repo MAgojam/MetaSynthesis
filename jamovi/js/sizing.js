@@ -1,7 +1,8 @@
 
 'use strict';
-// One sizing rule for native combos: longest translated option plus native
-// padding/arrow; the cell remains the upper bound. Never use width:0.
+// Una sola regola per le combo: testo tradotto più lungo, con spazi e freccia
+// nativi; la cella limita la larghezza massima. Non usare width:0.
+const onDispose=require('./lifecycle');
 const contexts=new WeakMap(), alignments=new WeakMap();
 function alignModelChecks(ui,root){
     const group=ui.mzEstimatorChecks?.el,diagnostics=ui.mzRoadmapChecks?.el,vif=ui.vifTableShow?.el;
@@ -16,15 +17,20 @@ function alignModelChecks(ui,root){
             const offset=plot.getBoundingClientRect().left-cell.getBoundingClientRect().left-base;
             if(Math.abs(offset-previous)>.2)cell.style.setProperty('--mz-ms-vif-offset',offset+'px');
         };
-        alignment={update,observer:new root.ownerDocument.defaultView.ResizeObserver(update)};
-        alignment.observer.observe(group);alignments.set(root,alignment);
+        const Observer=root.ownerDocument.defaultView.ResizeObserver;
+        alignment={update,observer:typeof Observer==='function'?new Observer(update):null};
+        alignment.observer?.observe(group);alignments.set(root,alignment);
+        onDispose(ui.mzPanel,()=>{
+            alignment.observer?.disconnect();
+            alignments.delete(root);contexts.delete(root);
+        });
     }
     alignment.update();
 }
 module.exports=function sizeNativeCombos(ui){
     const root=ui.mzPanel?.el;if(!root)return;
     let context=contexts.get(root);
-    if(!context){context=root.ownerDocument.createElement('canvas').getContext('2d');contexts.set(root,context);}
+    if(!context){context=root.ownerDocument.createElement('canvas').getContext('2d');if(!context)return;contexts.set(root,context);}
     for(const input of root.querySelectorAll('select')){
         const style=root.ownerDocument.defaultView.getComputedStyle(input);
         context.font=style.font;

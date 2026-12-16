@@ -1,4 +1,4 @@
-# Backend proportions: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di proporzioni: ciclo di vita, cache e servizi condivisi.
 mzProportionsClass <- R6::R6Class('mzProportionsClass', inherit=mzProportionsBase,
     private=list(
         .cache=NULL,

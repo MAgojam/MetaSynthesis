@@ -11,7 +11,7 @@ module.exports = `
     flex: 0 0 auto; min-width: 0; font-size: 13px;
     margin: 2px; padding: 6px 8px; line-height: 1.35;
 }
-/* The native six-tab selector and report checkbox share one header row. */
+/* Il selettore dei sei TAB e il checkbox del report condividono la testata. */
 .mz-ms-panel .mz-ms-tab-report-layout { grid-template-columns:minmax(0,1fr) max-content !important; column-gap:8px; }
 .mz-ms-panel .mz-ms-tab-selector-cell,
 .mz-ms-panel .mz-ms-tab-selector { display:contents !important; }
@@ -56,7 +56,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
 }
-/* The fixed header follows two logical rows; Confidence stays below Inference. */
+/* La testata fissa segue due righe logiche; Confidence rimane sotto Inference. */
 .mz-ms-panel .mz-ms-model-header-grid { grid-template-columns:repeat(2,minmax(0,3fr)) repeat(2,minmax(0,2fr)) !important; }
 .mz-ms-panel .mz-ms-model-header-left-cell { grid-column:1 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-model-header-right-cell { grid-column:3 / span 2 !important; min-width:0; align-self:start; }
@@ -157,11 +157,11 @@ module.exports = `
     border: 1px solid rgba(62,109,169,.45); border-radius: 6px;
     background: rgba(62,109,169,.05); box-shadow: 0 1px 3px rgba(62,109,169,.12);
 }
-/* Interactions use only the native menu button; native target double-click
-   remains available to remove a selected term. Main effects already exist. */
+/* Le interazioni usano solo la freccia combo nativa; il doppio clic nel ricevitore
+   elimina il termine selezionato. Gli effetti principali sono già inclusi. */
 .mz-ms-panel .mz-ms-interactions-supplier .jmv-variable-transfer,
 .mz-ms-interactions-menu [data-name="maineffects"] { display:none !important; }
-/* Keep native sticky fillers inside their own lists, below body-level menus. */
+/* Mantiene i riempitivi nativi nelle proprie liste, sotto i menu del documento. */
 .mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-target,
 .mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-source { isolation: isolate; }
 .mz-ms-panel .mz-ms-transfer.jmv-variable-interaction-transfer {
@@ -342,8 +342,8 @@ module.exports = `
 .mz-ms-panel .mz-ms-prediction-supplier { grid-template-columns:minmax(0,1fr) 34px minmax(130px,1.3fr) !important; }
 .mz-ms-panel .mz-ms-prediction-supplier label { white-space:nowrap !important; }
 .mz-ms-panel .mz-ms-prediction-supplier .jmv-toolbar-button.jmv-variable-transfer { width:30px; margin-inline:2px; box-sizing:border-box; }
-/* The prediction source must fit the two single-variable targets, rather than
-   overflowing its native supplier and covering controls in following rows. */
+/* La sorgente delle predizioni deve contenere i due ricevitori singoli senza
+   debordare dal supplier e coprire i controlli delle righe successive. */
 .mz-ms-panel .mz-ms-prediction-supplier .mz-ms-source {
     height: 124px !important; min-height: 124px !important; max-height: 124px !important;
     overflow-y: auto !important; box-sizing: border-box;
@@ -372,13 +372,13 @@ module.exports = `
  .mz-ms-panel .silky-layout-cell.selected { color: HighlightText !important; }
 }
 
-/* Shared additions keep labels on one line and respect the two-column panel. */
+/* Le aggiunte comuni mantengono le etichette su una riga e il pannello a due colonne. */
 .mz-ms-panel .mz-ms-paired-grid > .layout-cell { min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-paired-grid label,
 .mz-ms-panel .mz-ms-summary-supplier label { white-space:nowrap; }
 .mz-ms-panel .mz-ms-summary-supplier .mz-ms-source { height:280px !important; min-height:0 !important; max-height:280px !important; overflow-y:auto; }
 
-/* Match the native summary supplier's two columns and 54px transfer lane. */
+/* Rispetta le due colonne native del supplier e la corsia delle frecce da 54 px. */
 .mz-ms-panel .mz-ms-single-summary-source-row {
     grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) !important;
     column-gap:0 !important; align-items:center;
@@ -390,22 +390,22 @@ module.exports = `
 .mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox input { flex-shrink:0; }
 .mz-ms-panel .mz-ms-single-summary-source-row .silky-option-checkbox span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-/* Labels in the approved Model grid remain on a single line. */
+/* Le etichette della griglia Model approvata rimangono su una sola riga. */
 .mz-ms-panel .mz-ms-options-grid.mz-ms-model-header-grid label,
 .mz-ms-panel .mz-ms-advanced-model-grid .mz-ms-moderator-column label { white-space:nowrap !important; }
 
-/* Match the diagnostic label/check to the Confidence/Heterogeneity rows. */
+/* Allinea etichetta e checkbox diagnostici alle righe Confidence/Heterogeneity. */
 .mz-ms-panel .mz-ms-model-diagnostics-section { margin-block:0 !important; }
 .mz-ms-panel .mz-ms-model-diagnostics-section .mz-ms-section-heading { margin:0 !important; min-height:23px; }
 .mz-ms-panel .mz-ms-model-header-grid .mz-ms-section-heading > span { white-space:nowrap; }
 
-/* Native model selectors: matched compact lists, and the contrast controls
-   form the four-element stack beside their supplier. */
+/* Liste native compatte e allineate; i quattro controlli dei contrasti
+   formano una pila accanto al proprio supplier. */
 .mz-ms-panel .mz-ms-compact-model-supplier .silky-variable-supplier,
 .mz-ms-panel .mz-ms-compact-model-supplier .silky-list,
 .mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-source,
 .mz-ms-panel .mz-ms-compact-model-supplier .mz-ms-target.multi-item {
-    /* Five native rows (24px), plus the two 2px borders. */
+    /* Cinque righe native da 24 px, oltre ai due bordi da 2 px. */
     height:124px !important; min-height:124px !important; max-height:124px !important;
     box-sizing:border-box; overflow-y:auto;
 }
@@ -422,14 +422,14 @@ module.exports = `
 .mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-left-cell { grid-column:1 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-independent-grid > .mz-ms-independent-right-cell { grid-column:3 / span 2 !important; min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-independent-column > .mz-ms-hc-cell { grid-column:1 / -1 !important; }
-/* Equal closed header slots; expanding a group grows only its own column. */
+/* Testate chiuse di pari altezza; l’apertura estende soltanto la propria colonna. */
 .mz-ms-panel .mz-ms-moderator-column { grid-template-rows:repeat(2,minmax(calc(2.1em + 18px),max-content)) !important; grid-auto-rows:max-content; }
-/* The full-width Terms group contains two matched supplier pairs. */
+/* Il gruppo Terms a tutta larghezza contiene due coppie di supplier allineate. */
 .mz-ms-panel .mz-ms-moderator-terms-body { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
 .mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell { min-width:0; align-self:start; }
 .mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell:nth-child(1) { grid-column:1 / span 2 !important; }
 .mz-ms-panel .mz-ms-moderator-terms-body > .layout-cell:nth-child(2) { grid-column:3 / span 2 !important; }
-/* Six source rows match the shared five-row target/control stack. */
+/* Le sei righe della sorgente corrispondono alla pila comune di ricevitori e controlli. */
 .mz-ms-panel .mz-ms-side-stack-supplier .silky-variable-supplier,
 .mz-ms-panel .mz-ms-side-stack-supplier .mz-ms-source {
     height:148px !important; min-height:148px !important; max-height:148px !important;
@@ -447,7 +447,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-prediction-points label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 
 .mz-ms-panel .mz-ms-hc-cell > .mz-ms-one-line-group { margin-inline-end:5px !important; }
-/* Collapsed native groups reserve only their header; expanded bodies share rows. */
+/* I gruppi chiusi riservano solo la testata; i corpi aperti condividono le righe. */
 .mz-ms-panel .mz-ms-sensitivity-pair-cell { min-height:0; align-self:start; }
 .mz-ms-panel .mz-ms-sensitivity-pair-body { grid-template-rows:repeat(2,36px) !important; align-content:start; }
 .mz-ms-panel .mz-ms-sensitivity-pair-row { min-height:36px; grid-template-rows:36px !important; align-items:center !important; }
@@ -456,7 +456,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-aligned-fields { grid-template-columns:var(--mz-ms-label-width) minmax(0,1fr) !important; }
 .mz-ms-panel .mz-ms-aligned-fields label { white-space:nowrap !important; }
 
-/* Keep the two Model groups side by side, including compact/zoomed panels. */
+/* Mantiene affiancati i due gruppi Model anche nei pannelli stretti o ingranditi. */
 .mz-ms-panel .mz-ms-advanced-group-cell {
     min-width:0; align-self:start;
 }

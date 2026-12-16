@@ -4,6 +4,7 @@ mzSynthesisPresentationSnapshot <- function(results) {
     for(item in results$items) {
         if(inherits(item,'Notice') || item$name %in% c('gettingStarted','classicState','roadmapState'))next
         value <- list(visible=item$visible,title=item$title,refs=item$getRefs())
+        if(inherits(item,'Image'))value$renderMode <- item$mode
         if(inherits(item,'Table'))value$columns <- lapply(item$columns,function(column)
             list(title=column$title,superTitle=column$superTitle))
         snapshot[[item$name]] <- value
@@ -31,6 +32,10 @@ mzSynthesisRestorePresentation <- function(results,options) {
         # Image.fromProtoBuf riparte dalle dimensioni definite nel .r.yaml.
         # Ripristinare la base dinamica PRIMA del Results intermedio del Core:
         # aspettare .run causerebbe il salto 750 -> altezza del contenuto.
+        if(inherits(item,'Image')) {
+            mode <- if(!is.null(item$state$renderMode))item$state$renderMode else meta$renderMode
+            if(!is.null(mode))item$setMode(mode)
+        }
         if(inherits(item,'Image') && !is.null(item$state$layoutSize)) {
             size <- item$state$layoutSize
             item$setSize(size$width,size$height)

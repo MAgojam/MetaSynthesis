@@ -1,4 +1,4 @@
-# Backend reliability: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di affidabilità: ciclo di vita, cache e servizi condivisi.
 mzAlphasClass <- R6::R6Class('mzAlphasClass', inherit=mzAlphasBase,
     private=list(
         .cache=NULL,

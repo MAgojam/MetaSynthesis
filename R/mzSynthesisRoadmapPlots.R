@@ -1,12 +1,13 @@
-# Shared static SVG payloads. Geometry only; every inferential value comes from R.
+# Dati SVG statici condivisi: solo geometria, ogni valore inferenziale proviene da R.
 mzSynthesisSeries <- function(x,y,label='',colour='#3f70af',points=FALSE,dash='')
     list(x=as.numeric(x),y=as.numeric(y),label=label,colour=colour,points=points,dash=dash)
 
 mzSynthesisXY <- function(kind,title,xlabel,ylabel,series,note,refs=list(),
-    xRange=NULL,yRange=NULL,width=820L,height=560L,xTicks=NULL,xLabels=NULL,yTicks=NULL,yLabels=NULL,rects=list()) {
+    xRange=NULL,yRange=NULL,width=820L,height=560L,xTicks=NULL,xLabels=NULL,yTicks=NULL,yLabels=NULL,rects=list(),mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
     finiteRange <- function(values) {
         values <- values[is.finite(values)]
-        if(!length(values))stop('No finite coordinates are available for this plot.',call.=FALSE)
+        if(!length(values))stop(.('No finite coordinates are available for this plot.'),call.=FALSE)
         r <- range(values);pad <- max(diff(r)*.05,.001);r+c(-pad,pad)
     }
     if(is.null(xRange))xRange <- finiteRange(unlist(lapply(series,`[[`,'x')))
@@ -22,7 +23,7 @@ mzSynthesisXY <- function(kind,title,xlabel,ylabel,series,note,refs=list(),
         series=series,refs=refs,rects=rects)
 }
 
-# Common quantitative labels for static diagnostic reports.
+# Etichette quantitative comuni ai riepiloghi diagnostici statici.
 mzSynthesisPlotLabel <- function(x,y,label,anchor='start',size=12,weight='normal',colour='#333333')
     list(x=x,y=y,label=label,anchor=anchor,size=size,weight=weight,colour=colour)
 
@@ -46,7 +47,7 @@ mzSynthesisResidualPayload <- function(context,key,options) {
             v$radius <- 4;series[[length(series)+1L]] <- v
         }
         bands <- lapply(seq_len(k),function(i)list(x0=xr[1],x1=xr[2],y0=rows[i]-.5,y1=rows[i]+.5,colour=if(i%%2)'#f1f4f7' else '#ffffff'))
-        p <- mzSynthesisXY('residuals',.('Residuals versus fitted values'),.('Standardized marginal residual'),'',series,
+        p <- mzSynthesisXY(mzTranslate=.,'residuals',.('Residuals versus fitted values'),.('Standardized marginal residual'),'',series,
             paste(.('All studies have the same fitted effect; residuals are therefore displayed by study without horizontal jitter.'),note),
             width=width,height=height,xRange=xr,yRange=c(.5,k+.5),yTicks=rows,yLabels=context$labels,rects=bands,
             refs=list(list(x=0,label=.('Zero residual'),colour='#777777',dash='4 3'),list(x=-2,label=.('Reference ±2'),colour='#c28c42',dash='3 4'),list(x=2,label='',colour='#c28c42',dash='3 4')))
@@ -61,7 +62,7 @@ mzSynthesisResidualPayload <- function(context,key,options) {
         series <- list(mzSynthesisSeries(fitted,residual,.('Studies'),points=TRUE))
         if(any(flagged))series[[2]] <- mzSynthesisSeries(fitted[flagged],residual[flagged],.('Absolute residual > 2'),'#c0392b',TRUE)
         yr <- range(c(-2.3,2.3,residual),finite=TRUE);yr <- yr+c(-.1,.1)
-        p <- mzSynthesisXY('residuals',.('Residuals versus fitted values'),paste0(.('Fitted'),' — ',mzSynthesisScale(key$measure,.)),
+        p <- mzSynthesisXY(mzTranslate=.,'residuals',.('Residuals versus fitted values'),paste0(.('Fitted'),' — ',mzSynthesisScale(key$measure,.)),
             .('Standardized marginal residual'),series,note,width=1040L,height=620L,yRange=yr,
             refs=list(list(y=0,label=.('Zero residual'),colour='#777777',dash='4 3'),list(y=-2,label=.('Reference ±2'),colour='#c28c42',dash='3 4'),list(y=2,label='',colour='#c28c42',dash='3 4')))
         p$layout <- list(left=90,right=595,top=72,bottom=435,legendY=500,noteY=555)
@@ -71,7 +72,7 @@ mzSynthesisResidualPayload <- function(context,key,options) {
         for(j in seq_along(ix)) {
             i <- ix[j];yy <- 132+(j-1)*29
             annotations <- c(annotations,list(label(625,yy,paste0(i,'. ',context$labels[i]),size=11),label(865,yy,fmt(fitted[i]),'end'),label(1010,yy,fmt(residual[i]),'end',colour=if(flagged[i])'#c0392b' else '#333333')))
-            # Number the corresponding actual point; never move its fitted coordinate.
+            # Numera il punto effettivo corrispondente senza spostarne la coordinata stimata.
             px <- 90+(fitted[i]-p$xRange[1])/diff(p$xRange)*505
             py <- 435-(residual[i]-p$yRange[1])/diff(p$yRange)*363
             annotations <- c(annotations,list(label(px+6,py-5,as.character(i),size=10,colour='#555555')))
@@ -108,7 +109,7 @@ mzSynthesisBlupPayload <- function(value,context,key,options) {
     width <- as.integer(right+275);top <- 76;bottom <- top+36*k;height <- as.integer(bottom+170)
     bands <- lapply(seq_len(k),function(i)list(x0=xr[1],x1=xr[2],y0=rows[i]-.5,y1=rows[i]+.5,colour=if(i%%2)'#f1f4f7' else '#ffffff'))
     refs <- if(isTRUE(context$fit$int.only))list(list(x=as.numeric(context$fit$b),label=.('Pooled estimate'),colour='#e77955',dash='4 3')) else list()
-    p <- mzSynthesisXY('blup',.('Observed effects and study-specific BLUPs'),display$scale,'',series,
+    p <- mzSynthesisXY(mzTranslate=.,'blup',.('Observed effects and study-specific BLUPs'),display$scale,'',series,
         .('Observed intervals are normal Wald confidence intervals from the study sampling variances. BLUPs and their prediction intervals describe study-specific true effects and come from metafor::blup. Positions use the analysis scale; numeric labels follow the selected display scale.'),
         width=width,height=height,yRange=c(.5,k+.5),yTicks=numeric(),yLabels=character(),xRange=xr,
         xTicks=xt,xLabels=formatC(display$transform(xt),format='f',digits=3),rects=bands,refs=refs)
@@ -137,7 +138,7 @@ mzSynthesisPermutationPayload <- function(value,options) {
     histogram <- graphics::hist(distribution,breaks='FD',plot=FALSE)
     rects <- lapply(seq_along(histogram$counts),function(i)list(x0=histogram$breaks[i],
         x1=histogram$breaks[i+1],y0=0,y1=histogram$counts[i],colour='#92aed2'))
-    mzSynthesisXY('permutations',.('Permutation distribution'),if(omnibus).('Omnibus moderator statistic') else
+    mzSynthesisXY(mzTranslate=.,'permutations',.('Permutation distribution'),if(omnibus).('Omnibus moderator statistic') else
         .('Intercept test statistic'),.('Frequency'),list(),
         jmvcore::format(.('Native permutation distribution; seed {seed}; {n} evaluated statistics. The observed statistic is highlighted. Permutation p-values are reported in the native table; exchangeability is a study-design assumption.'),
             seed=options$permutationSeed,n=length(distribution)),
@@ -156,10 +157,10 @@ mzSynthesisPredictionPayload <- function(value,options) {
         series[[length(series)+1L]] <- mzSynthesisSeries(x,field('lower'),'',colours[i],FALSE,'4 3')
         series[[length(series)+1L]] <- mzSynthesisSeries(x,field('upper'),'',colours[i],FALSE,'4 3')
     }
-    p <- mzSynthesisXY('predictions',.('Moderator predictions'),value$focal,value$scale,series,
+    p <- mzSynthesisXY(mzTranslate=.,'predictions',.('Moderator predictions'),value$focal,value$scale,series,
         paste(value$note,.('Solid estimates and dashed confidence limits are native model predictions at the stated moderator combinations.')))
     if(length(value$labels)){p$xTicks <- seq_along(value$labels);p$xLabels <- value$labels}
-    # Reserve room for all group labels instead of letting the note overlap them.
+    # Riserva spazio a tutte le etichette dei gruppi per evitare sovrapposizioni con la nota.
     extra <- max(0,ceiling(length(groups)/2)-2)*20
     p$height <- p$height+extra;p$layout$noteY <- p$layout$noteY+extra
     p
@@ -189,7 +190,7 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
             v$symbol <- c('+','?','−','·')[c];v
         })
         bands <- lapply(seq_len(k),function(i)list(x0=.5,x1=domains+.5,y0=k+1-i-.5,y1=k+1-i+.5,colour=if(i%%2)'#f1f4f7' else '#ffffff'))
-        p <- mzSynthesisXY('robTraffic',.('Risk-of-bias traffic light'),'','',series,
+        p <- mzSynthesisXY(mzTranslate=.,'robTraffic',.('Risk-of-bias traffic light'),'','',series,
             .('User-supplied ratings: + low risk; ? some concerns or unclear; − high risk; grey dot missing or unrecognized. No assessment is inferred by the module.'),
             width=width,height=height,xRange=c(.5,domains+.5),yRange=c(.5,k+.5),xTicks=numeric(),xLabels=character(),
             yTicks=rev(seq_len(k)),yLabels=context$labels,rects=bands)
@@ -208,7 +209,7 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
             for(c in seq_along(codes))if(counts[[j]][c]>0)rects[[length(rects)+1L]] <- list(x0=start[c],x1=start[c]+percentages[[j]][c],y0=domains+1-j-.3,y1=domains+1-j+.3,colour=colours[c])
         }
         series <- lapply(seq_along(codes),function(c){v <- mzSynthesisSeries(numeric(),numeric(),labels[c],colours[c],TRUE);v$legendOnly <- TRUE;v})
-        p <- mzSynthesisXY('robSummary',.('Risk-of-bias summary'),.('Studies (%)'),'',series,
+        p <- mzSynthesisXY(mzTranslate=.,'robSummary',.('Risk-of-bias summary'),.('Studies (%)'),'',series,
             .('Counts and unweighted percentages use all included studies as the denominator, including missing or unrecognized ratings. Ratings are supplied by the user.'),
             width=width,height=height,xRange=c(0,100),yRange=c(.5,domains+.5),yTicks=rev(seq_len(domains)),yLabels=ratings$names,rects=rects)
         p$layout <- list(left=labelWidth,right=right,top=top,bottom=bottom,legendY=bottom+68,noteY=bottom+120)
@@ -230,7 +231,7 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
 mzSynthesisAsymmetryPayload <- function(value,key,options) {
     . <- options$translate
     ix <- order(value$x)
-    mzSynthesisXY('asymmetry',.('Regression asymmetry'),switch(value$predictor,
+    mzSynthesisXY(mzTranslate=.,'asymmetry',.('Regression asymmetry'),switch(value$predictor,
         sei=.('Standard error'),vi=.('Sampling variance'),ninv=.('Inverse sample size'),sqrtninv=.('Inverse square-root sample size')),
         mzSynthesisScale(key$measure,.),list(mzSynthesisSeries(value$x,value$y,.('Studies'),points=TRUE),
             mzSynthesisSeries(value$x[ix],value$fitted[ix],value$label,'#e77955')),
@@ -241,7 +242,7 @@ mzSynthesisSelectionProfilePayload <- function(value,options) {
     . <- options$translate
     keep <- is.finite(value$x)&is.finite(value$ll)
     if(sum(keep)<2L)stop(.('The selection profile has fewer than two converged evaluations.'),call.=FALSE)
-    mzSynthesisXY('selectionProfile',.('Selection parameter profile'),paste0('δ',value$parameter),.('Profile log-likelihood'),
+    mzSynthesisXY(mzTranslate=.,'selectionProfile',.('Selection parameter profile'),paste0('δ',value$parameter),.('Profile log-likelihood'),
         list(mzSynthesisSeries(value$x[keep],value$ll[keep],.('Native profile log-likelihood')),
             mzSynthesisSeries(value$estimate,value$maxll,.('Fitted maximum'),'#e77955',TRUE)),
         jmvcore::format(.('Native likelihood profile for free selection parameter δ{parameter}; {failed} evaluations failed. A flat or irregular profile may indicate weak identification. No confidence interval is inferred from this grid.'),

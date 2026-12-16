@@ -14,7 +14,7 @@ mzSynthesisTrimfill <- function(fit,key,options) {
     bounds <- switch(key$measure,COR=c(-1,1),PR=c(0,1),RD=c(-1,1),
         PAS=c(0,pi/2),PFT=c(0,pi/2),AS=c(-pi/2,pi/2),
         PLN=c(-Inf,0),ARAW=c(-Inf,1),AHW=c(-Inf,1),NULL)
-    args <- list(kind='trimfill',fit=fit,key=key,estimator=method,side=side)
+    args <- list(kind='trimfill',fit=fit,key=key,mzTranslate=.,estimator=method,side=side)
     if(length(bounds))args$ilim <- bounds
     mzSynthesisTrimfillCompact(do.call(mzSynthesisDerived,args))
 }
@@ -39,7 +39,7 @@ mzSynthesisProfile <- function(fit,options) {
     stats::profile(fit,steps=steps,plot=FALSE,progbar=FALSE)
 }
 
-# Shared quantitative selection report: no new model or inferred weight formula.
+# Riepilogo quantitativo condiviso della selezione, senza nuovi modelli o formule di peso dedotte.
 mzSynthesisSelectionPayload <- function(value,fit,key,options) {
     . <- options$translate
     keep <- is.finite(value$xs)&is.finite(value$ys)
@@ -71,7 +71,7 @@ mzSynthesisSelectionPayload <- function(value,fit,key,options) {
         .('A nearly constant fitted function does not rule out publication bias.'))
     n <- length(parameters);tableTop <- 535;bottomText <- tableTop+27*(n+1)
     height <- as.integer(max(700,bottomText+110))
-    p <- mzSynthesisXY('selection',.('Selection function'),.('Study p-value'),.('Relative selection weight'),
+    p <- mzSynthesisXY(mzTranslate=.,'selection',.('Selection function'),.('Study p-value'),.('Relative selection weight'),
         list(mzSynthesisSeries(xs,ys,.('Estimated selection function'))),note,
         width=1120L,height=height,xRange=c(0,1),yRange=c(0,max(c(1,rawy))*1.06),
         refs=list(list(y=1,label=.('Unit relative weight'),colour='#a8afb7',dash='4 4')))
@@ -80,7 +80,7 @@ mzSynthesisSelectionPayload <- function(value,fit,key,options) {
     annotations <- list(label(90,25,paste0(.('Function'),': ',typeLabel,'; ',.('Alternative'),': ',alternative,'; k = ',fit$k),size=13,weight='bold'))
     if(diff(range(rawy))<.001)annotations <- c(annotations,list(label(90,51,.('Nearly constant fitted weights: see the numeric values and selection-parameter uncertainty.'),size=12,colour='#6e5838')))
     annotations <- c(annotations,list(label(655,88,.('Native relative weights'),size=13,weight='bold'),label(655,113,.('Study p-value'),weight='bold'),label(880,113,'w(p)','end',weight='bold'),label(1090,113,'Δ from 1 (%)','end',weight='bold')))
-    # Use actual native evaluation points; do not interpolate or invent weights.
+    # Usa i punti di valutazione nativi effettivi, senza interpolare o inventare pesi.
     indices <- unique(vapply(c(0,.01,.025,.05,.1,.25,.5,1),function(p)which.min(abs(rawx-p)),0L))
     for(j in seq_along(indices)) {
         i <- indices[j];yy <- 137+(j-1)*23
@@ -169,79 +169,7 @@ mzSynthesisStaticPresent <- function(result,kind,value,fit,key,options) {
         mzSynthesisStaticPayload(kind,value,fit,key,options),mzSynthesisStaticScript(),'mz-ms-static')
 }
 
-mzSynthesisStaticScript <- function() r"---(
-(() => {
-    'use strict';
-    const array = x => x == null ? [] : Array.isArray(x) ? x : [x];
-    for (const root of document.querySelectorAll('svg.mz-ms-static:not([data-mz-ready])')) {
-        const p = JSON.parse(root.querySelector('metadata.mz-ms-data').textContent);
-        const profile = p.kind === 'profile';
-        const svg = d3.select(root), box = p.layout || {left:90,right:665,top:55,bottom:profile?350:390};
-        const x = d3.scaleLinear().domain(p.xRange).range([box.left,box.right]);
-        const y = d3.scaleLinear().domain(p.yRange).range([box.bottom,box.top]);
-        const text = (xx,yy,s,size=13) => mzSynthesisSvg.text(svg,xx,yy,s,size);
-        svg.append('rect').attr('width',p.width||700).attr('height',p.height||590).attr('fill','white');
-        svg.append('title').text(p.text.title);svg.append('desc').text(p.text.note);
-        if(!p.noTitle)text(350,27,p.text.title,17).attr('text-anchor','middle').attr('font-weight',600);
-        const xt = array(p.xTicks), xl = array(p.xLabels), yt = array(p.yTicks), yl = array(p.yLabels);
-        if(profile)svg.append('g').selectAll('line').data(yt).enter().append('line')
-            .attr('x1',box.left).attr('x2',box.right).attr('y1',v=>y(v)).attr('y2',v=>y(v))
-            .attr('stroke','#e7ebef').attr('stroke-width',1);
-        const xAxis=svg.append('g').attr('transform',`translate(0,${box.bottom})`).call(d3.axisBottom(x)
-            .tickValues(xt).tickFormat((v,i)=>xl[i])).attr('font-size',profile?13:12);
-        const yAxis=svg.append('g').attr('transform',`translate(${box.left},0)`).call(d3.axisLeft(y)
-            .tickValues(yt).tickFormat((v,i)=>yl[i])).attr('font-size',profile?13:12);
-        if(p.cleanAxes)xAxis.remove();
-        if(p.cleanAxes||p.cleanY){yAxis.select('.domain').remove();yAxis.selectAll('.tick line').remove();yAxis.attr('font-size',13);}
-        if(p.text.xlabel)text(p.layout?(box.left+box.right)/2:375,box.bottom+40,p.text.xlabel).attr('text-anchor','middle');
-        const middle=p.layout?(box.top+box.bottom)/2:profile?(box.top+box.bottom)/2:225;
-        if(p.text.ylabel)text(20,middle,p.text.ylabel).attr('text-anchor','middle').attr('transform',`rotate(-90,20,${middle})`);
-        // A per-SVG clip avoids IDs shared by independent saved results.
-        const clip = svg.append('defs').append('clipPath');
-        const id = mzSynthesisSvg.uniqueId('mz-static');
-        clip.attr('id',id).append('rect').attr('x',box.left).attr('y',box.top)
-            .attr('width',box.right-box.left).attr('height',box.bottom-box.top);
-        const plot = svg.append('g').attr('clip-path',`url(#${id})`);
-        const entries = [];
-        for(const bar of array(p.rects))plot.append('rect')
-            .attr('x',Math.min(x(bar.x0),x(bar.x1))).attr('y',Math.min(y(bar.y0),y(bar.y1)))
-            .attr('width',Math.abs(x(bar.x1)-x(bar.x0))).attr('height',Math.abs(y(bar.y1)-y(bar.y0)))
-            .attr('fill',bar.colour).attr('stroke','white').attr('stroke-width',.5);
-        for(const ref of array(p.refs)) {
-            const horizontal=ref.y!==undefined;
-            plot.append('line').attr('x1',horizontal?box.left:x(ref.x)).attr('x2',horizontal?box.right:x(ref.x))
-                .attr('y1',horizontal?y(ref.y):box.top).attr('y2',horizontal?y(ref.y):box.bottom)
-                .attr('stroke',ref.colour).attr('stroke-width',1.3).attr('stroke-dasharray',ref.dash);
-            if(ref.label)entries.push(ref);
-        }
-        for(const guide of array(p.guides))plot.append('line').attr('x1',x(guide.x)).attr('x2',x(guide.x)).attr('y1',box.top).attr('y2',box.bottom).attr('stroke',guide.colour);
-        for(const s of array(p.series)) {
-            const xs=array(s.x), ys=array(s.y), pairs=xs.map((v,i)=>[v,ys[i]]).filter(d=>Number.isFinite(d[0])&&Number.isFinite(d[1]));
-            if(s.points) plot.selectAll(null).data(pairs).enter().append('circle')
-                .attr('cx',d=>x(d[0])).attr('cy',d=>y(d[1])).attr('r',s.radius||3.6)
-                .attr('fill',s.hollow?'white':s.colour).attr('stroke',s.colour).attr('stroke-width',1.3);
-            else plot.append('path').datum(pairs).attr('d',d3.line().x(d=>x(d[0])).y(d=>y(d[1])))
-                .attr('fill','none').attr('stroke',s.colour).attr('stroke-width',1.6).attr('stroke-dasharray',s.dash);
-            if(s.caps)for(const d of pairs)plot.append('line').attr('x1',x(d[0])).attr('x2',x(d[0])).attr('y1',y(d[1])-3).attr('y2',y(d[1])+3).attr('stroke',s.colour);
-            if(s.symbol)for(const d of pairs)text(x(d[0]),y(d[1])+4,s.symbol,13).attr('text-anchor','middle').attr('fill',s.symbol==='·'?'#ffffff':'white').attr('font-weight','bold');
-            if(s.label && (pairs.length||s.legendOnly))entries.push(s);
-        }
-        entries.forEach((s,i)=>{
-            const xx=box.left+(i%2)*(p.layout?((p.legendRight||box.right)-box.left)/2:285), yy=(box.legendY||(profile?414:454))+Math.floor(i/2)*20;
-            if(s.points)svg.append('circle').attr('cx',xx+10).attr('cy',yy-4).attr('r',3.6)
-                .attr('fill',s.hollow?'white':s.colour).attr('stroke',s.colour);
-            else svg.append('line').attr('x1',xx).attr('x2',xx+22).attr('y1',yy-4).attr('y2',yy-4)
-                .attr('stroke',s.colour).attr('stroke-dasharray',s.dash);
-            if(s.symbol)text(xx+10,yy,s.symbol,11).attr('text-anchor','middle').attr('fill','white').attr('font-weight','bold');
-            text(xx+29,yy,s.label,11);
-        });
-        for(const a of array(p.annotations))text(a.x,a.y,a.label,a.size||12).attr('text-anchor',a.anchor||'middle').attr('font-weight',a.weight||'normal').attr('fill',a.colour||'#333');
-        mzSynthesisSvg.wrap(text,p.noteLeft||box.left,box.noteY||(profile?474:526),p.text.note,p.noteWidth||(p.layout?box.right-box.left:570),11,15);
-        root.querySelector('metadata.mz-ms-data').remove();
-        root.setAttribute('data-mz-ready','true');
-    }
-})();
-)---"
+mzSynthesisStaticScript <- function() "globalThis.mzSynthesisRenderStatic();"
 
 # Confronto: tutti i valori inferenziali provengono dai refit R nativi.
 mzSynthesisEstimatorDisplay <- function(context,key,options)
@@ -297,46 +225,4 @@ mzSynthesisEstimatorPresent <- function(result,comparison,context,key,options) {
         mzSynthesisEstimatorPayload(comparison,context,key,options),mzSynthesisEstimatorScript(),'mz-ms-estimators')
 }
 
-mzSynthesisEstimatorScript <- function() r"---(
-(() => {
-    'use strict';
-    const array = x => x == null ? [] : Array.isArray(x) ? x : [x];
-    for (const root of document.querySelectorAll('svg.mz-ms-estimators:not([data-mz-ready])')) {
-        const p=JSON.parse(root.querySelector('metadata.mz-ms-data').textContent),svg=d3.select(root);
-        const rows=array(p.rows),step=42,top=55,bottom=top+(rows.length-1)*step+22;
-        const x=d3.scaleLinear().domain(p.xRange).range([230,495]);
-        const text=(xx,yy,s,size=13,anchor='start')=>mzSynthesisSvg.text(svg,xx,yy,s,size,anchor);
-        const line=(x1,y1,x2,y2,c,w=1)=>mzSynthesisSvg.line(svg,x1,y1,x2,y2,c,w);
-        svg.append('rect').attr('width',p.width).attr('height',p.height).attr('fill','white');
-        svg.append('title').text(p.text.title);svg.append('desc').text(p.text.note);
-        text(18,27,p.text.estimator,13).attr('font-weight',600);
-        text(605,27,p.text.ci,13,'middle').attr('font-weight',600);
-        text(755,27,'τ²',14,'middle').attr('font-weight',600);
-        text(840,27,'I² (%)',14,'middle').attr('font-weight',600);
-        line(18,37,882,37,'#555');
-        rows.forEach((r,i)=>{
-            const y=top+i*step,c=r.active?'#df754f':'#3f70af';
-            if(r.active || i%2===0)svg.append('rect').attr('x',15).attr('y',y-17).attr('width',870)
-                .attr('height',38).attr('fill',r.active?'#fff0e8':'#f1f4f7');
-            const label=text(22,y+4,r.code+' · '+r.label,14);
-            if(r.active)label.attr('font-weight',700);
-            if(!r.valid){text(605,y+4,r.interval,14,'middle');return;}
-            line(x(r.lower),y,x(r.upper),y,c,1.8);
-            [r.lower,r.upper].forEach(v=>line(x(v),y-5,x(v),y+5,c));
-            svg.append('rect').attr('x',x(r.estimate)-3.5).attr('y',y-3.5).attr('width',7).attr('height',7).attr('fill',c);
-            text(605,y+4,r.interval,14,'middle').attr('class','mz-estimator-interval');
-            text(755,y+4,r.tauLabel,14,'middle').attr('class','mz-estimator-tau-value');
-            text(840,y+4,r.I2Label,14,'middle').attr('class','mz-estimator-i2-value');
-        });
-        if(Number.isFinite(p.reference)&&p.reference>=p.xRange[0]&&p.reference<=p.xRange[1])
-            line(x(p.reference),top-17,x(p.reference),bottom,'#df754f',1.1).attr('stroke-dasharray','4 4');
-        const xt=array(p.xTicks),xl=array(p.xLabels);
-        svg.append('g').attr('transform',`translate(0,${bottom})`).call(d3.axisBottom(x).tickValues(xt).tickFormat((v,i)=>xl[i])).attr('font-size',11);
-        text(362,bottom+42,p.text.effect,12,'middle');
-        line(20,bottom+68,42,bottom+68,'#df754f',2);text(50,bottom+72,p.text.selected,12);
-        mzSynthesisSvg.wrap(text,20,bottom+101,p.text.note,855,11,15);
-        root.querySelector('metadata.mz-ms-data').remove();
-        root.setAttribute('data-mz-ready','true');
-    }
-})();
-)---"
+mzSynthesisEstimatorScript <- function() "globalThis.mzSynthesisRenderEstimators();"

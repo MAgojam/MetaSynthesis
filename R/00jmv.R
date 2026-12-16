@@ -91,8 +91,8 @@
         `type`="software", 
         `author`="Viechtbauer, W.", 
         `year`=2026, 
-        `title`="metafor: Meta-Analysis Package for R (version 5.0-1)", 
-        `publisher`="[R package] CRAN snapshot 2026-05-11", 
+        `title`="metafor: Meta-Analysis Package for R", 
+        `publisher`="[R package]", 
         `url`="https://cran.r-project.org/package=metafor"), 
     `reml`=list(
         `type`="article", 
@@ -157,7 +157,7 @@
         `type`="software", 
         `author`="van Aert, R. C. M.", 
         `year`=2025, 
-        `title`="puniform: Meta-Analysis Methods Correcting for Publication Bias (version 0.2.8)", 
+        `title`="puniform: Meta-Analysis Methods Correcting for Publication Bias", 
         `publisher`="[R package]", 
         `url`="https://cran.r-project.org/package=puniform"), 
     `sunset`=list(

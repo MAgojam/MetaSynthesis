@@ -110,9 +110,9 @@ mzSynthesisForest <- function(context,level,measure='GEN',backTransform=FALSE,
     drawArgs <- args
     glmm <- inherits(ctx$fit,'rma.glmm')
     if(glmm) {
-        # forest.rma requests rma.uni-style predictive bounds from GLMM fits.
-        # Draw the descriptive study effects with forest.default, then add only
-        # the native fitted mean and its native CI; no GLMM PI or weights.
+        # forest.rma richiede ai GLMM limiti predittivi nello stile rma.uni.
+        # Disegna gli effetti descrittivi con forest.default e aggiunge soltanto
+        # la media stimata e il CI nativi, senza PI o pesi GLMM.
         drawArgs$x <- ctx$yi;drawArgs$vi <- ctx$vi;drawArgs$level <- level
         drawArgs$addfit <- drawArgs$addpred <- drawArgs$border <- NULL
         drawArgs$header <- c(.('Study'),paste0(mzSynthesisDisplay(measure,backTransform,.)$scale,

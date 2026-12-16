@@ -79,7 +79,7 @@ mzSynthesisRequest <- function(options, data) {
         if(any(!quadratics %in% covariates))
             stop(.('Quadratic terms require Continuous covariates assigned as moderators.'),call.=FALSE)
         if(length(interactions)) {
-            # Keep hierarchy: a three-way term also includes all two-way terms.
+            # Conserva la gerarchia: un termine triplo include anche tutte le interazioni doppie.
             expanded <- list()
             for(term in interactions)for(order in seq.int(2L,length(term)))
                 expanded <- c(expanded,utils::combn(term,order,simplify=FALSE))
@@ -111,8 +111,8 @@ mzSynthesisRequest <- function(options, data) {
     list(ready=TRUE, key=mzSynthesisKeyHash(key), contract=contract)
 }
 
-# Only the root retains the original inputs. A SHA-256 content hash includes
-# their values and attributes, preventing stale results after data edits.
+# Solo la chiave principale conserva gli input originali. L’impronta SHA-256 include
+# valori e attributi, evitando risultati obsoleti dopo modifiche ai dati.
 mzSynthesisKeyHash <- function(key) {
     if(!is.null(key$data) && is.null(key$inputHash))
         key$inputHash <- digest::digest(key$data,algo='sha256',serialize=TRUE)
@@ -125,7 +125,7 @@ mzSynthesisCacheKey <- function(key) {
     key
 }
 
-# Presentation locale is separate from the numerical model key.
+# La lingua di presentazione è separata dalla chiave numerica del modello.
 mzSynthesisLocaleKey <- function()list(language=Sys.getenv('LANGUAGE',unset=''),
     ctype=Sys.getlocale('LC_CTYPE'))
 
@@ -154,7 +154,7 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     contract <- request$contract
     data <- key$data
     mzNumericColumn <- function(name) {
-        # Numeric factors must carry jamovi's numeric values, never level indices.
+        # I fattori numerici devono conservare i valori di jamovi, non gli indici dei livelli.
         source <- data[[name]]
         if(is.factor(source)) {
             values <- attr(source,'values',exact=TRUE)
@@ -239,8 +239,8 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     }
     good <- is.finite(effects$yi)&is.finite(effects$vi)&effects$vi>0
     if(identical(key$pooling,'mh')) {
-        # MH pools raw counts even when an uncorrected individual log effect is
-        # not estimable. Do not silently drop such a study from the pooled fit.
+        # MH aggrega i conteggi grezzi anche se il singolo effetto logaritmico non corretto
+        # non è stimabile: non escludere silenziosamente lo studio dalla stima aggregata.
         good <- rep(TRUE,nrow(effects))
         if(isTRUE(key$effectCorrection$drop00))good <- !((inputs$ai==0 & inputs$ci==0) |
             (inputs$bi==0 & inputs$di==0))
@@ -278,8 +278,8 @@ mzSynthesisPrepare <- function(request, mzTranslate=mzSynthesisIdentity) {
     value
 }
 
-# Classify only rows actually omitted by preparation. This also supports saved
-# contexts from earlier versions, without recomputing effects or refitting models.
+# Classifica solo le righe omesse dalla preparazione. Supporta anche i contesti
+# salvati da versioni precedenti, senza ricalcolare effetti o ristimare modelli.
 mzSynthesisExclusionCounts <- function(context,key,data=NULL) {
     total <- as.integer(context$excluded)
     if(!length(total) || total==0L)return(c(doubleZeroAllEvent=0L,other=0L))

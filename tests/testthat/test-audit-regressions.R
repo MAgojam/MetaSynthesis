@@ -15,7 +15,7 @@ test_that('Statistical inputs reject textual factors and retain jamovi numeric f
         expect_equal(actual$context$yi,reference$context$yi)
         expect_equal(actual$context$vi,reference$context$vi)
         expect_equal(actual$context$fit$b,reference$context$fit$b)
-        # Missing codes remain missing studies, never become level indices.
+        # I codici mancanti restano studi mancanti e non diventano indici dei livelli.
         data[[column]][2] <- NA
         expectedData <- mz_model_data();expectedData[[column]][2] <- NA
         expect_equal(mz_fit_model(family,data)$context$yi,mz_fit_model(family,expectedData)$context$yi)

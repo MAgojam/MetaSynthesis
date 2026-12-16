@@ -1,5 +1,5 @@
-// Shared SVG presentation primitives. Data and inference remain in R.
-// Only the SVG passed by its renderer is modified; no events or network access.
+// Primitive SVG condivise; dati e inferenza rimangono in R.
+// Modifica solo l’SVG passato dal renderer, senza eventi o accessi alla rete.
 (() => {
     'use strict';
     const text = (svg, x, y, value, size=13, anchor=null, font='sans-serif', colour='#333') => {

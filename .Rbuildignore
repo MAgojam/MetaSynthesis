@@ -13,3 +13,5 @@
 ^[.]Rhistory$
 ^[.]RData$
 ^MetaSynthesis_builds($|/)
+^AUDIT_.*[.]md$
+^RISCONTRO_AUDIT_.*[.]md$

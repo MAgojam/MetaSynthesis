@@ -25,8 +25,8 @@ mz_test_options <- function(modelType='dichotomous',...) {
     generator <- get(paste0(mz_analysis_names[[modelType]],'Options'),asNamespace('MetaSynthesis'))
     args <- c(list(modelType=modelType),list(...))
     known <- names(formals(generator$public_methods$initialize))
-    # Multi-family fixtures pass all measure defaults; each real constructor
-    # receives only its own contract. No production compatibility aliases.
+    # Le fixture comuni passano i valori predefiniti delle misure; ogni costruttore
+    # riceve solo il proprio contratto, senza alias di compatibilità in produzione.
     do.call(generator$new,args[names(args) %in% known])
 }
 mz_test_results <- function(options=mz_test_options()) {

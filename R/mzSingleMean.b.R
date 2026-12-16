@@ -1,4 +1,4 @@
-# Backend singleMean: lifecycle, cache e delega ai servizi del pacchetto.
+# Backend delle analisi di medie singole: ciclo di vita, cache e servizi condivisi.
 mzSingleMeanClass <- R6::R6Class('mzSingleMeanClass', inherit=mzSingleMeanBase,
     private=list(
         .cache=NULL,
