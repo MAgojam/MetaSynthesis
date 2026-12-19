@@ -34,56 +34,64 @@ children:
         row: 0
         column: 2
       verticalAlignment: center
-  - type: VariableSupplier
-    name: supplier_singleMean
-    persistentItems: false
+  - type: CollapseBox
+    name: mzRequiredVariablesAccordion
+    label: Required variables
+    collapsed: false
+    margin: small
+    minWidth: 0
     stretchFactor: 1
-    permitted:
-    - numeric
-    - factor
-    - id
     children:
-    - type: TargetLayoutBox
-      label: Study Label
+    - type: VariableSupplier
+      name: supplier_singleMean
+      persistentItems: false
+      stretchFactor: 1
+      permitted:
+      - numeric
+      - factor
+      - id
       children:
-      - type: VariablesListBox
-        name: study_singleMean
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-        optionName: study
-    - type: TargetLayoutBox
-      label: One Group
-      children:
-      - type: VariablesListBox
-        name: n
-        isTarget: true
-        ghostText: required (N)
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-    - type: TargetLayoutBox
-      label: ''
-      children:
-      - type: VariablesListBox
-        name: mean
-        isTarget: true
-        ghostText: required (Mean)
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-    - type: TargetLayoutBox
-      label: ''
-      children:
-      - type: VariablesListBox
-        name: sd
-        isTarget: true
-        ghostText: required (SD)
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Study Label
+        children:
+        - type: VariablesListBox
+          name: study_singleMean
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+          optionName: study
+      - type: TargetLayoutBox
+        label: One Group
+        children:
+        - type: VariablesListBox
+          name: n
+          isTarget: true
+          ghostText: required (N)
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+      - type: TargetLayoutBox
+        label: ''
+        children:
+        - type: VariablesListBox
+          name: mean
+          isTarget: true
+          ghostText: required (Mean)
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+      - type: TargetLayoutBox
+        label: ''
+        children:
+        - type: VariablesListBox
+          name: sd
+          isTarget: true
+          ghostText: required (SD)
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
   - type: CollapseBox
     name: mzSummaryInputs
     label: Mean and SD from reported summaries

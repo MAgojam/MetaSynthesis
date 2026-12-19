@@ -1270,7 +1270,7 @@ msgstr ""
 #: R/mzSynthesisForestTable.R
 #: R/mzSynthesisHelp.R
 #: mzDichotomous/options/ci.title
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[3].label
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[3].label
 msgid "Control Group"
 msgstr ""
 
@@ -1293,7 +1293,7 @@ msgid "Correlation coefficient"
 msgstr ""
 
 #: mzCorrelations/options/ri.title
-#: mzCorrelations/ui/mzPanel/supplier_correlations[1].label
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[1].label
 msgid "Correlation Coefficient"
 msgstr ""
 
@@ -1360,7 +1360,7 @@ msgstr ""
 msgid "Cronbach alpha"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/supplier_reliability[1].label
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[1].label
 msgid "Cronbach's Alpha"
 msgstr ""
 
@@ -1725,9 +1725,9 @@ msgid "Effect size"
 msgstr ""
 
 #: mzEffectSizes/options/yi.title
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[1].label
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[1].label
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[1].label
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[1].label
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[1].label
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[1].label
 msgid "Effect Size"
 msgstr ""
 
@@ -2385,7 +2385,7 @@ msgstr ""
 #: R/mzSynthesisForestTable.R
 #: R/mzSynthesisHelp.R
 #: mzDichotomous/options/ai.title
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[1].label
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[1].label
 msgid "Experimental Group"
 msgstr ""
 
@@ -2625,7 +2625,7 @@ msgid ""
 msgstr ""
 
 #: mzProportions/options/xi.title
-#: mzProportions/ui/mzPanel/supplier_proportions[1].label
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[1].label
 msgid "Frequencies of the Event"
 msgstr ""
 
@@ -2946,14 +2946,14 @@ msgstr ""
 #: R/mzSynthesisForestColumns.R
 #: R/mzSynthesisHelp.R
 #: mzMeanDifferences/options/n1i.title
-#: mzMeanDifferences/ui/mzPanel/supplier_means[1].label
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[1].label
 msgid "Group One"
 msgstr ""
 
 #: R/mzSynthesisForestColumns.R
 #: R/mzSynthesisHelp.R
 #: mzMeanDifferences/options/n2i.title
-#: mzMeanDifferences/ui/mzPanel/supplier_means[4].label
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[4].label
 msgid "Group Two"
 msgstr ""
 
@@ -4252,7 +4252,7 @@ msgid "Lower equivalence bound"
 msgstr ""
 
 #: mzEffectSizes/options/ciLower.title
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[2].label
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[2].label
 msgid "Lower Limit"
 msgstr ""
 
@@ -5175,7 +5175,7 @@ msgid "Number of items"
 msgstr ""
 
 #: mzAlphas/options/items.title
-#: mzAlphas/ui/mzPanel/supplier_reliability[2].label
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[2].label
 msgid "Number of Items"
 msgstr ""
 
@@ -5300,7 +5300,7 @@ msgid "Omnibus moderator statistic"
 msgstr ""
 
 #: R/mzSynthesisHelp.R
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[1].label
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[1].label
 msgid "One Group"
 msgstr ""
 
@@ -6651,63 +6651,63 @@ msgstr ""
 msgid "Reporting is only available when test='z' or test='knha'."
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/supplier_reliability[0]/study_reliability.ghostText
-#: mzAlphas/ui/mzPanel/supplier_reliability[1]/alpha.ghostText
-#: mzAlphas/ui/mzPanel/supplier_reliability[2]/items.ghostText
-#: mzAlphas/ui/mzPanel/supplier_reliability[3]/alphaN.ghostText
-#: mzCorrelations/ui/mzPanel/supplier_correlations[0]/study_correlations.ghostText
-#: mzCorrelations/ui/mzPanel/supplier_correlations[1]/ri.ghostText
-#: mzCorrelations/ui/mzPanel/supplier_correlations[2]/corN.ghostText
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[0]/study_dichotomous.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[0]/study_generic_vimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[1]/yi_vimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[2]/vi_vimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[0]/study_generic_seimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[1]/yi_seimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[2]/vi_seimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[0]/study_generic_cimt.ghostText
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[1]/yi_cimt.ghostText
-#: mzMeanDifferences/ui/mzPanel/supplier_means[0]/study_means.ghostText
-#: mzProportions/ui/mzPanel/supplier_proportions[0]/study_proportions.ghostText
-#: mzProportions/ui/mzPanel/supplier_proportions[1]/xi.ghostText
-#: mzProportions/ui/mzPanel/supplier_proportions[2]/propN.ghostText
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[0]/study_singleMean.ghostText
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[0]/study_reliability.ghostText
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[1]/alpha.ghostText
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[2]/items.ghostText
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[3]/alphaN.ghostText
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[0]/study_correlations.ghostText
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[1]/ri.ghostText
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[2]/corN.ghostText
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[0]/study_dichotomous.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[0]/study_generic_vimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[1]/yi_vimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[2]/vi_vimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[0]/study_generic_seimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[1]/yi_seimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[2]/vi_seimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[0]/study_generic_cimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[1]/yi_cimt.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[0]/study_means.ghostText
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[0]/study_proportions.ghostText
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[1]/xi.ghostText
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[2]/propN.ghostText
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[0]/study_singleMean.ghostText
 msgid "required"
 msgstr ""
 
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[2]/ciLower_cimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[2]/ciLower_cimt.ghostText
 msgid "required (lower CI limit)"
 msgstr ""
 
-#: mzMeanDifferences/ui/mzPanel/supplier_means[2]/m1i.ghostText
-#: mzMeanDifferences/ui/mzPanel/supplier_means[5]/m2i.ghostText
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[2]/mean.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[2]/m1i.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[5]/m2i.ghostText
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[2]/mean.ghostText
 msgid "required (Mean)"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[1]/ai.ghostText
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[3]/ci.ghostText
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[1]/ai.ghostText
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[3]/ci.ghostText
 msgid "required (n. Events)"
 msgstr ""
 
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[2]/bi.ghostText
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[4]/di.ghostText
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[2]/bi.ghostText
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[4]/di.ghostText
 msgid "required (n. Non-Events)"
 msgstr ""
 
-#: mzMeanDifferences/ui/mzPanel/supplier_means[1]/n1i.ghostText
-#: mzMeanDifferences/ui/mzPanel/supplier_means[4]/n2i.ghostText
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[1]/n.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[1]/n1i.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[4]/n2i.ghostText
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[1]/n.ghostText
 msgid "required (N)"
 msgstr ""
 
-#: mzMeanDifferences/ui/mzPanel/supplier_means[3]/sd1i.ghostText
-#: mzMeanDifferences/ui/mzPanel/supplier_means[6]/sd2i.ghostText
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[3]/sd.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[3]/sd1i.ghostText
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[6]/sd2i.ghostText
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[3]/sd.ghostText
 msgid "required (SD)"
 msgstr ""
 
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[3]/ciUpper_cimt.ghostText
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[3]/ciUpper_cimt.ghostText
 msgid "required (upper CI limit)"
 msgstr ""
 
@@ -6727,6 +6727,18 @@ msgstr ""
 #: mzSingleMean/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/supplier_summary1[3]/summaryMin1.ghostText
 #: mzSingleMean/ui/mzPanel/mzSummaryInputs/mzSummaryInputGrid/mzSummaryGroup1/supplier_summary1[4]/summaryMax1.ghostText
 msgid "required for selected summary"
+msgstr ""
+
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion.label
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion.label
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion.label
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt.label
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt.label
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt.label
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion.label
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion.label
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion.label
+msgid "Required variables"
 msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R
@@ -7070,7 +7082,7 @@ msgstr ""
 #: mzCorrelations/options/yaxis/vi.title
 #: mzDichotomous/options/yaxis/vi.title
 #: mzEffectSizes/options/yaxis/vi.title
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[2].label
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[2].label
 #: mzMeanDifferences/options/yaxis/vi.title
 #: mzProportions/options/yaxis/vi.title
 #: mzSingleMean/options/yaxis/vi.title
@@ -7887,7 +7899,7 @@ msgstr ""
 #: mzDichotomous/options/cumulativeOrder/se.title
 #: mzEffectSizes/options/yaxis/sei.title
 #: mzEffectSizes/options/cumulativeOrder/se.title
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[2].label
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[2].label
 #: mzMeanDifferences/options/yaxis/sei.title
 #: mzMeanDifferences/options/cumulativeOrder/se.title
 #: mzProportions/options/yaxis/sei.title
@@ -8233,21 +8245,21 @@ msgid "Study intervals use normal Wald limits. Display scale:"
 msgstr ""
 
 #: mzAlphas/options/study.title
-#: mzAlphas/ui/mzPanel/supplier_reliability[0].label
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[0].label
 #: mzCorrelations/options/study.title
-#: mzCorrelations/ui/mzPanel/supplier_correlations[0].label
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[0].label
 #: mzDichotomous/options/study.title
-#: mzDichotomous/ui/mzPanel/supplier_dichotomous[0].label
+#: mzDichotomous/ui/mzPanel/mzRequiredVariablesAccordion/supplier_dichotomous[0].label
 #: mzEffectSizes/options/study.title
-#: mzEffectSizes/ui/mzPanel/meaType/vimt/supplier_generic_vimt[0].label
-#: mzEffectSizes/ui/mzPanel/meaType/seimt/supplier_generic_seimt[0].label
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[0].label
+#: mzEffectSizes/ui/mzPanel/meaType/vimt/mzRequiredVariablesAccordion_vimt/supplier_generic_vimt[0].label
+#: mzEffectSizes/ui/mzPanel/meaType/seimt/mzRequiredVariablesAccordion_seimt/supplier_generic_seimt[0].label
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[0].label
 #: mzMeanDifferences/options/study.title
-#: mzMeanDifferences/ui/mzPanel/supplier_means[0].label
+#: mzMeanDifferences/ui/mzPanel/mzRequiredVariablesAccordion/supplier_means[0].label
 #: mzProportions/options/study.title
-#: mzProportions/ui/mzPanel/supplier_proportions[0].label
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[0].label
 #: mzSingleMean/options/study.title
-#: mzSingleMean/ui/mzPanel/supplier_singleMean[0].label
+#: mzSingleMean/ui/mzPanel/mzRequiredVariablesAccordion/supplier_singleMean[0].label
 msgid "Study Label"
 msgstr ""
 
@@ -9166,11 +9178,11 @@ msgid "Total sample size"
 msgstr ""
 
 #: mzAlphas/options/alphaN.title
-#: mzAlphas/ui/mzPanel/supplier_reliability[3].label
+#: mzAlphas/ui/mzPanel/mzRequiredVariablesAccordion/supplier_reliability[3].label
 #: mzCorrelations/options/corN.title
-#: mzCorrelations/ui/mzPanel/supplier_correlations[2].label
+#: mzCorrelations/ui/mzPanel/mzRequiredVariablesAccordion/supplier_correlations[2].label
 #: mzProportions/options/propN.title
-#: mzProportions/ui/mzPanel/supplier_proportions[2].label
+#: mzProportions/ui/mzPanel/mzRequiredVariablesAccordion/supplier_proportions[2].label
 msgid "Total Sample Sizes"
 msgstr ""
 
@@ -9430,7 +9442,7 @@ msgid "Upper equivalence bound"
 msgstr ""
 
 #: mzEffectSizes/options/ciUpper.title
-#: mzEffectSizes/ui/mzPanel/meaType/cimt/supplier_generic_cimt[3].label
+#: mzEffectSizes/ui/mzPanel/meaType/cimt/mzRequiredVariablesAccordion_cimt/supplier_generic_cimt[3].label
 msgid "Upper Limit"
 msgstr ""
 
@@ -9811,4 +9823,44 @@ msgstr ""
 #: mzSingleMean/results/looTable.columns.title
 #: mzSingleMean/results/selectionFit.columns.title
 msgid "τ²"
+msgstr ""
+
+#: jamovi/js/extended.js:22
+msgid "Peto Log Odds Ratio"
+msgstr ""
+
+#: jamovi/js/extended.js:29
+msgid "Arcsine transformed"
+msgstr ""
+
+#: jamovi/js/extended.js:30
+msgid "Freeman–Tukey transformed"
+msgstr ""
+
+#: jamovi/js/main.js:62
+msgid "Arcsine scale"
+msgstr ""
+
+#: jamovi/js/main.js:147
+msgid "Interaction between at least two assigned moderators: continuous, nominal or ordinal."
+msgstr ""
+
+#: jamovi/js/main.js:148
+msgid "Assigned continuous numeric covariate."
+msgstr ""
+
+#: jamovi/js/main.js:149
+msgid "Assigned categorical moderator: nominal or ordinal."
+msgstr ""
+
+#: jamovi/js/main.js:150
+msgid "Continuous covariates; nominal or ordinal factors."
+msgstr ""
+
+#: jamovi/js/main.js:151
+msgid "Assigned moderator: continuous, nominal or ordinal."
+msgstr ""
+
+#: jamovi/js/main.js:363
+msgid "Add interactions"
 msgstr ""

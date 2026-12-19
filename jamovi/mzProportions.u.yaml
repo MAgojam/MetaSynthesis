@@ -52,46 +52,54 @@ children:
       verticalAlignment: center
       margin: none
       useSingleCell: true
-  - type: VariableSupplier
-    name: supplier_proportions
-    persistentItems: false
+  - type: CollapseBox
+    name: mzRequiredVariablesAccordion
+    label: Required variables
+    collapsed: false
+    margin: small
+    minWidth: 0
     stretchFactor: 1
-    permitted:
-    - numeric
-    - factor
-    - id
     children:
-    - type: TargetLayoutBox
-      label: Study Label
+    - type: VariableSupplier
+      name: supplier_proportions
+      persistentItems: false
+      stretchFactor: 1
+      permitted:
+      - numeric
+      - factor
+      - id
       children:
-      - type: VariablesListBox
-        name: study_proportions
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-        optionName: study
-    - type: TargetLayoutBox
-      label: Frequencies of the Event
-      children:
-      - type: VariablesListBox
-        name: xi
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-    - type: TargetLayoutBox
-      label: Total Sample Sizes
-      children:
-      - type: VariablesListBox
-        name: propN
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Study Label
+        children:
+        - type: VariablesListBox
+          name: study_proportions
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+          optionName: study
+      - type: TargetLayoutBox
+        label: Frequencies of the Event
+        children:
+        - type: VariablesListBox
+          name: xi
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Total Sample Sizes
+        children:
+        - type: VariablesListBox
+          name: propN
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
   - type: CollapseBox
     name: mzOptionalVariablesAccordion
     label: Optional variables

@@ -45,93 +45,109 @@ children:
     - type: Content
       name: vimt
       children:
-      - type: VariableSupplier
-        name: supplier_generic_vimt
-        persistentItems: false
+      - type: CollapseBox
+        name: mzRequiredVariablesAccordion_vimt
+        label: Required variables
+        collapsed: false
+        margin: small
+        minWidth: 0
         stretchFactor: 1
-        permitted:
-        - numeric
-        - factor
-        - id
         children:
-        - type: TargetLayoutBox
-          label: Study Label
+        - type: VariableSupplier
+          name: supplier_generic_vimt
+          persistentItems: false
+          stretchFactor: 1
+          permitted:
+          - numeric
+          - factor
+          - id
           children:
-          - type: VariablesListBox
-            name: study_generic_vimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: study
-        - type: TargetLayoutBox
-          label: Effect Size
-          children:
-          - type: VariablesListBox
-            name: yi_vimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: yi
-        - type: TargetLayoutBox
-          label: Sampling Variance
-          children:
-          - type: VariablesListBox
-            name: vi_vimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: vi
+          - type: TargetLayoutBox
+            label: Study Label
+            children:
+            - type: VariablesListBox
+              name: study_generic_vimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: study
+          - type: TargetLayoutBox
+            label: Effect Size
+            children:
+            - type: VariablesListBox
+              name: yi_vimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: yi
+          - type: TargetLayoutBox
+            label: Sampling Variance
+            children:
+            - type: VariablesListBox
+              name: vi_vimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: vi
     - type: Content
       name: seimt
       children:
-      - type: VariableSupplier
-        name: supplier_generic_seimt
-        persistentItems: false
+      - type: CollapseBox
+        name: mzRequiredVariablesAccordion_seimt
+        label: Required variables
+        collapsed: false
+        margin: small
+        minWidth: 0
         stretchFactor: 1
-        permitted:
-        - numeric
-        - factor
-        - id
         children:
-        - type: TargetLayoutBox
-          label: Study Label
+        - type: VariableSupplier
+          name: supplier_generic_seimt
+          persistentItems: false
+          stretchFactor: 1
+          permitted:
+          - numeric
+          - factor
+          - id
           children:
-          - type: VariablesListBox
-            name: study_generic_seimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: study
-        - type: TargetLayoutBox
-          label: Effect Size
-          children:
-          - type: VariablesListBox
-            name: yi_seimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: yi
-        - type: TargetLayoutBox
-          label: Standard Error
-          children:
-          - type: VariablesListBox
-            name: vi_seimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: vi
+          - type: TargetLayoutBox
+            label: Study Label
+            children:
+            - type: VariablesListBox
+              name: study_generic_seimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: study
+          - type: TargetLayoutBox
+            label: Effect Size
+            children:
+            - type: VariablesListBox
+              name: yi_seimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: yi
+          - type: TargetLayoutBox
+            label: Standard Error
+            children:
+            - type: VariablesListBox
+              name: vi_seimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: vi
     - type: Content
       name: cimt
       children:
@@ -140,59 +156,67 @@ children:
         label: 'Input CI (%):'
         format: number
         suffix: '%'
-      - type: VariableSupplier
-        name: supplier_generic_cimt
-        persistentItems: false
+      - type: CollapseBox
+        name: mzRequiredVariablesAccordion_cimt
+        label: Required variables
+        collapsed: false
+        margin: small
+        minWidth: 0
         stretchFactor: 1
-        permitted:
-        - numeric
-        - factor
-        - id
         children:
-        - type: TargetLayoutBox
-          label: Study Label
+        - type: VariableSupplier
+          name: supplier_generic_cimt
+          persistentItems: false
+          stretchFactor: 1
+          permitted:
+          - numeric
+          - factor
+          - id
           children:
-          - type: VariablesListBox
-            name: study_generic_cimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: study
-        - type: TargetLayoutBox
-          label: Effect Size
-          children:
-          - type: VariablesListBox
-            name: yi_cimt
-            isTarget: true
-            ghostText: required
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: yi
-        - type: TargetLayoutBox
-          label: Lower Limit
-          children:
-          - type: VariablesListBox
-            name: ciLower_cimt
-            isTarget: true
-            ghostText: required (lower CI limit)
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: ciLower
-        - type: TargetLayoutBox
-          label: Upper Limit
-          children:
-          - type: VariablesListBox
-            name: ciUpper_cimt
-            isTarget: true
-            ghostText: required (upper CI limit)
-            events:
-              change: ./main::mzUpdate
-            maxItemCount: 1
-            optionName: ciUpper
+          - type: TargetLayoutBox
+            label: Study Label
+            children:
+            - type: VariablesListBox
+              name: study_generic_cimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: study
+          - type: TargetLayoutBox
+            label: Effect Size
+            children:
+            - type: VariablesListBox
+              name: yi_cimt
+              isTarget: true
+              ghostText: required
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: yi
+          - type: TargetLayoutBox
+            label: Lower Limit
+            children:
+            - type: VariablesListBox
+              name: ciLower_cimt
+              isTarget: true
+              ghostText: required (lower CI limit)
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: ciLower
+          - type: TargetLayoutBox
+            label: Upper Limit
+            children:
+            - type: VariablesListBox
+              name: ciUpper_cimt
+              isTarget: true
+              ghostText: required (upper CI limit)
+              events:
+                change: ./main::mzUpdate
+              maxItemCount: 1
+              optionName: ciUpper
     events:
       change: ./main::mzUpdate
   - type: CollapseBox

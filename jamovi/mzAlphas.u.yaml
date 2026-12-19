@@ -34,56 +34,64 @@ children:
         row: 0
         column: 2
       verticalAlignment: center
-  - type: VariableSupplier
-    name: supplier_reliability
-    persistentItems: false
+  - type: CollapseBox
+    name: mzRequiredVariablesAccordion
+    label: Required variables
+    collapsed: false
+    margin: small
+    minWidth: 0
     stretchFactor: 1
-    permitted:
-    - numeric
-    - factor
-    - id
     children:
-    - type: TargetLayoutBox
-      label: Study Label
+    - type: VariableSupplier
+      name: supplier_reliability
+      persistentItems: false
+      stretchFactor: 1
+      permitted:
+      - numeric
+      - factor
+      - id
       children:
-      - type: VariablesListBox
-        name: study_reliability
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-        optionName: study
-    - type: TargetLayoutBox
-      label: Cronbach's Alpha
-      children:
-      - type: VariablesListBox
-        name: alpha
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-    - type: TargetLayoutBox
-      label: Number of Items
-      children:
-      - type: VariablesListBox
-        name: items
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
-    - type: TargetLayoutBox
-      label: Total Sample Sizes
-      children:
-      - type: VariablesListBox
-        name: alphaN
-        isTarget: true
-        ghostText: required
-        events:
-          change: ./main::mzUpdate
-        maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Study Label
+        children:
+        - type: VariablesListBox
+          name: study_reliability
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+          optionName: study
+      - type: TargetLayoutBox
+        label: Cronbach's Alpha
+        children:
+        - type: VariablesListBox
+          name: alpha
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Number of Items
+        children:
+        - type: VariablesListBox
+          name: items
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
+      - type: TargetLayoutBox
+        label: Total Sample Sizes
+        children:
+        - type: VariablesListBox
+          name: alphaN
+          isTarget: true
+          ghostText: required
+          events:
+            change: ./main::mzUpdate
+          maxItemCount: 1
   - type: CollapseBox
     name: mzOptionalVariablesAccordion
     label: Optional variables

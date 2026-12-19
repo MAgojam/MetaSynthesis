@@ -63,6 +63,11 @@ on the log scale. A zero null on that scale corresponds to a mean of one.
 
 ## Analysis options
 
+Each analysis places its required variable assignments in a **Required variables**
+collapsible group, expanded initially and independent of **Optional variables**.
+Measure, pooling where applicable, and Back-transform remain visible above it.
+Effect sizes also keeps its Variance/SE/CI input selector visible.
+
 Each analysis has six option tabs:
 
 | Tab | Main features |

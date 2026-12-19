@@ -184,6 +184,9 @@ function mzStyleSupplier(ui) {
         ui.supplier_common.el.classList.toggle('mz-ms-maive-inputs',!!ui.maiveN?.el && !!ui.biasStudyId?.el);
     }
     mzStyleAccordion.style(ui.mzOptionalVariablesAccordion);
+    ['mzRequiredVariablesAccordion','mzRequiredVariablesAccordion_vimt',
+        'mzRequiredVariablesAccordion_seimt','mzRequiredVariablesAccordion_cimt']
+        .forEach(name => mzStyleAccordion.style(ui[name]));
     ['correlations','reliability','dichotomous','means','singleMean','proportions','generic'].forEach(mzFamily => {
         const mzRow = ui['mzMeasureRow_' + mzFamily];
         if (mzRow && mzRow.el) {
