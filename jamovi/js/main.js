@@ -8,14 +8,14 @@ const mzRequiredSupplier = require('./supplier');
 const mzExtendedOptions = require('./extended');
 const mzRobTargets = ['robDomains'];
 const mzOptional = new Set(['moderatorInteractions','summaryMedian1','summaryQ11','summaryQ31','summaryMin1','summaryMax1','summaryMedian2','summaryQ12','summaryQ32','summaryMin2','summaryMax2','contrastModerator','quadraticModerators','year', 'subgroup', 'moderator',
-    'cumulativeSortVariable','genericN','predictionModerator','predictionBy', ...mzRobTargets]);
+    'cumulativeSortVariable','genericN','maiveN','biasStudyId','predictionModerator','predictionBy', ...mzRobTargets]);
 const mzTargets = ['moderatorInteractions','summaryMedian1','summaryQ11','summaryQ31','summaryMin1','summaryMax1','summaryMedian2','summaryQ12','summaryQ32','summaryMin2','summaryMax2','contrastModerator','quadraticModerators','study_dichotomous','study_means','study_singleMean','mean','sd','n','study_correlations','study_reliability',
     'study_proportions','study_generic_vimt','study_generic_seimt','study_generic_cimt',
     'year', 'subgroup', 'moderator',
     'ri', 'corN', 'alpha', 'items', 'alphaN', 'ai', 'bi', 'ci', 'di',
     'm1i', 'sd1i', 'n1i', 'm2i', 'sd2i', 'n2i', 'xi', 'propN', 'yi', 'vi','cumulativeSortVariable',
     'yi_vimt','vi_vimt','yi_seimt','vi_seimt','yi_cimt','ciLower_cimt','ciUpper_cimt',
-    'genericN','predictionModerator','predictionBy',...mzRobTargets];
+    'genericN','maiveN','biasStudyId','predictionModerator','predictionBy',...mzRobTargets];
 
 // Study ammette No Order; gli altri criteri richiedono un verso esplicito.
 const mzCumulativeBusy = new WeakSet();
@@ -179,8 +179,10 @@ function mzStyleSupplier(ui) {
     mzRoot.classList.add('mz-ms-panel');
     if (ui.mzOptionalVariablesAccordion && ui.mzOptionalVariablesAccordion.el)
         ui.mzOptionalVariablesAccordion.el.classList.add('mz-ms-optional-accordion');
-    if (ui.supplier_common && ui.supplier_common.el)
+    if (ui.supplier_common && ui.supplier_common.el) {
         ui.supplier_common.el.classList.add('mz-ms-optional-variables');
+        ui.supplier_common.el.classList.toggle('mz-ms-maive-inputs',!!ui.maiveN?.el && !!ui.biasStudyId?.el);
+    }
     mzStyleAccordion.style(ui.mzOptionalVariablesAccordion);
     ['correlations','reliability','dichotomous','means','singleMean','proportions','generic'].forEach(mzFamily => {
         const mzRow = ui['mzMeasureRow_' + mzFamily];
@@ -239,7 +241,7 @@ function mzStyleSupplier(ui) {
         ui.mzOptionsGrid_sensitivity.el.classList.toggle('mz-ms-ordering-variable',
             ui.cumulativeOrder.value() === 'variable');
     }
-    ['mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes','mzSelection','mzPuniform',
+    ['mzPrecisionBias','mzMaiveBias','mzScatterAccordion','mzTostAccordion','mzStandardBias','mzTes','mzSelection','mzPuniform',
         'mzLabbe','mzTrimfill','mzEffectCorrections',
         'mzLoo','mzCumulative','mzGosh', 'mzRoadmapPredictions',
         'mzRoadmapPermutations','mzRoadmapAsymmetry','mzRoadmapSelectionProfile'].forEach(name => mzStyleAccordion.style(ui[name]));

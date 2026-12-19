@@ -1,4 +1,4 @@
-mzSynthesisVerifiedMetafor <- c('5.0.1')
+mzSynthesisVerifiedMetafor <- c('5.2.1')
 
 # Contratti condivisi dei motori: i backend non implementano formule statistiche.
 # La validazione R è autorevole; YAML e JS anticipano i vincoli nella UI e devono

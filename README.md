@@ -5,7 +5,9 @@
 **Review status:** awaiting assessment by the jamovi Core Team and an audit by
 their AI agent Claudia for acceptance into the official jamovi module library.
 Acceptance and inclusion are pending. New feature development is paused until their feedback
-is received; maintenance corrections follow reviewed audit findings. The pre-audit
+is received; maintenance corrections follow reviewed audit findings. The author has additionally
+authorized an Effect sizes Bias extension with precision-effect methods and MAIVE;
+this does not add another backend. The pre-audit
 baseline is commit `f374e8d`.
 
 MetaSynthesis brings effect estimation, meta-regression, diagnostic plots,
@@ -70,7 +72,7 @@ Each analysis has six option tabs:
 | **Funnel** | Conventional funnel plots, significance contours, Sunset power plots and trim-and-fill plots |
 | **Diagnostics** | Influence diagnostics, normal Q–Q, likelihood, Baujat, radial, heterogeneity-profile, residual-versus-fitted and observed-effect/BLUP plots; L'Abbé for supported dichotomous measures |
 | **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions and Henmi–Copas sensitivity |
-| **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable |
+| **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable; Effect sizes additionally offers PET/PEESE estimates and MAIVE |
 
 **Text report** is available at the right of the six option tabs, subject to
 its model/inference requirements. In **Model**, enable **Excluded studies**
@@ -187,11 +189,51 @@ Method and software citations accompany the results. Set **References → Visibl
 in jamovi to display them. Use jamovi's native copy, export and figure-resizing
 facilities.
 
+## Precision-effect methods and MAIVE in Effect sizes
+
+The **Bias** tab in **Effect sizes** adds two independent collapsible groups:
+**Precision-effect methods** reports PET, PEESE and conditional PET–PEESE;
+**MAIVE** instruments reported precision using total sample size. These are
+additional marginal analyses without moderators. The selected main model,
+its settings and its existing Results remain separate.
+
+Assign the effect and variance/SE/CI as usual. **Optional variables → MAIVE total N**
+is required for MAIVE; it is the total observation count behind each estimate,
+not effective N, cluster count or degrees of freedom. It is never inferred from
+SE. **Bias study ID** identifies studies with multiple estimates; select
+**Cluster by study** for those data. Bias clustering applies only to the
+additional methods, not to the main model. Ordinary PET/PEESE does not require N.
+
+Additional methods use CR0, CR1 or CR2 covariance, with CR2 selected initially.
+All displayed Wald intervals follow the **confidence level selected in Model**.
+The comparison identifies it in **Estimate [XX% CI]** in the plot and
+**XX% CI** above the table limits.
+Additional methods use normal critical values; the main model keeps its selected
+inference. The PET–PEESE method-selection threshold remains at 5%. MAIVE offers PET, PEESE or PET–PEESE,
+equal/reported-IV/adjusted-IV weights and log/levels first stages. Log and equal
+weights are selected initially. Optional 95% Anderson–Rubin limits are reported
+separately on the analysis scale and are unavailable with reported-IV weights.
+They remain at 95% independently of the UI level because MAIVE 0.3.0 exposes
+no confidence-level argument for Anderson–Rubin limits.
+The package's joint AR interval is **not cluster-robust**; under clustering it
+is explicitly described as indicative. Weak instruments produce a warning.
+
+Native comparison/diagnostic tables, optional study details and two shared-renderer
+SVG plots show estimates, intervals, first-stage F, the Hausman statistic and
+reported versus instrumented SEs. Invalid optional inputs leave the main Results
+available. MAIVE addresses spurious precision under instrument assumptions; it
+does not establish causality or remove all bias in observational studies.
+
+This integration uses the released **MAIVE 0.3.0** public API and **clubSandwich**.
+Wild bootstrap, EK, WAIVE and study fixed-effects specifications are not exposed
+in this extension. Methods: [Irsova et al. (2025)](https://doi.org/10.1038/s41467-025-63261-0);
+[MAIVE manual](https://cran.r-project.org/web/packages/MAIVE/refman/MAIVE.html).
+
 ## Requirements and installation
 
-**MetaSynthesis 2.1.0 requires jamovi 28.21.0 or later.** The current statistical
-engine is **metafor 5.0-1** from the jamovi package snapshot. This revision has
-been tested against the official Windows jamovi 28.21.0.0 runtime. Build and
+**MetaSynthesis 2.1.0 requires jamovi 29.0.0 or later.** The current statistical
+engine is **metafor 5.2-1** from the jamovi package snapshot. This revision has
+been tested against the official Windows jamovi 29.0.0.0 runtime with R 4.6.2. Build and
 validate separately for each target platform.
 
 Install a compatible `.jmo` using the module library's **Sideload** tab. This
@@ -206,7 +248,7 @@ native analysis and selected tables and plots:
 | `Example_Correlation` | Back-transformed correlations, sunset funnel and cumulative analysis by year |
 | `Example_Alpha` | Bonett-transformed reliability, heterogeneity intervals, estimator comparison and profile |
 | `Example_Proportion` | Back-transformed logit proportions, heterogeneity intervals and leave-one-out analysis |
-| `Example_EffectSizes` | Generic effects, estimator comparison, trim-and-fill and Egger regression diagnostics |
+| `Example_EffectSizes` | Effect sizes with forest/funnel, PET–PEESE comparison and MAIVE diagnostics; explicit synthetic effect, SE and total N |
 | `Example_SingleMean` | Single-group means, forest, heterogeneity intervals, estimator comparison and leave-one-out analysis |
 
 Each example contains 24 synthetic studies. Risk-of-bias ratings are illustrative;
@@ -220,17 +262,43 @@ new model entries; their datasets can be reused.
 
 Clone the repository and follow the [jamovi development setup](https://dev.jamovi.org/tutorial/tuts0101-getting-started):
 
+Use **R 4.6.2**, **jmvtools 29.0 or later** and **Node.js 24 LTS** for this
+revision. The compiler shipped with jmvtools 29 produces the ESM UI required by
+jamovi 29. Its frozen package snapshot is **15 December 2026** and includes
+metafor 5.2-1 and MAIVE 0.3.0 through ordinary package dependencies. No GitHub
+fork, `Remotes` override or separate MAIVE preparation script is required.
+Use a fresh R 4.6.2 build cache; do not copy packages from the R 4.6.0 cache.
+MAIVE's MIT notice and dependency license information accompany the sources;
+the combined distribution remains subject to its GPL-3 obligations.
+
+The local Windows `compile.r` starts the installed official jamovi Rscript,
+selects jmvtools 29's compiler and puts the selected modern Node first on PATH
+for its child processes. Its `metasynthesis.action` options `check` and `prepare`
+verify configuration or regenerate headers without building a JMO. Keep the
+compiler and Node paths appropriate to your workstation. The older portable
+runtime is not a substitute for jamovi 29.
+
+
 ```r
-options(timeout = 600)
-install.packages("jmvtools", repos = c("https://repo.jamovi.org", "https://cran.r-project.org"))
-jmvtools::check()
+# Eseguire nel runtime R 4.6.2 distribuito con jamovi 29.
+stopifnot(getRversion() >= "4.6.2", packageVersion("jmvtools") >= "29.0")
 setwd("/path/to/MetaSynthesis")
-jmvtools::install()
+compiler <- system.file("node_modules", "jamovi-compiler", "index.js",
+                        package = "jmvtools", mustWork = TRUE)
+node <- Sys.which("node")  # Node.js 24 LTS deve precedere gli altri Node nel PATH dei sottoprocessi.
+stopifnot(nzchar(node))
+system2(node, "--version")
+status <- system2(node, c(shQuote(compiler), "--install", shQuote(getwd()),
+                         "--home", shQuote("/path/to/jamovi"),
+                         "--rhome", shQuote(R.home("bin"))))
+stopifnot(status == 0L)
 ```
 
-Use a compiler supporting native `Svg` results and the R version declared in
-`DESCRIPTION`. If multiple jamovi versions are installed, supply the intended
-installation path through the `home` argument to `check()` and `install()`.
+The `node` R package used by the convenience wrappers can still contain an older
+Node executable. The explicit compiler invocation above selects the modern Node
+on PATH. Use a compiler supporting native `Svg` results and the R version declared
+in `DESCRIPTION`. Set `--home` to the intended installed jamovi when several
+versions coexist.
 
 With the module dependencies available in the test R library, run:
 
@@ -250,7 +318,7 @@ invalidation and state restoration. Maintainer desktop visual tests are separate
 
 ## Client compatibility and maintenance
 
-The supported client baseline is jamovi **28.21.0**. Option controls, data
+The supported client baseline is jamovi **29.0.0**. Option controls, data
 bindings and results remain native. The scoped layout uses client DOM structures
 such as `layout-cell`, `jmv-bordergrid`, native transfer menus and variable-type
 metadata. These are compatibility dependencies, not public stable APIs. Relevant
@@ -267,12 +335,15 @@ unconditionally discarding every fit. Development comments are Italian; displaye
 messages remain English and translatable. Consistent `Show plot`/`Show table`
 labels and compact statistical abbreviations are intentional UI choices.
 
-The SJ2 diagnostic refit adapter is validated against metafor **5.0-1**; its guard
+The SJ2 diagnostic refit adapter is validated against metafor **5.2-1**; its guard
 must be revalidated when the engine changes. Package citations identify the
 software without assuming a fixed installed version. Shared D3 renderers are
 JavaScript assets; saved SVG content contains data and a small renderer call.
-Likelihood uses native raster output from 100 studies to limit large vector
-files, retaining vector output below that threshold; GOSH remains raster.
+Likelihood uses native raster output from 100 studies. Influence diagnostics
+use raster output from 1,000 studies after measured large-vector tests; smaller
+analyses retain vector output. Q–Q, scatter/bubble, Baujat and radial plots retain
+vector output; GOSH always uses raster. The format does not change the fitted
+model or statistical calculations.
 
 ## From Metafora to MetaSynthesis
 

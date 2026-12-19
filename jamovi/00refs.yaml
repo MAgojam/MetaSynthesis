@@ -68,8 +68,7 @@ refs:
     type: article
     author: Rücker, G., Schwarzer, G., Carpenter, J., & Olkin, I.
     year: 2009
-    title: Why add anything to nothing? The arcsine difference as a measure of treatment effect in meta-analysis
-      with zero cells
+    title: Why add anything to nothing? The arcsine difference as a measure of treatment effect in meta-analysis with zero cells
     publisher: Statistics in Medicine
     volume: 28
     issue: 5
@@ -218,8 +217,7 @@ refs:
     type: article
     author: Stijnen, T., Hamza, T. H., & Ozdemir, P.
     year: 2010
-    title: Random effects meta-analysis of event outcome in the framework of the generalized linear mixed model
-      with applications in sparse data
+    title: Random effects meta-analysis of event outcome in the framework of the generalized linear mixed model with applications in sparse data
     publisher: Statistics in Medicine
     volume: '29'
     pages: 3046–3067
@@ -246,8 +244,7 @@ refs:
     type: article
     author: Wan, X., Wang, W., Liu, J., & Tong, T.
     year: 2014
-    title: Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile
-      range
+    title: Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range
     publisher: BMC Medical Research Methodology
     volume: '14'
     pages: '135'
@@ -270,3 +267,24 @@ refs:
     volume: '32'
     pages: 1338–1360
     url: https://doi.org/10.1177/09622802231172043
+  maive:
+    type: article
+    author: Irsova, Z., Bom, P. R. D., Havranek, T., & Rachinger, H.
+    year: 2025
+    title: Spurious precision in meta-analysis of observational research
+    publisher: Nature Communications, 16, 8454
+    url: https://doi.org/10.1038/s41467-025-63261-0
+  maivePackage:
+    type: software
+    author: Irsova, Z., Bom, P. R. D., Havranek, T., Cala, P., & Rachinger, H.
+    year: 2026
+    title: 'MAIVE: Meta Analysis Instrumental Variable Estimator'
+    publisher: '[R package]'
+    url: https://cran.r-project.org/package=MAIVE
+  clubSandwich:
+    type: software
+    author: Pustejovsky, J. E.
+    year: 2026
+    title: 'clubSandwich: Cluster-Robust (Sandwich) Variance Estimators with Small-Sample Corrections'
+    publisher: '[R package]'
+    url: https://cran.r-project.org/package=clubSandwich

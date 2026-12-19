@@ -89,6 +89,16 @@ module.exports=function mzExtendedOptions(ui){
                 const source=ui['supplier_summary'+i];
                 if(source?.el)source.el.classList.add('mz-ms-summary-supplier');
             }
+            if(family==='generic'){
+                const base=inverse&&!mods, hasN=!!ui.maiveN?.value();
+                const ready=base&&hasN&&(ui.biasDependence?.value()!=='cluster'||!!ui.biasStudyId?.value());
+                enable(ui,['precisionTableShow','precisionPlotShow','biasSE','biasDependence'],base);
+                enable(ui,['maiveTableShow','maivePlotShow','maiveStudyDetailsShow'],ready);
+                enable(ui,['maiveMethod','maiveWeight','maiveFirstStage'],base);
+                const ar=base&&hasN&&ui.maiveWeight?.value()!=='variance';
+                enable(ui,['maiveAR'],ar);
+                if(ui.maiveWeight?.value()==='variance'&&ui.maiveAR?.value())ui.maiveAR.setValue(false);
+            }
             if(ui.asymmetryMethod){
                 const c=ui.asymmetryMethod;
                 const values=[{name:'egger',title:c.translate('Egger (SE)')},{name:'variance',title:c.translate('Sampling variance')}];

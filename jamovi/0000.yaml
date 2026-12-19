@@ -4,7 +4,7 @@ title: MetaSynthesis
 version: 2.1.0
 jms: '1.0'
 usesNative: true
-minApp: 28.21.0
+minApp: 29.0.0
 menuIcons:
   MetaSynthesis: analysis-metasynthesis.svg
 authors:
@@ -121,14 +121,16 @@ datasets:
   - name: Example_EffectSizes
     path: Example_EffectSizes.omv
     description: >-
-      Synthetic teaching data (24 studies) with a saved Effect sizes analysis:
-      supplied effects and sampling variances, forest, estimator comparison,
-      trim-and-fill and Egger regression asymmetry diagnostics.
+      Synthetic teaching data (24 independent studies) with a saved Effect sizes
+      analysis: forest, funnel, PET/PEESE comparison and MAIVE precision-bias
+      diagnostics. Includes explicit total sample sizes.
     tags:
       - Meta-analysis
       - Effect sizes
       - Sensitivity analysis
       - Synthetic
+      - MAIVE
+      - Publication bias
   - name: Example_SingleMean
     path: Example_SingleMean.omv
     description: >-

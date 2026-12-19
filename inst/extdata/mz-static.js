@@ -25,7 +25,7 @@ globalThis.mzSynthesisRenderStatic = () => {
         if(p.text.xlabel)text(p.layout?(box.left+box.right)/2:375,box.bottom+40,p.text.xlabel).attr('text-anchor','middle');
         const middle=p.layout?(box.top+box.bottom)/2:profile?(box.top+box.bottom)/2:225;
         if(p.text.ylabel)text(20,middle,p.text.ylabel).attr('text-anchor','middle').attr('transform',`rotate(-90,20,${middle})`);
-        // A per-SVG clip avoids IDs shared by independent saved results.
+        // Un ritaglio per SVG evita ID condivisi tra risultati salvati indipendenti.
         const clip = svg.append('defs').append('clipPath');
         const id = mzSynthesisSvg.uniqueId('mz-static');
         clip.attr('id',id).append('rect').attr('x',box.left).attr('y',box.top)
@@ -45,10 +45,11 @@ globalThis.mzSynthesisRenderStatic = () => {
         }
         for(const guide of array(p.guides))plot.append('line').attr('x1',x(guide.x)).attr('x2',x(guide.x)).attr('y1',box.top).attr('y2',box.bottom).attr('stroke',guide.colour);
         for(const s of array(p.series)) {
-            const xs=array(s.x), ys=array(s.y), pairs=xs.map((v,i)=>[v,ys[i]]).filter(d=>Number.isFinite(d[0])&&Number.isFinite(d[1]));
+            const xs=array(s.x), ys=array(s.y), pairs=xs.map((v,i)=>[v,ys[i],array(s.tips)[i]]).filter(d=>Number.isFinite(d[0])&&Number.isFinite(d[1]));
             if(s.points) plot.selectAll(null).data(pairs).enter().append('circle')
                 .attr('cx',d=>x(d[0])).attr('cy',d=>y(d[1])).attr('r',s.radius||3.6)
-                .attr('fill',s.hollow?'white':s.colour).attr('stroke',s.colour).attr('stroke-width',1.3);
+                .attr('fill',s.hollow?'white':s.colour).attr('stroke',s.colour).attr('stroke-width',1.3)
+                .append('title').text(d=>d[2]||'');
             else plot.append('path').datum(pairs).attr('d',d3.line().x(d=>x(d[0])).y(d=>y(d[1])))
                 .attr('fill','none').attr('stroke',s.colour).attr('stroke-width',1.6).attr('stroke-dasharray',s.dash);
             if(s.caps)for(const d of pairs)plot.append('line').attr('x1',x(d[0])).attr('x2',x(d[0])).attr('y1',y(d[1])-3).attr('y2',y(d[1])+3).attr('stroke',s.colour);

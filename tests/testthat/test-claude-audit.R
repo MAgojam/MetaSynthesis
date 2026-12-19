@@ -59,7 +59,7 @@ test_that('Unrecognised RoB ratings are identified safely and differ from genuin
 })
 
 test_that('The validated engine list records the exact SJ2 compatibility boundary', {
-    expect_identical(mz_service('mzSynthesisVerifiedMetafor'),'5.0.1')
+    expect_identical(mz_service('mzSynthesisVerifiedMetafor'),'5.2.1')
     expect_true(as.character(utils::packageVersion('metafor')) %in% mz_service('mzSynthesisVerifiedMetafor'))
 })
 
@@ -69,7 +69,11 @@ test_that('Likelihood switches format at the size boundary and restores the nati
     expect_identical(policy('likelihood',99L),'vector')
     expect_identical(policy('likelihood',100L),'raster')
     expect_identical(policy('gosh',13L),'raster')
-    for(name in c('qq','radial','scatter','influence','baujat'))expect_identical(policy(name,1000L),'vector')
+    for(name in 'influence') {
+        expect_identical(policy(name,999L),'vector')
+        expect_identical(policy(name,1000L),'raster')
+    }
+    for(name in c('qq','radial','scatter','baujat'))expect_identical(policy(name,1000L),'vector')
     ns <- asNamespace('MetaSynthesis');base <- mz_model_data()
     base$mean <- base$m1i;base$sd <- base$sd1i;base$n <- base$n1i
     for(family in names(c(mz_analysis_names,singleMean='mzSingleMean'))) {
@@ -99,4 +103,78 @@ test_that('Standalone diagnostic errors use the explicit translator without a ba
     environment(derived) <- local
     expect_error(derived('influence',NULL,list(method='SJ2'),mzTranslate=translate),
         'IT: SJ2 diagnostic adapters require revalidation for this metafor version; choose a native estimator.',fixed=TRUE)
+})
+
+# La migrazione del motore ricalcola il fit, senza cambiare opzioni o altre istanze.
+test_that('All seven backends invalidate pre-29 engine caches and reuse current fits', {
+    ns <- asNamespace('MetaSynthesis');d <- mz_model_data()
+    d$mean <- d$m1i;d$sd <- d$sd1i;d$n <- d$n1i
+    for(name in c(mz_analysis_names,singleMean='mzSingleMean')) {
+        family <- names(c(mz_analysis_names,singleMean='mzSingleMean'))[
+            match(name,c(mz_analysis_names,singleMean='mzSingleMean'))]
+        vars <- if(family=='singleMean')list(mean='mean',sd='sd',n='n') else as.list(mz_specs[[family]]$vars)
+        o <- do.call(get(paste0(name,'Options'),ns)$new,c(list(study='study',forest=FALSE),vars))
+        a <- get(paste0(name,'Class'),ns)$new(options=o,data=d,analysisId=93L);a$run()
+        expect_true(a$results$model$visible,info=name)
+        cache <- a$.__enclos_env__$private$.cache
+        expect_identical(cache$key$engineVersion,2L,info=name)
+        expect_identical(cache$key$metaforVersion,as.character(packageVersion('metafor')),info=name)
+        estimate <- as.numeric(cache$context$fit$b)
+        cache$key$engineVersion <- NULL;cache$key$metaforVersion <- NULL
+        cache$context$obsoleteProof <- TRUE
+        a$.__enclos_env__$private$.cache <- cache;a$run()
+        expect_null(a$results$state$context$obsoleteProof,info=name)
+        expect_equal(as.numeric(a$results$state$context$fit$b),estimate,info=name)
+        a$.__enclos_env__$private$.cache$context$currentProof <- TRUE;a$run()
+        expect_true(a$results$state$context$currentProof,info=name)
+        expect_identical(o$study,'study',info=name)
+    }
+})
+
+# Isola la politica del formato dai mille rifit nativi di influence.
+test_that('All seven backends persist large diagnostic raster mode and restore small vectors', {
+    ns <- asNamespace('MetaSynthesis');base <- mz_model_data()
+    base$mean <- base$m1i;base$sd <- base$sd1i;base$n <- base$n1i
+    native <- get('mzSynthesisDerived',ns)
+    calls <- 0L
+    testthat::local_mocked_bindings(mzSynthesisDerived=function(kind,...) {
+        if(kind=='influence') {calls <<- calls+1L;return(list(formatFixture=TRUE))}
+        native(kind,...)
+    },.package='MetaSynthesis')
+    for(family in names(c(mz_analysis_names,singleMean='mzSingleMean'))) {
+        name <- c(mz_analysis_names,singleMean='mzSingleMean')[[family]]
+        d <- base[rep(seq_len(nrow(base)),length.out=1000L),];d$study <- paste0('Study ',1:1000)
+        vars <- if(family=='singleMean')list(mean='mean',sd='sd',n='n') else as.list(mz_specs[[family]]$vars)
+        o <- do.call(get(paste0(name,'Options'),ns)$new,
+            c(list(study='study',forest=FALSE,method='FE',infDiagPlotShow=TRUE),vars))
+        make <- function(data)get(paste0(name,'Class'),ns)$new(options=o,data=data,analysisId=94L)
+        a <- make(d);a$run()
+        expect_true(a$results$model$visible,info=family)
+        expect_identical(a$results$influence$mode,'raster',info=family)
+        expect_identical(a$results$influence$state$renderMode,'raster',info=family)
+        fitted <- serialize(a$results$state$context$fit,NULL)
+        legacy <- a$results$influence$state;legacy$renderMode <- 'vector'
+        a$results$influence$setState(legacy);a$results$influence$setMode('vector')
+        a$results$influence$.setPath('older.svg');a$results$influence$.setPlot('older-plot')
+        a$run()
+        expect_identical(a$results$influence$mode,'raster',info=family)
+        expect_null(a$results$influence$filePath,info=family)
+        expect_null(a$results$influence$.__enclos_env__$private$.plot,info=family)
+        expect_identical(serialize(a$results$state$context$fit,NULL),fitted,info=family)
+        path <- tempfile(fileext='.bin');on.exit(unlink(path),add=TRUE)
+        a$.setStatePathSource(function()path);a$.save()
+        b <- make(d);b$.setStatePathSource(function()path);b$init();b$.load();b$postInit()
+        expect_identical(b$results$influence$mode,'raster',info=family)
+        a$run();expect_identical(a$results$influence$mode,'raster',info=family)
+        c <- make(base);c$run();expect_identical(c$results$influence$mode,'vector',info=family)
+        scatterOptions <- do.call(get(paste0(name,'Options'),ns)$new,
+            c(list(study='study',forest=FALSE,method='FE',scatterPlotShow=TRUE,moderator='mod'),vars))
+        makeScatter <- function(data)get(paste0(name,'Class'),ns)$new(options=scatterOptions,data=data,analysisId=95L)
+        largeScatter <- makeScatter(d);largeScatter$run()
+        expect_true(largeScatter$results$scatter$visible,info=family)
+        expect_identical(largeScatter$results$scatter$mode,'vector',info=family)
+        smallScatter <- makeScatter(base);smallScatter$run()
+        expect_identical(smallScatter$results$scatter$mode,'vector',info=family)
+    }
+    expect_identical(calls,14L)
 })

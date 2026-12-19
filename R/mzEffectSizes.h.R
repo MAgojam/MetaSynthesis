@@ -150,7 +150,20 @@ mzEffectSizesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             contrastModerator = NULL,
             contrastAdjust = "holm",
             hcTableShow = FALSE,
-            excludedStudiesShow = FALSE, ...) {
+            excludedStudiesShow = FALSE,
+            precisionTableShow = FALSE,
+            precisionPlotShow = FALSE,
+            maiveTableShow = FALSE,
+            maivePlotShow = FALSE,
+            maiveStudyDetailsShow = FALSE,
+            biasSE = "cr2",
+            biasDependence = "independent",
+            biasStudyId = NULL,
+            maiveN = NULL,
+            maiveMethod = "petpeese",
+            maiveWeight = "equal",
+            maiveFirstStage = "log",
+            maiveAR = FALSE, ...) {
 
             super$initialize(
                 package="MetaSynthesis",
@@ -1033,6 +1046,88 @@ mzEffectSizesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 "excludedStudiesShow",
                 excludedStudiesShow,
                 default=FALSE)
+            private$..precisionTableShow <- jmvcore::OptionBool$new(
+                "precisionTableShow",
+                precisionTableShow,
+                default=FALSE)
+            private$..precisionPlotShow <- jmvcore::OptionBool$new(
+                "precisionPlotShow",
+                precisionPlotShow,
+                default=FALSE)
+            private$..maiveTableShow <- jmvcore::OptionBool$new(
+                "maiveTableShow",
+                maiveTableShow,
+                default=FALSE)
+            private$..maivePlotShow <- jmvcore::OptionBool$new(
+                "maivePlotShow",
+                maivePlotShow,
+                default=FALSE)
+            private$..maiveStudyDetailsShow <- jmvcore::OptionBool$new(
+                "maiveStudyDetailsShow",
+                maiveStudyDetailsShow,
+                default=FALSE)
+            private$..biasSE <- jmvcore::OptionList$new(
+                "biasSE",
+                biasSE,
+                default="cr2",
+                options=list(
+                    "cr0",
+                    "cr1",
+                    "cr2"))
+            private$..biasDependence <- jmvcore::OptionList$new(
+                "biasDependence",
+                biasDependence,
+                default="independent",
+                options=list(
+                    "independent",
+                    "cluster"))
+            private$..biasStudyId <- jmvcore::OptionVariable$new(
+                "biasStudyId",
+                biasStudyId,
+                suggested=list(
+                    "id",
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "factor",
+                    "id",
+                    "numeric"),
+                default=NULL)
+            private$..maiveN <- jmvcore::OptionVariable$new(
+                "maiveN",
+                maiveN,
+                suggested=list(
+                    "continuous"),
+                permitted=list(
+                    "numeric"),
+                default=NULL)
+            private$..maiveMethod <- jmvcore::OptionList$new(
+                "maiveMethod",
+                maiveMethod,
+                default="petpeese",
+                options=list(
+                    "pet",
+                    "peese",
+                    "petpeese"))
+            private$..maiveWeight <- jmvcore::OptionList$new(
+                "maiveWeight",
+                maiveWeight,
+                default="equal",
+                options=list(
+                    "equal",
+                    "variance",
+                    "adjusted"))
+            private$..maiveFirstStage <- jmvcore::OptionList$new(
+                "maiveFirstStage",
+                maiveFirstStage,
+                default="log",
+                options=list(
+                    "log",
+                    "levels"))
+            private$..maiveAR <- jmvcore::OptionBool$new(
+                "maiveAR",
+                maiveAR,
+                default=FALSE)
 
             self$.addOption(private$..modelType)
             self$.addOption(private$..study)
@@ -1179,6 +1274,19 @@ mzEffectSizesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..contrastAdjust)
             self$.addOption(private$..hcTableShow)
             self$.addOption(private$..excludedStudiesShow)
+            self$.addOption(private$..precisionTableShow)
+            self$.addOption(private$..precisionPlotShow)
+            self$.addOption(private$..maiveTableShow)
+            self$.addOption(private$..maivePlotShow)
+            self$.addOption(private$..maiveStudyDetailsShow)
+            self$.addOption(private$..biasSE)
+            self$.addOption(private$..biasDependence)
+            self$.addOption(private$..biasStudyId)
+            self$.addOption(private$..maiveN)
+            self$.addOption(private$..maiveMethod)
+            self$.addOption(private$..maiveWeight)
+            self$.addOption(private$..maiveFirstStage)
+            self$.addOption(private$..maiveAR)
         }),
     active = list(
         modelType = function() private$..modelType$value,
@@ -1325,7 +1433,20 @@ mzEffectSizesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         contrastModerator = function() private$..contrastModerator$value,
         contrastAdjust = function() private$..contrastAdjust$value,
         hcTableShow = function() private$..hcTableShow$value,
-        excludedStudiesShow = function() private$..excludedStudiesShow$value),
+        excludedStudiesShow = function() private$..excludedStudiesShow$value,
+        precisionTableShow = function() private$..precisionTableShow$value,
+        precisionPlotShow = function() private$..precisionPlotShow$value,
+        maiveTableShow = function() private$..maiveTableShow$value,
+        maivePlotShow = function() private$..maivePlotShow$value,
+        maiveStudyDetailsShow = function() private$..maiveStudyDetailsShow$value,
+        biasSE = function() private$..biasSE$value,
+        biasDependence = function() private$..biasDependence$value,
+        biasStudyId = function() private$..biasStudyId$value,
+        maiveN = function() private$..maiveN$value,
+        maiveMethod = function() private$..maiveMethod$value,
+        maiveWeight = function() private$..maiveWeight$value,
+        maiveFirstStage = function() private$..maiveFirstStage$value,
+        maiveAR = function() private$..maiveAR$value),
     private = list(
         ..modelType = NA,
         ..study = NA,
@@ -1471,7 +1592,20 @@ mzEffectSizesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..contrastModerator = NA,
         ..contrastAdjust = NA,
         ..hcTableShow = NA,
-        ..excludedStudiesShow = NA)
+        ..excludedStudiesShow = NA,
+        ..precisionTableShow = NA,
+        ..precisionPlotShow = NA,
+        ..maiveTableShow = NA,
+        ..maivePlotShow = NA,
+        ..maiveStudyDetailsShow = NA,
+        ..biasSE = NA,
+        ..biasDependence = NA,
+        ..biasStudyId = NA,
+        ..maiveN = NA,
+        ..maiveMethod = NA,
+        ..maiveWeight = NA,
+        ..maiveFirstStage = NA,
+        ..maiveAR = NA)
 )
 
 mzEffectSizesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1535,6 +1669,12 @@ mzEffectSizesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         puniformBias = function() private$.items[["puniformBias"]],
         puniformEstimate = function() private$.items[["puniformEstimate"]],
         pcurve = function() private$.items[["pcurve"]],
+        precisionBiasPlot = function() private$.items[["precisionBiasPlot"]],
+        precisionBiasTable = function() private$.items[["precisionBiasTable"]],
+        maiveFunnel = function() private$.items[["maiveFunnel"]],
+        maiveDiagnostics = function() private$.items[["maiveDiagnostics"]],
+        maiveStudies = function() private$.items[["maiveStudies"]],
+        precisionBiasState = function() private$.items[["precisionBiasState"]],
         classicState = function() private$.items[["classicState"]],
         roadmapState = function() private$.items[["roadmapState"]]),
     private = list(),
@@ -3330,6 +3470,169 @@ mzEffectSizesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "genericN"),
                 refs=list(
                     "pcurve")))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="precisionBiasPlot",
+                title="Precision-effect comparison",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "maive",
+                    "clubSandwich",
+                    "maivePackage")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="precisionBiasTable",
+                title="Precision-effect comparison",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "metafor",
+                    "maive",
+                    "clubSandwich",
+                    "maivePackage"),
+                columns=list(
+                    list(
+                        `name`="method",
+                        `title`="Method",
+                        `type`="text"),
+                    list(
+                        `name`="selected",
+                        `title`="specification",
+                        `superTitle`="Selected",
+                        `type`="text"),
+                    list(
+                        `name`="estimate",
+                        `title`="Estimate",
+                        `type`="number"),
+                    list(
+                        `name`="se",
+                        `title`="(analysis scale)",
+                        `superTitle`="SE",
+                        `type`="number"),
+                    list(
+                        `name`="lower",
+                        `title`="LL",
+                        `type`="number",
+                        `superTitle`="CI"),
+                    list(
+                        `name`="upper",
+                        `title`="UL",
+                        `type`="number",
+                        `superTitle`="CI"),
+                    list(
+                        `name`="p",
+                        `title`="p",
+                        `type`="number",
+                        `format`="zto,pvalue"))))
+            self$add(jmvcore::Svg$new(
+                options=options,
+                name="maiveFunnel",
+                title="MAIVE: reported and instrumented precision",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "maive",
+                    "maivePackage")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="maiveDiagnostics",
+                title="MAIVE diagnostics",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "maive",
+                    "maivePackage"),
+                columns=list(
+                    list(
+                        `name`="estimates",
+                        `title`="Estimates",
+                        `type`="integer"),
+                    list(
+                        `name`="studies",
+                        `title`="units",
+                        `superTitle`="Independent",
+                        `type`="integer"),
+                    list(
+                        `name`="F",
+                        `title`="F",
+                        `superTitle`="First-stage",
+                        `type`="number"),
+                    list(
+                        `name`="hausman",
+                        `title`="statistic",
+                        `superTitle`="Hausman",
+                        `type`="number"),
+                    list(
+                        `name`="biasP",
+                        `title`="FAT p",
+                        `superTitle`="Instrumented",
+                        `type`="number",
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="arLower",
+                        `title`="LL",
+                        `type`="number",
+                        `superTitle`="95% AR interval"),
+                    list(
+                        `name`="arUpper",
+                        `title`="UL",
+                        `type`="number",
+                        `superTitle`="95% AR interval"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="maiveStudies",
+                title="MAIVE study details",
+                visible=FALSE,
+                clearWith=list(),
+                refs=list(
+                    "maive",
+                    "maivePackage"),
+                columns=list(
+                    list(
+                        `name`="study",
+                        `title`="Study",
+                        `type`="text"),
+                    list(
+                        `name`="cluster",
+                        `title`="Study ID",
+                        `type`="text"),
+                    list(
+                        `name`="N",
+                        `title`="Total N",
+                        `type`="integer"),
+                    list(
+                        `name`="effect",
+                        `title`="Effect",
+                        `type`="number"),
+                    list(
+                        `name`="reportedSE",
+                        `title`="SE",
+                        `superTitle`="Reported",
+                        `type`="number"),
+                    list(
+                        `name`="instrumentedSE",
+                        `title`="SE",
+                        `superTitle`="Instrumented",
+                        `type`="number"),
+                    list(
+                        `name`="relativeSE",
+                        `title`="SE",
+                        `superTitle`="Relative",
+                        `type`="number"))))
+            self$add(R6::R6Class(
+                inherit = jmvcore::Group,
+                active = list(),
+                private = list(),
+                public=list(
+                    initialize=function(options) {
+                        super$initialize(
+                            options=options,
+                            name="precisionBiasState",
+                            title="",
+                            refs=list(),
+                            clearWith=list())}))$new(options=options))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(),
@@ -3525,6 +3828,19 @@ mzEffectSizesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param contrastAdjust .
 #' @param hcTableShow .
 #' @param excludedStudiesShow .
+#' @param precisionTableShow .
+#' @param precisionPlotShow .
+#' @param maiveTableShow .
+#' @param maivePlotShow .
+#' @param maiveStudyDetailsShow .
+#' @param biasSE .
+#' @param biasDependence .
+#' @param biasStudyId .
+#' @param maiveN .
+#' @param maiveMethod .
+#' @param maiveWeight .
+#' @param maiveFirstStage .
+#' @param maiveAR .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$gettingStarted} \tab \tab \tab \tab \tab a html \cr
@@ -3584,6 +3900,11 @@ mzEffectSizesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$puniformBias} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$puniformEstimate} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pcurve} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$precisionBiasPlot} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$precisionBiasTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$maiveFunnel} \tab \tab \tab \tab \tab a svg \cr
+#'   \code{results$maiveDiagnostics} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$maiveStudies} \tab \tab \tab \tab \tab a table \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -3739,7 +4060,20 @@ mzEffectSizes <- function(
     contrastModerator = NULL,
     contrastAdjust = "holm",
     hcTableShow = FALSE,
-    excludedStudiesShow = FALSE) {
+    excludedStudiesShow = FALSE,
+    precisionTableShow = FALSE,
+    precisionPlotShow = FALSE,
+    maiveTableShow = FALSE,
+    maivePlotShow = FALSE,
+    maiveStudyDetailsShow = FALSE,
+    biasSE = "cr2",
+    biasDependence = "independent",
+    biasStudyId = NULL,
+    maiveN = NULL,
+    maiveMethod = "petpeese",
+    maiveWeight = "equal",
+    maiveFirstStage = "log",
+    maiveAR = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("mzEffectSizes requires jmvcore to be installed (restart may be required)")
@@ -3759,6 +4093,8 @@ mzEffectSizes <- function(
     if ( ! missing(genericN)) genericN <- jmvcore::resolveQuo(jmvcore::enquo(genericN))
     if ( ! missing(quadraticModerators)) quadraticModerators <- jmvcore::resolveQuo(jmvcore::enquo(quadraticModerators))
     if ( ! missing(contrastModerator)) contrastModerator <- jmvcore::resolveQuo(jmvcore::enquo(contrastModerator))
+    if ( ! missing(biasStudyId)) biasStudyId <- jmvcore::resolveQuo(jmvcore::enquo(biasStudyId))
+    if ( ! missing(maiveN)) maiveN <- jmvcore::resolveQuo(jmvcore::enquo(maiveN))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
@@ -3776,7 +4112,9 @@ mzEffectSizes <- function(
             `if`( ! missing(predictionBy), predictionBy, NULL),
             `if`( ! missing(genericN), genericN, NULL),
             `if`( ! missing(quadraticModerators), quadraticModerators, NULL),
-            `if`( ! missing(contrastModerator), contrastModerator, NULL))
+            `if`( ! missing(contrastModerator), contrastModerator, NULL),
+            `if`( ! missing(biasStudyId), biasStudyId, NULL),
+            `if`( ! missing(maiveN), maiveN, NULL))
 
     for (v in subgroup) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
     for (v in robDomains) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
@@ -3928,7 +4266,20 @@ mzEffectSizes <- function(
         contrastModerator = contrastModerator,
         contrastAdjust = contrastAdjust,
         hcTableShow = hcTableShow,
-        excludedStudiesShow = excludedStudiesShow)
+        excludedStudiesShow = excludedStudiesShow,
+        precisionTableShow = precisionTableShow,
+        precisionPlotShow = precisionPlotShow,
+        maiveTableShow = maiveTableShow,
+        maivePlotShow = maivePlotShow,
+        maiveStudyDetailsShow = maiveStudyDetailsShow,
+        biasSE = biasSE,
+        biasDependence = biasDependence,
+        biasStudyId = biasStudyId,
+        maiveN = maiveN,
+        maiveMethod = maiveMethod,
+        maiveWeight = maiveWeight,
+        maiveFirstStage = maiveFirstStage,
+        maiveAR = maiveAR)
 
     analysis <- mzEffectSizesClass$new(
         options = options,

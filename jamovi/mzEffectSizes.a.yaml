@@ -1019,5 +1019,100 @@ options:
   title: Excluded studies
   type: Bool
   default: false
+- name: precisionTableShow
+  title: Precision-effect comparison table
+  type: Bool
+  default: false
+- name: precisionPlotShow
+  title: Precision-effect comparison plot
+  type: Bool
+  default: false
+- name: maiveTableShow
+  title: MAIVE comparison and diagnostics
+  type: Bool
+  default: false
+- name: maivePlotShow
+  title: MAIVE precision plot
+  type: Bool
+  default: false
+- name: maiveStudyDetailsShow
+  title: MAIVE study details
+  type: Bool
+  default: false
+- name: biasSE
+  title: Robust standard errors
+  type: List
+  default: cr2
+  options:
+  - name: cr0
+    title: CR0
+  - name: cr1
+    title: CR1
+  - name: cr2
+    title: CR2
+- name: biasDependence
+  title: Precision-effect dependence
+  type: List
+  default: independent
+  options:
+  - name: independent
+    title: Independent estimates
+  - name: cluster
+    title: Cluster by study
+- name: biasStudyId
+  title: Bias study ID
+  type: Variable
+  suggested:
+  - id
+  - nominal
+  - ordinal
+  permitted:
+  - factor
+  - id
+  - numeric
+  default: null
+- name: maiveN
+  title: MAIVE total N
+  type: Variable
+  suggested:
+  - continuous
+  permitted:
+  - numeric
+  default: null
+- name: maiveMethod
+  title: MAIVE method
+  type: List
+  default: petpeese
+  options:
+  - name: pet
+    title: PET
+  - name: peese
+    title: PEESE
+  - name: petpeese
+    title: PET–PEESE
+- name: maiveWeight
+  title: MAIVE weights
+  type: List
+  default: equal
+  options:
+  - name: equal
+    title: Equal
+  - name: variance
+    title: Reported IV
+  - name: adjusted
+    title: Adjusted IV
+- name: maiveFirstStage
+  title: MAIVE first stage
+  type: List
+  default: log
+  options:
+  - name: log
+    title: Log
+  - name: levels
+    title: Levels
+- name: maiveAR
+  title: 95% Anderson–Rubin interval
+  type: Bool
+  default: false
 menuSubgroup: Summary
 menuTitle: Generic Effect Sizes

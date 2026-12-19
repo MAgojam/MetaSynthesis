@@ -59,7 +59,9 @@ mzSynthesisRequest <- function(options, data) {
        (pooling=='glmm' && !((family=='proportions' && measure=='PLO') || (family=='dichotomous' && measure=='OR'))))
         stop(.('Choose an effect measure supported by the selected pooling method.'),call.=FALSE)
     if(!pooling %in% c('inverse','mh','peto','glmm'))stop(.('Unknown pooling method.'),call.=FALSE)
-    key <- list(engineVersion=1L,family=family,measure=measure,columns=columns,
+    # Un nuovo motore invalida fit e derivati salvati, conservando opzioni e istanze.
+    key <- list(engineVersion=2L,metaforVersion=as.character(utils::packageVersion('metafor')),
+        family=family,measure=measure,columns=columns,
         contract=lapply(unname(contract),mzSelected),study=mzSelected('study'),year=year,
         subgroup=subgroup,moderators=moderators,covariates=covariates,factors=factors,
         method=o$method,test=o$test,level=o$level,

@@ -29,7 +29,7 @@ The jamovi compiler bundles the required packages; their DESCRIPTION and
 LICENSE/COPYING files, where supplied upstream, remain part of those packages.
 The direct dependency metadata checked for this release is:
 
-  metafor 5.0-1       GPL (>= 2)
+  metafor 5.2-1       GPL (>= 2)
   jmvcore 28.3        GPL (>= 2)
   R6 2.6.1            MIT + file LICENSE
   gsl 2.1-9           GPL-3
@@ -38,7 +38,9 @@ The direct dependency metadata checked for this release is:
   puniform 0.2.8      GPL (>= 2)
   digest 0.6.39       GPL (>= 2)
   jsonlite 2.0.0      MIT + file LICENSE
-  lme4 2.0-1          GPL (>= 2)
+  lme4 2.1-0          GPL (>= 2)
+  MAIVE 0.3.0        MIT + file LICENSE
+  clubSandwich 0.7.1 GPL-3
 
 stats, graphics, grDevices and utils are supplied as part of R, which retains
 its own license and copyright notices. Transitive packages retain their own
@@ -54,8 +56,8 @@ runtime dependency. The source module's GPL-2-or-later grant is unchanged;
 distribution with GPL-3 dependencies must satisfy the applicable GPL-3 terms.
 The recursive dependency inventory also identifies GPL-2 declarations for
 numDeriv 2016.8-1.1 (required by metafor/puniform) and cowplot 1.2.0 (required
-by TOSTER). The GLMM dependency lme4 also introduces minqa 1.2.8 (GPL-2); Matrix 1.7.5
-(GPL >= 2 with LICENCE), RcppEigen 0.3.4.0.2 (GPL >= 2 with LICENSE) and
+by TOSTER). The GLMM dependency lme4 also introduces minqa 1.2.8 (GPL-2); Matrix 1.7.6
+(GPL >= 2 with LICENCE), RcppEigen 0.5.0.1.1 (GPL >= 2 with LICENSE) and
 nloptr 2.2.1 (LGPL >= 3) retain their upstream notices. No upstream code was
 copied into the new engine adapters. Their declarations are retained unchanged. Removing poibin does
 not change these upstream dependency relationships or certify a uniformly
@@ -75,3 +77,16 @@ Scientific citations are declared in jamovi/00refs.yaml and attached to native
 results in the seven jamovi/mz*.r.yaml contracts or by the corresponding R presenter.
 In jamovi they are shown when References is set to Visible. Citations identify
 methods and software; they do not replace copyright or license notices.
+
+MAIVE precision-effect methods
+-----------------------------
+MAIVE is called through its public API. No upstream implementation is copied.
+Copyright 2025 Zuzana Irsova, Pedro R. D. Bom, Tomas Havranek, Petr Cala,
+and Heiko Rachinger. Its MIT permission and warranty notice is reproduced in
+licenses/MAIVE-MIT.txt, and the bundled package retains its LICENSE metadata.
+Source release: https://cran.r-project.org/src/contrib/MAIVE_0.3.0.tar.gz
+The jamovi 29 package snapshot dated 15 December 2026 includes this release;
+it is resolved through the ordinary compiler dependencies, without a fork or
+manual package-cache override.
+clubSandwich retains its GPL-3 grant; GPL-3 distribution obligations already
+apply to the combined module through its other GPL-3 dependencies.

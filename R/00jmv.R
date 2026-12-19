@@ -269,4 +269,25 @@
         `publisher`="Statistical Methods in Medical Research", 
         `volume`="32", 
         `pages`="1338\u20131360", 
-        `url`="https://doi.org/10.1177/09622802231172043"))
+        `url`="https://doi.org/10.1177/09622802231172043"),
+    `maive`=list(
+        `type`="article",
+        `author`="Irsova, Z., Bom, P. R. D., Havranek, T., & Rachinger, H.",
+        `year`=2025,
+        `title`="Spurious precision in meta-analysis of observational research",
+        `publisher`="Nature Communications, 16, 8454",
+        `url`="https://doi.org/10.1038/s41467-025-63261-0"),
+    `maivePackage`=list(
+        `type`="software",
+        `author`="Irsova, Z., Bom, P. R. D., Havranek, T., Cala, P., & Rachinger, H.",
+        `year`=2026,
+        `title`="MAIVE: Meta Analysis Instrumental Variable Estimator",
+        `publisher`="[R package]",
+        `url`="https://cran.r-project.org/package=MAIVE"),
+    `clubSandwich`=list(
+        `type`="software",
+        `author`="Pustejovsky, J. E.",
+        `year`=2026,
+        `title`="clubSandwich: Cluster-Robust (Sandwich) Variance Estimators with Small-Sample Corrections",
+        `publisher`="[R package]",
+        `url`="https://cran.r-project.org/package=clubSandwich"))

@@ -3,7 +3,29 @@
 // Una sola regola per le combo: testo tradotto più lungo, con spazi e freccia
 // nativi; la cella limita la larghezza massima. Non usare width:0.
 const onDispose=require('./lifecycle');
-const contexts=new WeakMap(), alignments=new WeakMap();
+const contexts=new WeakMap(), alignments=new WeakMap(), optionalSources=new WeakMap();
+// Il Core misura il supplier prima del restyling: segue il bordo del ricevitore finale.
+function alignOptionalSource(ui,root){
+    const group=ui.supplier_common?.el,last=ui.biasStudyId?.el;
+    if(!group||!ui.maiveN?.el||!last)return;
+    let alignment=optionalSources.get(root);
+    if(!alignment){
+        const update=()=>{
+            const source=group.querySelector('jmv-selectgrid.silky-variable-supplier');
+            if(!source||last.getBoundingClientRect().width===0)return;
+            const height=last.getBoundingClientRect().bottom-source.getBoundingClientRect().top;
+            const previous=parseFloat(source.style.getPropertyValue('--mz-ms-optional-source-height'))||0;
+            if(height>0&&Math.abs(height-previous)>.2)
+                source.style.setProperty('--mz-ms-optional-source-height',height+'px');
+        };
+        const Observer=root.ownerDocument.defaultView.ResizeObserver;
+        alignment={update,observer:typeof Observer==='function'?new Observer(update):null};
+        alignment.observer?.observe(group);alignment.observer?.observe(last);
+        optionalSources.set(root,alignment);
+        onDispose(ui.mzPanel,()=>{alignment.observer?.disconnect();optionalSources.delete(root);});
+    }
+    alignment.update();
+}
 function alignModelChecks(ui,root){
     const group=ui.mzEstimatorChecks?.el,diagnostics=ui.mzRoadmapChecks?.el,vif=ui.vifTableShow?.el;
     if(!group||!diagnostics||!vif)return;
@@ -63,4 +85,5 @@ module.exports=function sizeNativeCombos(ui){
         for(const e of selection){const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-aligned-fields');grid.style.setProperty('--mz-ms-label-width',width+'px');}}
     }
     alignModelChecks(ui,root);
+    alignOptionalSource(ui,root);
 };

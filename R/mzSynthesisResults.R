@@ -66,9 +66,11 @@ mzSynthesisOptionalPresentation <- function(result,analysis,compute,mzTranslate=
 }
 
 # Un cambio del renderer non deve riusare l'immagine persistita della versione precedente.
-# Likelihood genera una curva per studio: con molti studi usa il raster nativo.
+# Likelihood genera una curva per studio; influence contiene otto pannelli.
+# Le soglie derivano da misure native, mantenendo vettoriali gli esempi piccoli.
 mzSynthesisImageMode <- function(name,studies) {
-    if(name=='gosh' || (name=='likelihood' && studies>=100L))'raster' else 'vector'
+    if(name=='gosh' || (name=='likelihood' && studies>=100L) ||
+       (name=='influence' && studies>=1000L))'raster' else 'vector'
 }
 
 mzSynthesisFunnelState <- function(image,key) {
@@ -171,7 +173,7 @@ mzSynthesisTable <- function(results, name, rows, note=NULL, footnotes=NULL) {
     mzSynthesisTableColumns(results,name,rows)
     if(length(footnotes))signature$footnotes <- footnotes
     nativeMissing <- name %in% c('model','forestTable','vifTable','permutationTable','predictionTable','asymmetryTable','heterogeneity','subgroups','looTable','cumulativeTable','biasTests','trimfillTable','tesTable','tesPower',
-        'selectionTable','selectionFit','moderatorTests','contrastTable','hcTable','conversionTable','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
+        'precisionBiasTable','maiveDiagnostics','maiveStudies','selectionTable','selectionFit','moderatorTests','contrastTable','hcTable','conversionTable','heterogeneityCI','tostSummary','tostTests','tostIntervals','puniformBias','puniformEstimate')
     if(nativeMissing)signature$missingPolicy <- 1L
     if(identical(table$state,signature) && table$rowCount==length(rows)) {
         table$setVisible(length(rows)>0L)
@@ -365,6 +367,7 @@ mzSynthesisPresent <- function(results, options, state, data=NULL) {
     } else results$sunset$setVisible(FALSE)
     mzExtraNotes <- mzSynthesisClassic(results,options,state,data)
     mzExtraNotes <- c(mzExtraNotes,mzSynthesisRoadmap(results,options,state,data))
+    if(key$family=='generic')mzExtraNotes <- c(mzExtraNotes,mzSynthesisPrecisionBiasPresent(results,options,state,data))
     notes <- state$messages
     notes <- c(notes,mzExtraNotes,robNotes,sunsetNotes)
     if(length(ctx$groupsMissing))notes <- c(notes,ctx$groupsMissing)

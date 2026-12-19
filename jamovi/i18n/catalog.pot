@@ -50,6 +50,8 @@ msgstr ""
 #: R/mzSynthesisClassic.R
 #: R/mzSynthesisForestTable.R
 #: R/mzSynthesisOptional.R
+#: R/mzSynthesisPrecisionBias.R
+#: R/mzSynthesisPrecisionBiasPlots.R
 #: R/mzSynthesisResults.R
 msgid "{level}% CI"
 msgstr ""
@@ -144,6 +146,15 @@ msgstr ""
 #: mzProportions/options/asymmetryMethod/sampleSE.title
 #: mzSingleMean/options/asymmetryMethod/sampleSE.title
 msgid "1/sqrt N (LM)"
+msgstr ""
+
+#: mzEffectSizes/options/maiveAR.title
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveAR.label
+msgid "95% Anderson–Rubin interval"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.columns.superTitle
+msgid "95% AR interval"
 msgstr ""
 
 #: mzAlphas/results/model.columns.superTitle
@@ -314,6 +325,13 @@ msgstr ""
 msgid "Additional diagnostics"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Additional precision-effect estimates are marginal analyses without "
+"moderators. They do not replace the selected main model or establish "
+"causality or the absence of publication bias."
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastAdjust.label
 #: mzCorrelations/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastAdjust.label
 #: mzDichotomous/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastAdjust.label
@@ -322,6 +340,10 @@ msgstr ""
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastAdjust.label
 #: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzModeratorTests/supplier_contrasts/mzContrastTargetStack/contrastAdjust.label
 msgid "Adjust p:"
+msgstr ""
+
+#: mzEffectSizes/options/maiveWeight/adjusted.title
+msgid "Adjusted IV"
 msgstr ""
 
 #: mzAlphas/results/contrastTable.columns.title
@@ -397,6 +419,15 @@ msgstr ""
 msgid ""
 "All studies have the same fitted effect; residuals are therefore displayed "
 "by study without horizontal jitter."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid ""
+"All Wald intervals use the selected confidence level. Additional intervals "
+"are normal Wald intervals with robust SEs; the main-model row uses its "
+"selected inference. These marginal bias analyses do not replace the main "
+"fit. MAIVE instrument strength and 95% Anderson-Rubin limits are reported "
+"separately."
 msgstr ""
 
 #: R/mzSynthesisForestColumns.R
@@ -505,6 +536,21 @@ msgstr ""
 msgid "Analyze within subgroups"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Anderson-Rubin intervals are unavailable with reported inverse-variance "
+"weights."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Anderson-Rubin limits remain at 95% on the analysis scale, independently of "
+"the selected confidence level: MAIVE 0.3.0 provides no confidence-level "
+"argument for these limits. The joint interval returned by MAIVE is not "
+"cluster-robust; with study clustering, treat it as indicative. Missing "
+"limits mean no interval was requested or returned, not evidence of no bias."
+msgstr ""
+
 #: mzAlphas/options/continuityTo.title
 #: mzCorrelations/options/continuityTo.title
 #: mzDichotomous/options/continuityTo.title
@@ -590,6 +636,16 @@ msgstr ""
 #: mzProportions/options/cumulativeDirection/asc.title
 #: mzSingleMean/options/cumulativeDirection/asc.title
 msgid "Ascend"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Assign Bias study ID in Optional variables before selecting clustering."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Assign MAIVE total N in Optional variables. Sample sizes are never inferred "
+"from standard errors."
 msgstr ""
 
 #: R/mzSynthesisRoadmap.R
@@ -764,6 +820,15 @@ msgstr ""
 msgid "Bias"
 msgstr ""
 
+#: mzEffectSizes/options/biasStudyId.title
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[6].label
+msgid "Bias study ID"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Bias study IDs must be present for every included estimate."
+msgstr ""
+
 #: mzAlphas/results/fitStats.columns.title
 #: mzAlphas/results/selectionFit.columns.title
 #: mzCorrelations/results/fitStats.columns.title
@@ -910,6 +975,14 @@ msgstr ""
 msgid "Choose a supported GLMM model and 1 to 30 quadrature points."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid "Choose a supported MAIVE method, weighting scheme and robust SE estimator."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Choose a supported robust SE estimator and dependence setting."
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "Choose an effect measure supported by the selected pooling method."
 msgstr ""
@@ -930,6 +1003,7 @@ msgstr ""
 #: mzCorrelations/options/meaType/cimt.title
 #: mzDichotomous/options/meaType/cimt.title
 #: mzEffectSizes/options/meaType/cimt.title
+#: mzEffectSizes/results/precisionBiasTable.columns.superTitle
 #: mzMeanDifferences/options/meaType/cimt.title
 #: mzProportions/options/meaType/cimt.title
 #: mzSingleMean/options/meaType/cimt.title
@@ -992,6 +1066,16 @@ msgstr ""
 #: mzProportions/options/sunsetPalette/cividis.title
 #: mzSingleMean/options/sunsetPalette/cividis.title
 msgid "Cividis"
+msgstr ""
+
+#: mzEffectSizes/options/biasDependence/cluster.title
+msgid "Cluster by study"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Clustered precision-effect methods require at least three independent "
+"studies."
 msgstr ""
 
 #: mzAlphas/results/predictionTable.columns.title
@@ -1190,6 +1274,11 @@ msgstr ""
 msgid "Control Group"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid "Conventional (MAIVE)"
+msgstr ""
+
 #: R/mzSynthesisForestColumns.R
 msgid "Corr."
 msgstr ""
@@ -1252,6 +1341,18 @@ msgstr ""
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
 #: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic.label
 msgid "Covariates"
+msgstr ""
+
+#: mzEffectSizes/options/biasSE/cr0.title
+msgid "CR0"
+msgstr ""
+
+#: mzEffectSizes/options/biasSE/cr1.title
+msgid "CR1"
+msgstr ""
+
+#: mzEffectSizes/options/biasSE/cr2.title
+msgid "CR2"
 msgstr ""
 
 #: R/mzSynthesisDisplay.R
@@ -1360,6 +1461,10 @@ msgstr ""
 
 #: R/mzSynthesisResults.R
 msgid "Dedicated Peto pooling; z inference, no continuity correction."
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias/biasDependence.label
+msgid "Dependence:"
 msgstr ""
 
 #: R/mzSynthesisClassic.R
@@ -1569,7 +1674,17 @@ msgstr ""
 msgid "Each moderator factor must have at least two observed levels."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid ""
+"Each paired point represents the same included estimate. Vertical connectors "
+"show the change from reported to instrumented SE; effect estimates are not "
+"moved. The curve is the native selected MAIVE precision-effect relation, not "
+"a confidence band. Sample size instruments precision; validity still "
+"requires the instrument assumptions."
+msgstr ""
+
 #: R/mzSynthesisRoadmapPlots.R
+#: mzEffectSizes/results/maiveStudies.columns.title
 msgid "Effect"
 msgstr ""
 
@@ -1646,8 +1761,18 @@ msgid ""
 "scale. Tau² remains on the analysis scale."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"Effects and interval limits follow the selected display scale; SEs, tests "
+"and precision diagnostics remain on the analysis scale."
+msgstr ""
+
 #: R/mzSynthesisOptional.R
 msgid "Effects, equivalence bounds and intervals use the analysis scale."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Effects, SEs and intervals remain on the analysis scale."
 msgstr ""
 
 #: mzAlphas/options/asymmetryMethod/egger.title
@@ -1722,6 +1847,10 @@ msgstr ""
 msgid "Empty Triangle"
 msgstr ""
 
+#: mzEffectSizes/options/maiveWeight/equal.title
+msgid "Equal"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid "equal-effects"
 msgstr ""
@@ -1755,6 +1884,7 @@ msgstr ""
 msgid "ES"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBiasPlots.R
 #: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisStaticPlots.R
 #: mzAlphas/results/model.columns.title
@@ -1809,6 +1939,7 @@ msgstr ""
 #: mzEffectSizes/results/trimfillTable.columns.title
 #: mzEffectSizes/results/selectionTable.columns.title
 #: mzEffectSizes/results/puniformEstimate.columns.title
+#: mzEffectSizes/results/precisionBiasTable.columns.title
 #: mzMeanDifferences/results/model.columns.title
 #: mzMeanDifferences/results/heterogeneityCI.columns.title
 #: mzMeanDifferences/results/subgroups.columns.title
@@ -1896,6 +2027,10 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "Estimated τ²: {value}"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
+msgid "Estimates"
 msgstr ""
 
 #: R/mzSynthesisResults.R
@@ -2304,12 +2439,32 @@ msgstr ""
 msgid "Fail-safe N requires a model without moderators."
 msgstr ""
 
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
+msgid "FAT p"
+msgstr ""
+
 #: R/mzSynthesisClassic.R
 msgid "FE fixes tau² at zero and uses z inference."
 msgstr ""
 
 #: R/mzSynthesisHelp.R
 msgid "Feature requests and bug reports:"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveFirstStage.label
+msgid "First stage:"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.columns.superTitle
+msgid "First-stage"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"First-stage F is an instrument-strength diagnostic; 10 is a screening guide, "
+"not a validity guarantee. The Hausman statistic compares auxiliary IV and "
+"conventional fits; it is not generally reconstructed from the displayed "
+"estimates. The bias p-value is the instrumented FAT slope test."
 msgstr ""
 
 #: R/mzSynthesisInputs.R
@@ -2844,6 +2999,10 @@ msgstr ""
 msgid "Half normal"
 msgstr ""
 
+#: mzEffectSizes/results/maiveDiagnostics.columns.superTitle
+msgid "Hausman"
+msgstr ""
+
 #: R/mzSynthesisResults.R
 #: mzAlphas/options/method/HE.title
 #: mzCorrelations/options/method/HE.title
@@ -3183,6 +3342,14 @@ msgid ""
 "intervals."
 msgstr ""
 
+#: mzEffectSizes/results/maiveDiagnostics.columns.superTitle
+msgid "Independent"
+msgstr ""
+
+#: mzEffectSizes/options/biasDependence/independent.title
+msgid "Independent estimates"
+msgstr ""
+
 #: mzAlphas/options/test.title
 #: mzCorrelations/options/test.title
 #: mzDichotomous/options/test.title
@@ -3334,6 +3501,15 @@ msgstr ""
 #: mzProportions/results/forestTable.columns.title
 #: mzSingleMean/results/forestTable.columns.title
 msgid "Input variance"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.columns.superTitle
+#: mzEffectSizes/results/maiveStudies.columns.superTitle
+msgid "Instrumented"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid "Instrumented SE"
 msgstr ""
 
 #: mzAlphas/options/moderatorInteractions.title
@@ -3745,6 +3921,10 @@ msgstr ""
 msgid "Less"
 msgstr ""
 
+#: mzEffectSizes/options/maiveFirstStage/levels.title
+msgid "Levels"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzDiagnosticsChecksRow/lhPlotShow.label
 #: mzCorrelations/ui/mzPanel/mzTabbedOptions/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzDiagnosticsChecksRow/lhPlotShow.label
 #: mzDichotomous/ui/mzPanel/mzTabbedOptions/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzDiagnosticsChecksRow/lhPlotShow.label
@@ -3836,6 +4016,8 @@ msgstr ""
 #: mzEffectSizes/results/trimfillTable.columns.title
 #: mzEffectSizes/results/selectionTable.columns.title
 #: mzEffectSizes/results/puniformEstimate.columns.title
+#: mzEffectSizes/results/precisionBiasTable.columns.title
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
 #: mzMeanDifferences/results/model.columns.title
 #: mzMeanDifferences/results/heterogeneityCI.columns.title
 #: mzMeanDifferences/results/subgroups.columns.title
@@ -3867,6 +4049,10 @@ msgstr ""
 #: mzSingleMean/results/selectionTable.columns.title
 #: mzSingleMean/results/puniformEstimate.columns.title
 msgid "LL"
+msgstr ""
+
+#: mzEffectSizes/options/maiveFirstStage/log.title
+msgid "Log"
 msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
@@ -4120,6 +4306,86 @@ msgstr ""
 msgid "Main title:"
 msgstr ""
 
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias.label
+msgid "MAIVE"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE {version}; method {method}; weights {weights}; first stage {stage}; "
+"robust SE {se}; dependence {dependence}."
+msgstr ""
+
+#: mzEffectSizes/options/maiveTableShow.title
+msgid "MAIVE comparison and diagnostics"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.title
+msgid "MAIVE diagnostics"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE did not return finite estimates and positive instrumented standard "
+"errors."
+msgstr ""
+
+#: mzEffectSizes/options/maiveFirstStage.title
+msgid "MAIVE first stage"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE has a weak or unidentified first stage. Point estimates and Wald "
+"intervals may be unreliable; inspect Anderson-Rubin limits and the "
+"instrument assumptions."
+msgstr ""
+
+#: mzEffectSizes/options/maiveMethod.title
+msgid "MAIVE method"
+msgstr ""
+
+#: mzEffectSizes/options/maivePlotShow.title
+msgid "MAIVE precision plot"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE requires at least three more estimates than study IDs when clustering "
+"is selected."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE requires variation in total sample size; instrumentation will not be "
+"silently disabled."
+msgstr ""
+
+#: mzEffectSizes/options/maiveStudyDetailsShow.title
+#: mzEffectSizes/results/maiveStudies.title
+msgid "MAIVE study details"
+msgstr ""
+
+#: mzEffectSizes/options/maiveN.title
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[5].label
+msgid "MAIVE total N"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"MAIVE total N must contain finite integers of at least two for every "
+"included estimate."
+msgstr ""
+
+#: mzEffectSizes/options/maiveWeight.title
+msgid "MAIVE weights"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+#: mzEffectSizes/results/maiveFunnel.title
+msgid "MAIVE: reported and instrumented precision"
+msgstr ""
+
 #: mzDichotomous/options/pooling/mh.title
 msgid "Mantel–Haenszel"
 msgstr ""
@@ -4332,6 +4598,7 @@ msgstr ""
 msgid "MetaSynthesis on GitHub"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBiasPlots.R
 #: mzAlphas/results/hcTable.columns.title
 #: mzAlphas/results/asymmetryTable.columns.title
 #: mzCorrelations/results/hcTable.columns.title
@@ -4340,6 +4607,7 @@ msgstr ""
 #: mzDichotomous/results/asymmetryTable.columns.title
 #: mzEffectSizes/results/hcTable.columns.title
 #: mzEffectSizes/results/asymmetryTable.columns.title
+#: mzEffectSizes/results/precisionBiasTable.columns.title
 #: mzMeanDifferences/results/hcTable.columns.title
 #: mzMeanDifferences/results/asymmetryTable.columns.title
 #: mzProportions/results/hcTable.columns.title
@@ -4357,6 +4625,7 @@ msgstr ""
 #: mzDichotomous/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzField_methodPunif/methodPunif.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzField_methodPunif/methodPunif.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveMethod.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/asymmetryMethod.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzField_methodPunif/methodPunif.label
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/asymmetryMethod.label
@@ -4669,6 +4938,13 @@ msgstr ""
 #: mzProportions/results/forestTable.columns.title
 #: mzSingleMean/results/forestTable.columns.title
 msgid "N — Group 2"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"N is the total number of observations behind each estimate, not effective N, "
+"cluster count or degrees of freedom. Relative SE is reported SE divided by "
+"instrumented SE. Rows use the same included estimates as the main model."
 msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R
@@ -5081,6 +5357,8 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[0]/year.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[1]/subgroup.ghostText
 #: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[4]/genericN.ghostText
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[5]/maiveN.ghostText
+#: mzEffectSizes/ui/mzPanel/mzOptionalVariablesAccordion/supplier_common[6]/biasStudyId.ghostText
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/mzTermSupplier[0]/moderatorInteractions.ghostText
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/model/mzModeratorTerms/mzModeratorTermsBody/supplier_quadratic[0]/quadraticModerators.ghostText
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzRoadmapPredictions/supplier_predictions/mzPredictionTargetStack/predictionModerator.ghostText
@@ -5540,6 +5818,10 @@ msgstr ""
 msgid "Paule-Mandel"
 msgstr ""
 
+#: mzEffectSizes/options/maiveMethod/peese.title
+msgid "PEESE"
+msgstr ""
+
 #: R/mzSynthesisOptional.R
 msgid "Percentage of test results"
 msgstr ""
@@ -5620,6 +5902,24 @@ msgstr ""
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzRoadmapPermutations/mzPermutationBody/mzPermutationSettings/mzField_permutationIterations/permutationIterations.label
 #: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzRoadmapPermutations/mzPermutationBody/mzPermutationSettings/mzField_permutationIterations/permutationIterations.label
 msgid "Permutations:"
+msgstr ""
+
+#: mzEffectSizes/options/maiveMethod/pet.title
+msgid "PET"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"PET and PEESE use inverse-variance WLS with the selected CR0/CR1/CR2 "
+"covariance. PET-PEESE uses the robust PET intercept statistic and a "
+"two-sided 5% t threshold with k-2 df to select PEESE. All Wald intervals use "
+"the selected confidence level; additional intervals use normal critical "
+"values, while the main-model row retains its selected inference. "
+"Anderson-Rubin limits are reported separately at 95%."
+msgstr ""
+
+#: mzEffectSizes/options/maiveMethod/petpeese.title
+msgid "PET–PEESE"
 msgstr ""
 
 #: mzDichotomous/options/pooling/peto.title
@@ -5791,6 +6091,40 @@ msgstr ""
 #: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
 #: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/mzScatterStudyRow/scatterPlotScale.label
 msgid "Precision wt."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+#: mzEffectSizes/results/precisionBiasPlot.title
+#: mzEffectSizes/results/precisionBiasTable.title
+msgid "Precision-effect comparison"
+msgstr ""
+
+#: mzEffectSizes/options/precisionPlotShow.title
+msgid "Precision-effect comparison plot"
+msgstr ""
+
+#: mzEffectSizes/options/precisionTableShow.title
+msgid "Precision-effect comparison table"
+msgstr ""
+
+#: mzEffectSizes/options/biasDependence.title
+msgid "Precision-effect dependence"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias.label
+msgid "Precision-effect methods"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Precision-effect methods require a model without moderators."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Precision-effect methods require at least four included estimates."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Precision-effect methods require variation in reported standard errors."
 msgstr ""
 
 #: mzAlphas/options/forestOrder/fit.title
@@ -6260,6 +6594,10 @@ msgstr ""
 msgid "Relationships (Reliability)"
 msgstr ""
 
+#: mzEffectSizes/results/maiveStudies.columns.superTitle
+msgid "Relative"
+msgstr ""
+
 #: R/mzSynthesisStaticPlots.R
 msgid "Relative selection weight"
 msgstr ""
@@ -6273,10 +6611,26 @@ msgstr ""
 msgid "Reliability Generalization"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid "Repeated Bias study IDs require Cluster by study inference."
+msgstr ""
+
+#: mzEffectSizes/results/maiveStudies.columns.superTitle
+msgid "Reported"
+msgstr ""
+
+#: mzEffectSizes/options/maiveWeight/variance.title
+msgid "Reported IV"
+msgstr ""
+
 #: mzMeanDifferences/options/meanSource1/reported.title
 #: mzMeanDifferences/options/meanSource2/reported.title
 #: mzSingleMean/options/meanSource1/reported.title
 msgid "Reported mean and SD"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid "Reported SE"
 msgstr ""
 
 #: R/mzSynthesisReport.R
@@ -6617,6 +6971,18 @@ msgstr ""
 msgid "Risk-of-bias traffic light"
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid "Robust covariance: {se}; dependence: {dependence}."
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias/biasSE.label
+msgid "Robust SE:"
+msgstr ""
+
+#: mzEffectSizes/options/biasSE.title
+msgid "Robust standard errors"
+msgstr ""
+
 #: mzAlphas/options/fsntype/Rosenberg.title
 #: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzStandardBias/mzStandardBiasBody/mzFsnMethods/mzFsntypeRosenberg.label
 #: mzCorrelations/options/fsntype/Rosenberg.title
@@ -6804,6 +7170,8 @@ msgstr ""
 #: mzEffectSizes/results/forestTable.columns.title
 #: mzEffectSizes/results/tostSummary.columns.title
 #: mzEffectSizes/results/selectionTable.columns.title
+#: mzEffectSizes/results/precisionBiasTable.columns.superTitle
+#: mzEffectSizes/results/maiveStudies.columns.title
 #: mzMeanDifferences/options/meaType/seimt.title
 #: mzMeanDifferences/results/model.columns.title
 #: mzMeanDifferences/results/contrastTable.columns.title
@@ -6901,6 +7269,14 @@ msgstr ""
 
 #: R/mzSynthesisHelp.R
 msgid "Select the following required study variables:"
+msgstr ""
+
+#: mzEffectSizes/results/precisionBiasTable.columns.superTitle
+msgid "Selected"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "Selected main model"
 msgstr ""
 
 #: R/mzSynthesisExtensions.R
@@ -7183,7 +7559,9 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzRoadmapPermutations/mzPermutationBody/mzPermutationChecks/permutationPlotShow.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzSelection/mzSelectionShowRow/selectionPlotShow.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryPlotShow.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias/mzPrecisionBiasChecks/precisionPlotShow.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzRoadmapSelectionProfile/selectionProfileShow.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/mzMaiveBiasChecks/maivePlotShow.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/estimatorPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorLeftColumn/mzScatterAccordion/mzScatterAccordionBody/scatterPlotShow.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/tostPlotShow.label
@@ -7318,8 +7696,10 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzStandardBias/mzStandardBiasBody/mzStandardBiasChecks/distabPBA.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzSelection/mzSelectionShowRow/showSelmodel.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzRoadmapAsymmetry/mzAsymmetryChecks/asymmetryTableShow.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias/mzPrecisionBiasChecks/precisionTableShow.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzTes/mzTesBody/showTes.label
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzPuniform/mzPuniformParameters/showPuniform.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/mzMaiveBiasChecks/maiveTableShow.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/model/mzOptionsGrid_model/mzEstimatorComparison/mzEstimatorChecks/showHEC.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/model/mzRoadmapModelBottom/mzModeratorRightColumn/mzTostAccordion/mzTostAccordionBody/mzTostShowRow/showTost.label
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/forest/mzOptionsGrid_forest/forestTableShow.label
@@ -7494,6 +7874,10 @@ msgstr ""
 msgid "Source:"
 msgstr ""
 
+#: mzEffectSizes/results/precisionBiasTable.columns.title
+msgid "specification"
+msgstr ""
+
 #: R/mzSynthesisSunset.R
 #: mzAlphas/options/yaxis/sei.title
 #: mzAlphas/options/cumulativeOrder/se.title
@@ -7516,6 +7900,10 @@ msgstr ""
 #: R/mzSynthesisRoadmapPlots.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Standard error"
+msgstr ""
+
+#: R/mzSynthesisPrecisionBiasPlots.R
+msgid "Standard error (analysis scale)"
 msgstr ""
 
 #: R/mzSynthesisInputs.R
@@ -7603,6 +7991,10 @@ msgstr ""
 msgid "Statistic"
 msgstr ""
 
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
+msgid "statistic"
+msgstr ""
+
 #: R/mzSynthesisReport.R
 msgid ""
 "Statistical significance is evaluated at alpha = %s, matching the selected "
@@ -7661,6 +8053,7 @@ msgid ""
 "studies may be outliers and/or influential in the context of the model %s."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBiasPlots.R
 #: R/mzSynthesisRoadmapPlots.R
 #: mzAlphas/results/cumulativeTable.columns.title
 #: mzCorrelations/results/cumulativeTable.columns.title
@@ -7720,6 +8113,7 @@ msgstr ""
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder/study.title
 #: mzEffectSizes/results/excludedStudies.columns.title
 #: mzEffectSizes/results/forestTable.columns.title
+#: mzEffectSizes/results/maiveStudies.columns.title
 #: mzMeanDifferences/options/cumulativeOrder/study.title
 #: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/sensitivity/mzOptionsGrid_sensitivity/mzSensitivityRight/mzCumulative/mzCumulativeBody/mzCumulativeOrderingRow/mzField_cumulativeOrder/cumulativeOrder/study.title
 #: mzMeanDifferences/results/excludedStudies.columns.title
@@ -7810,6 +8204,18 @@ msgstr ""
 #: mzProportions/options/forestOrder/studyDesc.title
 #: mzSingleMean/options/forestOrder/studyDesc.title
 msgid "Study desc"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveStudyDetailsShow.label
+msgid "Study details"
+msgstr ""
+
+#: mzEffectSizes/results/maiveStudies.columns.title
+msgid "Study ID"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasLeftColumn/mzPrecisionBias[3].label
+msgid "Study ID: Optional variables"
 msgstr ""
 
 #: mzAlphas/options/baujatPlotSymbol/ids.title
@@ -8150,6 +8556,13 @@ msgid ""
 "Non-events are counts, not the total group sizes."
 msgstr ""
 
+#: package/datasets/Example_EffectSizes.description
+msgid ""
+"Synthetic teaching data (24 independent studies) with a saved Effect sizes "
+"analysis: forest, funnel, PET/PEESE comparison and MAIVE precision-bias "
+"diagnostics. Includes explicit total sample sizes."
+msgstr ""
+
 #: package/datasets/Example_Correlation.description
 msgid ""
 "Synthetic teaching data (24 studies) with a saved Correlations analysis: "
@@ -8161,13 +8574,6 @@ msgstr ""
 msgid ""
 "Synthetic teaching data (24 studies) with a saved Dichotomous analysis: odds "
 "ratios, subgroup forest, risk-of-bias summary and L'Abbe plot."
-msgstr ""
-
-#: package/datasets/Example_EffectSizes.description
-msgid ""
-"Synthetic teaching data (24 studies) with a saved Effect sizes analysis: "
-"supplied effects and sampling variances, forest, estimator comparison, "
-"trim-and-fill and Egger regression asymmetry diagnostics."
 msgstr ""
 
 #: package/datasets/Example_MeanDifference.description
@@ -8470,6 +8876,12 @@ msgid ""
 "runtime or report this incompatibility."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid ""
+"The joint MAIVE Anderson-Rubin interval is not cluster-robust; it is "
+"indicative when study clustering is used."
+msgstr ""
+
 #: R/mzSynthesisRoadmapPlots.R
 msgid ""
 "The line connects fitted values from the native regression test, on the "
@@ -8512,6 +8924,10 @@ msgid ""
 "The p-value tests the adjusted pooled effect against zero on the analysis "
 "scale. It does not test the number of imputed studies or establish "
 "publication bias."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "The precision-effect regression is not estimable for these data."
 msgstr ""
 
 #: R/mzSynthesisRoadmap.R
@@ -8587,8 +9003,16 @@ msgid ""
 "type can be Integer or Decimal."
 msgstr ""
 
+#: R/mzSynthesisPrecisionBias.R
+msgid "The selected Bias study ID column is unavailable."
+msgstr ""
+
 #: R/mzSynthesisInputs.R
 msgid "The selected dataset contains no rows."
+msgstr ""
+
+#: R/mzSynthesisPrecisionBias.R
+msgid "The selected MAIVE total N column is unavailable."
 msgstr ""
 
 #: R/mzSynthesisEngine.R
@@ -8727,6 +9151,14 @@ msgstr ""
 #: mzProportions/results/tostTests.title
 #: mzSingleMean/results/tostTests.title
 msgid "TOST: statistical tests"
+msgstr ""
+
+#: mzEffectSizes/results/maiveStudies.columns.title
+msgid "Total N"
+msgstr ""
+
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias[6].label
+msgid "Total N: Optional variables"
 msgstr ""
 
 #: R/mzSynthesisHelp.R
@@ -8891,6 +9323,8 @@ msgstr ""
 #: mzEffectSizes/results/trimfillTable.columns.title
 #: mzEffectSizes/results/selectionTable.columns.title
 #: mzEffectSizes/results/puniformEstimate.columns.title
+#: mzEffectSizes/results/precisionBiasTable.columns.title
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
 #: mzMeanDifferences/results/model.columns.title
 #: mzMeanDifferences/results/heterogeneityCI.columns.title
 #: mzMeanDifferences/results/subgroups.columns.title
@@ -8953,6 +9387,10 @@ msgstr ""
 
 #: R/mzSynthesisStaticPlots.R
 msgid "Unit relative weight"
+msgstr ""
+
+#: mzEffectSizes/results/maiveDiagnostics.columns.title
+msgid "units"
 msgstr ""
 
 #: R/mzSynthesisClassicPlots.R
@@ -9167,6 +9605,10 @@ msgstr ""
 msgid "Weight (%)"
 msgstr ""
 
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveWeight.label
+msgid "Weights:"
+msgstr ""
+
 #: R/mzSynthesisStaticPlots.R
 msgid "With moderators, the effect shown is the intercept on the analysis scale."
 msgstr ""
@@ -9369,44 +9811,4 @@ msgstr ""
 #: mzSingleMean/results/looTable.columns.title
 #: mzSingleMean/results/selectionFit.columns.title
 msgid "τ²"
-msgstr ""
-
-#: jamovi/js/extended.js:22
-msgid "Peto Log Odds Ratio"
-msgstr ""
-
-#: jamovi/js/extended.js:29
-msgid "Arcsine transformed"
-msgstr ""
-
-#: jamovi/js/extended.js:30
-msgid "Freeman–Tukey transformed"
-msgstr ""
-
-#: jamovi/js/main.js:62
-msgid "Arcsine scale"
-msgstr ""
-
-#: jamovi/js/main.js:147
-msgid "Interaction between at least two assigned moderators: continuous, nominal or ordinal."
-msgstr ""
-
-#: jamovi/js/main.js:148
-msgid "Assigned continuous numeric covariate."
-msgstr ""
-
-#: jamovi/js/main.js:149
-msgid "Assigned categorical moderator: nominal or ordinal."
-msgstr ""
-
-#: jamovi/js/main.js:150
-msgid "Continuous covariates; nominal or ordinal factors."
-msgstr ""
-
-#: jamovi/js/main.js:151
-msgid "Assigned moderator: continuous, nominal or ordinal."
-msgstr ""
-
-#: jamovi/js/main.js:358
-msgid "Add interactions"
 msgstr ""

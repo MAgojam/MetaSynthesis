@@ -210,6 +210,7 @@ children:
       permitted:
       - numeric
       - factor
+      - id
       children:
       - type: TargetLayoutBox
         label: Year
@@ -266,6 +267,26 @@ children:
         children:
         - type: VariablesListBox
           name: genericN
+          isTarget: true
+          maxItemCount: 1
+          ghostText: optional
+          events:
+            change: ./main::mzUpdate
+      - type: TargetLayoutBox
+        label: MAIVE total N
+        children:
+        - type: VariablesListBox
+          name: maiveN
+          isTarget: true
+          maxItemCount: 1
+          ghostText: optional
+          events:
+            change: ./main::mzUpdate
+      - type: TargetLayoutBox
+        label: Bias study ID
+        children:
+        - type: VariablesListBox
+          name: biasStudyId
           isTarget: true
           maxItemCount: 1
           ghostText: optional
@@ -2247,6 +2268,67 @@ children:
                 row: 2
                 column: 0
               verticalAlignment: center
+            - type: CollapseBox
+              name: mzPrecisionBias
+              label: Precision-effect methods
+              collapsed: true
+              margin: small
+              minWidth: 0
+              stretchFactor: 1
+              cell:
+                row: 3
+                column: 0
+              verticalAlignment: top
+              children:
+              - type: LayoutBox
+                name: mzPrecisionBiasChecks
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: precisionPlotShow
+                  label: Show plot
+                  margin: small
+                  minWidth: 0
+                  verticalAlignment: center
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 0
+                - type: CheckBox
+                  name: precisionTableShow
+                  label: Show table
+                  margin: small
+                  minWidth: 0
+                  verticalAlignment: center
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 1
+              - type: ComboBox
+                name: biasSE
+                label: 'Robust SE:'
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+                maxWidth: 180
+              - type: ComboBox
+                name: biasDependence
+                label: 'Dependence:'
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+                maxWidth: 350
+              - type: Label
+                label: 'Study ID: Optional variables'
+                margin: small
           - type: LayoutBox
             name: mzBiasRightColumn
             margin: none
@@ -2562,6 +2644,92 @@ children:
                 row: 2
                 column: 0
               verticalAlignment: center
+            - type: CollapseBox
+              name: mzMaiveBias
+              label: MAIVE
+              collapsed: true
+              margin: small
+              minWidth: 0
+              stretchFactor: 1
+              cell:
+                row: 3
+                column: 0
+              verticalAlignment: top
+              children:
+              - type: LayoutBox
+                name: mzMaiveBiasChecks
+                margin: none
+                minWidth: 0
+                stretchFactor: 1
+                children:
+                - type: CheckBox
+                  name: maivePlotShow
+                  label: Show plot
+                  margin: small
+                  minWidth: 0
+                  verticalAlignment: center
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 0
+                - type: CheckBox
+                  name: maiveTableShow
+                  label: Show table
+                  margin: small
+                  minWidth: 0
+                  verticalAlignment: center
+                  events:
+                    change: ./main::mzUpdate
+                  cell:
+                    row: 0
+                    column: 1
+              - type: ComboBox
+                name: maiveMethod
+                label: 'Method:'
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+                maxWidth: 250
+              - type: ComboBox
+                name: maiveWeight
+                label: 'Weights:'
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+                maxWidth: 250
+              - type: ComboBox
+                name: maiveFirstStage
+                label: 'First stage:'
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+                maxWidth: 250
+              - type: CheckBox
+                name: maiveAR
+                label: 95% Anderson–Rubin interval
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+              - type: CheckBox
+                name: maiveStudyDetailsShow
+                label: Study details
+                margin: small
+                minWidth: 0
+                verticalAlignment: center
+                events:
+                  change: ./main::mzUpdate
+              - type: Label
+                label: 'Total N: Optional variables'
+                margin: small
       cell:
         row: 0
         column: 0

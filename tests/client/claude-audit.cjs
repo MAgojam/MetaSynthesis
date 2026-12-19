@@ -60,3 +60,19 @@ test('Authored production comments follow the Italian project convention',()=>{
         assert.ok(en<2||en<=it,path.relative(root,file)+':'+(i+1)+' '+line);
     }
 });
+
+// La lista estesa segue l’ultimo ricevitore e rilascia il proprio osservatore.
+test('Extended optional supplier follows the final receiver and releases its observer',()=>{
+    const size=require(path.join(root,'jamovi/js/sizing'));const values=new Map();
+    let bottom=400,width=200,observed=0,disconnected=0,notify;
+    const source={getBoundingClientRect:()=>({top:10}),style:{getPropertyValue:n=>values.get(n)||'',setProperty:(n,v)=>values.set(n,v)}};
+    const group={querySelector:()=>source},last={getBoundingClientRect:()=>({bottom,width})};
+    const panel={el:{querySelectorAll:()=>[],ownerDocument:{createElement:()=>({getContext:()=>({})}),defaultView:{ResizeObserver:class {
+        constructor(fn){notify=fn;}observe(){observed++;}disconnect(){disconnected++;}
+    }}}}};
+    const ui={mzPanel:panel,supplier_common:{el:group},maiveN:{el:{}},biasStudyId:{el:last}};
+    size(ui);size(ui);assert.equal(observed,2);assert.equal(values.get('--mz-ms-optional-source-height'),'390px');
+    bottom=500;notify();assert.equal(values.get('--mz-ms-optional-source-height'),'490px');
+    width=0;bottom=0;notify();assert.equal(values.get('--mz-ms-optional-source-height'),'490px');
+    panel.onDisposed();panel.onDisposed();assert.equal(disconnected,1);
+});

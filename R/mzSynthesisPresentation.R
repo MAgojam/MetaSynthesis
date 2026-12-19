@@ -2,7 +2,7 @@
 mzSynthesisPresentationSnapshot <- function(results) {
     snapshot <- list()
     for(item in results$items) {
-        if(inherits(item,'Notice') || item$name %in% c('gettingStarted','classicState','roadmapState'))next
+        if(inherits(item,'Notice') || item$name %in% c('gettingStarted','classicState','roadmapState','precisionBiasState'))next
         value <- list(visible=item$visible,title=item$title,refs=item$getRefs())
         if(inherits(item,'Image'))value$renderMode <- item$mode
         if(inherits(item,'Table'))value$columns <- lapply(item$columns,function(column)
@@ -61,12 +61,19 @@ mzSynthesisRestorePresentation <- function(results,options) {
             for(column in intersect(names(meta$columns),names(item$columns))) {
                 # Titoli dinamici del forest e della scala del confronto.
                 # I titoli statici restano quelli del contratto corrente, anche dopo upgrade.
-                if(name %in% c('forestTable','estimatorComparison','predictionTable','hcTable','moderatorTests','contrastTable') || (name=='model' && column=='statistic') ||
+                # Le intestazioni statiche nuove prevalgono su quelle salvate prima
+                # del layout compatto; misura e livello CI sono ripristinati esplicitamente.
+                if(name %in% c('precisionBiasTable','maiveDiagnostics','maiveStudies') &&
+                   !((name=='precisionBiasTable' && column=='estimate') ||
+                     (name=='maiveStudies' && column=='effect')))next
+                if(name %in% c('precisionBiasTable','maiveStudies','forestTable','estimatorComparison','predictionTable','hcTable','moderatorTests','contrastTable') || (name=='model' && column=='statistic') ||
                    (name=='subgroups' && column=='Q'))
                     item$columns[[column]]$setTitle(meta$columns[[column]]$title)
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
             }
         }
+        if(name=='precisionBiasTable')for(column in c('lower','upper'))
+            item$columns[[column]]$setSuperTitle(jmvcore::format(options$translate('{level}% CI'),level=options$level))
         if(name=='forestTable')mzSynthesisForestSummaryHeaders(item,results$state$key,options$translate)
         if(name=='model')item$setTitle(meta$title)
         refs <- meta$refs

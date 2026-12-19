@@ -1542,6 +1542,134 @@ items:
   - genericN
   refs:
   - pcurve
+- name: precisionBiasPlot
+  title: Precision-effect comparison
+  type: Svg
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - maive
+  - clubSandwich
+  - maivePackage
+- name: precisionBiasTable
+  title: Precision-effect comparison
+  type: Table
+  visible: false
+  clearWith: []
+  refs:
+  - metafor
+  - maive
+  - clubSandwich
+  - maivePackage
+  columns:
+  - name: method
+    title: Method
+    type: text
+  - name: selected
+    title: specification
+    superTitle: Selected
+    type: text
+  - name: estimate
+    title: Estimate
+    type: number
+  - name: se
+    title: (analysis scale)
+    superTitle: SE
+    type: number
+  - name: lower
+    title: LL
+    type: number
+    superTitle: CI
+  - name: upper
+    title: UL
+    type: number
+    superTitle: CI
+  - name: p
+    title: p
+    type: number
+    format: zto,pvalue
+- name: maiveFunnel
+  title: 'MAIVE: reported and instrumented precision'
+  type: Svg
+  visible: false
+  clearWith: []
+  refs: &id001
+  - maive
+  - maivePackage
+- name: maiveDiagnostics
+  title: MAIVE diagnostics
+  type: Table
+  visible: false
+  clearWith: []
+  refs: *id001
+  columns:
+  - name: estimates
+    title: Estimates
+    type: integer
+  - name: studies
+    title: units
+    superTitle: Independent
+    type: integer
+  - name: F
+    title: F
+    superTitle: First-stage
+    type: number
+  - name: hausman
+    title: statistic
+    superTitle: Hausman
+    type: number
+  - name: biasP
+    title: FAT p
+    superTitle: Instrumented
+    type: number
+    format: zto,pvalue
+  - name: arLower
+    title: LL
+    type: number
+    superTitle: 95% AR interval
+  - name: arUpper
+    title: UL
+    type: number
+    superTitle: 95% AR interval
+- name: maiveStudies
+  title: MAIVE study details
+  type: Table
+  visible: false
+  clearWith: []
+  refs: *id001
+  columns:
+  - name: study
+    title: Study
+    type: text
+  - name: cluster
+    title: Study ID
+    type: text
+  - name: N
+    title: Total N
+    type: integer
+  - name: effect
+    title: Effect
+    type: number
+  - name: reportedSE
+    title: SE
+    superTitle: Reported
+    type: number
+  - name: instrumentedSE
+    title: SE
+    superTitle: Instrumented
+    type: number
+  - name: relativeSE
+    title: SE
+    superTitle: Relative
+    type: number
+- name: precisionBiasState
+  title: ''
+  type: Group
+  visible: false
+  clearWith: []
+  items: []
+  refs: []
 - name: classicState
   type: Group
   title: ''

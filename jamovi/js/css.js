@@ -79,6 +79,10 @@ module.exports = `
     margin-inline-start: 5px; vertical-align: -2px;
 }
 
+/* La misura segue l’ultimo ricevitore visibile, senza altezze fisse per modello. */
+.mz-ms-panel .mz-ms-maive-inputs .mz-ms-source {
+    height: var(--mz-ms-optional-source-height,auto) !important; min-height: 0 !important;
+}
 .mz-ms-panel .mz-ms-source {
     border: 2px solid var(--mz-ms-accent); border-radius: 8px; box-shadow: none;
 }
