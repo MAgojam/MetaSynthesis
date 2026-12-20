@@ -17,7 +17,7 @@ const mzTargets = ['moderatorInteractions','summaryMedian1','summaryQ11','summar
     'yi_vimt','vi_vimt','yi_seimt','vi_seimt','yi_cimt','ciLower_cimt','ciUpper_cimt',
     'genericN','maiveN','biasStudyId','predictionModerator','predictionBy',...mzRobTargets];
 
-// Study ammette No Order; gli altri criteri richiedono un verso esplicito.
+// Study ammette None; gli altri criteri richiedono un verso esplicito.
 const mzCumulativeBusy = new WeakSet();
 const mzInteractionMenus = new WeakSet();
 const mzRadialBusy = new WeakSet();
@@ -89,13 +89,13 @@ function mzCumulativeOrdering(ui) {
     if (!order || !direction || mzCumulativeBusy.has(ui)) return;
     mzCumulativeBusy.add(ui);
     // updateOptions può caricare più valori insieme: attendere la fine del batch
-    // prima di aggiornare le scelte dipendenti e correggere No Order fuori da Study.
+    // prima di aggiornare le scelte dipendenti e correggere None fuori da Study.
     queueMicrotask(() => {
         try {
             if (order.value() !== 'study' && direction.value() === 'none') direction.setValue('asc');
             const studyOrder = order.value() === 'study';
             const directionChoices = [{name:'asc',title:direction.translate('Ascend')},{name:'desc',title:direction.translate('Descend')}];
-            if (studyOrder) directionChoices.unshift({name:'none',title:direction.translate('No Order')});
+            if (studyOrder) directionChoices.unshift({name:'none',title:direction.translate('None')});
             if (JSON.stringify(direction.getPropertyValue('options')) !== JSON.stringify(directionChoices))
                 direction.setPropertyValue('options',directionChoices);
             if (ui.mzCumulativeOrderingRow && ui.mzCumulativeOrderingRow.el)
@@ -258,6 +258,7 @@ function mzStyleSupplier(ui) {
         ui.mzSelectionProfileParameters.el.classList.add('mz-ms-inline-parameters');
         ui.mzSelectionProfileParameters.el.parentElement.classList.add('mz-ms-inline-parameters-cell');
     }
+    if(ui.selectionProfileParameter?.input)ui.selectionProfileParameter.input.classList.add('mz-ms-profile-parameter');
     ['dropDoubleZero','mhCorrection'].forEach(name => {
         if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-correction-checkbox-cell');
     });
@@ -396,6 +397,7 @@ function mzStyleSupplier(ui) {
     for(const name of ['mzGosh','mzRoadmapPermutations'])if(ui[name]?.el)ui[name].el.parentElement.classList.add('mz-ms-sensitivity-pair-cell');
     for(const name of ['mzGoshBody','mzPermutationBody'])if(ui[name]?.el)ui[name].el.classList.add('mz-ms-sensitivity-pair-body');
     for(const name of ['mzGoshTopRow','mzGoshBottomRow','mzPermutationChecks','mzPermutationSettings'])if(ui[name]?.el)ui[name].el.classList.add('mz-ms-sensitivity-pair-row');
+    if(ui.permutationSeed?.input)ui.permutationSeed.input.classList.add('mz-ms-permutation-seed');
     if(ui.trimfillSide?.el)ui.trimfillSide.el.parentElement.classList.add('mz-ms-trimfill-side-cell');
     if(ui.mzContrastTargetStack?.el)ui.mzContrastTargetStack.el.classList.add('mz-ms-contrast-stack');
     // Il gruppo di sensibilità su una riga usa un’etichetta senza contenitore collassabile.

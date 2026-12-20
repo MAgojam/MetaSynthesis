@@ -2447,10 +2447,6 @@ msgstr ""
 msgid "FE fixes tau² at zero and uses z inference."
 msgstr ""
 
-#: R/mzSynthesisHelp.R
-msgid "Feature requests and bug reports:"
-msgstr ""
-
 #: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/bias/mzOptionsGrid_bias/mzBiasRightColumn/mzMaiveBias/maiveFirstStage.label
 msgid "First stage:"
 msgstr ""
@@ -3025,6 +3021,10 @@ msgstr ""
 #: R/mzSynthesisClassic.R
 #: R/mzSynthesisStaticPlots.R
 msgid "Hedges/Cochran"
+msgstr ""
+
+#: R/mzSynthesisHelp.R
+msgid "Help"
 msgstr ""
 
 #: R/mzSynthesisReport.R
@@ -4594,10 +4594,6 @@ msgstr ""
 msgid "MetaSynthesis"
 msgstr ""
 
-#: R/mzSynthesisHelp.R
-msgid "MetaSynthesis on GitHub"
-msgstr ""
-
 #: R/mzSynthesisPrecisionBiasPlots.R
 #: mzAlphas/results/hcTable.columns.title
 #: mzAlphas/results/asymmetryTable.columns.title
@@ -5061,16 +5057,6 @@ msgstr ""
 msgid "No finite coordinates are available for this plot."
 msgstr ""
 
-#: mzAlphas/options/cumulativeDirection/none.title
-#: mzCorrelations/options/cumulativeDirection/none.title
-#: mzDichotomous/options/cumulativeDirection/none.title
-#: mzEffectSizes/options/cumulativeDirection/none.title
-#: mzMeanDifferences/options/cumulativeDirection/none.title
-#: mzProportions/options/cumulativeDirection/none.title
-#: mzSingleMean/options/cumulativeDirection/none.title
-msgid "No Order"
-msgstr ""
-
 #: R/mzSynthesisExclusions.R
 msgid "No studies were excluded."
 msgstr ""
@@ -5105,12 +5091,19 @@ msgstr ""
 msgid "Non-events — Group 2"
 msgstr ""
 
+#: mzAlphas/options/cumulativeDirection/none.title
 #: mzAlphas/options/contrastAdjust/none.title
+#: mzCorrelations/options/cumulativeDirection/none.title
 #: mzCorrelations/options/contrastAdjust/none.title
+#: mzDichotomous/options/cumulativeDirection/none.title
 #: mzDichotomous/options/contrastAdjust/none.title
+#: mzEffectSizes/options/cumulativeDirection/none.title
 #: mzEffectSizes/options/contrastAdjust/none.title
+#: mzMeanDifferences/options/cumulativeDirection/none.title
 #: mzMeanDifferences/options/contrastAdjust/none.title
+#: mzProportions/options/cumulativeDirection/none.title
 #: mzProportions/options/contrastAdjust/none.title
+#: mzSingleMean/options/cumulativeDirection/none.title
 #: mzSingleMean/options/contrastAdjust/none.title
 msgid "None"
 msgstr ""
@@ -5440,6 +5433,10 @@ msgid ""
 "included studies."
 msgstr ""
 
+#: R/mzSynthesisHelp.R
+msgid "Optional study variables:"
+msgstr ""
+
 #: mzAlphas/ui/mzPanel/mzOptionalVariablesAccordion.label
 #: mzCorrelations/ui/mzPanel/mzOptionalVariablesAccordion.label
 #: mzDichotomous/ui/mzPanel/mzOptionalVariablesAccordion.label
@@ -5766,13 +5763,13 @@ msgstr ""
 msgid "Palette"
 msgstr ""
 
-#: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzCorrelations/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzDichotomous/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
-#: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/sunsetPalette.label
+#: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzCorrelations/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzDichotomous/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzEffectSizes/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzMeanDifferences/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzProportions/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
+#: mzSingleMean/ui/mzPanel/mzTabbedOptions/uiSection/funnel/mzOptionsGrid_funnel/mzFunnelPaletteCell/sunsetPalette.label
 msgid "Palette:"
 msgstr ""
 
@@ -8868,10 +8865,6 @@ msgstr ""
 msgid "The fail-safe N exceeds the computational limit shown in the Value column."
 msgstr ""
 
-#: R/mzSynthesisHelp.R
-msgid "The following common study variables are optional:"
-msgstr ""
-
 #: R/mzSynthesisStaticPlots.R
 msgid "The heterogeneity profile has fewer than two finite evaluation points."
 msgstr ""
@@ -9488,6 +9481,12 @@ msgstr ""
 msgid ""
 "Use standard deviations, not standard errors. Each group needs an integer "
 "sample size of at least 2. A ratio of means requires positive means."
+msgstr ""
+
+#: R/mzSynthesisHelp.R
+msgid ""
+"Use the Help icon on the right of jamovi for guidance on this model, its "
+"parameters and options, and interpretation of the results."
 msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R

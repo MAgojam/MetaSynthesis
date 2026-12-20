@@ -16,7 +16,8 @@ module.exports = `
 .mz-ms-panel .mz-ms-tab-selector-cell,
 .mz-ms-panel .mz-ms-tab-selector { display:contents !important; }
 .mz-ms-panel .mz-ms-tab-selector > .layout-cell:first-child { grid-row:1 !important; grid-column:1 !important; min-width:0; }
-.mz-ms-panel .mz-ms-tab-selector > .layout-cell:last-child { grid-row:2 !important; grid-column:1 / -1 !important; min-width:0; }
+/* Lo spazio sotto la linea appartiene al corpo dei TAB, non alla testata col report. */
+.mz-ms-panel .mz-ms-tab-selector > .layout-cell:last-child { grid-row:2 !important; grid-column:1 / -1 !important; min-width:0; padding-block-start:8px !important; }
 .mz-ms-panel .mz-ms-tab-report-cell { grid-row:1 !important; grid-column:2 !important; align-self:stretch !important; align-items:center !important; justify-content:flex-end !important; padding-inline:0 !important; }
 .mz-ms-panel .mz-ms-tab-report-cell label { white-space:nowrap !important; }
 .mz-ms-panel .mz-ms-tab-selector > .layout-cell:first-child .selector-body { border-bottom:none; }
@@ -26,7 +27,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-vif-cell .silky-option-checkbox { margin-inline-start:var(--mz-ms-vif-offset,0px) !important; }
 .mz-ms-panel .mz-ms-measure-row select { width: clamp(110px, calc(100vw - 330px), 240px); }
 .mz-ms-panel .mz-ms-pooling-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.48fr)) repeat(2, max-content) !important;
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1.3fr) repeat(2, max-content) !important;
     column-gap: 4px; align-items: center;
 }
 .mz-ms-panel .mz-ms-pooling-row .layout-cell { padding: 0; }
@@ -55,6 +56,14 @@ module.exports = `
 /* Label e campo nativi condividono la cella senza imporre la larghezza max-content. */
 .mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+/* I campi combo usano tutta la cella: la label non trattiene metà della riga.
+   I vecchi massimi del contenitore non devono troncare il testo con spazio libero. */
+.mz-ms-panel .mz-ms-native-field {
+    max-width:100% !important; width:100%;
+}
+.mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper.mz-ms-native-field {
+    grid-template-columns:max-content minmax(0,1fr) !important;
 }
 /* La testata fissa segue due righe logiche; Confidence rimane sotto Inference. */
 .mz-ms-panel .mz-ms-model-header-grid { grid-template-columns:repeat(2,minmax(0,3fr)) repeat(2,minmax(0,2fr)) !important; }
@@ -327,7 +336,7 @@ module.exports = `
 .mz-ms-panel .mz-ms-corrections-body .silky-option-checkbox { min-width: 0; max-width: 100%; }
 .mz-ms-panel .mz-ms-corrections-body label { white-space: normal !important; }
 .mz-ms-panel .mz-ms-inline-checks { display: flex !important; align-items: center; gap: 16px; }
-.mz-ms-panel .mz-ms-inline-parameters { grid-template-columns: repeat(4,minmax(0,1fr)) !important; column-gap: 2px; }
+.mz-ms-panel .mz-ms-inline-parameters { grid-template-columns: repeat(4,max-content) !important; column-gap: 2px; justify-content:space-between; }
 .mz-ms-panel .mz-ms-inline-parameters-cell, .mz-ms-panel .mz-ms-inline-parameters .layout-cell { padding: 0 !important; }
 .mz-ms-panel .mz-ms-options-grid .mz-ms-inline-parameters label { white-space:nowrap !important; }
 .mz-ms-panel .mz-ms-inline-parameters input { width: 40px; min-width: 28px; max-width: 44px; }
@@ -336,6 +345,20 @@ module.exports = `
     max-width: calc(100% - var(--mz-ms-select-margins)) !important;
     min-width: 0; flex: 0 1 auto; box-sizing: border-box;
 }
+/* Solo l'aspetto del select: menu, selezione e tastiera restano nativi. */
+.mz-ms-panel select.mz-ms-styled-select {
+    appearance:none; -webkit-appearance:none;
+    line-height:var(--mz-ms-select-line-height,normal);
+    padding-inline-start:8px; padding-inline-end:28px;
+    border:1px solid #9298a0; border-radius:3px;
+    background-color:#fff; color:#24292f;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23434b56' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:12px 12px; background-position:right 8px center;
+}
+.mz-ms-panel select.mz-ms-styled-select:enabled:hover { border-color:#68798c; }
+.mz-ms-panel select.mz-ms-styled-select:focus-visible { outline:2px solid var(--mz-ms-accent); outline-offset:1px; border-color:var(--mz-ms-accent); }
+.mz-ms-panel select.mz-ms-styled-select:disabled { background-color:#ededed; color:#969696; border-color:#c3c6ca; }
+.mz-ms-panel:dir(rtl) select.mz-ms-styled-select { background-position:left 8px center; }
 .mz-ms-panel .mz-ms-diagnostics-grid .mz-ms-labbe-body {
     grid-template-columns: repeat(2,max-content) repeat(2,minmax(0,1fr)) !important;
     grid-template-rows: repeat(3,minmax(2.4em,max-content)) !important;
@@ -374,6 +397,8 @@ module.exports = `
 @media (forced-colors: active) {
  .mz-ms-panel { --mz-ms-accent: LinkText; --mz-ms-text: LinkText; --mz-ms-hover: Highlight; --mz-ms-rule: ButtonText; --mz-ms-rule-strong: ButtonText; }
  .mz-ms-panel .silky-layout-cell.selected { color: HighlightText !important; }
+ .mz-ms-panel select.mz-ms-styled-select { appearance:auto; -webkit-appearance:auto; background-image:none; background-color:Canvas; color:CanvasText; border-color:ButtonText; }
+ .mz-ms-panel select.mz-ms-styled-select:disabled { color:GrayText; border-color:GrayText; }
 }
 
 /* Le aggiunte comuni mantengono le etichette su una riga e il pannello a due colonne. */
@@ -419,7 +444,8 @@ module.exports = `
 .mz-ms-panel .mz-ms-contrast-stack { align-content:start; }
 .mz-ms-panel .mz-ms-contrast-stack label { white-space:nowrap !important; }
 .mz-ms-panel .mz-ms-forest-grid > .mz-ms-forest-rob-cell { grid-column:1 / span 4 !important; }
-.mz-ms-panel .mz-ms-funnel-grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; }
+.mz-ms-panel .mz-ms-funnel-grid { grid-template-columns:repeat(2,minmax(0,.65fr)) repeat(2,minmax(0,1.3fr)) repeat(2,minmax(0,1.05fr)) !important; }
+.mz-ms-panel input.mz-ms-permutation-seed { width:11ch !important; min-width:11ch !important; max-width:11ch !important; }
 .mz-ms-panel .mz-ms-funnel-grid > .mz-ms-funnel-trimfill-cell { grid-column:1 / span 4 !important; }
 .mz-ms-panel .mz-ms-trimfill-side-cell { grid-column:1 / -1 !important; }
 .mz-ms-panel .mz-ms-independent-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
@@ -467,12 +493,21 @@ module.exports = `
 .mz-ms-panel .mz-ms-compact-model-supplier {
     grid-template-columns:minmax(0,1fr) 34px minmax(130px,1fr) !important;
 }
+/* Le due pile Model condividono la geometria; il campo Adjust p deve poter
+   accogliere anche Benjamini–Hochberg quando la colonna offre spazio sufficiente. */
+.mz-ms-panel .mz-ms-side-stack-supplier {
+    grid-template-columns:minmax(0,1fr) 34px minmax(130px,1.5fr) !important;
+}
 .mz-ms-panel .mz-ms-compact-model-supplier .jmv-toolbar-button.jmv-variable-transfer,
 .mz-ms-panel .mz-ms-compact-model-supplier .jmv-toolbar-button.jmv-variable-interaction-transfer {
     width:30px; margin-inline:2px; box-sizing:border-box;
 }
 
 .mz-ms-panel .mz-ms-options-grid .mz-ms-inline-parameters .multi-cell-wrapper {
-    grid-template-columns:max-content minmax(0,1fr) !important; column-gap:3px;
+    grid-template-columns:max-content max-content !important; column-gap:3px;
+}
+.mz-ms-panel select.mz-ms-profile-parameter {
+    width:var(--mz-ms-select-width,64px) !important;
+    min-width:64px !important; max-width:none !important;
 }
 `;

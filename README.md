@@ -79,6 +79,20 @@ Each analysis has six option tabs:
 | **Sensitivity** | Leave-one-out, cumulative analysis, GOSH subset exploration and reproducible native permutation tests/distributions and Henmi–Copas sensitivity |
 | **Bias** | Egger regression, rank correlation, fail-safe N, excess significance, selection models with parameter likelihood profiles, measure-specific asymmetry regressions, p-curve and p-uniform where applicable; Effect sizes additionally offers PET/PEESE estimates and MAIVE |
 
+Open jamovi's **Help** panel for the bundled user guides and shared
+**parameter and option guides**. All seven models have detailed guides covering
+their purpose, required inputs, effect scales, applicable options, interpretation,
+limitations and Data Library examples. Ten shared pages explain the common controls
+without duplicating those explanations in every model guide.
+The panel follows the selected analysis when its Follow control is enabled.
+Getting Started in Results retains the required-input and optional-variable guidance, with the native Help icon pointing to further explanation.
+
+Dropdowns retain native keyboard and menu behavior, with widths measured from
+their longest translated option and space reserved for the arrow. The Funnel
+tab places Power below Show plot and Inverse vertical axis below Vertical axis.
+Cumulative direction uses **None** for the original study order; permutation
+tests display the full seed.
+
 **Text report** is available at the right of the six option tabs, subject to
 its model/inference requirements. In **Model**, enable **Excluded studies**
 below Model fit to list the input row, study label and reason for each study

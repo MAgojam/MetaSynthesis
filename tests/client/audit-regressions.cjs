@@ -15,7 +15,7 @@ test('All native JavaScript translations are present in the source catalog',()=>
     const messages=nativeMessages();assert.ok(messages.size>=22);
     for(const [msg] of messages)assert.ok(catalog.has(msg),'Missing: '+msg);
     const main=fs.readFileSync(path.join(root,'jamovi/js/main.js'),'utf8');
-    assert.match(main,/title:direction\.translate\('No Order'\)/);
+    assert.match(main,/title:direction\.translate\('None'\)/);
     assert.doesNotMatch(main,/\b_\(/);
 });
 

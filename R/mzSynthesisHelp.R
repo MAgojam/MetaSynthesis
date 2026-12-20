@@ -1,4 +1,4 @@
-# Sei guide iniziali: solo testo statico tradotto, nessun codice eseguibile o tabella di risultati.
+# Sette guide iniziali: solo testo statico tradotto, nessun codice eseguibile o tabella di risultati.
 mzSynthesisEscape <- function(text) {
     text <- gsub('&','&amp;',text,fixed=TRUE)
     text <- gsub('<','&lt;',text,fixed=TRUE)
@@ -9,7 +9,14 @@ mzSynthesisEscape <- function(text) {
 mzSynthesisHelpItem <- function(label,text)paste0('<li><strong>',mzSynthesisEscape(label),'</strong>: ',
     mzSynthesisEscape(text),'</li>')
 
-# Un solo blocco comune: le sei guide aggiungono soltanto i propri input specifici.
+# Stesso tracciato vettoriale dell’icona Help del Core; nessun carattere sostitutivo.
+mzSynthesisNativeHelpIcon <- function(mzTranslate=mzSynthesisIdentity) {
+    paste0('<svg class="mz-ms-help-native-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="',
+        mzSynthesisEscape(mzTranslate('Help')),'" focusable="false">',
+        '<path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>')
+}
+
+# Un solo blocco comune: le sette guide aggiungono soltanto i propri input specifici.
 mzSynthesisCommonHelp <- function(options) {
     . <- options$translate
     items <- c(
@@ -19,11 +26,11 @@ mzSynthesisCommonHelp <- function(options) {
     moderatorNotice <- paste0('<aside class="mz-ms-help-moderator-notice"><p><strong>',
         mzSynthesisEscape(.('Moderators: a covariate must have Measure type = Continuous.')),
         '</strong> ',mzSynthesisEscape(.('Data type can be Integer or Decimal.')),'</p></aside>')
-    paste0('<div class="mz-ms-help-common"><p>',mzSynthesisEscape(.('The following common study variables are optional:')),
-        '</p><ul>',paste(items,collapse=''),'</ul>',moderatorNotice,'<hr><p>',
-        mzSynthesisEscape(.('Feature requests and bug reports:')),' ',
-        '<a href="https://github.com/MAgojam/MetaSynthesis/issues" target="_blank" rel="noopener noreferrer">',
-        mzSynthesisEscape(.('MetaSynthesis on GitHub')),'</a>.</p></div>')
+    paste0('<div class="mz-ms-help-common"><p>',mzSynthesisEscape(.('Optional study variables:')),
+        '</p><ul>',paste(items,collapse=''),'</ul>',moderatorNotice,'<hr><p class="mz-ms-help-native">',
+        mzSynthesisNativeHelpIcon(.),'<strong>',mzSynthesisEscape(.('Help')),'</strong>: ',
+        mzSynthesisEscape(.('Use the Help icon on the right of jamovi for guidance on this model, its parameters and options, and interpretation of the results.')),
+        '</p></div>')
 }
 
 mzSynthesisGettingStarted <- function(options) {
@@ -63,16 +70,17 @@ mzSynthesisGettingStarted <- function(options) {
         proportions=.('Use integer counts and a positive total sample size. Select the effect measure before interpreting the analysis scale.'),
         generic=.('Input effects and confidence limits must use the same analysis scale; use logarithms for ratio measures. CI mode assumes normal Wald intervals. Input CI (%) and the output confidence level are independent.'))
     paste0('<style>',
-        '.mz-ms-help{padding:20px;border:1px solid #b8c3d0;border-left:4px solid #3e6da9;border-radius:8px;margin:10px 0;color:inherit;background:transparent;}',
-        '.mz-ms-help h3{margin:0 0 16px;font-size:1.15em;color:#3e6da9;}',
+        '.mz-ms-help{padding:16px;border:1px solid #b8c3d0;border-left:4px solid #3e6da9;border-radius:8px;margin:10px 0;color:inherit;background:transparent;}',
+        '.mz-ms-help h3{margin:0 0 12px;font-size:1.15em;color:#3e6da9;}',
         '.mz-ms-help strong{color:#3e6da9;}',
         '.mz-ms-help .mz-ms-help-common strong{color:#397d78;}',
-        '.mz-ms-help .mz-ms-help-moderator-notice{margin:16px 0;padding:12px 16px;border:1px solid #c38a27;border-left:5px solid #c38a27;border-radius:6px;background:rgba(195,138,39,.08);}',
+        '.mz-ms-help .mz-ms-help-moderator-notice{margin:12px 0;padding:10px 14px;border:1px solid #c38a27;border-left:5px solid #c38a27;border-radius:6px;background:rgba(195,138,39,.08);}',
         '.mz-ms-help .mz-ms-help-moderator-notice p{margin:8px 0;}',
         '.mz-ms-help .mz-ms-help-moderator-notice strong{color:inherit;}',
-        '.mz-ms-help p{line-height:1.5;margin:12px 0;}',
+        '.mz-ms-help p{line-height:1.5;margin:8px 0;}',
         '.mz-ms-help ul{padding-left:22px;line-height:1.5;}',
-        '.mz-ms-help li{margin:6px 0;}',
+        '.mz-ms-help li{margin:4px 0;}',
+        '.mz-ms-help .mz-ms-help-native-icon{width:20px;height:20px;display:inline-block;vertical-align:-4px;margin-right:6px;color:#3e6da9;}',
         '.mz-ms-help hr{border:0;border-top:1px solid #b8c3d0;margin:18px 0;}',
         '</style><section class="mz-ms-help"><h3>',mzSynthesisEscape(title),'</h3><p>',
         mzSynthesisEscape(.('Select the following required study variables:')),'</p><ul>',

@@ -1147,11 +1147,10 @@ children:
             name: mzFunnelAxisCell
             margin: none
             minWidth: 0
-            maxWidth: 190
             stretchFactor: 1
             cell:
-              row: 1
-              column: 0
+              row: 0
+              column: 1
             children:
             - type: ComboBox
               name: yaxis
@@ -1161,6 +1160,34 @@ children:
               useSingleCell: false
               events:
                 change: ./main::mzUpdate
+          - type: LayoutBox
+            name: mzFunnelPaletteCell
+            margin: none
+            minWidth: 0
+            stretchFactor: 1
+            cell:
+              row: 0
+              column: 2
+            children:
+            - type: ComboBox
+              name: sunsetPalette
+              label: 'Palette:'
+              margin: small
+              verticalAlignment: center
+              minWidth: 0
+              stretchFactor: 1
+              useSingleCell: false
+              events:
+                change: ./main::mzUpdate
+          - type: CheckBox
+            name: sunsetFunnel
+            label: Power
+            margin: small
+            verticalAlignment: center
+            enable: ({ return ui['yaxis'].value() === 'sei' && (ui['moderator'].value() || []).length === 0; })
+            cell:
+              row: 1
+              column: 0
           - type: CheckBox
             name: yaxisInv
             enable: (!(yaxis:lni))
@@ -1177,29 +1204,6 @@ children:
             cell:
               row: 1
               column: 2
-          - type: CheckBox
-            name: sunsetFunnel
-            label: Power
-            margin: small
-            verticalAlignment: center
-            enable: ({ return ui['yaxis'].value() === 'sei' && (ui['moderator'].value() || []).length === 0; })
-            cell:
-              row: 0
-              column: 1
-          - type: ComboBox
-            name: sunsetPalette
-            label: 'Palette:'
-            margin: small
-            verticalAlignment: center
-            minWidth: 0
-            maxWidth: 180
-            stretchFactor: 1
-            useSingleCell: false
-            cell:
-              row: 0
-              column: 2
-            events:
-              change: ./main::mzUpdate
           - type: CollapseBox
             name: mzTrimfill
             label: Trim-and-fill
@@ -1226,8 +1230,7 @@ children:
                 verticalAlignment: center
                 label: 'Estimator:'
                 minWidth: 0
-                maxWidth: 155
-                useSingleCell: false
+                useSingleCell: true
                 cell:
                   row: 0
                   column: 1
@@ -1239,8 +1242,7 @@ children:
                 verticalAlignment: center
                 label: 'Missing studies:'
                 minWidth: 0
-                maxWidth: 155
-                useSingleCell: false
+                useSingleCell: true
                 cell:
                   row: 1
                   column: 0

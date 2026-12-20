@@ -1,7 +1,7 @@
 
 'use strict';
-// Una sola regola per le combo: testo tradotto più lungo, con spazi e freccia
-// nativi; la cella limita la larghezza massima. Non usare width:0.
+// La larghezza comprende il testo tradotto più lungo e la corsia della freccia.
+// La cella limita la larghezza; l'altezza rimane quella del select nativo.
 const onDispose=require('./lifecycle');
 const contexts=new WeakMap(), alignments=new WeakMap(), optionalSources=new WeakMap();
 // Il Core misura il supplier prima del restyling: segue il bordo del ricevitore finale.
@@ -54,10 +54,23 @@ module.exports=function sizeNativeCombos(ui){
     let context=contexts.get(root);
     if(!context){context=root.ownerDocument.createElement('canvas').getContext('2d');if(!context)return;contexts.set(root,context);}
     for(const input of root.querySelectorAll('select')){
+        if(!input.options.length)continue;
+        input.classList.add('mz-ms-measured-select');
+        // Il Core completa font e margini dopo il primo caricamento: rimisurare
+        // senza lo stile decorativo anche dopo cambio TAB o riapertura di un gruppo.
+        input.classList.remove('mz-ms-styled-select');
+        const height=input.getBoundingClientRect().height;
+        const native=root.ownerDocument.defaultView.getComputedStyle(input);
+        const extra=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(native[key])||0),0);
+        if(height>0)input.style.setProperty('--mz-ms-select-line-height',Math.max(0,height-extra)+'px');
+        input.classList.add('mz-ms-styled-select');
         const style=root.ownerDocument.defaultView.getComputedStyle(input);
-        context.font=style.font;
+        // Il font del canvas non deve dipendere dalla shorthand con line-height.
+        context.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
         const width=Math.ceil(Math.max(0,...Array.from(input.options,o=>context.measureText(o.textContent).width))+
-            parseFloat(style.paddingLeft||0)+parseFloat(style.paddingRight||0)+28);
+            // Conserva la corsia anche quando il Core sta completando lo stile.
+            Math.max(8,parseFloat(style.paddingInlineStart)||0)+Math.max(28,parseFloat(style.paddingInlineEnd)||0)+
+            parseFloat(style.borderLeftWidth||0)+parseFloat(style.borderRightWidth||0)+2);
         const margins=parseFloat(style.marginLeft||0)+parseFloat(style.marginRight||0);
         input.style.setProperty('--mz-ms-select-width',width+'px');
         input.style.setProperty('--mz-ms-select-margins',margins+'px');
@@ -77,12 +90,29 @@ module.exports=function sizeNativeCombos(ui){
     }
     const selection=[ui.selModelType?.input,ui.selectionAlternative?.input].filter(Boolean);
     if(selection.length===2){
+        const preferred=Math.max(...selection.map(e=>parseFloat(e.style.getPropertyValue('--mz-ms-select-width'))));
         let width=0;
         for(const e of selection){const label=e.parentElement?.parentElement?.querySelector('label');
             if(label){const style=root.ownerDocument.defaultView.getComputedStyle(label);context.font=style.font;
                 const extra=['marginLeft','marginRight','paddingLeft','paddingRight'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
                 width=Math.max(width,Math.ceil(context.measureText(label.textContent).width+extra+2));}}
-        for(const e of selection){const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-aligned-fields');grid.style.setProperty('--mz-ms-label-width',width+'px');}}
+        for(const e of selection){e.style.setProperty('--mz-ms-select-width',preferred+'px');
+            const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-aligned-fields');grid.style.setProperty('--mz-ms-label-width',width+'px');}}
+    }
+    // I due metodi affiancati nei gruppi Bias condividono la larghezza richiesta.
+    const methods=[ui.asymmetryMethod?.input,ui.methodPunif?.input].filter(Boolean);
+    if(methods.length===2){
+        const width=Math.max(...methods.map(e=>parseFloat(e.style.getPropertyValue('--mz-ms-select-width'))));
+        for(const e of methods)e.style.setProperty('--mz-ms-select-width',width+'px');
+    }
+    const parameter=ui.selectionProfileParameter?.input;
+    if(parameter)parameter.style.setProperty('--mz-ms-select-width',Math.max(64,parseFloat(parameter.style.getPropertyValue('--mz-ms-select-width')))+'px');
+    // Le due celle della direzione seguono il testo tradotto, non un vecchio limite fisso.
+    const direction=ui.cumulativeDirection?.input,row=direction?.closest('.mz-ms-cumulative-order-row');
+    if(row){
+        const width=parseFloat(direction.style.getPropertyValue('--mz-ms-select-width'));
+        const margins=parseFloat(direction.style.getPropertyValue('--mz-ms-select-margins'))||0;
+        row.style.setProperty('--mz-direction-slot',Math.ceil((width+margins+6)/2)+'px');
     }
     alignModelChecks(ui,root);
     alignOptionalSource(ui,root);
