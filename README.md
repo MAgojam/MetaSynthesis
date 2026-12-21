@@ -194,6 +194,8 @@ inverse-square-root-N regressions are labelled by that specification.
 
 Risk-of-bias annotations and standalone plots display ratings supplied by the user for Dichotomous,
 Mean differences, Single means and Effect sizes; they do not assess study quality automatically.
+The standalone summary uses a compact layout and displays percentages to at
+most one decimal place; bar proportions retain the full calculated values.
 The accepted vocabulary is `low/l/yes/+/1`, `unclear/some concerns/moderate/u/?/2`,
 and `high/h/no/-/3`. Other values appear as missing/unrecognized. Recode
 instrument-specific judgments to explicit risk labels before plotting.
@@ -358,11 +360,21 @@ The SJ2 diagnostic refit adapter is validated against metafor **5.2-1**; its gua
 must be revalidated when the engine changes. Package citations identify the
 software without assuming a fixed installed version. Shared D3 renderers are
 JavaScript assets; saved SVG content contains data and a small renderer call.
-Likelihood uses native raster output from 100 studies. Influence diagnostics
+Likelihood caches the native curves without reducing their resolution. Output
+remains vector up to 150,000 finite curve points and uses raster above that
+budget. Influence diagnostics
 use raster output from 1,000 studies after measured large-vector tests; smaller
 analyses retain vector output. Q–Q, scatter/bubble, Baujat and radial plots retain
 vector output; GOSH always uses raster. The format does not change the fitted
 model or statistical calculations.
+
+Q–Q simulation, likelihood curves and Baujat coordinates are cached separately
+from drawing: resizing an existing plot reuses its native calculations. Q–Q
+envelopes use 1,000 native simulations with a reproducible seed isolated from
+the caller's random stream. Saved analyses retain these drawing caches. Large
+residual and BLUP plots also reuse their SVG payloads on unrelated changes.
+Performance checks distinguish initial calculation, cached updates, rendering,
+resource size and reopening; faster rendering can produce a larger vector file.
 
 ## From Metafora to MetaSynthesis
 

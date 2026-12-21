@@ -177,7 +177,8 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
     add <- function(x,y,label,anchor='middle',size=12,weight='normal',colour='#333333') {
         annotations[[length(annotations)+1L]] <<- list(x=x,y=y,label=label,anchor=anchor,size=size,weight=weight,colour=colour)
     }
-    labelWidth <- min(300,max(160,max(nchar(if(traffic)context$labels else ratings$names))*7+20))
+    labelWidth <- min(300,max(if(traffic)160 else 80,
+        max(nchar(if(traffic)context$labels else ratings$names))*7+20))
     if(traffic) {
         rowHeight <- 25L;width <- max(650L,as.integer(labelWidth+domains*65+30));height <- max(360L,as.integer(180+k*rowHeight))
         top <- 52;bottom <- top+k*rowHeight;right <- width-25
@@ -201,8 +202,14 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
         overall <- which(tolower(ratings$names)=='overall')
         if(length(overall)==1 && overall>1)p$guides <- list(list(x=overall-.5,colour='#b7c1cc'))
     } else {
-        rowHeight <- 48L;width <- as.integer(labelWidth+830);height <- as.integer(240+domains*rowHeight)
-        top <- 64;bottom <- top+domains*rowHeight;right <- labelWidth+350
+        # Un solo decimale visualizzato; dati e larghezze delle barre mantengono
+        # le percentuali esatte. La tabella usa il contenuto per distanziare le colonne.
+        cells <- lapply(seq_len(domains),function(j)vapply(seq_along(codes),function(c)
+            paste0(counts[[j]][c],' (',format(round(percentages[[j]][c],1),trim=TRUE,scientific=FALSE),'%)'),''))
+        columnWidth <- max(80L,max(nchar(unlist(cells)))*7L+8L)
+        rowHeight <- 48L;top <- 64;bottom <- top+domains*rowHeight;right <- labelWidth+300
+        tableLeft <- right+18L;width <- as.integer(tableLeft+4L*columnWidth+16L)
+        height <- as.integer(240+domains*rowHeight)
         rects <- list()
         for(j in seq_len(domains)) {
             start <- c(0,utils::head(cumsum(percentages[[j]]),-1))
@@ -213,15 +220,16 @@ mzSynthesisRobPayload <- function(ratings,context,options,traffic=FALSE) {
             .('Counts and unweighted percentages use all included studies as the denominator, including missing or unrecognized ratings. Ratings are supplied by the user.'),
             width=width,height=height,xRange=c(0,100),yRange=c(.5,domains+.5),yTicks=rev(seq_len(domains)),yLabels=ratings$names,rects=rects)
         p$layout <- list(left=labelWidth,right=right,top=top,bottom=bottom,legendY=bottom+68,noteY=bottom+120)
-        p$cleanY <- TRUE;p$legendRight <- width-20;p$noteWidth <- width-labelWidth-20
+        p$cleanY <- TRUE;p$legendLeft <- 16L;p$legendRight <- width-16L
+        p$noteLeft <- 16L;p$noteWidth <- width-32L
         add(labelWidth-10,30,.('Domain'),'end',13,'bold')
         add((labelWidth+right)/2,30,paste0('k = ',k),size=13,weight='bold')
         headers <- c(.('Low risk'),.('Unclear'),.('High risk'),.('Missing'))
         for(c in seq_along(codes)) {
-            cx <- right+65+(c-1)*110
+            cx <- tableLeft+(c-.5)*columnWidth
             add(cx,25,headers[c],size=12,weight='bold',colour=colours[c]);add(cx,43,'n (%)',size=11)
             for(j in seq_len(domains))add(cx,top+(j-.5)*rowHeight+4,
-                paste0(counts[[j]][c],' (',formatC(percentages[[j]][c],format='f',digits=3),'%)'))
+                cells[[j]][c])
         }
     }
     p$annotations <- annotations;p$counts <- counts;p$percentages <- percentages

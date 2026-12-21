@@ -157,8 +157,12 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
         }
         entry$value
     }
-    graph <- function(name,payload) {
-        tryCatch(mzSynthesisSvgPresent(results$get(name),list(key=base,payload=payload,version=1L),
+    graph <- function(name,payload,settings=NULL) {
+        # Con una firma compatta il payload resta una promessa: viene costruito
+        # soltanto se cambiano gli input grafici, senza duplicarlo nello stato.
+        signature <- if(is.null(settings))list(key=base,payload=payload,version=1L) else
+            list(key=base,settings=settings,version=2L)
+        tryCatch(mzSynthesisSvgPresent(results$get(name),signature,
             payload,mzSynthesisStaticScript(),'mz-ms-static'),error=function(e) {
                 if(identical(e$code,'restart'))stop(e)
                 notes <<- c(notes,conditionMessage(e));invisible(FALSE)
@@ -217,10 +221,10 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
             }
         }
     }
-    if(inverse && isTRUE(o$residualPlotShow))graph('residualPlot',mzSynthesisResidualPayload(ctx,key,o))
+    if(inverse && isTRUE(o$residualPlotShow))graph('residualPlot',mzSynthesisResidualPayload(ctx,key,o),list(kind='residuals'))
     if(inverse && key$method!='FE' && isTRUE(o$blupPlotShow)) {
         value <- calculate('blup',character(),function()metafor::blup(ctx$fit,level=o$level))
-        if(!is.null(value))graph('blupPlot',mzSynthesisBlupPayload(value,ctx,key,o))
+        if(!is.null(value))graph('blupPlot',mzSynthesisBlupPayload(value,ctx,key,o),list(kind='blup',backTransform=o$backTransform))
     }
     if(inverse && length(ctx$moderators) && (isTRUE(o$predictionPlotShow) || isTRUE(o$predictionTableShow))) {
         predictValue <- function(points=NULL) {
@@ -254,8 +258,9 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
         ratings <- tryCatch(mzSynthesisRobCollect(ctx,o,data,requested=TRUE),error=function(e){notes <<- c(notes,conditionMessage(e));NULL})
         if(!is.null(ratings)) {
             notes <- c(notes,ratings$notes)
-            if(isTRUE(o$robSummaryShow))graph('robSummary',mzSynthesisRobPayload(ratings,ctx,o,FALSE))
-            if(isTRUE(o$robTrafficShow))graph('robTraffic',mzSynthesisRobPayload(ratings,ctx,o,TRUE))
+            ratingKey <- digest::digest(ratings,algo='sha256')
+            if(isTRUE(o$robSummaryShow))graph('robSummary',mzSynthesisRobPayload(ratings,ctx,o,FALSE),list(kind='robSummary',ratings=ratingKey,layoutVersion=2L))
+            if(isTRUE(o$robTrafficShow))graph('robTraffic',mzSynthesisRobPayload(ratings,ctx,o,TRUE),list(kind='robTraffic',ratings=ratingKey))
         }
     }
     if(inverse && (isTRUE(o$asymmetryTableShow) || isTRUE(o$asymmetryPlotShow))) {

@@ -84,6 +84,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             label <- switch(name,tes=.('Test of excess significance'),selection=.('Selection model'),
                 fsn=.('Fail-safe N'),trimfill=.('Trim-and-fill'),profile=.('Heterogeneity profile'),selectionCurve=.('Selection function'),gosh=.('GOSH'),
                 influence=.('Influence diagnostics'),labbe=.('L’Abbé plot'),
+                qq=.('Normal Q-Q plot'),likelihood=.('Likelihood plot'),baujat=.('Baujat plot'),
                 cumulative=.('Cumulative analysis'),loo=.('Leave-one-out analysis'),
                 egger=.('Egger regression'),ranktest=.('Rank correlation'),
                 tost=.('Equivalence test (TOST)'),pcurve=.('p-curve'),puniform=.('p-uniform'),name)
@@ -124,12 +125,13 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             }
             signature <- list(key=cacheKey,options=stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames),
                 computed=cache$entries[[name]]$options)
-            signature$renderMode <- mzSynthesisImageMode(name,fit$k)
+            signature$renderMode <- mzSynthesisImageMode(name,fit$k,
+                if(name=='likelihood')cache$entries$likelihood$value$vertices else NULL)
             image$setMode(signature$renderMode)
             signature$locale <- mzSynthesisLocaleKey()
             if(name %in% c('loo','cumulative'))
                 signature$layoutSize <- list(width=1040L,height=layout$height)
-            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name %in% c('radial','gosh','pcurve'))2L else 1L
+            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name %in% c('radial','gosh','pcurve','baujat','likelihood','qq'))2L else 1L
             mzSynthesisFunnelState(image,signature)
         }
         image$setVisible(isTRUE(visible))
@@ -219,10 +221,13 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     if(isTRUE(o$infDiagPlotShow))mzInfluence <- mzCalculate('influence',character(),
         function()mzSynthesisDerived(mzTranslate=.,'influence',fit,key))
     mzImage('influence',!is.null(mzInfluence))
-    mzImage('qq',o$infQQPlotShow)
+    mzQQ <- if(isTRUE(o$infQQPlotShow))mzCalculate('qq',character(),function()mzSynthesisQQData(fit,.)) else NULL
+    mzImage('qq',!is.null(mzQQ))
     if(isTRUE(o$lhPlotShow) && length(ctx$moderators))notes <- c(notes,
         .('Likelihood curves describe the individual studies on the analysis scale. No pooled reference line is shown when moderators are included.'))
-    mzImage('likelihood',o$lhPlotShow)
+    mzLikelihood <- if(isTRUE(o$lhPlotShow))mzCalculate('likelihood',character(),
+        function()mzSynthesisLikelihoodPack(mzSynthesisLikelihoodData(ctx,key,o))) else NULL
+    mzImage('likelihood',!is.null(mzLikelihood))
     scatterReady <- length(key$covariates)>0L
     if(scatterReady) {
         terms <- mzSynthesisModeratorTerms(ctx)
@@ -236,7 +241,9 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
         identical(mzSynthesisRadialTransform(key,o$radialPlotTransf),FALSE))notes <- c(notes,
             .('The selected radial transformation does not apply to this effect measure; the plot uses the analysis scale.'))
     mzImage('radial',isTRUE(o$radialPlotShow) && !length(ctx$moderators),c('radialPlotCenter','radialPlotTransf','radialPlotSteps'))
-    mzImage('baujat',o$baujatPlotShow,c('baujatPlotSymbol','baujatPlotGrid'))
+    mzBaujat <- if(isTRUE(o$baujatPlotShow))mzCalculate('baujat',character(),
+        function()mzSynthesisBaujatData(ctx,key,o)) else NULL
+    mzImage('baujat',!is.null(mzBaujat),c('baujatPlotSymbol','baujatPlotGrid'))
     mzGosh <- NULL
     if(isTRUE(o$goshPlotShow) && !length(ctx$moderators))mzGosh <- mzCalculate('gosh','goshPlotSubsets',
         function()mzSynthesisDerived(mzTranslate=.,'gosh',fit,key,subsets=as.integer(o$goshPlotSubsets),

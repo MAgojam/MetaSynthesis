@@ -757,6 +757,7 @@ msgstr ""
 msgid "Back-transform"
 msgstr ""
 
+#: R/mzSynthesisClassic.R
 #: mzAlphas/options/baujatPlotShow.title
 #: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzBaujat/mzHeading_mzBaujat.label
 #: mzAlphas/results/baujat.title
@@ -1261,6 +1262,14 @@ msgstr ""
 
 #: R/mzSynthesisExtensions.R
 msgid "Contrasts require inverse-variance meta-regression."
+msgstr ""
+
+#: R/mzSynthesisClassicPlots.R
+msgid "Contribution to Overall Heterogeneity"
+msgstr ""
+
+#: R/mzSynthesisClassicPlots.R
+msgid "Contribution to Residual Heterogeneity"
 msgstr ""
 
 #: R/mzSynthesisForestColumns.R
@@ -3409,6 +3418,14 @@ msgstr ""
 msgid "Influence diagnostics"
 msgstr ""
 
+#: R/mzSynthesisClassicPlots.R
+msgid "Influence on Fitted Value"
+msgstr ""
+
+#: R/mzSynthesisClassicPlots.R
+msgid "Influence on Overall Result"
+msgstr ""
+
 #: mzAlphas/options/inputCiLevel.title
 #: mzCorrelations/options/inputCiLevel.title
 #: mzDichotomous/options/inputCiLevel.title
@@ -3949,6 +3966,7 @@ msgstr ""
 msgid "Likelihood Distribution: OR (Non-Central Hypergeometric)"
 msgstr ""
 
+#: R/mzSynthesisClassic.R
 #: mzAlphas/options/lhPlotShow.title
 #: mzAlphas/results/likelihood.title
 #: mzCorrelations/options/lhPlotShow.title
@@ -4943,6 +4961,14 @@ msgid ""
 "instrumented SE. Rows use the same included estimates as the main model."
 msgstr ""
 
+#: R/mzSynthesisClassicPlots.R
+msgid "Native likelihood curves do not share the expected drawing grid."
+msgstr ""
+
+#: R/mzSynthesisClassicPlots.R
+msgid "Native likelihood drawing data are unavailable."
+msgstr ""
+
 #: R/mzSynthesisRoadmapPlots.R
 msgid ""
 "Native likelihood profile for free selection parameter δ{parameter}; "
@@ -4973,6 +4999,10 @@ msgstr ""
 
 #: R/mzSynthesisRoadmapPlots.R
 msgid "Native profile log-likelihood"
+msgstr ""
+
+#: R/mzSynthesisClassicPlots.R
+msgid "Native Q-Q drawing data are unavailable."
 msgstr ""
 
 #: R/mzSynthesisRoadmap.R
@@ -5106,6 +5136,10 @@ msgstr ""
 #: mzSingleMean/options/cumulativeDirection/none.title
 #: mzSingleMean/options/contrastAdjust/none.title
 msgid "None"
+msgstr ""
+
+#: R/mzSynthesisClassic.R
+msgid "Normal Q-Q plot"
 msgstr ""
 
 #: mzAlphas/ui/mzPanel/mzTabbedOptions/uiSection/diagnostics/mzOptionsGrid_diagnostics/mzDiagnosticsChecksRow/infQQPlotShow.label
@@ -7887,6 +7921,10 @@ msgstr ""
 msgid "specification"
 msgstr ""
 
+#: R/mzSynthesisClassicPlots.R
+msgid "Squared Pearson Residual"
+msgstr ""
+
 #: R/mzSynthesisSunset.R
 #: mzAlphas/options/yaxis/sei.title
 #: mzAlphas/options/cumulativeOrder/se.title
@@ -9860,6 +9898,6 @@ msgstr ""
 msgid "Assigned moderator: continuous, nominal or ordinal."
 msgstr ""
 
-#: jamovi/js/main.js:363
+#: jamovi/js/main.js:364
 msgid "Add interactions"
 msgstr ""

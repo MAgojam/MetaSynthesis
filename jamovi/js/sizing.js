@@ -53,17 +53,24 @@ module.exports=function sizeNativeCombos(ui){
     const root=ui.mzPanel?.el;if(!root)return;
     let context=contexts.get(root);
     if(!context){context=root.ownerDocument.createElement('canvas').getContext('2d');if(!context)return;contexts.set(root,context);}
-    for(const input of root.querySelectorAll('select')){
-        if(!input.options.length)continue;
+    const inputs=[...root.querySelectorAll('select')].filter(input=>input.options.length);
+    // Tre fasi condivise: togliere lo stile, leggere le misure native, poi
+    // leggere le misure decorate. Evita un layout forzato per ogni singola combo.
+    for(const input of inputs){
         input.classList.add('mz-ms-measured-select');
-        // Il Core completa font e margini dopo il primo caricamento: rimisurare
-        // senza lo stile decorativo anche dopo cambio TAB o riapertura di un gruppo.
         input.classList.remove('mz-ms-styled-select');
+    }
+    const nativeSizes=inputs.map(input=>{
         const height=input.getBoundingClientRect().height;
         const native=root.ownerDocument.defaultView.getComputedStyle(input);
         const extra=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(native[key])||0),0);
-        if(height>0)input.style.setProperty('--mz-ms-select-line-height',Math.max(0,height-extra)+'px');
+        return {input,height,line:Math.max(0,height-extra)};
+    });
+    for(const {input,height,line} of nativeSizes){
+        if(height>0)input.style.setProperty('--mz-ms-select-line-height',line+'px');
         input.classList.add('mz-ms-styled-select');
+    }
+    const measured=inputs.map(input=>{
         const style=root.ownerDocument.defaultView.getComputedStyle(input);
         // Il font del canvas non deve dipendere dalla shorthand con line-height.
         context.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
@@ -72,6 +79,9 @@ module.exports=function sizeNativeCombos(ui){
             Math.max(8,parseFloat(style.paddingInlineStart)||0)+Math.max(28,parseFloat(style.paddingInlineEnd)||0)+
             parseFloat(style.borderLeftWidth||0)+parseFloat(style.borderRightWidth||0)+2);
         const margins=parseFloat(style.marginLeft||0)+parseFloat(style.marginRight||0);
+        return {input,width,margins};
+    });
+    for(const {input,width,margins} of measured){
         input.style.setProperty('--mz-ms-select-width',width+'px');
         input.style.setProperty('--mz-ms-select-margins',margins+'px');
         input.classList.add('mz-ms-measured-select');
@@ -87,6 +97,18 @@ module.exports=function sizeNativeCombos(ui){
             const label=grid?.querySelector('label');if(label){const style=root.ownerDocument.defaultView.getComputedStyle(label);context.font=style.font;const extra=['marginLeft','marginRight','paddingLeft','paddingRight'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);labelWidth=Math.max(labelWidth,Math.ceil(context.measureText(label.textContent).width+extra+2));}}
         for(const e of paired){e.style.setProperty('--mz-ms-select-width',preferred+'px');
             const grid=e.parentElement?.parentElement;if(grid){grid.classList.add('mz-ms-forest-order-pair');grid.style.setProperty('--mz-ms-forest-label-width',labelWidth+'px');}}
+        // Il limite comprende label, scelta più lunga, freccia e margini.
+        // Le due piste centrali possono restringersi, ma non assorbire lo spazio dei titoli.
+        const margins=Math.max(...paired.map(e=>parseFloat(e.style.getPropertyValue('--mz-ms-select-margins'))||0));
+        ui.mzOptionsGrid_forest?.el?.style.setProperty('--mz-ms-forest-half-column',
+            ((labelWidth+preferred+margins)/2)+'px');
+        // Il titolo RoB si estende sulle prime due colonne: non deve aumentare
+        // il minimo della prima colonna quando si restringono le combo centrali.
+        const checks=[ui.forest?.el,ui.forestTableShow?.el].filter(e=>e&&e.getBoundingClientRect().width>0);
+        if(checks.length){const width=Math.max(...checks.map(e=>{const style=root.ownerDocument.defaultView.getComputedStyle(e),cell=root.ownerDocument.defaultView.getComputedStyle(e.parentElement);
+            return e.getBoundingClientRect().width+(parseFloat(style.marginLeft)||0)+(parseFloat(style.marginRight)||0)+
+                (parseFloat(cell.paddingLeft)||0)+(parseFloat(cell.paddingRight)||0);}));
+            ui.mzOptionsGrid_forest?.el?.style.setProperty('--mz-ms-forest-first-half',(width/2)+'px');}
     }
     const selection=[ui.selModelType?.input,ui.selectionAlternative?.input].filter(Boolean);
     if(selection.length===2){

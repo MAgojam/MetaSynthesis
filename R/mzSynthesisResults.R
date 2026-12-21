@@ -68,8 +68,11 @@ mzSynthesisOptionalPresentation <- function(result,analysis,compute,mzTranslate=
 # Un cambio del renderer non deve riusare l'immagine persistita della versione precedente.
 # Likelihood genera una curva per studio; influence contiene otto pannelli.
 # Le soglie derivano da misure native, mantenendo vettoriali gli esempi piccoli.
-mzSynthesisImageMode <- function(name,studies) {
-    if(name=='gosh' || (name=='likelihood' && studies>=100L) ||
+mzSynthesisImageMode <- function(name,studies,vertices=NULL) {
+    # La densità effettiva delle curve conta più del solo numero di studi.
+    # Entro 150.000 vertici SVG evita il costo del PNG Windows e conserva il vettoriale.
+    heavyLikelihood <- if(length(vertices)==1L && is.finite(vertices))vertices>150000L else studies>=100L
+    if(name=='gosh' || (name=='likelihood' && heavyLikelihood) ||
        (name=='influence' && studies>=1000L))'raster' else 'vector'
 }
 

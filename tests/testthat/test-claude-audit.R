@@ -64,7 +64,7 @@ test_that('The validated engine list records the exact SJ2 compatibility boundar
 })
 
 
-test_that('Likelihood switches format at the size boundary and restores the native mode', {
+test_that('Likelihood uses actual curve density and restores the selected native mode', {
     policy <- mz_service('mzSynthesisImageMode')
     expect_identical(policy('likelihood',99L),'vector')
     expect_identical(policy('likelihood',100L),'raster')
@@ -83,11 +83,13 @@ test_that('Likelihood switches format at the size boundary and restores the nati
         o <- do.call(get(paste0(name,'Options'),ns)$new,c(list(study='study',forest=FALSE,lhPlotShow=TRUE),args))
         make <- function(data)get(paste0(name,'Class'),ns)$new(options=o,data=data,analysisId=93L)
         a <- make(d);a$run();expect_true(a$results$model$visible,info=family)
-        expect_identical(a$results$likelihood$mode,'raster')
+        # Cento curve da mille punti non superano il budget vettoriale,
+        # indipendentemente dal numero di valori esclusi dai limiti nativi.
+        expect_identical(a$results$likelihood$mode,'vector')
         path <- tempfile(fileext='.bin');on.exit(unlink(path),add=TRUE)
         a$.setStatePathSource(function()path);a$.save()
         b <- make(d);b$.setStatePathSource(function()path);b$init();b$.load();b$postInit()
-        expect_identical(b$results$likelihood$mode,'raster')
+        expect_identical(b$results$likelihood$mode,'vector')
         c <- make(base);c$run();expect_identical(c$results$likelihood$mode,'vector')
     }
 })

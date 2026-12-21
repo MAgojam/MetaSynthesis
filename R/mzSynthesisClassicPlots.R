@@ -17,8 +17,12 @@ mzSynthesisClassicPlot <- function(image,state,cache,options) {
         },
         pcurve=mzSynthesisPcurvePlot(mzValue('pcurve'),options$translate),
         influence=graphics::plot(mzValue('influence')),
-        qq=stats::qqnorm(fit,grid=TRUE),
-        likelihood=mzSynthesisLikelihoodPlot(ctx,key,o),
+        qq={
+            value <- mzValue('qq')
+            if(is.null(value))mzSynthesisWithSeed(20261220L,function()
+                stats::qqnorm(fit,grid=TRUE,seed=20261220L)) else mzSynthesisQQPlot(value)
+        },
+        likelihood=mzSynthesisLikelihoodPlot(ctx,key,o,mzValue('likelihood')),
         scatter={
             previous <- graphics::par(no.readonly=TRUE);on.exit(graphics::par(previous),add=TRUE)
             graphics::par(mfrow=c(ceiling(length(key$covariates)/2),min(2L,length(key$covariates))))
@@ -33,7 +37,7 @@ mzSynthesisClassicPlot <- function(image,state,cache,options) {
             }
         },
         radial=mzSynthesisRadialPlot(fit,key,o),
-        baujat=mzSynthesisBaujatPlot(ctx,key,o),
+        baujat=mzSynthesisBaujatPlot(ctx,key,o,mzValue('baujat')),
         gosh=mzSynthesisGoshPlot(mzValue('gosh'),ctx,key,o),
         loo=mzSynthesisLooPlot(mzValue('loo'),ctx,key,o),
         cumulative=mzSynthesisSensitivityPlot(mzValue('cumulative'),ctx,key,o,'cumulative'),
@@ -42,12 +46,16 @@ mzSynthesisClassicPlot <- function(image,state,cache,options) {
     TRUE
 }
 
-mzSynthesisLikelihoodPlot <- function(ctx,key,o) {
+mzSynthesisLikelihoodPlot <- function(ctx,key,o,value=NULL) {
     . <- o$translate
     exact <- key$family=='dichotomous' && key$measure=='OR'
     args <- if(exact)c(list(measure='OR'),ctx$inputs) else
         list(measure='GEN',yi=ctx$yi,vi=ctx$vi)
-    do.call(metafor::llplot,c(args,list(refline=NA,lwd=1)))
+    value <- mzSynthesisLikelihoodUnpack(value)
+    if(is.null(value))do.call(metafor::llplot,c(args,list(refline=NA,lwd=1))) else {
+        do.call(graphics::plot,value$axes)
+        for(curve in value$curves)do.call(graphics::lines,c(list(x=value$x,y=curve$y),curve$style))
+    }
     if(!length(ctx$moderators))
         graphics::abline(v=as.numeric(ctx$fit$b),col='firebrick',lwd=1.5,lty='dashed')
     graphics::mtext(if(exact).('Likelihood Distribution: OR (Non-Central Hypergeometric)') else
@@ -55,14 +63,106 @@ mzSynthesisLikelihoodPlot <- function(ctx,key,o) {
     TRUE
 }
 
-mzSynthesisBaujatPlot <- function(ctx,key,o) {
+mzSynthesisBaujatPlot <- function(ctx,key,o,value=NULL) {
     . <- o$translate
     args <- list(symbol=if(o$baujatPlotSymbol=='pch')19 else o$baujatPlotSymbol,
         grid=isTRUE(o$baujatPlotGrid),col='#3E6DA9',bg='#3E6DA9',col.lab='#3E6DA9',font.lab=3)
     if(key$family!='dichotomous') {args$las <- 1;args$bty <- 'l'}
-    do.call(mzSynthesisDerived,c(list(kind='baujat',fit=ctx$fit,key=key,mzTranslate=.),args))
+    if(is.null(value))do.call(mzSynthesisDerived,c(list(kind='baujat',fit=ctx$fit,key=key,mzTranslate=.),args)) else {
+        xlab <- if(ctx$fit$method %in% c('FE','EE','CE')) {
+            if(ctx$fit$int.only).('Contribution to Overall Heterogeneity') else .('Contribution to Residual Heterogeneity')
+        } else .('Squared Pearson Residual')
+        ylab <- if(ctx$fit$int.only).('Influence on Overall Result') else .('Influence on Fitted Value')
+        graphics::plot(NA,xlim=range(value$x,na.rm=TRUE),ylim=range(value$y,na.rm=TRUE),
+            xlab=xlab,ylab=ylab,col=args$col,col.lab=args$col.lab,font.lab=args$font.lab,
+            las=if(key$family=='dichotomous')0 else 1,bty=if(key$family=='dichotomous')'o' else 'l')
+        if(isTRUE(o$baujatPlotGrid)){graphics::grid(col='#cccccc');graphics::box(col=args$col,bty=if(key$family=='dichotomous')'o' else 'l')}
+        if(o$baujatPlotSymbol=='pch')graphics::points(value$x,value$y,pch=19,col=args$col,cex=graphics::par('cex')*.8) else
+            graphics::text(value$x,value$y,if(o$baujatPlotSymbol=='slab')value$slab else value$ids,
+                col=args$col,cex=graphics::par('cex')*.8)
+    }
     graphics::mtext(jmvcore::format(.('Baujat Plot [{measure}]'),measure=key$measure),
         side=3,adj=1,cex=.85,col='#3E6DA9',line=.3)
+    TRUE
+}
+
+# Le coordinate diagnostiche native si calcolano una sola volta per modello.
+# Il dispositivo nullo evita effetti sulla figura e non entra nella cache.
+mzSynthesisBaujatData <- function(ctx,key,o) {
+    grDevices::pdf(NULL);device <- grDevices::dev.cur()
+    on.exit(grDevices::dev.off(device),add=TRUE)
+    mzSynthesisDerived('baujat',ctx$fit,key,mzTranslate=o$translate,symbol='ids',grid=FALSE)
+}
+
+# Cattura solo le primitive restituite dal disegno pubblico llplot di metafor.
+# La copia locale non modifica il namespace del pacchetto: griglia, densità,
+# maschere, normalizzazione e stili restano esattamente quelli del motore nativo.
+mzSynthesisLikelihoodData <- function(ctx,key,o) {
+    . <- o$translate
+    grDevices::pdf(NULL);device <- grDevices::dev.cur()
+    on.exit(grDevices::dev.off(device),add=TRUE)
+    axes <- NULL;xgrid <- NULL;curves <- list()
+    native <- metafor::llplot;capture <- new.env(parent=environment(native))
+    capture$plot <- function(...){axes <<- list(...);invisible(NULL)}
+    capture$lines <- function(x,y,...) {
+        if(is.null(xgrid))xgrid <<- x else if(!identical(xgrid,x))
+            stop(.('Native likelihood curves do not share the expected drawing grid.'),call.=FALSE)
+        curves[[length(curves)+1L]] <<- list(y=y,style=list(...));invisible(NULL)
+    }
+    environment(native) <- capture
+    exact <- key$family=='dichotomous' && key$measure=='OR'
+    args <- if(exact)c(list(measure='OR'),ctx$inputs) else list(measure='GEN',yi=ctx$yi,vi=ctx$vi)
+    do.call(native,c(args,list(refline=NA,lwd=1)))
+    if(is.null(axes)||!length(curves))stop(.('Native likelihood drawing data are unavailable.'),call.=FALSE)
+    list(axes=axes,x=xgrid,curves=curves)
+}
+
+# Compressione senza perdita: conserva ogni bit delle coordinate native,
+# limitando lo stato trasferito dal Core e salvato nel file OMV.
+mzSynthesisLikelihoodPack <- function(value)list(format='native-ll-xz-1',
+    vertices=sum(vapply(value$curves,function(curve)sum(is.finite(curve$y)),0)),
+    payload=memCompress(serialize(value,NULL),type='xz'))
+
+mzSynthesisLikelihoodUnpack <- function(value) {
+    if(is.list(value)&&identical(value$format,'native-ll-xz-1'))
+        unserialize(memDecompress(value$payload,type='xz')) else value
+}
+
+# Anche l'inviluppo QQ è un calcolo nativo simulato: il resize non deve
+# ripetere la simulazione né cambiare le bande dello stesso risultato.
+mzSynthesisQQData <- function(fit,mzTranslate=mzSynthesisIdentity) {
+    . <- mzTranslate
+    grDevices::pdf(NULL);device <- grDevices::dev.cur()
+    on.exit(grDevices::dev.off(device),add=TRUE)
+    points <- NULL;pointArgs <- NULL;polygon <- NULL;lines <- list();diagonal <- NULL;grid <- NULL
+    native <- utils::getS3method('qqnorm','rma.uni',envir=asNamespace('metafor'))
+    capture <- new.env(parent=environment(native))
+    capture$qqnorm <- function(y,...) {
+        args <- list(...);value <- stats::qqnorm(y,...)
+        if(!identical(args$plot.it,FALSE)){points <<- value;pointArgs <<- args}
+        value
+    }
+    capture$polygon <- function(...){polygon <<- list(...);invisible(NULL)}
+    capture$lines <- function(...){lines[[length(lines)+1L]] <<- list(...);invisible(NULL)}
+    capture$abline <- function(...){diagonal <<- list(...);invisible(NULL)}
+    capture$grid <- function(...){grid <<- list(...);invisible(NULL)}
+    environment(native) <- capture
+    mzSynthesisWithSeed(20261220L,function()native(fit,grid=TRUE,seed=20261220L))
+    if(is.null(points)||!length(points$x)||is.null(pointArgs))
+        stop(.('Native Q-Q drawing data are unavailable.'),call.=FALSE)
+    list(points=points,pointArgs=pointArgs,polygon=polygon,lines=lines,diagonal=diagonal,grid=grid)
+}
+
+mzSynthesisQQPlot <- function(value) {
+    if(is.null(value))return(FALSE)
+    args <- value$pointArgs
+    # Titoli e limiti sono quelli del qqnorm pubblico richiamato dal motore.
+    do.call(stats::qqnorm,c(list(y=value$points$y),args))
+    if(length(value$polygon))do.call(graphics::polygon,value$polygon)
+    for(line in value$lines)do.call(graphics::lines,line)
+    if(length(value$grid)){do.call(graphics::grid,value$grid);graphics::box(bty='l')}
+    if(length(value$diagonal))do.call(graphics::abline,value$diagonal)
+    do.call(graphics::points,c(list(x=value$points$x,y=value$points$y),args[c('pch','col','bg')]))
     TRUE
 }
 

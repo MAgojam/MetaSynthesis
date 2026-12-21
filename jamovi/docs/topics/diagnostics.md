@@ -6,6 +6,12 @@ Influence diagnostics identify studies whose omission changes fitted quantities 
 
 Normal Q–Q compares residual patterns with a reference distribution. Likelihood plots describe likelihood shape. Baujat relates contribution to heterogeneity to influence; Radial gives another view of standardized study information. These views answer different questions.
 
+The native Q–Q reference envelope uses 1,000 simulations with a reproducible seed.
+Resizing the figure reuses the same envelope; changing the fitted model or its
+confidence level rebuilds it. Baujat coordinates and Likelihood curves are also
+reused when only the presentation changes. These displays retain the native
+metafor calculations.
+
 ## Heterogeneity profile
 
 The profile traces the objective over candidate heterogeneity values. Its evaluation grid is separate from Moderator predictions. A profile is not itself a CI unless native limits are supplied and labelled.

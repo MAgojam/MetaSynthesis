@@ -126,7 +126,7 @@ test_that('RoB reports expose every count and percentage and preserve all study 
         expect_equal(unname(summary$counts[[1]]),unname(expected))
         expect_equal(unname(summary$percentages[[1]]),100*unname(expected)/nrow(d))
         texts <- vapply(summary$annotations,`[[`,'','label')
-        for(i in seq_along(expected))expect_true(paste0(expected[i],' (',formatC(100*expected[i]/nrow(d),format='f',digits=3),'%)') %in% texts)
+        for(i in seq_along(expected))expect_true(paste0(expected[i],' (',format(round(100*expected[i]/nrow(d),1),trim=TRUE,scientific=FALSE),'%)') %in% texts)
         expect_equal(sum(vapply(traffic$series,function(v)length(v$x),0L)),2L*nrow(d))
         expect_equal(vapply(traffic$series,`[[`,'','symbol'),c('+','?','−','·'))
         expect_true(traffic$width<=800);expect_true(traffic$cleanAxes)

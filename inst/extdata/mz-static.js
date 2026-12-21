@@ -57,7 +57,8 @@ globalThis.mzSynthesisRenderStatic = () => {
             if(s.label && (pairs.length||s.legendOnly))entries.push(s);
         }
         entries.forEach((s,i)=>{
-            const xx=box.left+(i%2)*(p.layout?((p.legendRight||box.right)-box.left)/2:285), yy=(box.legendY||(profile?414:454))+Math.floor(i/2)*20;
+            const legendLeft=p.legendLeft??box.left;
+            const xx=legendLeft+(i%2)*(p.layout?((p.legendRight||box.right)-legendLeft)/2:285), yy=(box.legendY||(profile?414:454))+Math.floor(i/2)*20;
             if(s.points)svg.append('circle').attr('cx',xx+10).attr('cy',yy-4).attr('r',3.6)
                 .attr('fill',s.hollow?'white':s.colour).attr('stroke',s.colour);
             else svg.append('line').attr('x1',xx).attr('x2',xx+22).attr('y1',yy-4).attr('y2',yy-4)

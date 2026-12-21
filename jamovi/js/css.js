@@ -210,10 +210,11 @@ module.exports = `
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 }
 .mz-ms-panel input.mz-ms-flex-title { width: 0; min-width: 100px; flex: 1 1 0; }
-/* Le prime due colonne occupano il contenuto; lo spazio restante va ai titoli.
-   Label e campi della terza colonna condividono le stesse piste native. */
+/* La seconda colonna condivide lo spazio disponibile con i titoli:
+   il testo più lungo della combo non può assorbire tutta la terza colonna.
+   Label e campi conservano le piste native e le posizioni già approvate. */
 .mz-ms-panel .mz-ms-forest-grid {
-    grid-template-columns: repeat(4, max-content) max-content minmax(0, 1fr) !important;
+    grid-template-columns: repeat(2,minmax(0,var(--mz-ms-forest-first-half,45px))) repeat(2,minmax(0,var(--mz-ms-forest-half-column,155px))) max-content minmax(110px,1fr) !important;
 }
 .mz-ms-panel .mz-ms-scatter-group .silky-option-checkbox > label,
 .mz-ms-panel .mz-ms-scatter-group .silky-control-label { white-space: nowrap !important; }
@@ -397,7 +398,7 @@ module.exports = `
 @media (forced-colors: active) {
  .mz-ms-panel { --mz-ms-accent: LinkText; --mz-ms-text: LinkText; --mz-ms-hover: Highlight; --mz-ms-rule: ButtonText; --mz-ms-rule-strong: ButtonText; }
  .mz-ms-panel .silky-layout-cell.selected { color: HighlightText !important; }
- .mz-ms-panel select.mz-ms-styled-select { appearance:auto; -webkit-appearance:auto; background-image:none; background-color:Canvas; color:CanvasText; border-color:ButtonText; }
+ .mz-ms-panel select.mz-ms-styled-select { appearance:auto; -webkit-appearance:auto; background-image:none; padding-inline-end:8px; background-color:Canvas; color:CanvasText; border-color:ButtonText; }
  .mz-ms-panel select.mz-ms-styled-select:disabled { color:GrayText; border-color:GrayText; }
 }
 

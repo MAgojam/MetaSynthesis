@@ -12,7 +12,7 @@ Assign up to six assessed domain/overall columns in Optional variables → Risk 
 
 Show RoB adds annotations where supported. Summary and Traffic light are independent displays:
 
-- Summary shows unweighted percentages among included studies, including missing/unrecognised ratings in the denominator.
+- Summary shows counts and unweighted percentages among included studies, including missing/unrecognised ratings in the denominator. Percentages are displayed to at most one decimal place; the bars use the full calculated proportions.
 - Traffic light shows the rating for each included study/domain, including Overall only when supplied.
 
 > **Important.** The displays summarise entered ratings. They do not perform a risk-of-bias assessment or establish the validity of the pooled effect.
