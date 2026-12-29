@@ -153,16 +153,33 @@ mzSynthesisPredictionPayload <- function(value,options) {
     for(i in seq_along(groups)) {
         ix <- which(value$group==groups[i]);x <- value$x[ix]
         field <- function(name)vapply(value$rows[ix],`[[`,0,name)
-        series[[length(series)+1L]] <- mzSynthesisSeries(x,field('estimate'),groups[i],colours[i],!is.null(value$labels))
-        series[[length(series)+1L]] <- mzSynthesisSeries(x,field('lower'),'',colours[i],FALSE,'4 3')
-        series[[length(series)+1L]] <- mzSynthesisSeries(x,field('upper'),'',colours[i],FALSE,'4 3')
+        by <- if(is.null(value$by))options$predictionBy else value$by
+        label <- if(length(by))groups[i] else .('Predicted effect')
+        series[[length(series)+1L]] <- mzSynthesisSeries(x,field('estimate'),label,colours[i],!is.null(value$labels))
+        if(is.null(value$labels)) {
+            series[[length(series)+1L]] <- mzSynthesisSeries(x,field('lower'),'',colours[i],FALSE,'4 3')
+            series[[length(series)+1L]] <- mzSynthesisSeries(x,field('upper'),'',colours[i],FALSE,'4 3')
+        } else {
+            # Categorie nominali: intervalli separati, senza collegare i livelli.
+            lower <- field('lower');upper <- field('upper')
+            for(j in seq_along(x))series[[length(series)+1L]] <-
+                mzSynthesisSeries(rep(x[j],2),c(lower[j],upper[j]),'',colours[i])
+        }
     }
-    p <- mzSynthesisXY(mzTranslate=.,'predictions',.('Moderator predictions'),value$focal,value$scale,series,
-        paste(value$note,.('Solid estimates and dashed confidence limits are native model predictions at the stated moderator combinations.')))
+    p <- mzSynthesisXY(mzTranslate=.,'predictions',.('Moderator predictions'),value$focal,
+        jmvcore::format(.('Predicted effect ({scale})'),scale=value$scale),series,
+        paste(c(mzSynthesisPredictionDescription(value,options),
+            jmvcore::format(if(is.null(value$labels))
+                .('Solid lines: predicted effects; dashed lines: {level}% confidence intervals. Prediction intervals are not shown in this plot.') else
+                .('Points: predicted effects; vertical bars: {level}% confidence intervals. Prediction intervals are not shown in this plot.'),
+                level=options$level)),collapse=' '))
     if(length(value$labels)){p$xTicks <- seq_along(value$labels);p$xLabels <- value$labels}
     # Riserva spazio a tutte le etichette dei gruppi per evitare sovrapposizioni con la nota.
     extra <- max(0,ceiling(length(groups)/2)-2)*20
     p$height <- p$height+extra;p$layout$noteY <- p$layout$noteY+extra
+    # Più moderatori richiedono spazio per dichiarare tutti i valori fissi.
+    lines <- max(1L,length(strwrap(p$text$note,width=max(20L,floor((p$layout$right-p$layout$left)/6.5)))))
+    p$height <- max(p$height,p$layout$noteY+15L*lines+20L)
     p
 }
 

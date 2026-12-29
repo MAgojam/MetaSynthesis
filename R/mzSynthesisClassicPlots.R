@@ -30,10 +30,14 @@ mzSynthesisClassicPlot <- function(image,state,cache,options) {
             for(i in seq_along(key$covariates)) {
                 coefficient <- which(terms$assignment[terms$keep]==match(key$covariates[i],ctx$moderators))
                 if(!length(coefficient))next
-                metafor::regplot(fit,mod=coefficient,ci=o$scatterPlotCI,pi=o$scatterPlotPI,
+                args <- list(x=fit,mod=coefficient,ci=o$scatterPlotCI,pi=o$scatterPlotPI,
                     legend=o$scatterPlotLegend,grid=o$scatterPlotGrid,label=if(o$scatterPlotLabel)'all' else FALSE,
                     psize=if(o$scatterPlotScale)'seinv' else 1,atransf=mzAxis,
                     xlab=key$covariates[i],ylab=display$scale,col='#3e6da9',bg='#b6c9e0')
+                curve <- cache$entries$scatter$value[[key$covariates[i]]]
+                if(is.null(curve))next
+                args$pred <- curve$native;args$xvals <- curve$x
+                do.call(metafor::regplot,args)
             }
         },
         radial=mzSynthesisRadialPlot(fit,key,o),

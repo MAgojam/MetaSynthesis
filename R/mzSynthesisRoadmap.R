@@ -74,10 +74,11 @@ mzSynthesisSelectionProfile <- function(context,options) {
         failed=sum(!is.finite(value$ll)))
 }
 
-mzSynthesisPredictions <- function(context,key,options,points=NULL) {
+mzSynthesisPredictions <- function(context,key,options,points=NULL,
+                                  focal=options$predictionModerator,by=options$predictionBy,
+                                  focalValues=NULL) {
     . <- options$translate
     if(!mzSynthesisUnivariate(context))stop(.('Moderator prediction plots currently require inverse-variance pooling.'),call.=FALSE)
-    focal <- options$predictionModerator;by <- options$predictionBy
     if(length(focal)!=1L || !focal %in% context$moderators)
         stop(.('Assign one of the model moderators as the prediction moderator.'),call.=FALSE)
     if(length(by) && (!by %in% context$moderators || identical(by,focal)))
@@ -88,7 +89,7 @@ mzSynthesisPredictions <- function(context,key,options,points=NULL) {
     reference <- lapply(data,function(v)if(is.factor(v))levels(v)[which.max(tabulate(v))] else mean(v))
     focalColumn <- columns[[focal]];byColumn <- if(length(by))columns[[by]] else NULL
     if(is.null(points))points <- options$predictionPoints
-    focalValues <- if(is.factor(data[[focalColumn]]))levels(data[[focalColumn]]) else
+    if(is.null(focalValues))focalValues <- if(is.factor(data[[focalColumn]]))levels(data[[focalColumn]]) else
         seq(min(data[[focalColumn]]),max(data[[focalColumn]]),length.out=as.integer(points))
     byValues <- if(is.null(byColumn))'' else if(is.factor(data[[byColumn]]))levels(data[[byColumn]]) else {
         v <- data[[byColumn]];unique(pmax(min(v),pmin(max(v),mean(v)+c(-1,0,1)*stats::sd(v))))
@@ -121,7 +122,78 @@ mzSynthesisPredictions <- function(context,key,options,points=NULL) {
         .('Continuous grouping values are mean minus SD, mean, and mean plus SD, restricted to the observed range.'))
     list(rows=rows,x=if(is.factor(data[[focalColumn]]))as.numeric(grid[[focalColumn]]) else grid[[focalColumn]],
         labels=if(is.factor(data[[focalColumn]]))levels(data[[focalColumn]]) else NULL,
-        group=group,focal=focal,note=note,scale=display$scale,grid=grid,native=predicted)
+        group=group,focal=focal,by=by,note=note,scale=display$scale,grid=grid,native=predicted)
+}
+
+# Identità e condizioni condivise da tabella e grafico, senza nuovi calcoli.
+mzSynthesisPredictionDescription <- function(value,options,marker=FALSE) {
+    . <- options$translate
+    by <- if(is.null(value$by))options$predictionBy else value$by
+    focal <- jmvcore::format(.('Prediction moderator: {moderator}.'),moderator=value$focal)
+    if(marker)focal <- paste0('\u1d43 ',focal)
+    c(focal,if(length(by))jmvcore::format(.('Grouping moderator: {moderator}.'),moderator=by),
+        jmvcore::format(.('Effect scale: {scale}.'),scale=value$scale),value$note)
+}
+
+mzSynthesisPredictionTable <- function(results,value,options) {
+    . <- options$translate
+    table <- results$predictionTable
+    by <- if(is.null(value$by))options$predictionBy else value$by
+    rows <- value$rows
+    if(!length(by))rows <- lapply(rows,function(row){row$group <- NULL;row})
+    if(length(by)) {
+        # La tabella nomina il moderatore nella nota; nelle celle bastano i livelli.
+        prefix <- paste0(by,' = ')
+        rows <- lapply(rows,function(row) {
+            if(startsWith(row$group,prefix))row$group <- substring(row$group,nchar(prefix)+1L)
+            row
+        })
+    }
+    # Migrazione tramite API pubblica anche per risultati già salvati.
+    if(!isTRUE(table$columns$group$combineBelow)) {
+        table$addColumn('group',title=.('Combination'),type='text',combineBelow=TRUE)
+        table$setState(NULL)
+    }
+    if(names(table$columns)[1]!='group')
+        table$addColumn('group',index=1L,title=.('Combination'),type='text',combineBelow=TRUE)
+    # L'API nativa espone footnote sulle celle; il titolo usa un richiamo
+    # Unicode e il testo esplicativo resta una nota nativa, senza HTML.
+    heading <- strsplit(.('Moderator\nvalue'),'\n',fixed=TRUE)[[1]]
+    table$columns$at$setSuperTitle(heading[1])
+    table$columns$at$setTitle(paste0(paste(heading[-1],collapse=' '),'\u1d43'))
+    table$columns$group$setTitle(.('Combination'))
+    heading <- strsplit(.('Predicted\neffect'),'\n',fixed=TRUE)[[1]]
+    table$columns$estimate$setSuperTitle(heading[1])
+    table$columns$estimate$setTitle(paste(heading[-1],collapse=' '))
+    for(name in c('lower','upper','piLower','piUpper')) {
+        table$columns[[name]]$setTitle(switch(name,lower=.('CI LL'),upper=.('CI UL'),
+            piLower=.('PI LL'),piUpper=.('PI UL')))
+        table$columns[[name]]$setSuperTitle(jmvcore::format(
+            if(name %in% c('lower','upper')).('{level}% CI') else .('{level}% PI'),level=options$level))
+    }
+    mzSynthesisTable(results,'predictionTable',rows,c(
+        mzSynthesisPredictionDescription(value,options,marker=TRUE),
+        .('Estimates and interval limits follow the selected display scale. PI describes a new study true effect at the specified moderator values.')))
+}
+
+# Il bubble classico riusa il design delle predizioni, senza dipendere dai
+# selettori del TAB Model. Conserva solo coordinate e limiti nativi nella cache.
+mzSynthesisScatterPredictions <- function(context,key,options) {
+    # Anche un pannello senza termine derivato deve usare le stesse condizioni
+    # degli altri: media delle continue e livello modale dei fattori.
+    affected <- key$covariates
+    terms <- mzSynthesisModeratorTerms(context)
+    affected <- affected[vapply(affected,function(name)
+        any(terms$assignment[terms$keep]==match(name,context$moderators)),FALSE)]
+    curves <- lapply(affected,function(name) {
+        column <- paste0('mod',match(name,context$moderators))
+        range <- range(context$fit$data[[column]])
+        pad <- diff(range)*.04
+        values <- seq(range[1]-pad,range[2]+pad,length.out=1000L)
+        prediction <- mzSynthesisPredictions(context,key,options,focal=name,by=character(),focalValues=values)
+        list(x=prediction$x,native=prediction$native,note=prediction$note)
+    })
+    stats::setNames(curves,affected)
 }
 
 # Tutti i calcoli aggiunti sono opzionali e hanno chiavi di cache compatte indipendenti.
@@ -132,9 +204,9 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
     cache <- results$roadmapState$state
     if(is.null(cache) || !identical(cache$key,base))cache <- list(key=base,entries=list())
     # Scarta le vecchie griglie condizionali ottenute da un disegno di rango non pieno.
-    if(!identical(cache$predictionVersion,1L)) {
+    if(!identical(cache$predictionVersion,2L)) {
         cache$entries[c('predictions','predictionCurve')] <- NULL
-        cache$predictionVersion <- 1L
+        cache$predictionVersion <- 2L
     }
     notes <- character()
     calculate <- function(name,fields,compute,extra=NULL) {
@@ -244,13 +316,7 @@ mzSynthesisRoadmap <- function(results,options,state,data=NULL) {
             value <- calculate('predictions',c('predictionModerator','predictionBy','predictionPoints','backTransform'),
                 function()predictValue())
             if(!is.null(value)) {
-                table <- results$predictionTable
-                table$columns$estimate$setTitle(value$scale)
-                for(n in c('lower','upper','piLower','piUpper'))table$columns[[n]]$setTitle(
-                    paste0(o$level,'% ',if(n %in% c('lower','upper'))'CI ' else 'PI ',
-                        if(n %in% c('lower','piLower'))'LL' else 'UL'))
-                mzSynthesisTable(results,'predictionTable',value$rows,
-                    c(value$note,.('Estimates and interval limits follow the selected display scale. PI describes a new study true effect at the specified moderator values.')))
+                mzSynthesisPredictionTable(results,value,o)
             }
         }
     }

@@ -72,6 +72,15 @@ mzSynthesisRestorePresentation <- function(results,options) {
                 item$columns[[column]]$setSuperTitle(meta$columns[[column]]$superTitle)
             }
         }
+        if(name=='predictionTable') {
+            entry <- results$roadmapState$state$entries$predictions
+            value <- entry$value
+            if(length(value$rows) && is.null(value$mzError) &&
+               identical(entry$signature$locale,mzSynthesisLocaleKey())) {
+                value$scale <- mzSynthesisDisplay(results$state$key$measure,options$backTransform,options$translate)$scale
+                mzSynthesisPredictionTable(results,value,options)
+            } else meta$visible <- FALSE
+        }
         if(name=='precisionBiasTable')for(column in c('lower','upper'))
             item$columns[[column]]$setSuperTitle(jmvcore::format(options$translate('{level}% CI'),level=options$level))
         if(name=='forestTable')mzSynthesisForestSummaryHeaders(item,results$state$key,options$translate)
@@ -91,6 +100,8 @@ mzSynthesisRestorePresentation <- function(results,options) {
             predictionTable='predictionTableShow',robSummary='robSummaryShow',robTraffic='robTrafficShow',
             asymmetryPlot='asymmetryPlotShow',asymmetryTable='asymmetryTableShow',selectionProfile='selectionProfileShow',NULL)
         if(!is.null(showOption) && !isTRUE(options[[showOption]]))item$setVisible(FALSE)
+        if(name=='predictionPlot' && (!identical(results$roadmapState$state$predictionVersion,2L) ||
+           !identical(item$state$locale,mzSynthesisLocaleKey())))item$setVisible(FALSE)
         if(name=='funnel' && mzSynthesisPooling(options)=='glmm' && length(options$moderator))item$setVisible(FALSE)
         if(name=='heterogeneityCI' && identical(options$method,'FE'))item$setVisible(FALSE)
         if(name %in% c('predictionPlot','predictionTable') && any(results$state$context$fit$coef.na))

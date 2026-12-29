@@ -265,8 +265,10 @@ function mzStyleSupplier(ui) {
     if(ui.supplier_predictions?.el)ui.supplier_predictions.el.classList.add('mz-ms-prediction-supplier');
     if(ui.mzModeratorTermsBody?.el)ui.mzModeratorTermsBody.el.classList.add('mz-ms-moderator-terms-body');
     for(const n of ['supplier_predictions','supplier_contrasts'])if(ui[n]?.el)ui[n].el.classList.add('mz-ms-side-stack-supplier');
-    for(const n of ['predictionModerator','contrastModerator'])if(ui[n]?.el)ui[n].el.parentElement.parentElement.classList.add('mz-ms-side-stack');
+    for(const n of ['contrastModerator'])if(ui[n]?.el)ui[n].el.parentElement.parentElement.classList.add('mz-ms-side-stack');
     if(ui.mzPredictionPointsRow?.el)ui.mzPredictionPointsRow.el.classList.add('mz-ms-prediction-points-row');
+    if(ui.mzPredictionShowRow?.el)ui.mzPredictionShowRow.el.classList.add('mz-ms-prediction-show-row');
+    if(ui.predictionTableShow?.el)ui.predictionTableShow.el.classList.add('mz-ms-prediction-table');
     for(const n of ['mzPredictionShowRow','mzPredictionPointsRow'])if(ui[n]?.el)ui[n].el.classList.add('mz-ms-side-stack-row');
     if(ui.predictionPoints?.el)ui.predictionPoints.el.classList.add('mz-ms-prediction-points');
     if(ui.predictionPoints?.label)ui.predictionPoints.label.title=ui.predictionPoints.label.textContent;

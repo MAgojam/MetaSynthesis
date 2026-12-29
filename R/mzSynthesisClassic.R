@@ -49,6 +49,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     notes <- character()
     mzCalculate <- function(name, optionNames, compute) {
         signature <- stats::setNames(lapply(optionNames,function(n)o[[n]]),optionNames)
+        if(name=='scatter')signature$locale <- mzSynthesisLocaleKey()
         if(name=='cumulative' && o$cumulativeOrder=='variable' && length(o$cumulativeSortVariable))
             signature$orderingValues <- data[[o$cumulativeSortVariable]][ctx$rows]
         entry <- cache$entries[[name]]
@@ -87,7 +88,7 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
                 qq=.('Normal Q-Q plot'),likelihood=.('Likelihood plot'),baujat=.('Baujat plot'),
                 cumulative=.('Cumulative analysis'),loo=.('Leave-one-out analysis'),
                 egger=.('Egger regression'),ranktest=.('Rank correlation'),
-                tost=.('Equivalence test (TOST)'),pcurve=.('p-curve'),puniform=.('p-uniform'),name)
+                tost=.('Equivalence test (TOST)'),pcurve=.('p-curve'),puniform=.('p-uniform'),scatter=.('Moderator plot'),name)
             notes <<- c(notes,jmvcore::format(.('{analysis} could not be computed: {reason}'),
                 analysis=label,reason=entry$value$mzError))
             return(NULL)
@@ -131,8 +132,10 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
             signature$locale <- mzSynthesisLocaleKey()
             if(name %in% c('loo','cumulative'))
                 signature$layoutSize <- list(width=1040L,height=layout$height)
-            signature$renderVersion <- if(name %in% c('loo','cumulative'))3L else if(name %in% c('radial','gosh','pcurve','baujat','likelihood','qq'))2L else 1L
-            mzSynthesisFunnelState(image,signature)
+            signature$renderVersion <- if(name %in% c('loo','cumulative','scatter'))3L else if(name %in% c('radial','gosh','pcurve','baujat','likelihood','qq'))2L else 1L
+            # setState non elimina filePath: il Core altrimenti salta il disegno.
+            # Per il bubble invalida ogni firma effettivamente cambiata, non i run identici.
+            mzSynthesisFunnelState(image,signature,invalidateOnChange=name=='scatter')
         }
         image$setVisible(isTRUE(visible))
     }
@@ -235,6 +238,12 @@ mzSynthesisClassic <- function(results, options, state, data=NULL) {
     }
     if(isTRUE(o$scatterPlotShow) && !scatterReady)notes <- c(notes,
         .('The scatter / bubble plot requires at least one estimable Continuous covariate in Moderators. Constant or redundant covariates cannot be plotted. For a covariate, choose Continuous under Data > Setup > Measure type. Data type can be Integer or Decimal.'))
+    if(isTRUE(o$scatterPlotShow) && scatterReady) {
+        curves <- mzCalculate('scatter',character(),function()mzSynthesisScatterPredictions(ctx,key,o))
+        scatterReady <- !is.null(curves)
+        if(scatterReady)for(name in names(curves))notes <- c(notes,
+            paste0(name,': ',curves[[name]]$note))
+    }
     mzImage('scatter',o$scatterPlotShow && scatterReady,c('scatterPlotLegend','scatterPlotLabel',
         'scatterPlotGrid','scatterPlotPI','scatterPlotCI','scatterPlotScale','backTransform'))
     if(isTRUE(o$radialPlotShow) && o$radialPlotTransf!='none' &&

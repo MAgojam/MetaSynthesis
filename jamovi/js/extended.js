@@ -64,7 +64,8 @@ module.exports=function mzExtendedOptions(ui){
             enable(ui,['infDiagPlotShow','infQQPlotShow','lhPlotShow','baujatPlotShow','labbePlotShow','showHEC','estimatorPlotShow'],inverse);
             enable(ui,['radialPlotShow','goshPlotShow','leave1outPlotShow','leave1outTableShow',
                 'cumulativePlotShow','cumulativeTableShow','pcurvePlotShow','showPuniform'],inverse&&!mods);
-            enable(ui,['scatterPlotShow'],inverse&&mods>0&&!(ui.moderatorInteractions?.value()||[]).length&&!(ui.quadraticModerators?.value()||[]).length);
+            // Curve estese supportate dal servizio condiviso di predizione.
+            enable(ui,['scatterPlotShow'],inverse&&mods>0);
             enable(ui,['tostPlotShow','showTost','trimfillPlotShow'],inverse&&!mods);
             enable(ui,['heterogeneityCiShow'],inverse&&ui.method.value()!=='FE');
             enable(ui,['profilePlotShow'],inverse&&['ML','REML'].includes(ui.method.value()));

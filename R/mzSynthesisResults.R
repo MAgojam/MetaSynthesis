@@ -76,9 +76,10 @@ mzSynthesisImageMode <- function(name,studies,vertices=NULL) {
        (name=='influence' && studies>=1000L))'raster' else 'vector'
 }
 
-mzSynthesisFunnelState <- function(image,key) {
+mzSynthesisFunnelState <- function(image,key,invalidateOnChange=FALSE) {
     if(identical(image$state,key))return(invisible(FALSE))
-    if(!identical(image$state$renderVersion,key$renderVersion) ||
+    if(isTRUE(invalidateOnChange) ||
+       !identical(image$state$renderVersion,key$renderVersion) ||
        !identical(image$state$renderMode,key$renderMode)) {
         mzSynthesisInvalidateImage(image)
     }

@@ -472,10 +472,18 @@ module.exports = `
 .mz-ms-panel .mz-ms-side-stack label { white-space:nowrap !important; }
 .mz-ms-panel .mz-ms-side-stack-row { align-items:center !important; }
 .mz-ms-panel .mz-ms-side-stack-row > .layout-cell { align-self:center; min-width:0; }
-.mz-ms-panel .mz-ms-prediction-points-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-.mz-ms-panel .mz-ms-side-stack .mz-ms-prediction-points { width:100% !important; max-width:100% !important; margin-inline:0 !important; box-sizing:border-box; grid-template-columns:minmax(0,1fr) 49px !important; column-gap:4px; }
+.mz-ms-panel .mz-ms-prediction-points-row { grid-template-columns:minmax(0,1fr) !important; }
+/* Campo numerico e checkbox Table condividono la colonna destra del ricevitore. */
+.mz-ms-panel .mz-ms-options-grid .multi-cell-wrapper.mz-ms-prediction-points { width:100% !important; max-width:100% !important; margin-inline:0 !important; box-sizing:border-box; grid-template-columns:minmax(0,1fr) 44px !important; column-gap:2px; }
+.mz-ms-panel .mz-ms-prediction-points > .layout-cell:first-child { padding-inline:0 !important; }
+.mz-ms-panel .mz-ms-prediction-points > .layout-cell:last-child { padding-inline:0 !important; }
 .mz-ms-panel .mz-ms-prediction-points input { width:44px; min-width:0; max-width:44px; margin-inline:0 !important; box-sizing:border-box; }
 .mz-ms-panel .mz-ms-prediction-points label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.mz-ms-panel .mz-ms-options-grid .mz-ms-prediction-show-row { grid-template-columns:minmax(0,1fr) 44px !important; column-gap:4px; }
+.mz-ms-panel .mz-ms-prediction-show-row > .layout-cell:first-child { grid-column:1 !important; }
+.mz-ms-panel .mz-ms-prediction-show-row > .layout-cell:last-child { grid-column:2 !important; padding-inline:0 !important; }
+.mz-ms-panel .mz-ms-prediction-table { margin-inline:0 !important; }
+.mz-ms-panel .mz-ms-prediction-table input { margin-inline:0 2px !important; }
 
 .mz-ms-panel .mz-ms-hc-cell > .mz-ms-one-line-group { margin-inline-end:5px !important; }
 /* I gruppi chiusi riservano solo la testata; i corpi aperti condividono le righe. */

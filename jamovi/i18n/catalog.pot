@@ -9901,3 +9901,38 @@ msgstr ""
 #: jamovi/js/main.js:364
 msgid "Add interactions"
 msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Predicted effect"
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Prediction moderator: {moderator}."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Grouping moderator: {moderator}."
+msgstr ""
+
+#: R/mzSynthesisRoadmap.R
+msgid "Effect scale: {scale}."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Predicted effect ({scale})"
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Solid lines: predicted effects; dashed lines: {level}% confidence intervals. Prediction intervals are not shown in this plot."
+msgstr ""
+
+#: R/mzSynthesisRoadmapPlots.R
+msgid "Points: predicted effects; vertical bars: {level}% confidence intervals. Prediction intervals are not shown in this plot."
+msgstr ""
+
+msgid "Moderator\nvalue"
+msgstr ""
+
+msgid "Predicted\neffect"
+msgstr ""

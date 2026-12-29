@@ -827,6 +827,8 @@ items:
   - study
   - subgroup
   - moderator
+  - quadraticModerators
+  - moderatorInteractions
   - m1i
   - sd1i
   - n1i
@@ -875,14 +877,17 @@ items:
   - metafor
   - metaforPackage
   columns:
-  - name: at
-    title: Moderator value
-    type: text
   - name: group
     title: Combination
     type: text
+    combineBelow: true
+  - name: at
+    title: value
+    superTitle: Moderator
+    type: text
   - name: estimate
-    title: Estimate
+    title: effect
+    superTitle: Predicted
     type: number
   - name: lower
     title: CI LL

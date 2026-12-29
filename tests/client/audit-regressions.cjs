@@ -100,7 +100,7 @@ test('Model groups follow the approved order with diagnostics in the right heade
         assert.ok(left.indexOf('name: supplier_predictions')<left.indexOf('name: mzPredictionTargetStack'));
         assert.ok(left.indexOf('name: predictionBy')<left.indexOf('name: predictionPoints'));
         assert.ok(left.indexOf('name: predictionPoints')<left.indexOf('name: predictionPlotShow'));
-        assert.match(left,/name: predictionPoints\r?\n\s+label: 'Eval\. points:'/);
+        assert.match(left,/name: predictionPoints\r?\n\s+label: 'Evaluation points'/);
         assert.match(left,/name: predictionPlotShow\r?\n\s+label: Plot/);
         assert.match(left,/name: predictionTableShow\r?\n\s+label: Table/);
         assert.doesNotMatch(left,/label: Moderators/);

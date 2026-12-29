@@ -2425,6 +2425,8 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
                     "study",
                     "subgroup",
                     "moderator",
+                    "quadraticModerators",
+                    "moderatorInteractions",
                     "ri",
                     "corN",
                     "modelType",
@@ -2472,16 +2474,19 @@ mzCorrelationsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
                     "metaforPackage"),
                 columns=list(
                     list(
-                        `name`="at", 
-                        `title`="Moderator value", 
-                        `type`="text"),
-                    list(
                         `name`="group", 
                         `title`="Combination", 
+                        `type`="text",
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="at",
+                        `title`="value",
+                        `superTitle`="Moderator",
                         `type`="text"),
                     list(
                         `name`="estimate", 
-                        `title`="Estimate", 
+                        `title`="effect",
+                        `superTitle`="Predicted",
                         `type`="number"),
                     list(
                         `name`="lower", 

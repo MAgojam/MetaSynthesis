@@ -434,7 +434,6 @@ children:
                 - factor
                 children:
                 - type: TargetLayoutBox
-                  name: mzPredictionTargetStack
                   label: Prediction moderator
                   children:
                   - type: VariablesListBox
@@ -444,16 +443,10 @@ children:
                     ghostText: optional
                     events:
                       change: ./main::mzUpdate
-                    cell:
-                      row: 0
-                      column: 0
-                  - type: Label
-                    name: mzPredictionGroupingLabel
-                    label: Grouping moderator
-                    margin: none
-                    cell:
-                      row: 1
-                      column: 0
+                - type: TargetLayoutBox
+                  name: mzPredictionTargetStack
+                  label: Grouping moderator
+                  children:
                   - type: VariablesListBox
                     name: predictionBy
                     isTarget: true
@@ -461,9 +454,6 @@ children:
                     ghostText: optional
                     events:
                       change: ./main::mzUpdate
-                    cell:
-                      row: 2
-                      column: 0
                   - type: LayoutBox
                     name: mzPredictionPointsRow
                     margin: none
@@ -472,7 +462,7 @@ children:
                     children:
                     - type: TextBox
                       name: predictionPoints
-                      label: 'Eval. points:'
+                      label: 'Evaluation points'
                       format: number
                       margin: small
                       maxWidth: 210
@@ -481,9 +471,6 @@ children:
                         column: 0
                       useSingleCell: true
                       verticalAlignment: center
-                    cell:
-                      row: 3
-                      column: 0
                     verticalAlignment: top
                   - type: LayoutBox
                     name: mzPredictionShowRow
@@ -507,9 +494,6 @@ children:
                         row: 0
                         column: 1
                       verticalAlignment: center
-                    cell:
-                      row: 4
-                      column: 0
                     verticalAlignment: top
               cell:
                 row: 0
